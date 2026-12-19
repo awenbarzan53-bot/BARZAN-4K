@@ -100,22 +100,6 @@
       max-height: 62vh;
       width: 100%;
     }
-    .player-shell:fullscreen,
-    .player-shell:-webkit-full-screen {
-      width: 100vw;
-      height: 100vh;
-      max-height: 100vh;
-      border-radius: 0;
-      display: flex;
-      flex-direction: column;
-      background: #000;
-    }
-    .player-shell:fullscreen .player-stage,
-    .player-shell:-webkit-full-screen .player-stage {
-      flex: 1;
-      max-height: none;
-      height: 100%;
-    }
     video, iframe.embed-player {
       width: 100%;
       height: 100%;
@@ -283,16 +267,12 @@
       border-radius: 9px;
       border: 1px solid #32476b;
     }
-    .player-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .player-status {
-      padding: 8px 14px;
-      font-size: 0.83rem;
-      color: var(--accent-2);
-      background: #0d1320;
-      border-top: 1px solid #1e2a3f;
-      display: none;
+    .player-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(150px, 1fr));
+      gap: 8px;
+      align-items: center;
     }
-    .player-status.show { display: block; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
@@ -475,15 +455,14 @@
           <span id="currentChannelMeta" class="ch-cat"></span>
         </div>
         <div class="player-actions">
-          <button id="toggleOsdBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">📡 سەتەلایت</button>
-          <select id="modeSelect" style="width:auto; margin:0; padding:6px 10px;">
-            <option value="vlc" selected>VLC for Android (خۆکار)</option>
+          <select id="modeSelect" style="margin:0; padding:6px 10px;">
+            <option value="vlc" selected>VLC for Android</option>
             <option value="html5">HTML5 Video Player</option>
             <option value="hls">HLS (.m3u8)</option>
             <option value="ts">MPEG-TS (.ts)</option>
             <option value="embed">وێب / Embed</option>
           </select>
-          <select id="qualitySelect" style="width:auto; margin:0; padding:6px 10px;">
+          <select id="qualitySelect" style="margin:0; padding:6px 10px;">
             <option value="AUTO" selected>خۆکار (FHD/4K)</option>
             <option value="4K">4K</option>
             <option value="FHD">FHD</option>
@@ -492,7 +471,6 @@
           </select>
         </div>
       </div>
-      <div id="playerStatus" class="player-status"></div>
     </div>
 
     <div id="channelsGrid" class="grid"></div>
@@ -593,19 +571,8 @@
     const satOsd = document.getElementById("satOsd");
     const videoPlayer = document.getElementById("videoPlayer");
     const embedPlayer = document.getElementById("embedPlayer");
-    const playerStatus = document.getElementById("playerStatus");
     const chLogoFile = document.getElementById("chLogoFile");
     const logoPreview = document.getElementById("logoPreview");
-
-    function setStatus(text) {
-      if (!text) {
-        playerStatus.textContent = "";
-        playerStatus.classList.remove("show");
-      } else {
-        playerStatus.textContent = text;
-        playerStatus.classList.add("show");
-      }
-    }
 
     function updateClockAndDate() {
       const now = new Date();
@@ -680,19 +647,6 @@
       }
     }
 
-    async function lockLandscapeIfSupported() {
-      try {
-        if (!document.fullscreenElement && playerShell.requestFullscreen) {
-          await playerShell.requestFullscreen();
-        }
-      } catch {}
-      try {
-        if (screen.orientation && screen.orientation.lock) {
-          await screen.orientation.lock("landscape");
-        }
-      } catch {}
-    }
-
     function showSatOsd(ch, codecLabel) {
       const logo = ch.logo || DEFAULT_LOGO;
       document.getElementById("osdNum").textContent = String(ch.number).padStart(2, "0");
@@ -717,10 +671,7 @@
     }
 
     function openInVlc(url, title = "BARZAN 4K") {
-      if (!url) {
-        setStatus("لینکی پەخش بۆ ئەم کەناڵە دانەنراوە.");
-        return;
-      }
+      if (!url) return;
       if (/^intent:\/\//i.test(url)) {
         window.location.href = url;
         return;
@@ -821,28 +772,13 @@
 
     function startPlayback(src, forcedMode = "vlc", title = "BARZAN 4K") {
       destroyPlayers();
-      setStatus("");
       clearInterval(window.__vlcCountdownTimer);
       clearTimeout(window.__vlcOpenTimer);
 
-      if (!src) {
-        setStatus("لینکی پەخش بۆ ئەم کەناڵە دانەنراوە.");
-        return;
-      }
+      if (!src) return;
 
       if (forcedMode === "vlc") {
-        let left = 6;
-        setStatus(`داشبۆردی سەتەلایت — دوای ${left} چرکە دەکرێتەوە لە VLC...`);
-        window.__vlcCountdownTimer = setInterval(() => {
-          left--;
-          if (left > 0) {
-            setStatus(`داشبۆردی سەتەلایت — دوای ${left} چرکە دەکرێتەوە لە VLC...`);
-          } else {
-            clearInterval(window.__vlcCountdownTimer);
-          }
-        }, 1000);
         window.__vlcOpenTimer = setTimeout(() => {
-          setStatus("کردنەوە لە VLC for Android...");
           openInVlc(src, title);
         }, 6000);
         return;
@@ -883,7 +819,6 @@
       document.getElementById("currentChannelNum").textContent = String(ch.number);
       document.getElementById("currentChannelTitle").textContent = ch.name;
 
-      lockLandscapeIfSupported();
       showSatOsd(ch, codecLabel);
       renderChannels();
       startPlayback(src, mode, ch.name);
@@ -967,14 +902,6 @@
         channelsGrid.appendChild(card);
       });
     }
-
-    document.getElementById("toggleOsdBtn").addEventListener("click", () => {
-      satOsd.classList.toggle("hidden");
-      if (!satOsd.classList.contains("hidden")) {
-        clearTimeout(osdHideTimer);
-        osdHideTimer = setTimeout(() => satOsd.classList.add("hidden"), 6000);
-      }
-    });
 
     document.getElementById("modeSelect").addEventListener("change", () => {
       const title = document.getElementById("currentChannelTitle").textContent || "BARZAN 4K";
