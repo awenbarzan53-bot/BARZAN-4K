@@ -822,6 +822,8 @@
     function startPlayback(src, forcedMode = "vlc", title = "BARZAN 4K") {
       destroyPlayers();
       setStatus("");
+      clearInterval(window.__vlcCountdownTimer);
+      clearTimeout(window.__vlcOpenTimer);
 
       if (!src) {
         setStatus("لینکی پەخش بۆ ئەم کەناڵە دانەنراوە.");
@@ -829,8 +831,20 @@
       }
 
       if (forcedMode === "vlc") {
-        setStatus("کردنەوەی ڕاستەوخۆ لە VLC for Android...");
-        setTimeout(() => openInVlc(src, title), 450);
+        let left = 6;
+        setStatus(`داشبۆردی سەتەلایت — دوای ${left} چرکە دەکرێتەوە لە VLC...`);
+        window.__vlcCountdownTimer = setInterval(() => {
+          left--;
+          if (left > 0) {
+            setStatus(`داشبۆردی سەتەلایت — دوای ${left} چرکە دەکرێتەوە لە VLC...`);
+          } else {
+            clearInterval(window.__vlcCountdownTimer);
+          }
+        }, 1000);
+        window.__vlcOpenTimer = setTimeout(() => {
+          setStatus("کردنەوە لە VLC for Android...");
+          openInVlc(src, title);
+        }, 6000);
         return;
       }
 
@@ -873,6 +887,7 @@
       showSatOsd(ch, codecLabel);
       renderChannels();
       startPlayback(src, mode, ch.name);
+      playerShell.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function moveChannel(chNumber, direction) {
