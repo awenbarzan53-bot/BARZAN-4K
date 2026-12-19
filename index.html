@@ -352,6 +352,7 @@
         <option value="📺 هەمووی">📺 هەمووی</option>
         <option value="📰 هەواڵ">📰 هەواڵ</option>
         <option value="⚽ وەرزش" selected>⚽ وەرزش</option>
+        <option value="🕌 ئاینی">🕌 ئاینی</option>
         <option value="🧸 منداڵان">🧸 منداڵان</option>
         <option value="🎬 فلیم">🎬 فلیم</option>
         <option value="✨ 4K">✨ 4K</option>
@@ -399,6 +400,7 @@
       "📺 هەمووی",
       "📰 هەواڵ",
       "⚽ وەرزش",
+      "🕌 ئاینی",
       "🧸 منداڵان",
       "🎬 فلیم",
       "✨ 4K",
@@ -587,7 +589,7 @@
       }
 
       if (isHttpsPage && isHttpStream) {
-        setStatus("ئەم لینکە HTTPـە و براوسەر ڕەنگە ڕایبگرێت. بۆ پەخشی بێ کێشە کلیک لە «کردنەوە لە VLC» بکە.");
+        setStatus("ئەم لینکە HTTPـە و براوسەر (HTTPS) ڕایدەگرێت. بۆ پەخش کلیک لە «کردنەوە لە VLC» بکە.");
       }
 
       const tryHls = () => {
@@ -627,6 +629,16 @@
         playHtml5Direct(src);
       }
     }
+
+    videoPlayer.addEventListener("error", () => {
+      if (!currentSource) return;
+      const isHttp = currentSource.toLowerCase().startsWith("http://");
+      setStatus(
+        isHttp
+          ? "لینکی HTTP لە ناو وێب نەپەخشی؛ کلیک لە «▶ کردنەوە لە VLC» بکە."
+          : "سەرچاوەکە لە وێب نەکرایەوە؛ دۆخی پلەیەر بگۆڕە یان «▶ کردنەوە لە VLC» دابگرە."
+      );
+    });
 
     function playChannel(ch) {
       const q = document.getElementById("qualitySelect").value;
