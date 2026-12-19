@@ -157,4 +157,1129 @@
       border: 0;
       background: #000;
     }
-    
+    iframe.embed-player.hidden, video.hidden { display: none; }
+
+    /* لۆگۆی کەناڵ لەسەر هەردوو سیگناڵ */
+    .corner-logo {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10, 16, 30, 0.78);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 5px 9px;
+      backdrop-filter: blur(6px);
+    }
+    .corner-logo img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+    .corner-logo span { font-weight: 800; font-size: 0.85rem; }
+
+    /* شریتی زانیاریی سەتەلایت (باری پانی - 6 چرکە) */
+    .sat-osd {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 10;
+      background: linear-gradient(135deg, rgba(28, 62, 128, 0.96), rgba(16, 34, 74, 0.96));
+      border: 1px solid rgba(155, 198, 255, 0.5);
+      border-radius: 20px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .sat-osd.hidden {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+    .osd-row-main {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .osd-num {
+      background: var(--accent-2);
+      color: #0b1324;
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+      padding: 14px 18px;
+      border-radius: 14px;
+      min-width: 78px;
+      text-align: center;
+    }
+    .osd-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+    .osd-title { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; }
+    .osd-live {
+      background: #e63946;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .osd-tags-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+    .osd-tags-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .osd-tag {
+      background: rgba(8, 17, 38, 0.78);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #dce8ff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+    .osd-tag.active {
+      background: var(--accent-2);
+      color: #0b1324;
+      border-color: var(--accent-2);
+    }
+    .osd-weather {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f4f8ff;
+    }
+    .osd-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .osd-clock-box { text-align: left; }
+    .osd-clock { font-size: 1.65rem; font-weight: 900; line-height: 1; }
+    .osd-date { font-size: 0.8rem; color: #dce8ff; margin-top: 3px; }
+    .osd-signal { font-size: 0.76rem; font-weight: 800; margin-top: 4px; }
+    .sig-bar {
+      display: inline-block;
+      width: 68px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      overflow: hidden;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .sig-bar > i { display: block; height: 100%; }
+    .sig-s { width: 75%; background: var(--accent-2); }
+    .sig-q { width: 90%; background: #ff4d6d; }
+    .osd-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.38);
+      background: #0d1320;
+    }
+
+    .player-controls {
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+    }
+    .player-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .player-num {
+      background: var(--card-2);
+      color: var(--accent-2);
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 4px 12px;
+      border-radius: 9px;
+      border: 1px solid #32476b;
+    }
+    .player-actions {
+      display: grid;
+      grid-template-columns: minmax(170px, 1fr) minmax(110px, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .ch-card {
+      background: var(--card);
+      border: 1px solid #222f47;
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .ch-card:hover, .ch-card.active { transform: translateY(-2px); border-color: var(--accent); }
+    .ch-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .ch-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: #0d1320;
+      border: 1px solid #2a3954;
+      flex-shrink: 0;
+    }
+    .ch-num { font-size: 1.35rem; line-height: 1.1; color: var(--accent-2); font-weight: 900; }
+    .ch-name { font-size: 1.02rem; font-weight: 700; margin: 3px 0 0; }
+    .ch-cat { font-size: 0.78rem; color: var(--muted); }
+    .ch-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .ch-actions button { padding: 6px 8px; font-size: 0.76rem; margin: 0; flex: 1 1 auto; }
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 18, 0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    .lock-screen.hidden { display: none; }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid #2b3b58;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #2d3d5c;
+      background: #0c121e;
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+    button { background: var(--accent); color: #051018; font-weight: 800; border: none; cursor: pointer; }
+    button.secondary { background: #22304a; color: var(--text); }
+    button.danger { background: var(--danger); color: #fff; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row > * { flex: 1 1 150px; }
+    .admin-panel {
+      background: var(--card);
+      border: 1px solid #354a70;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+    .admin-panel.hidden { display: none; }
+    .logo-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed #3b517a;
+      background: #0c121e;
+    }
+    .logo-preview {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .msg { margin-top: 8px; font-size: 0.86rem; color: var(--accent-2); }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <div id="viewerLock" class="lock-screen">
+    <div class="modal-card">
+      <div class="brand" style="margin-bottom:12px;">
+        <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">BARZAN 4K</div>
+          <div class="ch-cat">چوونەژوورەوەی بینەران</div>
+        </div>
+      </div>
+      <label for="viewerCode">کۆدی بینەر بنووسە</label>
+      <input id="viewerCode" type="text" placeholder="کۆدی بینەر..." autocomplete="off" autocapitalize="none" spellcheck="false" />
+      <button id="unlockViewerBtn">کردنەوە</button>
+      <div id="viewerMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <header>
+    <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
+      <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
+      <span class="brand-title">BARZAN 4K</span>
+      <span class="badge">HTTP/HTTPS/TS/EJA</span>
+    </div>
+    <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
+  </header>
+
+  <main class="container">
+    <div id="playerShell" class="player-shell">
+      <div class="player-stage">
+        <div class="corner-logo">
+          <img id="cornerLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
+          <span id="cornerTitle">BARZAN 4K</span>
+        </div>
+
+        <video id="videoPlayer" controls playsinline autoplay preload="auto"></video>
+        <iframe id="embedPlayer" class="embed-player hidden" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+
+        <div id="satOsd" class="sat-osd hidden">
+          <div class="osd-row-main">
+            <div id="osdNum" class="osd-num">01</div>
+            <div>
+              <div class="osd-header">
+                <span id="osdTitle" class="osd-title">BASK</span>
+                <span class="osd-live">LIVE</span>
+              </div>
+              <div class="osd-tags-stack" id="osdTags">
+                <div class="osd-tags-line">
+                  <span class="osd-tag" data-tag="SD">SD</span>
+                  <span class="osd-tag" data-tag="HD">HD</span>
+                  <span class="osd-tag" data-tag="FHD">FHD 1080p</span>
+                  <span class="osd-tag" data-tag="H264">H.264</span>
+                  <span class="osd-tag" data-tag="H265">H.265</span>
+                </div>
+                <div class="osd-tags-line">
+                  <span class="osd-tag" data-tag="HDR">HDR</span>
+                  <span class="osd-tag" data-tag="4K">4K</span>
+                  <span class="osd-tag">50 FPS</span>
+                  <span class="osd-tag">Dolby</span>
+                </div>
+              </div>
+              <div class="osd-weather">
+                <span id="weatherIcon">☀️</span>
+                <span id="weatherText">کەشوهەوای سلێمانی 7°C (3° / 10°)</span>
+              </div>
+            </div>
+            <div class="osd-right">
+              <div class="osd-clock-box">
+                <div id="osdClock" class="osd-clock">17:32</div>
+                <div id="osdDate" class="osd-date">شەممە، 19/12/2026</div>
+                <div class="osd-signal">
+                  S <span class="sig-bar"><i class="sig-s"></i></span> 75%<br />
+                  Q <span class="sig-bar"><i class="sig-q"></i></span> 90%
+                </div>
+              </div>
+              <img id="osdLogo" class="osd-logo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <div class="player-meta">
+          <span id="currentChannelNum" class="player-num">-</span>
+          <strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong>
+          <span id="currentChannelMeta" class="ch-cat"></span>
+        </div>
+        <div class="player-actions">
+          <select id="modeSelect" style="margin:0; padding:6px 10px;">
+            <option value="smart" selected>خۆکار (HTTP/TS/EJA)</option>
+            <option value="hls">HLS / HTTPS (.m3u8)</option>
+            <option value="ts">MPEG-TS (.ts)</option>
+            <option value="http">HTTP / HTTPS Direct</option>
+            <option value="embed">eja.tv / Embed</option>
+          </select>
+          <select id="qualitySelect" style="margin:0; padding:6px 10px;">
+            <option value="AUTO" selected>Auto</option>
+            <option value="4K">4K</option>
+            <option value="FHD">FHD</option>
+            <option value="HD">HD</option>
+            <option value="SD">SD</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- زیادکردنی سێرڤەرەکان (لە خوار پلەیەر و سەرووی بەشی هەمووی) -->
+    <div class="server-toggle-wrap">
+      <button type="button" id="toggleServersBtn" class="server-toggle-btn">
+        <span>زیادکردنی سێرڤەرەکان</span>
+        <span id="serverToggleArrow">▼</span>
+      </button>
+    </div>
+
+    <div id="serverDrawer" class="server-drawer hidden">
+      <div class="server-tabs">
+        <button type="button" class="server-tab active" data-srv="m3u">m3u . m3u8</button>
+        <button type="button" class="server-tab" data-srv="xtream">Exream</button>
+        <button type="button" class="server-tab" data-srv="stalker">Stalker portal</button>
+        <button type="button" class="server-tab" data-srv="file">فایلی m3u</button>
+      </div>
+
+      <div id="srvFields_m3u" class="server-fields">
+        <input id="srvM3uUrl" type="text" placeholder="لینکی m3u یان m3u8..." />
+      </div>
+
+      <div id="srvFields_xtream" class="server-fields hidden">
+        <input id="srvXtHost" type="text" placeholder="Host / Server (http://domain:port)" />
+        <div class="row">
+          <input id="srvXtUser" type="text" placeholder="Username" />
+          <input id="srvXtPass" type="text" placeholder="Password" />
+        </div>
+      </div>
+
+      <div id="srvFields_stalker" class="server-fields hidden">
+        <input id="srvStPortal" type="text" placeholder="Portal URL" />
+        <input id="srvStMac" type="text" placeholder="MAC Address (00:1A:79:...)" />
+      </div>
+
+      <div id="srvFields_file" class="server-fields hidden">
+        <input id="srvM3uFile" type="file" accept=".m3u,.m3u8,text/plain" />
+      </div>
+
+      <div class="row">
+        <button type="button" id="importServerBtn">زیادکردنی سێرڤەر</button>
+        <button type="button" id="clearViewerServersBtn" class="secondary">سڕینەوەی سێرڤەرەکانی خۆم</button>
+      </div>
+      <div id="serverMsg" class="msg"></div>
+      <div id="serverHint" class="hint">
+        • سێرڤەرەکان کەناڵەکان زیاد دەکەن؛ لای بینەر لینک و کۆدەکان شاراوەن و دیار نین.
+      </div>
+    </div>
+
+    <!-- بەشەکان -->
+    <div id="categoryBar" class="cat-bar"></div>
+
+    <div id="channelsGrid" class="grid"></div>
+
+    <section id="adminPanel" class="admin-panel hidden">
+      <h3>⚙️ زیادکردنی کەناڵ بە دەست (BARZAN 4K)</h3>
+
+      <input id="chName" type="text" placeholder="ناوی کەناڵ (بۆ 4K بنووسە 4K بۆ گۆڕینی خۆکار)" />
+
+      <div class="logo-picker">
+        <img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" />
+        <div style="flex:1;">
+          <button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ لۆگۆی کەناڵ (کلیک بکە بۆ هەڵبژاردنی وێنە)</button>
+          <input id="chLogoFile" type="file" accept="image/*" style="display:none;" />
+        </div>
+      </div>
+
+      <select id="chCat">
+        <option value="📺 هەمووی">📺 هەمووی</option>
+        <option value="📰 هەواڵ">📰 هەواڵ</option>
+        <option value="⚽ وەرزش" selected>⚽ وەرزش</option>
+        <option value="🕌 ئاینی">🕌 ئاینی</option>
+        <option value="🧸 منداڵان">🧸 منداڵان</option>
+        <option value="🎬 فلیم">🎬 فلیم</option>
+        <option value="✨ 4K">✨ 4K</option>
+        <option value="🎞️ دێکۆمنتاری">🎞️ دێکۆمنتاری</option>
+        <option value="🎭 دراما">🎭 دراما</option>
+        <option value="🎵 میوزیک">🎵 میوزیک</option>
+        <option value="🇮🇷 Presina">🇮🇷 Presina</option>
+        <option value="📡 گشتی">📡 گشتی</option>
+      </select>
+
+      <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .m3u8 / .ts / eja.tv)" />
+
+      <div class="row">
+        <button id="addChBtn">پاشەکەوت / نوێکردنەوەی کەناڵ</button>
+        <button id="clearFormBtn" class="secondary">پاککردنەوەی خانەکان</button>
+        <button id="lockAdminBtn" class="secondary">داخستنی ئەدمین</button>
+      </div>
+      <div id="adminMsg" class="msg"></div>
+      <div class="hint">
+        • ژمارەی کەناڵ خۆکارانە دادەنرێت (1، 2، 3...) بە بێ هێمای #.<br />
+        • کەناڵی HD/FHD خۆکارانە <strong>FHD 1080p + H.264</strong> و کەناڵی 4K خۆکارانە <strong>4K + HDR + H.265</strong> هەڵدەبژێرێت.
+      </div>
+    </section>
+  </main>
+
+  <div id="adminLock" class="lock-screen hidden">
+    <div class="modal-card">
+      <h3>🔐 قفڵی ئەدمین</h3>
+      <input id="adminCode" type="password" placeholder="کۆدی ئەدمین..." autocomplete="off" />
+      <div class="row">
+        <button id="unlockAdminBtn">چوونەژوورەوە</button>
+        <button id="cancelAdminBtn" class="secondary">پاشگەزبوونەوە</button>
+      </div>
+      <div id="adminLockMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const VIEWER_PASS = "barzantv4k";
+    const ADMIN_PASS = "Barzan tv4K";
+    const STORAGE_KEY = "barzan_4k_channels_shared_v1";
+    const VIEWER_SERVER_KEY = "barzan_4k_viewer_servers_v1";
+    const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
+
+    const CATEGORIES = [
+      "📺 هەمووی",
+      "📰 هەواڵ",
+      "⚽ وەرزش",
+      "🕌 ئاینی",
+      "🧸 منداڵان",
+      "🎬 فلیم",
+      "✨ 4K",
+      "🎞️ دێکۆمنتاری",
+      "🎭 دراما",
+      "🎵 میوزیک",
+      "🇮🇷 Presina",
+      "📡 گشتی"
+    ];
+
+    let sharedChannels = [];
+    let viewerChannels = [];
+    let channels = [];
+    let activeCategory = "📺 هەمووی";
+    let activeChannelNum = null;
+    let activeServerTab = "m3u";
+    let currentLogoData = DEFAULT_LOGO;
+    let currentSource = "";
+    let hlsInstance = null;
+    let mpegtsPlayer = null;
+    let osdHideTimer = null;
+    let adminClicks = 0;
+    let adminTimer = null;
+
+    const viewerLock = document.getElementById("viewerLock");
+    const adminLock = document.getElementById("adminLock");
+    const adminPanel = document.getElementById("adminPanel");
+    const channelsGrid = document.getElementById("channelsGrid");
+    const categoryBar = document.getElementById("categoryBar");
+    const playerShell = document.getElementById("playerShell");
+    const satOsd = document.getElementById("satOsd");
+    const videoPlayer = document.getElementById("videoPlayer");
+    const embedPlayer = document.getElementById("embedPlayer");
+    const chLogoFile = document.getElementById("chLogoFile");
+    const logoPreview = document.getElementById("logoPreview");
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem("barzan_admin_ok") === "1";
+    }
+
+    function normalizeCat(cat) {
+      return (cat || "📡 گشتی").replace(/\s+/g, " ").trim();
+    }
+
+    function updateClockAndDate() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mo = String(now.getMonth() + 1).padStart(2, "0");
+      const yy = now.getFullYear();
+      const days = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
+      document.getElementById("osdClock").textContent = `${hh}:${mm}`;
+      document.getElementById("osdDate").textContent = `${days[now.getDay()]}، ${dd}/${mo}/${yy}`;
+    }
+
+    function weatherIconFromCode(code) {
+      if (code === 0) return "☀️";
+      if (code <= 3) return "⛅";
+      if (code <= 48) return "🌫️";
+      if (code <= 67) return "🌧️";
+      if (code <= 77) return "❄️";
+      return "⛈️";
+    }
+
+    async function fetchSulaymaniyahWeather() {
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=35.5613&longitude=45.4308&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FBaghdad";
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const cur = data.current;
+        const daily = data.daily;
+        if (cur && typeof cur.temperature_2m === "number") {
+          const t = Math.round(cur.temperature_2m);
+          const minT = daily?.temperature_2m_min?.[0] !== undefined ? Math.round(daily.temperature_2m_min[0]) : t - 3;
+          const maxT = daily?.temperature_2m_max?.[0] !== undefined ? Math.round(daily.temperature_2m_max[0]) : t + 4;
+          document.getElementById("weatherIcon").textContent = weatherIconFromCode(cur.weather_code || 0);
+          document.getElementById("weatherText").textContent = `کەشوهەوای سلێمانی ${t}°C (${minT}° / ${maxT}°)`;
+        }
+      } catch {}
+    }
+
+    function detectQuality(ch, selectedQuality) {
+      if (selectedQuality && selectedQuality !== "AUTO") return selectedQuality;
+      const text = `${ch.name || ""} ${ch.category || ""} ${ch.url || ""}`.toLowerCase();
+      if (text.includes("4k") || text.includes("uhd") || text.includes("2160")) return "4K";
+      if (text.includes("sd")) return "SD";
+      return "FHD";
+    }
+
+    function applyCodecProfile(ch, selectedQuality) {
+      const q = detectQuality(ch, selectedQuality);
+      const tags = document.querySelectorAll("#osdTags .osd-tag");
+      tags.forEach(el => el.classList.remove("active"));
+
+      const activate = (tagKey) => {
+        const el = document.querySelector(`#osdTags .osd-tag[data-tag="${tagKey}"]`);
+        if (el) el.classList.add("active");
+      };
+
+      if (q === "4K") {
+        activate("4K");
+        activate("HDR");
+        activate("H265");
+        return "4K • HDR • H.265";
+      } else if (q === "SD") {
+        activate("SD");
+        activate("H264");
+        return "SD • H.264";
+      } else {
+        activate("FHD");
+        activate("H264");
+        return "FHD 1080p • H.264";
+      }
+    }
+
+    function showSatOsd(ch, codecLabel) {
+      const logo = ch.logo || DEFAULT_LOGO;
+      document.getElementById("osdNum").textContent = String(ch.number).padStart(2, "0");
+      document.getElementById("osdTitle").textContent = ch.name;
+      document.getElementById("osdLogo").src = logo;
+      document.getElementById("cornerLogo").src = logo;
+      document.getElementById("cornerTitle").textContent = ch.name;
+      document.getElementById("currentChannelMeta").textContent = `(${codecLabel})`;
+
+      satOsd.classList.remove("hidden");
+      clearTimeout(osdHideTimer);
+      osdHideTimer = setTimeout(() => satOsd.classList.add("hidden"), 6000);
+    }
+
+    function sanitizeSource(raw) {
+      const v = (raw || "").trim();
+      if (!v) return "";
+      const iframeMatch = v.match(/src=["']([^"']+)["']/i);
+      const clean = iframeMatch ? iframeMatch[1].trim() : v;
+      if (/^(https?:\/\/|rtmp:\/\/)/i.test(clean)) return clean;
+      if (/eja\.tv/i.test(clean)) return clean.startsWith("http") ? clean : "https://" + clean;
+      if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(clean)) return "https://" + clean;
+      return clean;
+    }
+
+    function parseM3uText(text, sourceType = "M3U") {
+      const lines = (text || "").split(/\r?\n/);
+      const parsed = [];
+      let pendingName = "";
+      let pendingLogo = DEFAULT_LOGO;
+      let pendingCat = "📡 گشتی";
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        if (line.startsWith("#EXTINF")) {
+          const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i);
+          const groupMatch = line.match(/group-title=["']([^"']+)["']/i);
+          const commaIdx = line.lastIndexOf(",");
+          pendingName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : "کەناڵ";
+          if (logoMatch) pendingLogo = logoMatch[1].trim();
+          if (groupMatch) pendingCat = normalizeCat(groupMatch[1]);
+        } else if (!line.startsWith("#")) {
+          parsed.push({
+            name: pendingName || `${sourceType} Channel`,
+            category: pendingCat,
+            logo: pendingLogo || DEFAULT_LOGO,
+            url: sanitizeSource(line),
+            sourceType
+          });
+          pendingName = "";
+          pendingLogo = DEFAULT_LOGO;
+          pendingCat = "📡 گشتی";
+        }
+      }
+      return parsed;
+    }
+
+    function rebuildCombinedChannels() {
+      const combined = [...sharedChannels, ...viewerChannels];
+      channels = combined.map((c, idx) => ({ ...c, number: idx + 1 }));
+    }
+
+    function saveSharedChannels() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedChannels));
+      rebuildCombinedChannels();
+    }
+
+    function saveViewerChannels() {
+      localStorage.setItem(VIEWER_SERVER_KEY, JSON.stringify(viewerChannels));
+      rebuildCombinedChannels();
+    }
+
+    function loadChannelsFromStorage() {
+      const keys = [STORAGE_KEY, "barzan_4k_channels_v5", "barzan_4k_channels_v4", "barzan_4k_channels_v3"];
+      let found = false;
+      for (const k of keys) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k) || "null");
+          if (Array.isArray(parsed) && parsed.length) {
+            sharedChannels = parsed.map(c => ({ ...c, category: normalizeCat(c.category) }));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedChannels));
+            found = true;
+            break;
+          }
+        } catch {}
+      }
+      try {
+        const vParsed = JSON.parse(localStorage.getItem(VIEWER_SERVER_KEY) || "[]");
+        if (Array.isArray(vParsed)) viewerChannels = vParsed;
+      } catch {}
+      rebuildCombinedChannels();
+      return found;
+    }
+
+    async function initChannels() {
+      const hadLocal = loadChannelsFromStorage();
+      if (!hadLocal) {
+        try {
+          const res = await fetch("channel.json", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.channels) && data.channels.length) {
+              sharedChannels = data.channels.map((c) => ({
+                name: c.name || "کەناڵ",
+                category: normalizeCat(c.category),
+                logo: c.logo || DEFAULT_LOGO,
+                url: c.url || ""
+              }));
+              saveSharedChannels();
+            }
+          }
+        } catch {}
+      }
+      renderChannels();
+    }
+
+    function renderCategoryBar() {
+      categoryBar.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-chip" + (normalizeCat(cat) === normalizeCat(activeCategory) ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          activeCategory = cat;
+          renderCategoryBar();
+          renderChannels();
+        });
+        categoryBar.appendChild(btn);
+      });
+    }
+
+    function destroyPlayers() {
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+      videoPlayer.pause();
+      videoPlayer.removeAttribute("src");
+      videoPlayer.load();
+      embedPlayer.src = "about:blank";
+      embedPlayer.classList.add("hidden");
+      videoPlayer.classList.remove("hidden");
+    }
+
+    function playEmbed(src) {
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+      videoPlayer.pause();
+      videoPlayer.classList.add("hidden");
+      embedPlayer.classList.remove("hidden");
+      embedPlayer.src = src;
+    }
+
+    function playHtml5Direct(src, fallbackEmbed = false) {
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+      embedPlayer.src = "about:blank";
+      embedPlayer.classList.add("hidden");
+      videoPlayer.classList.remove("hidden");
+      videoPlayer.src = src;
+      videoPlayer.load();
+      videoPlayer.onerror = () => { if (fallbackEmbed) playEmbed(src); };
+      videoPlayer.play().catch(() => { if (fallbackEmbed) playEmbed(src); });
+    }
+
+    function playHls(src, fallbackEmbed = false) {
+      if (window.Hls && window.Hls.isSupported()) {
+        if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+        if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+        embedPlayer.src = "about:blank";
+        embedPlayer.classList.add("hidden");
+        videoPlayer.classList.remove("hidden");
+        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+        hlsInstance.loadSource(src);
+        hlsInstance.attachMedia(videoPlayer);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
+        hlsInstance.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) playHtml5Direct(src, fallbackEmbed); });
+      } else {
+        playHtml5Direct(src, fallbackEmbed);
+      }
+    }
+
+    function playTs(src, fallbackEmbed = false) {
+      if (window.mpegts && mpegts.isSupported()) {
+        if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+        if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+        embedPlayer.src = "about:blank";
+        embedPlayer.classList.add("hidden");
+        videoPlayer.classList.remove("hidden");
+        mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
+        mpegtsPlayer.attachMediaElement(videoPlayer);
+        mpegtsPlayer.load();
+        mpegtsPlayer.on(mpegts.Events.ERROR, () => playHls(src, fallbackEmbed));
+        mpegtsPlayer.play().catch(() => playHls(src, fallbackEmbed));
+      } else {
+        playHls(src, fallbackEmbed);
+      }
+    }
+
+    function startPlayback(src, mode = "smart") {
+      destroyPlayers();
+      if (!src) return;
+      const lower = src.toLowerCase();
+      if (mode === "embed" || lower.includes("eja.tv")) return playEmbed(src);
+      if (mode === "ts" || lower.includes(".ts")) return playTs(src, true);
+      if (mode === "hls" || lower.includes(".m3u8")) return playHls(src, true);
+      if (mode === "http") return playHtml5Direct(src, true);
+      if (lower.includes(".ts")) playTs(src, true);
+      else if (lower.includes(".m3u8")) playHls(src, true);
+      else playHtml5Direct(src, true);
+    }
+
+    function playChannel(ch) {
+      const q = document.getElementById("qualitySelect").value;
+      const mode = document.getElementById("modeSelect").value;
+      const src = sanitizeSource(ch.url);
+      currentSource = src;
+      activeChannelNum = ch.number;
+
+      const codecLabel = applyCodecProfile(ch, q);
+      document.getElementById("currentChannelNum").textContent = String(ch.number);
+      document.getElementById("currentChannelTitle").textContent = ch.name;
+
+      showSatOsd(ch, codecLabel);
+      renderChannels();
+      startPlayback(src, mode);
+      playerShell.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function moveChannel(chNumber, direction) {
+      const idx = sharedChannels.findIndex((_, i) => i + 1 === Number(chNumber));
+      if (idx < 0) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= sharedChannels.length) return;
+      const temp = sharedChannels[idx];
+      sharedChannels[idx] = sharedChannels[targetIdx];
+      sharedChannels[targetIdx] = temp;
+      saveSharedChannels();
+      renderChannels();
+    }
+
+    function deleteChannel(chNumber) {
+      const idx = chNumber - 1;
+      if (idx < sharedChannels.length) {
+        sharedChannels.splice(idx, 1);
+        saveSharedChannels();
+      } else {
+        const vIdx = idx - sharedChannels.length;
+        viewerChannels.splice(vIdx, 1);
+        saveViewerChannels();
+      }
+      renderChannels();
+    }
+
+    function renderChannels() {
+      channelsGrid.innerHTML = "";
+      const normActive = normalizeCat(activeCategory);
+      const list = normActive === "📺 هەمووی"
+        ? channels
+        : channels.filter(c => normalizeCat(c.category) === normActive);
+
+      if (!list.length) {
+        channelsGrid.innerHTML = `<div class="ch-cat" style="grid-column:1/-1; padding:14px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە. لە ئەدمین یان سێرڤەرەکان زیاد بکە.</div>`;
+        return;
+      }
+
+      const adminMode = isAdminUnlocked();
+
+      list.forEach(ch => {
+        const card = document.createElement("div");
+        card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
+        card.innerHTML = `
+          <div class="ch-top">
+            <img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" onerror="this.src='${DEFAULT_LOGO}'" />
+            <div>
+              <div class="ch-num">${ch.number}</div>
+              <div class="ch-name">${ch.name}</div>
+            </div>
+          </div>
+          <div class="ch-cat">${ch.category || "📡 گشتی"}</div>
+        `;
+        card.addEventListener("click", () => playChannel(ch));
+
+        if (adminMode) {
+          const actions = document.createElement("div");
+          actions.className = "ch-actions";
+
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "secondary";
+          upBtn.textContent = "▲ سەرەوە";
+          upBtn.addEventListener("click", (e) => { e.stopPropagation(); moveChannel(ch.number, -1); });
+
+          const downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "secondary";
+          downBtn.textContent = "▼ خوارەوە";
+          downBtn.addEventListener("click", (e) => { e.stopPropagation(); moveChannel(ch.number, 1); });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "danger";
+          delBtn.textContent = "سڕینەوە";
+          delBtn.addEventListener("click", (e) => { e.stopPropagation(); deleteChannel(ch.number); });
+
+          actions.appendChild(upBtn);
+          actions.appendChild(downBtn);
+          actions.appendChild(delBtn);
+          card.appendChild(actions);
+        }
+
+        channelsGrid.appendChild(card);
+      });
+    }
+
+    // سێرڤەرەکان (Toggle + Tabs + Import)
+    const serverDrawer = document.getElementById("serverDrawer");
+    const serverToggleArrow = document.getElementById("serverToggleArrow");
+    document.getElementById("toggleServersBtn").addEventListener("click", () => {
+      const hidden = serverDrawer.classList.toggle("hidden");
+      serverToggleArrow.textContent = hidden ? "▼" : "▲";
+    });
+
+    document.querySelectorAll(".server-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeServerTab = tab.dataset.srv;
+        document.querySelectorAll(".server-tab").forEach(t => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".server-fields").forEach(f => f.classList.add("hidden"));
+        document.getElementById(`srvFields_${activeServerTab}`).classList.remove("hidden");
+      });
+    });
+
+    async function addParsedChannels(parsedList, label) {
+      const msg = document.getElementById("serverMsg");
+      if (!parsedList.length) {
+        msg.textContent = "هیچ کەناڵێک لەم سێرڤەرە نەدۆزرایەوە.";
+        return;
+      }
+      if (isAdminUnlocked()) {
+        sharedChannels.push(...parsedList);
+        saveSharedChannels();
+        msg.textContent = `${parsedList.length} کەناڵ لە (${label}) بۆ بینەران زیاد کرا (لینک و کۆد شاراوەن).`;
+      } else {
+        viewerChannels.push(...parsedList);
+        saveViewerChannels();
+        msg.textContent = `${parsedList.length} کەناڵ لە (${label}) بۆ خۆت زیاد کرا.`;
+      }
+      renderChannels();
+    }
+
+    document.getElementById("importServerBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("serverMsg");
+      if (activeServerTab === "m3u") {
+        const url = sanitizeSource(document.getElementById("srvM3uUrl").value);
+        if (!url) { msg.textContent = "لینکی m3u / m3u8 بنووسە."; return; }
+        try {
+          const res = await fetch(url);
+          const txt = await res.text();
+          const list = parseM3uText(txt, "M3U");
+          if (list.length) {
+            await addParsedChannels(list, "M3U/M3U8");
+            return;
+          }
+        } catch {}
+        await addParsedChannels([{ name: "M3U8 Stream", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8");
+      } else if (activeServerTab === "xtream") {
+        const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, "");
+        const user = document.getElementById("srvXtUser").value.trim();
+        const pass = document.getElementById("srvXtPass").value.trim();
+        if (!host || !user || !pass) { msg.textContent = "خانەکانی Exream پڕ بکەوە."; return; }
+        const playlistUrl = `${host}/get.php?username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}&type=m3u_plus&output=ts`;
+        try {
+          const res = await fetch(playlistUrl);
+          const txt = await res.text();
+          const list = parseM3uText(txt, "Exream");
+          if (list.length) {
+            await addParsedChannels(list, "Exream");
+            return;
+          }
+        } catch {}
+        await addParsedChannels([{ name: "Exream Live", category: "📡 گشتی", logo: DEFAULT_LOGO, url: playlistUrl }], "Exream");
+      } else if (activeServerTab === "stalker") {
+        const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, "");
+        const mac = document.getElementById("srvStMac").value.trim();
+        if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; }
+        await addParsedChannels([{ name: "Stalker Portal", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${portal}?mac=${encodeURIComponent(mac)}` }], "Stalker");
+      } else if (activeServerTab === "file") {
+        const file = document.getElementById("srvM3uFile").files?.[0];
+        if (!file) { msg.textContent = "فایلی m3u هەڵبژێرە."; return; }
+        const txt = await file.text();
+        const list = parseM3uText(txt, "File");
+        await addParsedChannels(list, file.name);
+      }
+    });
+
+    document.getElementById("clearViewerServersBtn").addEventListener("click", () => {
+      viewerChannels = [];
+      saveViewerChannels();
+      renderChannels();
+      document.getElementById("serverMsg").textContent = "سێرڤەرەکانی خۆت سڕانەوە.";
+    });
+
+    document.getElementById("modeSelect").addEventListener("change", () => {
+      if (currentSource) startPlayback(currentSource, document.getElementById("modeSelect").value);
+    });
+
+    document.getElementById("qualitySelect").addEventListener("change", () => {
+      const ch = channels.find(c => c.number === activeChannelNum);
+      if (ch) {
+        const codecLabel = applyCodecProfile(ch, document.getElementById("qualitySelect").value);
+        showSatOsd(ch, codecLabel);
+      }
+    });
+
+    document.getElementById("pickLogoBtn").addEventListener("click", () => chLogoFile.click());
+    chLogoFile.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentLogoData = reader.result;
+        logoPreview.src = currentLogoData;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("addChBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("chName").value.trim();
+      const cat = normalizeCat(document.getElementById("chCat").value);
+      const url = sanitizeSource(document.getElementById("chUrl").value);
+      const msg = document.getElementById("adminMsg");
+
+      if (!nameInput) { msg.textContent = "ناوی کەناڵ بنووسە."; return; }
+      sharedChannels.push({
+        name: nameInput,
+        category: cat,
+        logo: currentLogoData || DEFAULT_LOGO,
+        url
+      });
+      saveSharedChannels();
+      renderChannels();
+      msg.textContent = `کەناڵی ${sharedChannels.length} (${nameInput}) زیاد کرا.`;
+    });
+
+    document.getElementById("clearFormBtn").addEventListener("click", () => {
+      currentLogoData = DEFAULT_LOGO;
+      logoPreview.src = DEFAULT_LOGO;
+      chLogoFile.value = "";
+      document.getElementById("chName").value = "";
+      document.getElementById("chCat").value = "⚽ وەرزش";
+      document.getElementById("chUrl").value = "";
+      document.getElementById("adminMsg").textContent = "";
+    });
+
+    function checkViewerCode() {
+      const inputVal = document.getElementById("viewerCode").value.replace(/\s+/g, "").toLowerCase();
+      if (inputVal === VIEWER_PASS.toLowerCase()) {
+        sessionStorage.setItem("barzan_viewer_ok", "1");
+        viewerLock.classList.add("hidden");
+        document.getElementById("viewerMsg").textContent = "";
+      } else {
+        document.getElementById("viewerMsg").textContent = "کۆدی بینەر هەڵەیە.";
+      }
+    }
+
+    document.getElementById("unlockViewerBtn").addEventListener("click", checkViewerCode);
+    document.getElementById("viewerCode").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkViewerCode();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("barzan_viewer_ok");
+      sessionStorage.removeItem("barzan_admin_ok");
+      adminPanel.classList.add("hidden");
+      renderChannels();
+      viewerLock.classList.remove("hidden");
+    });
+
+    document.getElementById("brandTrigger").addEventListener("click", () => {
+      adminClicks++;
+      clearTimeout(adminTimer);
+      adminTimer = setTimeout(() => { adminClicks = 0; }, 2200);
+      if (adminClicks >= 5) {
+        adminClicks = 0;
+        if (isAdminUnlocked()) {
+          adminPanel.classList.toggle("hidden");
+          renderChannels();
+        } else {
+          document.getElementById("adminCode").value = "";
+          document.getElementById("adminLockMsg").textContent = "";
+          adminLock.classList.remove("hidden");
+        }
+      }
+    });
+
+    document.getElementById("cancelAdminBtn").addEventListener("click", () => adminLock.classList.add("hidden"));
+    document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+      if (document.getElementById("adminCode").value === ADMIN_PASS) {
+        sessionStorage.setItem("barzan_admin_ok", "1");
+        adminLock.classList.add("hidden");
+        adminPanel.classList.remove("hidden");
+        renderChannels();
+      } else {
+        document.getElementById("adminLockMsg").textContent = "کۆدی ئەدمین هەڵەیە.";
+      }
+    });
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("barzan_admin_ok");
+      adminPanel.classList.add("hidden");
+      renderChannels();
+    });
+
+    (function init() {
+      if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden");
+      updateClockAndDate();
+      setInterval(updateClockAndDate, 1000);
+      fetchSulaymaniyahWeather();
+      setInterval(fetchSulaymaniyahWeather, 15 * 60 * 1000);
+      renderCategoryBar();
+      initChannels();
+    })();
+  </script>
+</body>
+</html>
