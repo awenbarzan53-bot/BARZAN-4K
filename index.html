@@ -8,12 +8,13 @@
   <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #141b29;
+      --bg: #080c14;
+      --card: #121927;
+      --card-2: #192336;
       --accent: #00d4ff;
       --accent-2: #ffb703;
-      --text: #f3f6fb;
-      --muted: #9aa7bd;
+      --text: #f4f7fc;
+      --muted: #98a6bf;
       --danger: #ff4d6d;
       --ok: #2ec4b6;
     }
@@ -30,8 +31,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      background: #101622;
-      border-bottom: 1px solid #222d42;
+      background: #0e1420;
+      border-bottom: 1px solid #202c42;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -53,16 +54,16 @@
     .brand-title { font-weight: 800; letter-spacing: 0.5px; font-size: 1.05rem; }
     .badge {
       font-size: 0.72rem;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(0,212,255,0.14);
       color: var(--accent);
       border: 1px solid rgba(0,212,255,0.35);
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 16px; }
     .banner {
-      background: linear-gradient(135deg, #162238, #0f1726);
-      border: 1px solid #283856;
+      background: linear-gradient(135deg, #152238, #0e1624);
+      border: 1px solid #283a59;
       border-radius: 14px;
       padding: 12px 16px;
       margin-bottom: 14px;
@@ -84,7 +85,7 @@
       flex: 0 0 auto;
       padding: 7px 12px;
       border-radius: 999px;
-      border: 1px solid #2b3a56;
+      border: 1px solid #2a3954;
       background: var(--card);
       color: var(--text);
       font-size: 0.84rem;
@@ -97,71 +98,90 @@
       border-color: var(--accent);
       font-weight: 800;
     }
-    .player-box {
-      background: #000;
-      border-radius: 14px;
+    .player-shell {
+      background: var(--card);
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid #243047;
-      margin-bottom: 14px;
+      border: 1px solid #25334d;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
     }
-    video { width: 100%; max-height: 55vh; display: block; background: #000; }
-    .now-playing {
+    .player-stage {
+      position: relative;
+      background: #000;
+      aspect-ratio: 16 / 9;
+      max-height: 58vh;
+      width: 100%;
+    }
+    video, iframe.embed-player {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+      background: #000;
+    }
+    iframe.embed-player.hidden, video.hidden { display: none; }
+    .player-controls {
+      padding: 12px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
+      gap: 10px;
       background: var(--card);
-      font-size: 0.92rem;
     }
-    .player-status {
-      width: 100%;
-      font-size: 0.82rem;
+    .player-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .player-num {
+      background: var(--card-2);
       color: var(--accent-2);
-      padding: 0 14px 10px 14px;
-      background: var(--card);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #2c3d5c;
+    }
+    .player-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .player-status {
+      padding: 8px 14px;
+      font-size: 0.83rem;
+      color: var(--accent-2);
+      background: #0d1320;
+      border-top: 1px solid #1e2a3f;
       display: none;
     }
     .player-status.show { display: block; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 12px;
     }
     .ch-card {
       background: var(--card);
-      border: 1px solid #222e45;
-      border-radius: 12px;
+      border: 1px solid #222f47;
+      border-radius: 14px;
       padding: 12px;
       cursor: pointer;
       transition: transform 0.15s, border-color 0.15s;
     }
-    .ch-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .ch-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
+    .ch-card:hover, .ch-card.active { transform: translateY(-2px); border-color: var(--accent); }
+    .ch-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
     .ch-logo {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 10px;
       object-fit: cover;
       background: #0d1320;
-      border: 1px solid #2b3a56;
+      border: 1px solid #2a3954;
       flex-shrink: 0;
     }
-    .ch-num { font-size: 0.78rem; color: var(--accent-2); font-weight: 700; }
+    .ch-num { font-size: 0.8rem; color: var(--accent-2); font-weight: 800; }
     .ch-name { font-size: 1rem; font-weight: 700; margin: 2px 0; }
     .ch-cat { font-size: 0.78rem; color: var(--muted); }
-    .ch-actions { display: flex; gap: 6px; margin-top: 8px; }
-    .ch-actions button { padding: 5px 8px; font-size: 0.75rem; margin: 0; }
+    .ch-actions { display: flex; gap: 6px; margin-top: 10px; }
+    .ch-actions button { padding: 6px 8px; font-size: 0.76rem; margin: 0; }
     .lock-screen {
       position: fixed;
       inset: 0;
-      background: rgba(8, 12, 20, 0.97);
+      background: rgba(7, 11, 18, 0.97);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -173,7 +193,7 @@
       width: 100%;
       max-width: 420px;
       background: var(--card);
-      border: 1px solid #2b3a56;
+      border: 1px solid #2b3b58;
       border-radius: 16px;
       padding: 22px;
     }
@@ -181,22 +201,22 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid #2e3d5c;
-      background: #0d1320;
+      border: 1px solid #2d3d5c;
+      background: #0c121e;
       color: var(--text);
       font-size: 0.92rem;
       margin-top: 8px;
     }
-    button { background: var(--accent); color: #061018; font-weight: 800; border: none; cursor: pointer; }
-    button.mx-btn { background: #1e88e5; color: #fff; font-weight: 800; }
-    button.secondary { background: #23304a; color: var(--text); }
+    button { background: var(--accent); color: #051018; font-weight: 800; border: none; cursor: pointer; }
+    button.mx-btn { background: #1e88e5; color: #fff; }
+    button.secondary { background: #22304a; color: var(--text); }
     button.danger { background: var(--danger); color: #fff; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
     .row > * { flex: 1 1 150px; }
     .admin-panel {
       background: var(--card);
-      border: 1px solid #35496e;
-      border-radius: 14px;
+      border: 1px solid #354a70;
+      border-radius: 16px;
       padding: 16px;
       margin-top: 18px;
     }
@@ -208,8 +228,8 @@
       margin-top: 8px;
       padding: 10px;
       border-radius: 12px;
-      border: 1px dashed #3b5078;
-      background: #0d1320;
+      border: 1px dashed #3b517a;
+      background: #0c121e;
     }
     .logo-preview {
       width: 52px;
@@ -220,7 +240,7 @@
       flex-shrink: 0;
     }
     .msg { margin-top: 8px; font-size: 0.86rem; color: var(--accent-2); }
-    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.55; }
   </style>
 </head>
 <body>
@@ -244,7 +264,7 @@
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
       <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
-      <span class="badge">LIVE</span>
+      <span class="badge">PRO PLAYER</span>
     </div>
     <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
   </header>
@@ -260,16 +280,27 @@
 
     <div id="categoryBar" class="cat-bar"></div>
 
-    <div class="player-box">
-      <video id="videoPlayer" controls playsinline></video>
-      <div class="now-playing">
-        <div>
+    <div class="player-shell">
+      <div class="player-stage">
+        <video id="videoPlayer" controls playsinline autoplay></video>
+        <iframe id="embedPlayer" class="embed-player hidden" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+      </div>
+      <div class="player-controls">
+        <div class="player-meta">
+          <span id="currentChannelNum" class="player-num">-</span>
           <strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong>
           <span id="currentChannelMeta" class="ch-cat"></span>
         </div>
-        <div class="row" style="width:auto; margin:0; align-items:center;">
-          <button id="openMxBtn" class="mx-btn" style="width:auto; margin:0; padding:6px 12px; font-size:0.82rem;">▶ کردنەوە لە MX Player</button>
-          <select id="qualitySelect" style="width:auto; margin:0; padding:5px 10px;">
+        <div class="player-actions">
+          <button id="openMxBtn" class="mx-btn" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">▶ کردنەوە لە MX Player</button>
+          <button id="copyUrlBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">کۆپی لینک</button>
+          <select id="modeSelect" style="width:auto; margin:0; padding:6px 10px;">
+            <option value="auto" selected>خۆکار (Auto)</option>
+            <option value="hls">HLS (.m3u8)</option>
+            <option value="ts">MPEG-TS (.ts)</option>
+            <option value="embed">وێب / Embed</option>
+          </select>
+          <select id="qualitySelect" style="width:auto; margin:0; padding:6px 10px;">
             <option value="4K">4K</option>
             <option value="HD" selected>HD</option>
             <option value="SD">SD</option>
@@ -317,8 +348,9 @@
       </div>
       <div id="adminMsg" class="msg"></div>
       <div class="hint">
-        • ژمارەی کەناڵ خۆکارانە دادەنرێت (#1 بۆ BASK، دواتر #2، #3...).<br />
-        • بۆ لینکەکانی <code>http://</code> و <code>.ts</code> (وەک IPTV)، دوگمەی <strong>کردنەوە لە MX Player</strong> بەکاربهێنە تا بە بێ کێشە بپەخشێت.
+        • ژمارەی کەناڵ خۆکارانە دادەنرێت (1، 2، 3...) بە بێ هێمای #.<br />
+        • هەموو کەناڵەکان (بە BASKـیشەوە) دەسڕدرێنەوە و دەستکاری دەکرێن.<br />
+        • ئەگەر لینکێکی <code>http://</code> یان <code>.ts</code> لە ناو براوسەر ڕاگیرا، کلیک لە <strong>MX Player</strong> بکە.
       </div>
     </section>
   </main>
@@ -338,7 +370,7 @@
   <script>
     const VIEWER_PASS = "BARZAN 4K";
     const ADMIN_PASS = "Barzan tv4K";
-    const STORAGE_KEY = "barzan_4k_channels_v3";
+    const STORAGE_KEY = "barzan_4k_channels_v4";
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
 
     const CATEGORIES = [
@@ -355,12 +387,9 @@
       "📡 گشتی"
     ];
 
-    const DEFAULT_CHANNELS = [
-      { number: 1, name: "BASK", category: "📡 گشتی", logo: DEFAULT_LOGO, url: "", lockedSlot: true }
-    ];
-
     let channels = [];
     let activeCategory = "📺 هەمووی";
+    let activeChannelNum = null;
     let editingNumber = null;
     let currentLogoData = DEFAULT_LOGO;
     let currentSource = "";
@@ -375,6 +404,7 @@
     const channelsGrid = document.getElementById("channelsGrid");
     const categoryBar = document.getElementById("categoryBar");
     const videoPlayer = document.getElementById("videoPlayer");
+    const embedPlayer = document.getElementById("embedPlayer");
     const playerStatus = document.getElementById("playerStatus");
     const chLogoFile = document.getElementById("chLogoFile");
     const logoPreview = document.getElementById("logoPreview");
@@ -399,39 +429,23 @@
     }
 
     function openInMxPlayer(url) {
-      if (!url) {
-        alert("سەرەتا کەناڵێک هەڵبژێرە.");
-        return;
-      }
+      if (!url) return alert("سەرەتا کەناڵێک هەڵبژێرە.");
       const isHttps = /^https:\/\//i.test(url);
       const scheme = isHttps ? "https" : "http";
       const cleanUrl = url.replace(/^https?:\/\//i, "");
-      const mxIntent = `intent://${cleanUrl}#Intent;scheme=${scheme};package=com.mxtech.videoplayer.ad;S.title=BARZAN%204K;end`;
-      window.location.href = mxIntent;
+      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=com.mxtech.videoplayer.ad;S.title=BARZAN%204K;end`;
     }
 
     function renumberChannels() {
-      const bask = channels.find(c => c.lockedSlot || Number(c.number) === 1 || c.name === "BASK") || {
-        number: 1, name: "BASK", category: "📡 گشتی", logo: DEFAULT_LOGO, url: "", lockedSlot: true
-      };
-      bask.number = 1;
-      bask.name = "BASK";
-      bask.lockedSlot = true;
-
-      const others = channels
-        .filter(c => c !== bask)
-        .sort((a, b) => Number(a.number) - Number(b.number))
-        .map((c, idx) => ({ ...c, number: idx + 2 }));
-
-      channels = [bask, ...others];
+      channels = channels.map((c, idx) => ({ ...c, number: idx + 1 }));
     }
 
     function loadChannels() {
       try {
         const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        channels = Array.isArray(local) && local.length ? local : [...DEFAULT_CHANNELS];
+        channels = Array.isArray(local) ? local : [];
       } catch {
-        channels = [...DEFAULT_CHANNELS];
+        channels = [];
       }
       renumberChannels();
     }
@@ -463,63 +477,98 @@
       videoPlayer.pause();
       videoPlayer.removeAttribute("src");
       videoPlayer.load();
+      embedPlayer.src = "about:blank";
+      embedPlayer.classList.add("hidden");
+      videoPlayer.classList.remove("hidden");
     }
 
-    function playChannel(ch) {
-      const q = document.getElementById("qualitySelect").value;
-      const src = sanitizeSource(ch.url);
-      currentSource = src;
-      document.getElementById("currentChannelTitle").textContent = `#${ch.number} - ${ch.name}`;
-      document.getElementById("currentChannelMeta").textContent = ` (${q})`;
-
+    function startPlayback(src, forcedMode = "auto") {
       destroyPlayers();
       setStatus("");
 
       if (!src) {
-        setStatus("لینکی پەخش بۆ ئەم کەناڵە دانەنراوە. لە ئەدمین بە دەست زیادی بکە.");
+        setStatus("لینکی پەخش بۆ ئەم کەناڵە دانەنراوە.");
         return;
       }
 
       const lower = src.toLowerCase();
-      if (window.location.protocol === "https:" && lower.startsWith("http://")) {
-        setStatus("ئەم لینکە HTTPـە؛ ئەگەر لە ناو وێب نەپەخشی، کلیک لە «کردنەوە لە MX Player» بکە.");
+      const isHttpsPage = window.location.protocol === "https:";
+      const isHttpStream = lower.startsWith("http://");
+
+      if (forcedMode === "embed" || (forcedMode === "auto" && lower.includes("eja.tv"))) {
+        videoPlayer.classList.add("hidden");
+        embedPlayer.classList.remove("hidden");
+        embedPlayer.src = src;
+        setStatus("پەخش لە دۆخی Embed/وێب؛ ئەگەر نەکرایەوە، MX Player بەکاربهێنە.");
+        return;
       }
 
-      try {
-        if ((lower.includes(".m3u8") || lower.includes("m3u8")) && window.Hls && window.Hls.isSupported()) {
+      if (isHttpsPage && isHttpStream) {
+        setStatus("ئەم لینکە HTTPـە؛ براوسەر ڕەنگە ڕایبگرێت. بۆ دڵنیایی کلیک لە «MX Player» بکە.");
+      }
+
+      const tryHls = () => {
+        if (window.Hls && window.Hls.isSupported()) {
           hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
           hlsInstance.loadSource(src);
           hlsInstance.attachMedia(videoPlayer);
           hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
           hlsInstance.on(Hls.Events.ERROR, (_, data) => {
             if (data.fatal) {
-              setStatus("پەخش لە ناو وێب ڕاگیرا. کلیک لە «کردنەوە لە MX Player» بکە.");
+              setStatus("ستریمی HLS نەکرایەوە؛ کلیک لە «MX Player» بکە.");
             }
-          });
-        } else if ((lower.includes(".ts") || lower.includes("mpegts")) && window.mpegts && mpegts.isSupported()) {
-          mpegtsPlayer = mpegts.createPlayer({
-            type: "mpegts",
-            isLive: true,
-            url: src,
-            cors: true
-          });
-          mpegtsPlayer.attachMediaElement(videoPlayer);
-          mpegtsPlayer.load();
-          mpegtsPlayer.play().catch(() => {
-            setStatus("فۆرماتی .ts لە ناو Chrome ڕاگیرا. کلیک لە «کردنەوە لە MX Player» بکە.");
-          });
-          mpegtsPlayer.on(mpegts.Events.ERROR, () => {
-            setStatus("سێرڤەر ڕێگە بە وێب نادات. کلیک لە «کردنەوە لە MX Player» بکە.");
           });
         } else {
           videoPlayer.src = src;
-          videoPlayer.play().catch(() => {
-            setStatus("ئەگەر ڤیدیۆکە نەکرایەوە، کلیک لە «کردنەوە لە MX Player» بکە.");
-          });
+          videoPlayer.play().catch(() => {});
         }
-      } catch {
-        setStatus("کێشەیەک ڕوویدا لە وێب. کلیک لە «کردنەوە لە MX Player» بکە.");
+      };
+
+      const tryTs = () => {
+        if (window.mpegts && mpegts.isSupported()) {
+          mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
+          mpegtsPlayer.attachMediaElement(videoPlayer);
+          mpegtsPlayer.load();
+          mpegtsPlayer.play().catch(() => {
+            setStatus("فۆرماتی .ts لە وێب نەکرایەوە؛ کلیک لە «MX Player» بکە.");
+          });
+          mpegtsPlayer.on(mpegts.Events.ERROR, () => {
+            setStatus("سێرڤەر ڕێگە بە وێب نادات؛ کلیک لە «MX Player» بکە.");
+          });
+        } else {
+          videoPlayer.src = src;
+          videoPlayer.play().catch(() => {});
+        }
+      };
+
+      if (forcedMode === "hls") return tryHls();
+      if (forcedMode === "ts") return tryTs();
+
+      if (lower.includes(".m3u8") || lower.includes("m3u8")) {
+        tryHls();
+      } else if (lower.includes(".ts") || lower.includes("mpegts")) {
+        tryTs();
+      } else {
+        videoPlayer.src = src;
+        videoPlayer.play().catch(() => {
+          setStatus("ئەگەر ڤیدیۆکە نەپەخشی، دۆخی پلەیەر بگۆڕە یان «MX Player» دابگرە.");
+        });
       }
+    }
+
+    function playChannel(ch) {
+      const q = document.getElementById("qualitySelect").value;
+      const mode = document.getElementById("modeSelect").value;
+      const src = sanitizeSource(ch.url);
+      currentSource = src;
+      activeChannelNum = ch.number;
+
+      document.getElementById("currentChannelNum").textContent = String(ch.number);
+      document.getElementById("currentChannelTitle").textContent = ch.name;
+      document.getElementById("currentChannelMeta").textContent = `(${q})`;
+
+      renderChannels();
+      startPlayback(src, mode);
     }
 
     function renderChannels() {
@@ -530,14 +579,19 @@
         ? channels
         : channels.filter(c => c.category === activeCategory);
 
+      if (!list.length) {
+        channelsGrid.innerHTML = `<div class="ch-cat" style="grid-column:1/-1; padding:14px;">هیچ کەناڵێک نییە. لە ئەدمین کەناڵ زیاد بکە.</div>`;
+        return;
+      }
+
       list.forEach(ch => {
         const card = document.createElement("div");
-        card.className = "ch-card";
+        card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
         card.innerHTML = `
           <div class="ch-top">
             <img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" onerror="this.src='${DEFAULT_LOGO}'" />
             <div>
-              <div class="ch-num">#${ch.number} ${ch.lockedSlot ? "• BASK" : ""}</div>
+              <div class="ch-num">${ch.number}</div>
               <div class="ch-name">${ch.name}</div>
             </div>
           </div>
@@ -561,28 +615,47 @@
             document.getElementById("chUrl").value = ch.url || "";
             currentLogoData = ch.logo || DEFAULT_LOGO;
             logoPreview.src = currentLogoData;
-            document.getElementById("adminMsg").textContent = `دەستکاریی کەناڵی #${ch.number} (${ch.name})`;
+            document.getElementById("adminMsg").textContent = `دەستکاریی کەناڵی ${ch.number} (${ch.name})`;
           });
           actions.appendChild(editBtn);
 
-          if (!ch.lockedSlot && Number(ch.number) !== 1) {
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "danger";
-            delBtn.textContent = "سڕینەوە";
-            delBtn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              channels = channels.filter(x => Number(x.number) !== Number(ch.number));
-              saveChannels();
-              renderChannels();
-            });
-            actions.appendChild(delBtn);
-          }
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "danger";
+          delBtn.textContent = "سڕینەوە";
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            channels = channels.filter(x => Number(x.number) !== Number(ch.number));
+            if (activeChannelNum === ch.number) {
+              activeChannelNum = null;
+              destroyPlayers();
+            }
+            saveChannels();
+            renderChannels();
+          });
+          actions.appendChild(delBtn);
+
           card.appendChild(actions);
         }
         channelsGrid.appendChild(card);
       });
     }
+
+    document.getElementById("modeSelect").addEventListener("change", () => {
+      if (currentSource) startPlayback(currentSource, document.getElementById("modeSelect").value);
+    });
+
+    document.getElementById("openMxBtn").addEventListener("click", () => openInMxPlayer(currentSource));
+
+    document.getElementById("copyUrlBtn").addEventListener("click", async () => {
+      if (!currentSource) return alert("سەرەتا کەناڵێک هەڵبژێرە.");
+      try {
+        await navigator.clipboard.writeText(currentSource);
+        setStatus("لینک کۆپی کرا.");
+      } catch {
+        setStatus("کۆپی نەکرا؛ لینک: " + currentSource);
+      }
+    });
 
     document.getElementById("pickLogoBtn").addEventListener("click", () => chLogoFile.click());
     chLogoFile.addEventListener("change", (e) => {
@@ -596,10 +669,6 @@
       reader.readAsDataURL(file);
     });
 
-    document.getElementById("openMxBtn").addEventListener("click", () => {
-      openInMxPlayer(currentSource);
-    });
-
     document.getElementById("addChBtn").addEventListener("click", () => {
       const nameInput = document.getElementById("chName").value.trim();
       const cat = document.getElementById("chCat").value;
@@ -609,17 +678,16 @@
       if (editingNumber !== null) {
         const idx = channels.findIndex(c => Number(c.number) === Number(editingNumber));
         if (idx >= 0) {
-          const isBask = channels[idx].lockedSlot || Number(editingNumber) === 1;
           channels[idx] = {
             ...channels[idx],
-            name: isBask ? "BASK" : (nameInput || channels[idx].name),
+            name: nameInput || channels[idx].name,
             category: cat,
             logo: currentLogoData || DEFAULT_LOGO,
             url
           };
           saveChannels();
           renderChannels();
-          msg.textContent = `کەناڵی #${channels[idx].number} نوێ کرایەوە.`;
+          msg.textContent = `کەناڵی ${channels[idx].number} نوێ کرایەوە.`;
           editingNumber = null;
           return;
         }
@@ -630,9 +698,8 @@
         return;
       }
 
-      const nextNum = channels.length + 1;
       channels.push({
-        number: nextNum,
+        number: channels.length + 1,
         name: nameInput,
         category: cat,
         logo: currentLogoData || DEFAULT_LOGO,
@@ -640,7 +707,7 @@
       });
       saveChannels();
       renderChannels();
-      msg.textContent = `کەناڵی #${nextNum} (${nameInput}) زیاد کرا.`;
+      msg.textContent = `کەناڵی ${channels.length} (${nameInput}) زیاد کرا.`;
     });
 
     document.getElementById("clearFormBtn").addEventListener("click", () => {
