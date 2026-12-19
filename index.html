@@ -52,6 +52,9 @@
     }
     .brand-title { font-weight: 800; letter-spacing: 0.5px; font-size: 1.05rem; }
     .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.72rem;
       padding: 2px 8px;
       border-radius: 999px;
@@ -70,19 +73,21 @@
     }
     .cat-chip {
       flex: 0 0 auto;
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid #2a3954;
       background: var(--card);
       color: var(--text);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       cursor: pointer;
       white-space: nowrap;
+      margin: 0;
+      width: auto;
     }
     .cat-chip.active {
-      background: var(--accent);
-      color: #061018;
-      border-color: var(--accent);
+      background: #1479d6;
+      color: #ffffff;
+      border-color: #3898ff;
       font-weight: 800;
     }
     .player-shell {
@@ -269,9 +274,20 @@
     }
     .player-actions {
       display: grid;
-      grid-template-columns: repeat(2, minmax(150px, 1fr));
+      grid-template-columns: auto minmax(150px, 1fr) minmax(120px, 1fr);
       gap: 8px;
       align-items: center;
+    }
+    .tivimate-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #0f87e6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.28);
+      flex-shrink: 0;
     }
     .grid {
       display: grid;
@@ -387,7 +403,7 @@
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
       <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
-      <span class="badge">SAT OSD + Arc</span>
+      <span class="badge">SAT OSD + TiviMate</span>
     </div>
     <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
   </header>
@@ -453,8 +469,14 @@
           <span id="currentChannelMeta" class="ch-cat"></span>
         </div>
         <div class="player-actions">
+          <span class="tivimate-icon" title="TiviMate">
+            <svg viewBox="0 0 36 36" width="24" height="24" aria-hidden="true">
+              <rect x="2" y="2" width="32" height="32" rx="9" fill="#0f87e6"/>
+              <path d="M10 10h8v4h-2.5v12h-3.5V14H10v-4zm9.5 4h3.7l2.8 8.3L28.8 14h3.7l-4.5 12h-4l-4.5-12z" fill="#ffffff"/>
+            </svg>
+          </span>
           <select id="modeSelect" style="margin:0; padding:6px 10px;">
-            <option value="arc" selected>Arc Video Player</option>
+            <option value="tivimate" selected>TiviMate</option>
             <option value="vlc">VLC for Android</option>
             <option value="html5">HTML5 Video Player</option>
             <option value="hls">HLS (.m3u8)</option>
@@ -462,7 +484,7 @@
             <option value="embed">وێب / Embed</option>
           </select>
           <select id="qualitySelect" style="margin:0; padding:6px 10px;">
-            <option value="AUTO" selected>Auto (FHD/4K)</option>
+            <option value="AUTO" selected>Auto</option>
             <option value="4K">4K</option>
             <option value="FHD">FHD</option>
             <option value="HD">HD</option>
@@ -472,7 +494,7 @@
       </div>
     </div>
 
-    <!-- بەشەکان لە خوار Auto / FHD و سەرووی کەناڵەکان -->
+    <!-- بەشەکان -->
     <div id="categoryBar" class="cat-bar"></div>
 
     <div id="channelsGrid" class="grid"></div>
@@ -575,6 +597,10 @@
     const embedPlayer = document.getElementById("embedPlayer");
     const chLogoFile = document.getElementById("chLogoFile");
     const logoPreview = document.getElementById("logoPreview");
+
+    function normalizeCat(cat) {
+      return (cat || "📡 گشتی").replace(/\s+/g, " ").trim();
+    }
 
     function updateClockAndDate() {
       const now = new Date();
@@ -695,7 +721,7 @@
         try {
           const parsed = JSON.parse(localStorage.getItem(k) || "null");
           if (Array.isArray(parsed) && parsed.length) {
-            channels = parsed;
+            channels = parsed.map(c => ({ ...c, category: normalizeCat(c.category) }));
             renumberChannels();
             localStorage.setItem(STORAGE_KEY, JSON.stringify(channels));
             return true;
@@ -717,7 +743,7 @@
               channels = data.channels.map((c, i) => ({
                 number: i + 1,
                 name: c.name || "کەناڵ",
-                category: c.category || "📡 گشتی",
+                category: normalizeCat(c.category),
                 logo: c.logo || DEFAULT_LOGO,
                 url: c.url || ""
               }));
@@ -739,9 +765,11 @@
       CATEGORIES.forEach(cat => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "cat-chip" + (cat === activeCategory ? " active" : "");
+        btn.className = "cat-chip" + (normalizeCat(cat) === normalizeCat(activeCategory) ? " active" : "");
         btn.textContent = cat;
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           activeCategory = cat;
           renderCategoryBar();
           renderChannels();
@@ -772,16 +800,15 @@
       videoPlayer.play().catch(() => {});
     }
 
-    function startPlayback(src, forcedMode = "arc", title = "BARZAN 4K") {
+    function startPlayback(src, forcedMode = "tivimate", title = "BARZAN 4K") {
       destroyPlayers();
-      clearInterval(window.__extCountdownTimer);
       clearTimeout(window.__extOpenTimer);
 
       if (!src) return;
 
-      if (forcedMode === "arc") {
+      if (forcedMode === "tivimate") {
         window.__extOpenTimer = setTimeout(() => {
-          openExternalPlayer(src, "com.arc.video.player", title);
+          openExternalPlayer(src, "ar.tvplayer.tv", title);
         }, 6000);
         return;
       }
@@ -859,12 +886,13 @@
 
     function renderChannels() {
       channelsGrid.innerHTML = "";
-      const list = activeCategory === "📺 هەمووی"
+      const normActive = normalizeCat(activeCategory);
+      const list = normActive === "📺 هەمووی"
         ? channels
-        : channels.filter(c => c.category === activeCategory);
+        : channels.filter(c => normalizeCat(c.category) === normActive);
 
       if (!list.length) {
-        channelsGrid.innerHTML = `<div class="ch-cat" style="grid-column:1/-1; padding:14px;">هیچ کەناڵێک نییە. لە ئەدمین کەناڵ زیاد بکە.</div>`;
+        channelsGrid.innerHTML = `<div class="ch-cat" style="grid-column:1/-1; padding:14px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە. لە ئەدمین کەناڵ زیاد بکە.</div>`;
         return;
       }
 
@@ -939,7 +967,7 @@
 
     document.getElementById("addChBtn").addEventListener("click", () => {
       const nameInput = document.getElementById("chName").value.trim();
-      const cat = document.getElementById("chCat").value;
+      const cat = normalizeCat(document.getElementById("chCat").value);
       const url = sanitizeSource(document.getElementById("chUrl").value);
       const msg = document.getElementById("adminMsg");
 
