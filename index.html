@@ -8,15 +8,15 @@
   <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
   <style>
     :root {
-      --bg: #080c14;
+      --bg: #070b13;
       --card: #121927;
-      --card-2: #192336;
+      --card-2: #192438;
       --accent: #00d4ff;
       --accent-2: #ffb703;
+      --vlc: #ff8800;
       --text: #f4f7fc;
       --muted: #98a6bf;
       --danger: #ff4d6d;
-      --ok: #2ec4b6;
     }
     * { box-sizing: border-box; }
     body {
@@ -31,7 +31,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      background: #0e1420;
+      background: #0d1320;
       border-bottom: 1px solid #202c42;
       position: sticky;
       top: 0;
@@ -60,7 +60,7 @@
       color: var(--accent);
       border: 1px solid rgba(0,212,255,0.35);
     }
-    .container { max-width: 1020px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
     .banner {
       background: linear-gradient(135deg, #152238, #0e1624);
       border: 1px solid #283a59;
@@ -110,8 +110,24 @@
       position: relative;
       background: #000;
       aspect-ratio: 16 / 9;
-      max-height: 58vh;
+      max-height: 60vh;
       width: 100%;
+    }
+    .player-shell:fullscreen,
+    .player-shell:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      background: #000;
+    }
+    .player-shell:fullscreen .player-stage,
+    .player-shell:-webkit-full-screen .player-stage {
+      flex: 1;
+      max-height: none;
+      height: 100%;
     }
     video, iframe.embed-player {
       width: 100%;
@@ -134,10 +150,11 @@
     .player-num {
       background: var(--card-2);
       color: var(--accent-2);
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid #2c3d5c;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 4px 12px;
+      border-radius: 9px;
+      border: 1px solid #32476b;
     }
     .player-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .player-status {
@@ -151,7 +168,7 @@
     .player-status.show { display: block; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 12px;
     }
     .ch-card {
@@ -163,18 +180,23 @@
       transition: transform 0.15s, border-color 0.15s;
     }
     .ch-card:hover, .ch-card.active { transform: translateY(-2px); border-color: var(--accent); }
-    .ch-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .ch-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
     .ch-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
       object-fit: cover;
       background: #0d1320;
       border: 1px solid #2a3954;
       flex-shrink: 0;
     }
-    .ch-num { font-size: 0.8rem; color: var(--accent-2); font-weight: 800; }
-    .ch-name { font-size: 1rem; font-weight: 700; margin: 2px 0; }
+    .ch-num {
+      font-size: 1.35rem;
+      line-height: 1.1;
+      color: var(--accent-2);
+      font-weight: 900;
+    }
+    .ch-name { font-size: 1.02rem; font-weight: 700; margin: 3px 0 0; }
     .ch-cat { font-size: 0.78rem; color: var(--muted); }
     .ch-actions { display: flex; gap: 6px; margin-top: 10px; }
     .ch-actions button { padding: 6px 8px; font-size: 0.76rem; margin: 0; }
@@ -208,7 +230,7 @@
       margin-top: 8px;
     }
     button { background: var(--accent); color: #051018; font-weight: 800; border: none; cursor: pointer; }
-    button.mx-btn { background: #1e88e5; color: #fff; }
+    button.vlc-btn { background: var(--vlc); color: #110900; font-weight: 900; }
     button.secondary { background: #22304a; color: var(--text); }
     button.danger { background: var(--danger); color: #fff; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -264,7 +286,7 @@
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
       <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
-      <span class="badge">PRO PLAYER</span>
+      <span class="badge">VLC + FULLSCREEN</span>
     </div>
     <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
   </header>
@@ -280,7 +302,7 @@
 
     <div id="categoryBar" class="cat-bar"></div>
 
-    <div class="player-shell">
+    <div id="playerShell" class="player-shell">
       <div class="player-stage">
         <video id="videoPlayer" controls playsinline autoplay></video>
         <iframe id="embedPlayer" class="embed-player hidden" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
@@ -292,7 +314,8 @@
           <span id="currentChannelMeta" class="ch-cat"></span>
         </div>
         <div class="player-actions">
-          <button id="openMxBtn" class="mx-btn" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">▶ کردنەوە لە MX Player</button>
+          <button id="openVlcBtn" class="vlc-btn" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">▶ کردنەوە لە VLC</button>
+          <button id="fullscreenBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">⛶ پڕ شاشە</button>
           <button id="copyUrlBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">کۆپی لینک</button>
           <select id="modeSelect" style="width:auto; margin:0; padding:6px 10px;">
             <option value="auto" selected>خۆکار (Auto)</option>
@@ -348,9 +371,9 @@
       </div>
       <div id="adminMsg" class="msg"></div>
       <div class="hint">
-        • ژمارەی کەناڵ خۆکارانە دادەنرێت (1، 2، 3...) بە بێ هێمای #.<br />
-        • هەموو کەناڵەکان (بە BASKـیشەوە) دەسڕدرێنەوە و دەستکاری دەکرێن.<br />
-        • ئەگەر لینکێکی <code>http://</code> یان <code>.ts</code> لە ناو براوسەر ڕاگیرا، کلیک لە <strong>MX Player</strong> بکە.
+        • ژمارەی کەناڵ خۆکارانە دادەنرێت (1، 2، 3...) بە بێ هێمای # و بە قەبارەی گەورەتر.<br />
+        • هەموو کەناڵەکان دەسڕدرێنەوە و دەستکاری دەکرێن.<br />
+        • لینکەکانی <code>http://</code> و <code>.ts</code> لە وێب بە هۆی HTTPS/CORS ڕەنگە نەکرێنەوە؛ کلیک لە <strong>کردنەوە لە VLC</strong> بکە.
       </div>
     </section>
   </main>
@@ -370,7 +393,7 @@
   <script>
     const VIEWER_PASS = "BARZAN 4K";
     const ADMIN_PASS = "Barzan tv4K";
-    const STORAGE_KEY = "barzan_4k_channels_v4";
+    const STORAGE_KEY = "barzan_4k_channels_v5";
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
 
     const CATEGORIES = [
@@ -403,6 +426,7 @@
     const adminPanel = document.getElementById("adminPanel");
     const channelsGrid = document.getElementById("channelsGrid");
     const categoryBar = document.getElementById("categoryBar");
+    const playerShell = document.getElementById("playerShell");
     const videoPlayer = document.getElementById("videoPlayer");
     const embedPlayer = document.getElementById("embedPlayer");
     const playerStatus = document.getElementById("playerStatus");
@@ -428,12 +452,26 @@
       return v;
     }
 
-    function openInMxPlayer(url) {
+    function openInVlc(url) {
       if (!url) return alert("سەرەتا کەناڵێک هەڵبژێرە.");
       const isHttps = /^https:\/\//i.test(url);
       const scheme = isHttps ? "https" : "http";
       const cleanUrl = url.replace(/^https?:\/\//i, "");
-      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=com.mxtech.videoplayer.ad;S.title=BARZAN%204K;end`;
+      const vlcIntent = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;S.title=BARZAN%204K;end`;
+      window.location.href = vlcIntent;
+    }
+
+    async function enterLandscapeFullscreen() {
+      try {
+        if (!document.fullscreenElement && playerShell.requestFullscreen) {
+          await playerShell.requestFullscreen();
+        }
+      } catch {}
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock("landscape");
+        }
+      } catch {}
     }
 
     function renumberChannels() {
@@ -499,12 +537,12 @@
         videoPlayer.classList.add("hidden");
         embedPlayer.classList.remove("hidden");
         embedPlayer.src = src;
-        setStatus("پەخش لە دۆخی Embed/وێب؛ ئەگەر نەکرایەوە، MX Player بەکاربهێنە.");
+        setStatus("پەخش لە دۆخی Embed/وێب؛ ئەگەر نەکرایەوە، «کردنەوە لە VLC» دابگرە.");
         return;
       }
 
       if (isHttpsPage && isHttpStream) {
-        setStatus("ئەم لینکە HTTPـە؛ براوسەر ڕەنگە ڕایبگرێت. بۆ دڵنیایی کلیک لە «MX Player» بکە.");
+        setStatus("ئەم لینکە HTTPـە و براوسەر ڕەنگە ڕایبگرێت. بۆ پەخشی بێ کێشە کلیک لە «کردنەوە لە VLC» بکە.");
       }
 
       const tryHls = () => {
@@ -515,7 +553,7 @@
           hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
           hlsInstance.on(Hls.Events.ERROR, (_, data) => {
             if (data.fatal) {
-              setStatus("ستریمی HLS نەکرایەوە؛ کلیک لە «MX Player» بکە.");
+              setStatus("ستریمی HLS لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە.");
             }
           });
         } else {
@@ -530,10 +568,10 @@
           mpegtsPlayer.attachMediaElement(videoPlayer);
           mpegtsPlayer.load();
           mpegtsPlayer.play().catch(() => {
-            setStatus("فۆرماتی .ts لە وێب نەکرایەوە؛ کلیک لە «MX Player» بکە.");
+            setStatus("فۆرماتی .ts لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە.");
           });
           mpegtsPlayer.on(mpegts.Events.ERROR, () => {
-            setStatus("سێرڤەر ڕێگە بە وێب نادات؛ کلیک لە «MX Player» بکە.");
+            setStatus("سێرڤەر ڕێگە بە وێب نادات؛ کلیک لە «کردنەوە لە VLC» بکە.");
           });
         } else {
           videoPlayer.src = src;
@@ -551,7 +589,7 @@
       } else {
         videoPlayer.src = src;
         videoPlayer.play().catch(() => {
-          setStatus("ئەگەر ڤیدیۆکە نەپەخشی، دۆخی پلەیەر بگۆڕە یان «MX Player» دابگرە.");
+          setStatus("ئەگەر پەخش نەبوو، کلیک لە «کردنەوە لە VLC» بکە.");
         });
       }
     }
@@ -569,6 +607,7 @@
 
       renderChannels();
       startPlayback(src, mode);
+      enterLandscapeFullscreen();
     }
 
     function renderChannels() {
@@ -641,11 +680,12 @@
       });
     }
 
+    document.getElementById("fullscreenBtn").addEventListener("click", enterLandscapeFullscreen);
+    document.getElementById("openVlcBtn").addEventListener("click", () => openInVlc(currentSource));
+
     document.getElementById("modeSelect").addEventListener("change", () => {
       if (currentSource) startPlayback(currentSource, document.getElementById("modeSelect").value);
     });
-
-    document.getElementById("openMxBtn").addEventListener("click", () => openInMxPlayer(currentSource));
 
     document.getElementById("copyUrlBtn").addEventListener("click", async () => {
       if (!currentSource) return alert("سەرەتا کەناڵێک هەڵبژێرە.");
