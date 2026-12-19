@@ -100,6 +100,22 @@
       max-height: 62vh;
       width: 100%;
     }
+    .player-shell:fullscreen,
+    .player-shell:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      background: #000;
+    }
+    .player-shell:fullscreen .player-stage,
+    .player-shell:-webkit-full-screen .player-stage {
+      flex: 1;
+      max-height: none;
+      height: 100%;
+    }
     video, iframe.embed-player {
       width: 100%;
       height: 100%;
@@ -130,32 +146,28 @@
       border-radius: 7px;
       object-fit: cover;
     }
-    .corner-logo span {
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.4px;
-    }
+    .corner-logo span { font-weight: 800; font-size: 0.85rem; }
 
-    /* بانەری سەتەلایتی شێوە وێنەکە */
+    /* شریتی زانیاریی سەتەلایت (باری پانی - 6 چرکە) */
     .sat-osd {
       position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      z-index: 8;
-      background: linear-gradient(135deg, rgba(24, 56, 118, 0.96), rgba(14, 30, 66, 0.96));
-      border: 1px solid rgba(130, 180, 255, 0.45);
-      border-radius: 18px;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 10;
+      background: linear-gradient(135deg, rgba(28, 62, 128, 0.96), rgba(16, 34, 74, 0.96));
+      border: 1px solid rgba(155, 198, 255, 0.5);
+      border-radius: 20px;
       padding: 12px 16px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.6);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .sat-osd.hidden {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(20px);
       pointer-events: none;
     }
-    .osd-grid {
+    .osd-row-main {
       display: grid;
       grid-template-columns: auto 1fr auto;
       gap: 14px;
@@ -165,37 +177,46 @@
       background: var(--accent-2);
       color: #0b1324;
       font-weight: 900;
-      font-size: 1.85rem;
+      font-size: 2rem;
       line-height: 1;
-      padding: 12px 16px;
+      padding: 14px 18px;
       border-radius: 14px;
-      min-width: 72px;
+      min-width: 78px;
       text-align: center;
     }
-    .osd-top-row {
+    .osd-header {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
-    .osd-title { font-size: 1.15rem; font-weight: 900; }
+    .osd-title { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; }
     .osd-live {
       background: #e63946;
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 900;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 6px;
     }
-    .osd-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .osd-tags-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+    .osd-tags-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
     .osd-tag {
-      background: rgba(8, 17, 38, 0.75);
-      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(8, 17, 38, 0.78);
+      border: 1px solid rgba(255,255,255,0.2);
       color: #dce8ff;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 7px;
     }
     .osd-tag.active {
@@ -207,10 +228,10 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
+      gap: 8px;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: #f3f7ff;
+      color: #f4f8ff;
     }
     .osd-right {
       display: flex;
@@ -218,15 +239,15 @@
       gap: 12px;
     }
     .osd-clock-box { text-align: left; }
-    .osd-clock { font-size: 1.5rem; font-weight: 900; line-height: 1.05; }
-    .osd-date { font-size: 0.78rem; color: #dbe7ff; margin-top: 2px; }
-    .osd-signal { font-size: 0.75rem; font-weight: 800; margin-top: 4px; }
+    .osd-clock { font-size: 1.65rem; font-weight: 900; line-height: 1; }
+    .osd-date { font-size: 0.8rem; color: #dce8ff; margin-top: 3px; }
+    .osd-signal { font-size: 0.76rem; font-weight: 800; margin-top: 4px; }
     .sig-bar {
       display: inline-block;
-      width: 66px;
+      width: 68px;
       height: 7px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.22);
       overflow: hidden;
       vertical-align: middle;
       margin-right: 6px;
@@ -235,11 +256,11 @@
     .sig-s { width: 75%; background: var(--accent-2); }
     .sig-q { width: 90%; background: #ff4d6d; }
     .osd-logo {
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       border-radius: 14px;
       object-fit: cover;
-      border: 2px solid rgba(255,255,255,0.35);
+      border: 2px solid rgba(255,255,255,0.38);
       background: #0d1320;
     }
 
@@ -363,10 +384,6 @@
     }
     .msg { margin-top: 8px; font-size: 0.86rem; color: var(--accent-2); }
     .hint { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.55; }
-    @media (max-width: 720px) {
-      .osd-grid { grid-template-columns: auto 1fr; }
-      .osd-right { grid-column: 1 / -1; justify-content: space-between; }
-    }
   </style>
 </head>
 <body>
@@ -409,23 +426,27 @@
         <iframe id="embedPlayer" class="embed-player hidden" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
 
         <div id="satOsd" class="sat-osd hidden">
-          <div class="osd-grid">
+          <div class="osd-row-main">
             <div id="osdNum" class="osd-num">01</div>
             <div>
-              <div class="osd-top-row">
+              <div class="osd-header">
                 <span id="osdTitle" class="osd-title">BASK</span>
                 <span class="osd-live">LIVE</span>
               </div>
-              <div class="osd-tags" id="osdTags">
-                <span class="osd-tag" data-tag="SD">SD</span>
-                <span class="osd-tag" data-tag="HD">HD</span>
-                <span class="osd-tag" data-tag="FHD">FHD 1080p</span>
-                <span class="osd-tag" data-tag="H264">H.264</span>
-                <span class="osd-tag" data-tag="H265">H.265</span>
-                <span class="osd-tag" data-tag="HDR">HDR</span>
-                <span class="osd-tag" data-tag="4K">4K</span>
-                <span class="osd-tag">50 FPS</span>
-                <span class="osd-tag">Dolby</span>
+              <div class="osd-tags-stack" id="osdTags">
+                <div class="osd-tags-line">
+                  <span class="osd-tag" data-tag="SD">SD</span>
+                  <span class="osd-tag" data-tag="HD">HD</span>
+                  <span class="osd-tag" data-tag="FHD">FHD 1080p</span>
+                  <span class="osd-tag" data-tag="H264">H.264</span>
+                  <span class="osd-tag" data-tag="H265">H.265</span>
+                </div>
+                <div class="osd-tags-line">
+                  <span class="osd-tag" data-tag="HDR">HDR</span>
+                  <span class="osd-tag" data-tag="4K">4K</span>
+                  <span class="osd-tag">50 FPS</span>
+                  <span class="osd-tag">Dolby</span>
+                </div>
               </div>
               <div class="osd-weather">
                 <span id="weatherIcon">☀️</span>
@@ -435,7 +456,7 @@
             <div class="osd-right">
               <div class="osd-clock-box">
                 <div id="osdClock" class="osd-clock">17:32</div>
-                <div id="osdDate" class="osd-date">19/12/2026</div>
+                <div id="osdDate" class="osd-date">شەممە، 19/12/2026</div>
                 <div class="osd-signal">
                   S <span class="sig-bar"><i class="sig-s"></i></span> 75%<br />
                   Q <span class="sig-bar"><i class="sig-q"></i></span> 90%
@@ -568,6 +589,7 @@
     const adminPanel = document.getElementById("adminPanel");
     const channelsGrid = document.getElementById("channelsGrid");
     const categoryBar = document.getElementById("categoryBar");
+    const playerShell = document.getElementById("playerShell");
     const satOsd = document.getElementById("satOsd");
     const videoPlayer = document.getElementById("videoPlayer");
     const embedPlayer = document.getElementById("embedPlayer");
@@ -624,13 +646,16 @@
       } catch {}
     }
 
-    function applyCodecProfile(ch, selectedQuality) {
-      const nameAndCat = `${ch.name || ""} ${ch.category || ""}`.toLowerCase();
-      let q = selectedQuality;
-      if (q === "AUTO") {
-        q = (nameAndCat.includes("4k") || nameAndCat.includes("uhd")) ? "4K" : "FHD";
-      }
+    function detectQuality(ch, selectedQuality) {
+      if (selectedQuality && selectedQuality !== "AUTO") return selectedQuality;
+      const text = `${ch.name || ""} ${ch.category || ""} ${ch.url || ""}`.toLowerCase();
+      if (text.includes("4k") || text.includes("uhd") || text.includes("2160")) return "4K";
+      if (text.includes("sd")) return "SD";
+      return "FHD";
+    }
 
+    function applyCodecProfile(ch, selectedQuality) {
+      const q = detectQuality(ch, selectedQuality);
       const tags = document.querySelectorAll("#osdTags .osd-tag");
       tags.forEach(el => el.classList.remove("active"));
 
@@ -653,6 +678,19 @@
         activate("H264");
         return "FHD 1080p • H.264";
       }
+    }
+
+    async function lockLandscapeIfSupported() {
+      try {
+        if (!document.fullscreenElement && playerShell.requestFullscreen) {
+          await playerShell.requestFullscreen();
+        }
+      } catch {}
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock("landscape");
+        }
+      } catch {}
     }
 
     function showSatOsd(ch, codecLabel) {
@@ -792,7 +830,7 @@
 
       if (forcedMode === "vlc") {
         setStatus("کردنەوەی ڕاستەوخۆ لە VLC for Android...");
-        openInVlc(src, title);
+        setTimeout(() => openInVlc(src, title), 450);
         return;
       }
 
@@ -831,6 +869,7 @@
       document.getElementById("currentChannelNum").textContent = String(ch.number);
       document.getElementById("currentChannelTitle").textContent = ch.name;
 
+      lockLandscapeIfSupported();
       showSatOsd(ch, codecLabel);
       renderChannels();
       startPlayback(src, mode, ch.name);
@@ -916,6 +955,10 @@
 
     document.getElementById("toggleOsdBtn").addEventListener("click", () => {
       satOsd.classList.toggle("hidden");
+      if (!satOsd.classList.contains("hidden")) {
+        clearTimeout(osdHideTimer);
+        osdHideTimer = setTimeout(() => satOsd.classList.add("hidden"), 6000);
+      }
     });
 
     document.getElementById("modeSelect").addEventListener("change", () => {
