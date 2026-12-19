@@ -64,7 +64,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding: 4px 0 10px;
       margin-bottom: 12px;
       scrollbar-width: thin;
     }
@@ -90,7 +90,7 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid #25334d;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.35);
     }
     .player-stage {
@@ -387,14 +387,12 @@
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
       <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
-      <span class="badge">SAT OSD + XPlayer</span>
+      <span class="badge">SAT OSD + Arc</span>
     </div>
     <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
   </header>
 
   <main class="container">
-    <div id="categoryBar" class="cat-bar"></div>
-
     <div id="playerShell" class="player-shell">
       <div class="player-stage">
         <div class="corner-logo">
@@ -456,7 +454,7 @@
         </div>
         <div class="player-actions">
           <select id="modeSelect" style="margin:0; padding:6px 10px;">
-            <option value="xplayer" selected>XPlayer</option>
+            <option value="arc" selected>Arc Video Player</option>
             <option value="vlc">VLC for Android</option>
             <option value="html5">HTML5 Video Player</option>
             <option value="hls">HLS (.m3u8)</option>
@@ -473,6 +471,9 @@
         </div>
       </div>
     </div>
+
+    <!-- بەشەکان لە خوار Auto / FHD و سەرووی کەناڵەکان -->
+    <div id="categoryBar" class="cat-bar"></div>
 
     <div id="channelsGrid" class="grid"></div>
 
@@ -771,16 +772,16 @@
       videoPlayer.play().catch(() => {});
     }
 
-    function startPlayback(src, forcedMode = "xplayer", title = "BARZAN 4K") {
+    function startPlayback(src, forcedMode = "arc", title = "BARZAN 4K") {
       destroyPlayers();
       clearInterval(window.__extCountdownTimer);
       clearTimeout(window.__extOpenTimer);
 
       if (!src) return;
 
-      if (forcedMode === "xplayer") {
+      if (forcedMode === "arc") {
         window.__extOpenTimer = setTimeout(() => {
-          openExternalPlayer(src, "video.player", title);
+          openExternalPlayer(src, "com.arc.video.player", title);
         }, 6000);
         return;
       }
