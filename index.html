@@ -13,7 +13,6 @@
       --card-2: #192438;
       --accent: #00d4ff;
       --accent-2: #ffb703;
-      --vlc: #ff8800;
       --text: #f4f7fc;
       --muted: #98a6bf;
       --danger: #ff4d6d;
@@ -112,22 +111,6 @@
       aspect-ratio: 16 / 9;
       max-height: 60vh;
       width: 100%;
-    }
-    .player-shell:fullscreen,
-    .player-shell:-webkit-full-screen {
-      width: 100vw;
-      height: 100vh;
-      max-height: 100vh;
-      border-radius: 0;
-      display: flex;
-      flex-direction: column;
-      background: #000;
-    }
-    .player-shell:fullscreen .player-stage,
-    .player-shell:-webkit-full-screen .player-stage {
-      flex: 1;
-      max-height: none;
-      height: 100%;
     }
     video, iframe.embed-player {
       width: 100%;
@@ -230,7 +213,6 @@
       margin-top: 8px;
     }
     button { background: var(--accent); color: #051018; font-weight: 800; border: none; cursor: pointer; }
-    button.vlc-btn { background: var(--vlc); color: #110900; font-weight: 900; }
     button.secondary { background: #22304a; color: var(--text); }
     button.danger { background: var(--danger); color: #fff; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -286,7 +268,7 @@
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
       <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
-      <span class="badge">HTML5 + VLC</span>
+      <span class="badge">VLC AUTO</span>
     </div>
     <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
   </header>
@@ -314,10 +296,9 @@
           <span id="currentChannelMeta" class="ch-cat"></span>
         </div>
         <div class="player-actions">
-          <button id="openVlcBtn" class="vlc-btn" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">▶ کردنەوە لە VLC</button>
           <button id="fullscreenBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">⛶ پڕ شاشە</button>
           <select id="modeSelect" style="width:auto; margin:0; padding:6px 10px;">
-            <option value="auto" selected>خۆکار (Auto)</option>
+            <option value="vlc" selected>VLC for Android (خۆکار)</option>
             <option value="html5">HTML5 Video Player</option>
             <option value="hls">HLS (.m3u8)</option>
             <option value="ts">MPEG-TS (.ts)</option>
@@ -373,7 +354,7 @@
       <div id="adminMsg" class="msg"></div>
       <div class="hint">
         • ژمارەی کەناڵ خۆکارانە دادەنرێت (1، 2، 3...) بە بێ هێمای #.<br />
-        • کەناڵەکان لەسەر هەمان لیستی هاوبەش دەمێننەوە بۆ بینەر و ئەدمین.
+        • کاتێک کلیک لە کەناڵ دەکرێت، ڕاستەوخۆ لە <strong>VLC for Android</strong> دەکرێتەوە.
       </div>
     </section>
   </main>
@@ -452,12 +433,20 @@
       return v;
     }
 
-    function openInVlc(url) {
-      if (!url) return alert("سەرەتا کەناڵێک هەڵبژێرە.");
+    function openInVlc(url, title = "BARZAN 4K") {
+      if (!url) {
+        setStatus("لینکی پەخش بۆ ئەم کەناڵە دانەنراوە.");
+        return;
+      }
+      if (/^intent:\/\//i.test(url)) {
+        window.location.href = url;
+        return;
+      }
       const isHttps = /^https:\/\//i.test(url);
       const scheme = isHttps ? "https" : "http";
       const cleanUrl = url.replace(/^https?:\/\//i, "");
-      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;S.title=BARZAN%204K;end`;
+      const safeTitle = encodeURIComponent(title || "BARZAN 4K");
+      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;S.title=${safeTitle};end`;
     }
 
     async function enterLandscapeFullscreen() {
@@ -558,11 +547,11 @@
       videoPlayer.src = src;
       videoPlayer.load();
       videoPlayer.play().catch(() => {
-        setStatus(fallbackNotice || "HTML5 Video نەپەخشی؛ ئەگەر HTTP یان .ts بێت، «کردنەوە لە VLC» دابگرە.");
+        setStatus(fallbackNotice || "HTML5 Video نەپەخشی.");
       });
     }
 
-    function startPlayback(src, forcedMode = "auto") {
+    function startPlayback(src, forcedMode = "vlc", title = "BARZAN 4K") {
       destroyPlayers();
       setStatus("");
 
@@ -571,74 +560,43 @@
         return;
       }
 
-      const lower = src.toLowerCase();
-      const isHttpsPage = window.location.protocol === "https:";
-      const isHttpStream = lower.startsWith("http://");
-
-      if (forcedMode === "html5") {
-        playHtml5Direct(src, isHttpsPage && isHttpStream ? "ئەم لینکە HTTPـە؛ لە HTML5 نەپەخشی، کلیک لە «کردنەوە لە VLC» بکە." : "");
+      if (forcedMode === "vlc") {
+        setStatus("کردنەوەی ڕاستەوخۆ لە VLC for Android...");
+        openInVlc(src, title);
         return;
       }
 
-      if (forcedMode === "embed" || (forcedMode === "auto" && lower.includes("eja.tv"))) {
+      const lower = src.toLowerCase();
+
+      if (forcedMode === "html5") {
+        playHtml5Direct(src);
+        return;
+      }
+
+      if (forcedMode === "embed" || lower.includes("eja.tv")) {
         videoPlayer.classList.add("hidden");
         embedPlayer.classList.remove("hidden");
         embedPlayer.src = src;
-        setStatus("پەخش لە دۆخی Embed/وێب؛ ئەگەر نەکرایەوە، «HTML5 Video Player» یان «VLC» تاقی بکەرەوە.");
         return;
       }
 
-      if (isHttpsPage && isHttpStream) {
-        setStatus("ئەم لینکە HTTPـە و براوسەر (HTTPS) ڕایدەگرێت. بۆ پەخش کلیک لە «کردنەوە لە VLC» بکە.");
-      }
-
-      const tryHls = () => {
-        if (window.Hls && window.Hls.isSupported()) {
-          hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
-          hlsInstance.loadSource(src);
-          hlsInstance.attachMedia(videoPlayer);
-          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
-          hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-            if (data.fatal) playHtml5Direct(src, "ستریمی HLS لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە.");
-          });
-        } else {
-          playHtml5Direct(src);
-        }
-      };
-
-      const tryTs = () => {
-        if (window.mpegts && mpegts.isSupported()) {
-          mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
-          mpegtsPlayer.attachMediaElement(videoPlayer);
-          mpegtsPlayer.load();
-          mpegtsPlayer.play().catch(() => playHtml5Direct(src, "فۆرماتی .ts لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە."));
-          mpegtsPlayer.on(mpegts.Events.ERROR, () => playHtml5Direct(src, "سێرڤەر ڕێگە بە وێب نادات؛ کلیک لە «کردنەوە لە VLC» بکە."));
-        } else {
-          playHtml5Direct(src);
-        }
-      };
-
-      if (forcedMode === "hls") return tryHls();
-      if (forcedMode === "ts") return tryTs();
-
-      if (lower.includes(".m3u8") || lower.includes("m3u8")) {
-        tryHls();
-      } else if (lower.includes(".ts") || lower.includes("mpegts")) {
-        tryTs();
+      if ((lower.includes(".m3u8") || forcedMode === "hls") && window.Hls && window.Hls.isSupported()) {
+        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+        hlsInstance.loadSource(src);
+        hlsInstance.attachMedia(videoPlayer);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
+        hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) playHtml5Direct(src);
+        });
+      } else if ((lower.includes(".ts") || forcedMode === "ts") && window.mpegts && mpegts.isSupported()) {
+        mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
+        mpegtsPlayer.attachMediaElement(videoPlayer);
+        mpegtsPlayer.load();
+        mpegtsPlayer.play().catch(() => playHtml5Direct(src));
       } else {
         playHtml5Direct(src);
       }
     }
-
-    videoPlayer.addEventListener("error", () => {
-      if (!currentSource) return;
-      const isHttp = currentSource.toLowerCase().startsWith("http://");
-      setStatus(
-        isHttp
-          ? "لینکی HTTP لە ناو وێب نەپەخشی؛ کلیک لە «▶ کردنەوە لە VLC» بکە."
-          : "سەرچاوەکە لە وێب نەکرایەوە؛ دۆخی پلەیەر بگۆڕە یان «▶ کردنەوە لە VLC» دابگرە."
-      );
-    });
 
     function playChannel(ch) {
       const q = document.getElementById("qualitySelect").value;
@@ -652,8 +610,7 @@
       document.getElementById("currentChannelMeta").textContent = `(${q})`;
 
       renderChannels();
-      startPlayback(src, mode);
-      enterLandscapeFullscreen();
+      startPlayback(src, mode, ch.name);
     }
 
     function moveChannel(chNumber, direction) {
@@ -746,10 +703,10 @@
     }
 
     document.getElementById("fullscreenBtn").addEventListener("click", enterLandscapeFullscreen);
-    document.getElementById("openVlcBtn").addEventListener("click", () => openInVlc(currentSource));
 
     document.getElementById("modeSelect").addEventListener("change", () => {
-      if (currentSource) startPlayback(currentSource, document.getElementById("modeSelect").value);
+      const title = document.getElementById("currentChannelTitle").textContent || "BARZAN 4K";
+      if (currentSource) startPlayback(currentSource, document.getElementById("modeSelect").value, title);
     });
 
     document.getElementById("pickLogoBtn").addEventListener("click", () => chLogoFile.click());
