@@ -63,9 +63,7 @@
       border: 1px solid rgba(0,212,255,0.35);
     }
     .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
-    .server-toggle-wrap {
-      margin-bottom: 10px;
-    }
+    .server-toggle-wrap { margin-bottom: 10px; }
     .server-toggle-btn {
       margin: 0;
       background: linear-gradient(135deg, #1479d6, #00a8e8);
@@ -108,6 +106,28 @@
       font-weight: 900;
     }
     .server-fields.hidden { display: none; }
+    .saved-servers-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .srv-item {
+      background: #0d1422;
+      border: 1px solid #293b5c;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .srv-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .srv-name { font-weight: 800; font-size: 0.9rem; color: var(--accent-2); }
+    .srv-meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .srv-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .srv-actions button { margin: 0; padding: 5px 8px; font-size: 0.74rem; }
     .cat-bar {
       display: flex;
       gap: 8px;
@@ -521,7 +541,7 @@
       </div>
     </div>
 
-    <!-- زیادکردنی سێرڤەرەکان (لە خوار پلەیەر و سەرووی بەشی هەمووی) -->
+    <!-- زیادکردنی سێرڤەرەکان -->
     <div class="server-toggle-wrap">
       <button type="button" id="toggleServersBtn" class="server-toggle-btn">
         <span>زیادکردنی سێرڤەرەکان</span>
@@ -530,7 +550,9 @@
     </div>
 
     <div id="serverDrawer" class="server-drawer hidden">
-      <div class="server-tabs">
+      <input id="srvName" type="text" placeholder="ناوی سێرڤەر (بۆ نموونە: سێرڤەری 1 - وەرزش)" />
+
+      <div class="server-tabs" style="margin-top:10px;">
         <button type="button" class="server-tab active" data-srv="m3u">m3u . m3u8</button>
         <button type="button" class="server-tab" data-srv="xtream">Exream</button>
         <button type="button" class="server-tab" data-srv="stalker">Stalker portal</button>
@@ -563,9 +585,8 @@
         <button type="button" id="clearViewerServersBtn" class="secondary">سڕینەوەی سێرڤەرەکانی خۆم</button>
       </div>
       <div id="serverMsg" class="msg"></div>
-      <div id="serverHint" class="hint">
-        • سێرڤەرەکان کەناڵەکان زیاد دەکەن؛ لای بینەر لینک و کۆدەکان شاراوەن و دیار نین.
-      </div>
+
+      <div id="savedServersList" class="saved-servers-list"></div>
     </div>
 
     <!-- بەشەکان -->
@@ -633,6 +654,8 @@
     const ADMIN_PASS = "Barzan tv4K";
     const STORAGE_KEY = "barzan_4k_channels_shared_v1";
     const VIEWER_SERVER_KEY = "barzan_4k_viewer_servers_v1";
+    const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1";
+    const VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
 
     const CATEGORIES = [
@@ -652,6 +675,8 @@
 
     let sharedChannels = [];
     let viewerChannels = [];
+    let sharedServers = [];
+    let viewerServers = [];
     let channels = [];
     let activeCategory = "📺 هەمووی";
     let activeChannelNum = null;
@@ -816,18 +841,92 @@
     }
 
     function rebuildCombinedChannels() {
-      const combined = [...sharedChannels, ...viewerChannels];
-      channels = combined.map((c, idx) => ({ ...c, number: idx + 1 }));
+      const activeShared = sharedChannels.filter(c => {
+        if (!c.serverId) return true;
+        const srv = sharedServers.find(s => s.id === c.serverId);
+        return srv ? srv.enabled !== false : true;
+      });
+      const activeViewer = viewerChannels.filter(c => {
+        if (!c.serverId) return true;
+        const srv = viewerServers.find(s => s.id === c.serverId);
+        return srv ? srv.enabled !== false : true;
+      });
+      channels = [...activeShared, ...activeViewer].map((c, idx) => ({ ...c, number: idx + 1 }));
     }
 
     function saveSharedChannels() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedChannels));
+      localStorage.setItem(SHARED_SERVERS_META_KEY, JSON.stringify(sharedServers));
       rebuildCombinedChannels();
     }
 
     function saveViewerChannels() {
       localStorage.setItem(VIEWER_SERVER_KEY, JSON.stringify(viewerChannels));
+      localStorage.setItem(VIEWER_SERVERS_META_KEY, JSON.stringify(viewerServers));
       rebuildCombinedChannels();
+    }
+
+    function renderSavedServersList() {
+      const box = document.getElementById("savedServersList");
+      box.innerHTML = "";
+      const adminMode = isAdminUnlocked();
+
+      const renderGroup = (list, isShared) => {
+        list.forEach(srv => {
+          const card = document.createElement("div");
+          card.className = "srv-item";
+          card.innerHTML = `
+            <div class="srv-item-top">
+              <span class="srv-name">${srv.name}</span>
+              <span class="badge">${srv.type}</span>
+            </div>
+            <div class="srv-meta">${isShared ? "سێرڤەری ئەدمین" : "سێرڤەری من"} • ${srv.count} کەناڵ • ${srv.enabled !== false ? "چالاک" : "ناچالاک"}</div>
+          `;
+
+          const actions = document.createElement("div");
+          actions.className = "srv-actions";
+
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "secondary";
+          toggleBtn.textContent = srv.enabled !== false ? "ناچالاک" : "چالاک";
+          toggleBtn.addEventListener("click", () => {
+            srv.enabled = srv.enabled === false ? true : false;
+            if (isShared) saveSharedChannels(); else saveViewerChannels();
+            renderSavedServersList();
+            renderChannels();
+          });
+
+          actions.appendChild(toggleBtn);
+
+          if (!isShared || adminMode) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "danger";
+            delBtn.textContent = "سڕینەوە";
+            delBtn.addEventListener("click", () => {
+              if (isShared) {
+                sharedServers = sharedServers.filter(s => s.id !== srv.id);
+                sharedChannels = sharedChannels.filter(c => c.serverId !== srv.id);
+                saveSharedChannels();
+              } else {
+                viewerServers = viewerServers.filter(s => s.id !== srv.id);
+                viewerChannels = viewerChannels.filter(c => c.serverId !== srv.id);
+                saveViewerChannels();
+              }
+              renderSavedServersList();
+              renderChannels();
+            });
+            actions.appendChild(delBtn);
+          }
+
+          card.appendChild(actions);
+          box.appendChild(card);
+        });
+      };
+
+      renderGroup(sharedServers, true);
+      renderGroup(viewerServers, false);
     }
 
     function loadChannelsFromStorage() {
@@ -848,7 +947,17 @@
         const vParsed = JSON.parse(localStorage.getItem(VIEWER_SERVER_KEY) || "[]");
         if (Array.isArray(vParsed)) viewerChannels = vParsed;
       } catch {}
+      try {
+        const sMeta = JSON.parse(localStorage.getItem(SHARED_SERVERS_META_KEY) || "[]");
+        if (Array.isArray(sMeta)) sharedServers = sMeta;
+      } catch {}
+      try {
+        const vMeta = JSON.parse(localStorage.getItem(VIEWER_SERVERS_META_KEY) || "[]");
+        if (Array.isArray(vMeta)) viewerServers = vMeta;
+      } catch {}
+
       rebuildCombinedChannels();
+      renderSavedServersList();
       return found;
     }
 
@@ -1074,7 +1183,7 @@
       });
     }
 
-    // سێرڤەرەکان (Toggle + Tabs + Import)
+    // سێرڤەرەکان
     const serverDrawer = document.getElementById("serverDrawer");
     const serverToggleArrow = document.getElementById("serverToggleArrow");
     document.getElementById("toggleServersBtn").addEventListener("click", () => {
@@ -1091,26 +1200,35 @@
       });
     });
 
-    async function addParsedChannels(parsedList, label) {
+    async function addServerChannels(parsedList, typeLabel, srvName) {
       const msg = document.getElementById("serverMsg");
       if (!parsedList.length) {
         msg.textContent = "هیچ کەناڵێک لەم سێرڤەرە نەدۆزرایەوە.";
         return;
       }
+      const serverId = "srv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const tagged = parsedList.map(c => ({ ...c, serverId }));
+      const meta = { id: serverId, name: srvName || typeLabel, type: typeLabel, count: tagged.length, enabled: true };
+
       if (isAdminUnlocked()) {
-        sharedChannels.push(...parsedList);
+        sharedServers.push(meta);
+        sharedChannels.push(...tagged);
         saveSharedChannels();
-        msg.textContent = `${parsedList.length} کەناڵ لە (${label}) بۆ بینەران زیاد کرا (لینک و کۆد شاراوەن).`;
+        msg.textContent = `سێرڤەری (${meta.name}) بە ${tagged.length} کەناڵ بۆ بینەران زیاد کرا.`;
       } else {
-        viewerChannels.push(...parsedList);
+        viewerServers.push(meta);
+        viewerChannels.push(...tagged);
         saveViewerChannels();
-        msg.textContent = `${parsedList.length} کەناڵ لە (${label}) بۆ خۆت زیاد کرا.`;
+        msg.textContent = `سێرڤەری (${meta.name}) بە ${tagged.length} کەناڵ بۆ خۆت زیاد کرا.`;
       }
+      renderSavedServersList();
       renderChannels();
     }
 
     document.getElementById("importServerBtn").addEventListener("click", async () => {
       const msg = document.getElementById("serverMsg");
+      const srvName = document.getElementById("srvName").value.trim();
+
       if (activeServerTab === "m3u") {
         const url = sanitizeSource(document.getElementById("srvM3uUrl").value);
         if (!url) { msg.textContent = "لینکی m3u / m3u8 بنووسە."; return; }
@@ -1119,11 +1237,11 @@
           const txt = await res.text();
           const list = parseM3uText(txt, "M3U");
           if (list.length) {
-            await addParsedChannels(list, "M3U/M3U8");
+            await addServerChannels(list, "M3U/M3U8", srvName || "سێرڤەری M3U");
             return;
           }
         } catch {}
-        await addParsedChannels([{ name: "M3U8 Stream", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8");
+        await addServerChannels([{ name: srvName || "M3U8 Stream", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8", srvName || "سێرڤەری M3U8");
       } else if (activeServerTab === "xtream") {
         const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, "");
         const user = document.getElementById("srvXtUser").value.trim();
@@ -1135,28 +1253,31 @@
           const txt = await res.text();
           const list = parseM3uText(txt, "Exream");
           if (list.length) {
-            await addParsedChannels(list, "Exream");
+            await addServerChannels(list, "Exream", srvName || "سێرڤەری Exream");
             return;
           }
         } catch {}
-        await addParsedChannels([{ name: "Exream Live", category: "📡 گشتی", logo: DEFAULT_LOGO, url: playlistUrl }], "Exream");
+        await addServerChannels([{ name: srvName || "Exream Live", category: "📡 گشتی", logo: DEFAULT_LOGO, url: playlistUrl }], "Exream", srvName || "سێرڤەری Exream");
       } else if (activeServerTab === "stalker") {
         const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, "");
         const mac = document.getElementById("srvStMac").value.trim();
         if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; }
-        await addParsedChannels([{ name: "Stalker Portal", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${portal}?mac=${encodeURIComponent(mac)}` }], "Stalker");
+        await addServerChannels([{ name: srvName || "Stalker Portal", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${portal}?mac=${encodeURIComponent(mac)}` }], "Stalker", srvName || "سێرڤەری Stalker");
       } else if (activeServerTab === "file") {
         const file = document.getElementById("srvM3uFile").files?.[0];
         if (!file) { msg.textContent = "فایلی m3u هەڵبژێرە."; return; }
         const txt = await file.text();
         const list = parseM3uText(txt, "File");
-        await addParsedChannels(list, file.name);
+        await addServerChannels(list, "فایلی m3u", srvName || file.name);
       }
+      document.getElementById("srvName").value = "";
     });
 
     document.getElementById("clearViewerServersBtn").addEventListener("click", () => {
+      viewerServers = [];
       viewerChannels = [];
       saveViewerChannels();
+      renderSavedServersList();
       renderChannels();
       document.getElementById("serverMsg").textContent = "سێرڤەرەکانی خۆت سڕانەوە.";
     });
@@ -1233,6 +1354,7 @@
       sessionStorage.removeItem("barzan_viewer_ok");
       sessionStorage.removeItem("barzan_admin_ok");
       adminPanel.classList.add("hidden");
+      renderSavedServersList();
       renderChannels();
       viewerLock.classList.remove("hidden");
     });
@@ -1245,6 +1367,7 @@
         adminClicks = 0;
         if (isAdminUnlocked()) {
           adminPanel.classList.toggle("hidden");
+          renderSavedServersList();
           renderChannels();
         } else {
           document.getElementById("adminCode").value = "";
@@ -1260,6 +1383,7 @@
         sessionStorage.setItem("barzan_admin_ok", "1");
         adminLock.classList.add("hidden");
         adminPanel.classList.remove("hidden");
+        renderSavedServersList();
         renderChannels();
       } else {
         document.getElementById("adminLockMsg").textContent = "کۆدی ئەدمین هەڵەیە.";
@@ -1268,6 +1392,7 @@
     document.getElementById("lockAdminBtn").addEventListener("click", () => {
       sessionStorage.removeItem("barzan_admin_ok");
       adminPanel.classList.add("hidden");
+      renderSavedServersList();
       renderChannels();
     });
 
