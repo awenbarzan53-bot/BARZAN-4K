@@ -382,7 +382,7 @@
         </div>
       </div>
       <label for="viewerCode">کۆدی بینەر بنووسە</label>
-      <input id="viewerCode" type="password" placeholder="کۆدی بینەر..." autocomplete="off" />
+      <input id="viewerCode" type="text" placeholder="کۆدی بینەر..." autocomplete="off" autocapitalize="none" spellcheck="false" />
       <button id="unlockViewerBtn">کردنەوە</button>
       <div id="viewerMsg" class="msg"></div>
     </div>
@@ -537,7 +537,7 @@
   </div>
 
   <script>
-    const VIEWER_PASS = "BARZAN 4K";
+    const VIEWER_PASS = "barzantv4k";
     const ADMIN_PASS = "Barzan tv4K";
     const STORAGE_KEY = "barzan_4k_channels_shared_v1";
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
@@ -710,4 +710,363 @@
           const res = await fetch("channel.json", { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
-            if (Array.isArray(data.channels) && data.channels.length)
+            if (Array.isArray(data.channels) && data.channels.length) {
+              channels = data.channels.map((c, i) => ({
+                number: i + 1,
+                name: c.name || "کەناڵ",
+                category: normalizeCat(c.category),
+                logo: c.logo || DEFAULT_LOGO,
+                url: c.url || ""
+              }));
+              saveChannels();
+            }
+          }
+        } catch {}
+      }
+      renderChannels();
+    }
+
+    function saveChannels() {
+      renumberChannels();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(channels));
+    }
+
+    function renderCategoryBar() {
+      categoryBar.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-chip" + (normalizeCat(cat) === normalizeCat(activeCategory) ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          activeCategory = cat;
+          renderCategoryBar();
+          renderChannels();
+        });
+        categoryBar.appendChild(btn);
+      });
+    }
+
+    function destroyPlayers() {
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+      videoPlayer.pause();
+      videoPlayer.removeAttribute("src");
+      videoPlayer.load();
+      embedPlayer.src = "about:blank";
+      embedPlayer.classList.add("hidden");
+      videoPlayer.classList.remove("hidden");
+    }
+
+    function playEmbed(src) {
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+      videoPlayer.pause();
+      videoPlayer.classList.add("hidden");
+      embedPlayer.classList.remove("hidden");
+      embedPlayer.src = src;
+    }
+
+    function playHtml5Direct(src, fallbackEmbed = false) {
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+      embedPlayer.src = "about:blank";
+      embedPlayer.classList.add("hidden");
+      videoPlayer.classList.remove("hidden");
+      videoPlayer.src = src;
+      videoPlayer.load();
+      videoPlayer.onerror = () => {
+        if (fallbackEmbed) playEmbed(src);
+      };
+      videoPlayer.play().catch(() => {
+        if (fallbackEmbed) playEmbed(src);
+      });
+    }
+
+    function playHls(src, fallbackEmbed = false) {
+      if (window.Hls && window.Hls.isSupported()) {
+        if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+        if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+        embedPlayer.src = "about:blank";
+        embedPlayer.classList.add("hidden");
+        videoPlayer.classList.remove("hidden");
+        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+        hlsInstance.loadSource(src);
+        hlsInstance.attachMedia(videoPlayer);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
+        hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) playHtml5Direct(src, fallbackEmbed);
+        });
+      } else {
+        playHtml5Direct(src, fallbackEmbed);
+      }
+    }
+
+    function playTs(src, fallbackEmbed = false) {
+      if (window.mpegts && mpegts.isSupported()) {
+        if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+        if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+        embedPlayer.src = "about:blank";
+        embedPlayer.classList.add("hidden");
+        videoPlayer.classList.remove("hidden");
+        mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
+        mpegtsPlayer.attachMediaElement(videoPlayer);
+        mpegtsPlayer.load();
+        mpegtsPlayer.on(mpegts.Events.ERROR, () => playHls(src, fallbackEmbed));
+        mpegtsPlayer.play().catch(() => playHls(src, fallbackEmbed));
+      } else {
+        playHls(src, fallbackEmbed);
+      }
+    }
+
+    function startPlayback(src, mode = "smart") {
+      destroyPlayers();
+      if (!src) return;
+
+      const lower = src.toLowerCase();
+      if (mode === "embed" || lower.includes("eja.tv")) {
+        playEmbed(src);
+        return;
+      }
+      if (mode === "ts" || lower.includes(".ts")) {
+        playTs(src, true);
+        return;
+      }
+      if (mode === "hls" || lower.includes(".m3u8")) {
+        playHls(src, true);
+        return;
+      }
+      if (mode === "http") {
+        playHtml5Direct(src, true);
+        return;
+      }
+      if (lower.includes(".ts")) {
+        playTs(src, true);
+      } else if (lower.includes(".m3u8")) {
+        playHls(src, true);
+      } else {
+        playHtml5Direct(src, true);
+      }
+    }
+
+    function playChannel(ch) {
+      const q = document.getElementById("qualitySelect").value;
+      const mode = document.getElementById("modeSelect").value;
+      const src = sanitizeSource(ch.url);
+      currentSource = src;
+      activeChannelNum = ch.number;
+
+      const codecLabel = applyCodecProfile(ch, q);
+      document.getElementById("currentChannelNum").textContent = String(ch.number);
+      document.getElementById("currentChannelTitle").textContent = ch.name;
+
+      showSatOsd(ch, codecLabel);
+      renderChannels();
+      startPlayback(src, mode);
+      playerShell.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function moveChannel(chNumber, direction) {
+      const idx = channels.findIndex(c => Number(c.number) === Number(chNumber));
+      if (idx < 0) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= channels.length) return;
+      const temp = channels[idx];
+      channels[idx] = channels[targetIdx];
+      channels[targetIdx] = temp;
+      saveChannels();
+      renderChannels();
+    }
+
+    function deleteChannel(chNumber) {
+      channels = channels.filter(x => Number(x.number) !== Number(chNumber));
+      if (activeChannelNum === chNumber) {
+        activeChannelNum = null;
+        currentSource = "";
+        destroyPlayers();
+      }
+      saveChannels();
+      renderChannels();
+    }
+
+    function renderChannels() {
+      channelsGrid.innerHTML = "";
+      const normActive = normalizeCat(activeCategory);
+      const list = normActive === "📺 هەمووی"
+        ? channels
+        : channels.filter(c => normalizeCat(c.category) === normActive);
+
+      if (!list.length) {
+        channelsGrid.innerHTML = `<div class="ch-cat" style="grid-column:1/-1; padding:14px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە. لە ئەدمین کەناڵ زیاد بکە.</div>`;
+        return;
+      }
+
+      list.forEach(ch => {
+        const card = document.createElement("div");
+        card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
+        card.innerHTML = `
+          <div class="ch-top">
+            <img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" onerror="this.src='${DEFAULT_LOGO}'" />
+            <div>
+              <div class="ch-num">${ch.number}</div>
+              <div class="ch-name">${ch.name}</div>
+            </div>
+          </div>
+          <div class="ch-cat">${ch.category || "📡 گشتی"}</div>
+        `;
+        card.addEventListener("click", () => playChannel(ch));
+
+        const actions = document.createElement("div");
+        actions.className = "ch-actions";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "secondary";
+        upBtn.textContent = "▲ سەرەوە";
+        upBtn.addEventListener("click", (e) => { e.stopPropagation(); moveChannel(ch.number, -1); });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "secondary";
+        downBtn.textContent = "▼ خوارەوە";
+        downBtn.addEventListener("click", (e) => { e.stopPropagation(); moveChannel(ch.number, 1); });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "سڕینەوە";
+        delBtn.addEventListener("click", (e) => { e.stopPropagation(); deleteChannel(ch.number); });
+
+        actions.appendChild(upBtn);
+        actions.appendChild(downBtn);
+        actions.appendChild(delBtn);
+        card.appendChild(actions);
+        channelsGrid.appendChild(card);
+      });
+    }
+
+    document.getElementById("modeSelect").addEventListener("change", () => {
+      if (currentSource) startPlayback(currentSource, document.getElementById("modeSelect").value);
+    });
+
+    document.getElementById("qualitySelect").addEventListener("change", () => {
+      const ch = channels.find(c => c.number === activeChannelNum);
+      if (ch) {
+        const codecLabel = applyCodecProfile(ch, document.getElementById("qualitySelect").value);
+        showSatOsd(ch, codecLabel);
+      }
+    });
+
+    document.getElementById("pickLogoBtn").addEventListener("click", () => chLogoFile.click());
+    chLogoFile.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentLogoData = reader.result;
+        logoPreview.src = currentLogoData;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("addChBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("chName").value.trim();
+      const cat = normalizeCat(document.getElementById("chCat").value);
+      const url = sanitizeSource(document.getElementById("chUrl").value);
+      const msg = document.getElementById("adminMsg");
+
+      if (!nameInput) { msg.textContent = "ناوی کەناڵ بنووسە."; return; }
+      channels.push({
+        number: channels.length + 1,
+        name: nameInput,
+        category: cat,
+        logo: currentLogoData || DEFAULT_LOGO,
+        url
+      });
+      saveChannels();
+      renderChannels();
+      msg.textContent = `کەناڵی ${channels.length} (${nameInput}) زیاد کرا.`;
+    });
+
+    document.getElementById("clearFormBtn").addEventListener("click", () => {
+      currentLogoData = DEFAULT_LOGO;
+      logoPreview.src = DEFAULT_LOGO;
+      chLogoFile.value = "";
+      document.getElementById("chName").value = "";
+      document.getElementById("chCat").value = "⚽ وەرزش";
+      document.getElementById("chUrl").value = "";
+      document.getElementById("adminMsg").textContent = "";
+    });
+
+    function checkViewerCode() {
+      const inputVal = document.getElementById("viewerCode").value.replace(/\s+/g, "").toLowerCase();
+      if (inputVal === VIEWER_PASS.toLowerCase()) {
+        sessionStorage.setItem("barzan_viewer_ok", "1");
+        viewerLock.classList.add("hidden");
+        document.getElementById("viewerMsg").textContent = "";
+      } else {
+        document.getElementById("viewerMsg").textContent = "کۆدی بینەر هەڵەیە.";
+      }
+    }
+
+    document.getElementById("unlockViewerBtn").addEventListener("click", checkViewerCode);
+    document.getElementById("viewerCode").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkViewerCode();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("barzan_viewer_ok");
+      sessionStorage.removeItem("barzan_admin_ok");
+      adminPanel.classList.add("hidden");
+      renderChannels();
+      viewerLock.classList.remove("hidden");
+    });
+
+    document.getElementById("brandTrigger").addEventListener("click", () => {
+      adminClicks++;
+      clearTimeout(adminTimer);
+      adminTimer = setTimeout(() => { adminClicks = 0; }, 2200);
+      if (adminClicks >= 5) {
+        adminClicks = 0;
+        if (sessionStorage.getItem("barzan_admin_ok") === "1") {
+          adminPanel.classList.toggle("hidden");
+          renderChannels();
+        } else {
+          document.getElementById("adminCode").value = "";
+          document.getElementById("adminLockMsg").textContent = "";
+          adminLock.classList.remove("hidden");
+        }
+      }
+    });
+
+    document.getElementById("cancelAdminBtn").addEventListener("click", () => adminLock.classList.add("hidden"));
+    document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+      if (document.getElementById("adminCode").value === ADMIN_PASS) {
+        sessionStorage.setItem("barzan_admin_ok", "1");
+        adminLock.classList.add("hidden");
+        adminPanel.classList.remove("hidden");
+        renderChannels();
+      } else {
+        document.getElementById("adminLockMsg").textContent = "کۆدی ئەدمین هەڵەیە.";
+      }
+    });
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("barzan_admin_ok");
+      adminPanel.classList.add("hidden");
+      renderChannels();
+    });
+
+    (function init() {
+      if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden");
+      updateClockAndDate();
+      setInterval(updateClockAndDate, 1000);
+      fetchSulaymaniyahWeather();
+      setInterval(fetchSulaymaniyahWeather, 15 * 60 * 1000);
+      renderCategoryBar();
+      initChannels();
+    })();
+  </script>
+</body>
+</html>
