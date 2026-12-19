@@ -286,7 +286,7 @@
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
       <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
-      <span class="badge">VLC + FULLSCREEN</span>
+      <span class="badge">HTML5 + VLC</span>
     </div>
     <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
   </header>
@@ -304,7 +304,7 @@
 
     <div id="playerShell" class="player-shell">
       <div class="player-stage">
-        <video id="videoPlayer" controls playsinline autoplay></video>
+        <video id="videoPlayer" controls playsinline autoplay preload="auto"></video>
         <iframe id="embedPlayer" class="embed-player hidden" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
       </div>
       <div class="player-controls">
@@ -318,6 +318,7 @@
           <button id="fullscreenBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">⛶ پڕ شاشە</button>
           <select id="modeSelect" style="width:auto; margin:0; padding:6px 10px;">
             <option value="auto" selected>خۆکار (Auto)</option>
+            <option value="html5">HTML5 Video Player</option>
             <option value="hls">HLS (.m3u8)</option>
             <option value="ts">MPEG-TS (.ts)</option>
             <option value="embed">وێب / Embed</option>
@@ -546,6 +547,19 @@
       videoPlayer.classList.remove("hidden");
     }
 
+    function playHtml5Direct(src, fallbackNotice = "") {
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+      embedPlayer.src = "about:blank";
+      embedPlayer.classList.add("hidden");
+      videoPlayer.classList.remove("hidden");
+      videoPlayer.src = src;
+      videoPlayer.load();
+      videoPlayer.play().catch(() => {
+        setStatus(fallbackNotice || "HTML5 Video نەپەخشی؛ ئەگەر HTTP یان .ts بێت، «کردنەوە لە VLC» دابگرە.");
+      });
+    }
+
     function startPlayback(src, forcedMode = "auto") {
       destroyPlayers();
       setStatus("");
@@ -559,11 +573,16 @@
       const isHttpsPage = window.location.protocol === "https:";
       const isHttpStream = lower.startsWith("http://");
 
+      if (forcedMode === "html5") {
+        playHtml5Direct(src, isHttpsPage && isHttpStream ? "ئەم لینکە HTTPـە؛ لە HTML5 نەپەخشی، کلیک لە «کردنەوە لە VLC» بکە." : "");
+        return;
+      }
+
       if (forcedMode === "embed" || (forcedMode === "auto" && lower.includes("eja.tv"))) {
         videoPlayer.classList.add("hidden");
         embedPlayer.classList.remove("hidden");
         embedPlayer.src = src;
-        setStatus("پەخش لە دۆخی Embed/وێب؛ ئەگەر نەکرایەوە، «کردنەوە لە VLC» دابگرە.");
+        setStatus("پەخش لە دۆخی Embed/وێب؛ ئەگەر نەکرایەوە، «HTML5 Video Player» یان «VLC» تاقی بکەرەوە.");
         return;
       }
 
@@ -578,11 +597,10 @@
           hlsInstance.attachMedia(videoPlayer);
           hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
           hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-            if (data.fatal) setStatus("ستریمی HLS لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە.");
+            if (data.fatal) playHtml5Direct(src, "ستریمی HLS لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە.");
           });
         } else {
-          videoPlayer.src = src;
-          videoPlayer.play().catch(() => {});
+          playHtml5Direct(src);
         }
       };
 
@@ -591,11 +609,10 @@
           mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
           mpegtsPlayer.attachMediaElement(videoPlayer);
           mpegtsPlayer.load();
-          mpegtsPlayer.play().catch(() => setStatus("فۆرماتی .ts لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە."));
-          mpegtsPlayer.on(mpegts.Events.ERROR, () => setStatus("سێرڤەر ڕێگە بە وێب نادات؛ کلیک لە «کردنەوە لە VLC» بکە."));
+          mpegtsPlayer.play().catch(() => playHtml5Direct(src, "فۆرماتی .ts لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە."));
+          mpegtsPlayer.on(mpegts.Events.ERROR, () => playHtml5Direct(src, "سێرڤەر ڕێگە بە وێب نادات؛ کلیک لە «کردنەوە لە VLC» بکە."));
         } else {
-          videoPlayer.src = src;
-          videoPlayer.play().catch(() => {});
+          playHtml5Direct(src);
         }
       };
 
@@ -607,8 +624,7 @@
       } else if (lower.includes(".ts") || lower.includes("mpegts")) {
         tryTs();
       } else {
-        videoPlayer.src = src;
-        videoPlayer.play().catch(() => setStatus("ئەگەر پەخش نەبوو، کلیک لە «کردنەوە لە VLC» بکە."));
+        playHtml5Direct(src);
       }
     }
 
