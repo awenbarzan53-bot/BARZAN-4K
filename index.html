@@ -115,6 +115,15 @@
       background: var(--card);
       font-size: 0.92rem;
     }
+    .player-status {
+      width: 100%;
+      font-size: 0.82rem;
+      color: var(--accent-2);
+      padding: 0 14px 10px 14px;
+      background: var(--card);
+      display: none;
+    }
+    .player-status.show { display: block; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
@@ -179,6 +188,7 @@
       margin-top: 8px;
     }
     button { background: var(--accent); color: #061018; font-weight: 800; border: none; cursor: pointer; }
+    button.mx-btn { background: #1e88e5; color: #fff; font-weight: 800; }
     button.secondary { background: #23304a; color: var(--text); }
     button.danger { background: var(--danger); color: #fff; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -258,7 +268,7 @@
           <span id="currentChannelMeta" class="ch-cat"></span>
         </div>
         <div class="row" style="width:auto; margin:0; align-items:center;">
-          <button id="openExternalBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px; font-size:0.8rem;">کردنەوە لە دەرەوە</button>
+          <button id="openMxBtn" class="mx-btn" style="width:auto; margin:0; padding:6px 12px; font-size:0.82rem;">▶ کردنەوە لە MX Player</button>
           <select id="qualitySelect" style="width:auto; margin:0; padding:5px 10px;">
             <option value="4K">4K</option>
             <option value="HD" selected>HD</option>
@@ -266,11 +276,11 @@
           </select>
         </div>
       </div>
+      <div id="playerStatus" class="player-status"></div>
     </div>
 
     <div id="channelsGrid" class="grid"></div>
 
-    <!-- پانێڵی زیادکردنی دەستی بە بێ ژمارە و بە لیستی پۆل و لۆگۆ -->
     <section id="adminPanel" class="admin-panel hidden">
       <h3>⚙️ زیادکردنی کەناڵ بە دەست (BARZAN 4K)</h3>
 
@@ -298,7 +308,7 @@
         <option value="📡 گشتی">📡 گشتی</option>
       </select>
 
-      <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .ts / eja.tv)" />
+      <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .m3u8 / .ts / eja.tv)" />
 
       <div class="row">
         <button id="addChBtn">پاشەکەوت / نوێکردنەوەی کەناڵ</button>
@@ -308,7 +318,7 @@
       <div id="adminMsg" class="msg"></div>
       <div class="hint">
         • ژمارەی کەناڵ خۆکارانە دادەنرێت (#1 بۆ BASK، دواتر #2، #3...).<br />
-        • قبوڵکراو: <code>http://</code>، <code>https://</code>، <code>.m3u8</code>، <code>.ts</code>، و سەرچاوەکانی <code>eja.tv</code>.
+        • بۆ لینکەکانی <code>http://</code> و <code>.ts</code> (وەک IPTV)، دوگمەی <strong>کردنەوە لە MX Player</strong> بەکاربهێنە تا بە بێ کێشە بپەخشێت.
       </div>
     </section>
   </main>
@@ -365,8 +375,19 @@
     const channelsGrid = document.getElementById("channelsGrid");
     const categoryBar = document.getElementById("categoryBar");
     const videoPlayer = document.getElementById("videoPlayer");
+    const playerStatus = document.getElementById("playerStatus");
     const chLogoFile = document.getElementById("chLogoFile");
     const logoPreview = document.getElementById("logoPreview");
+
+    function setStatus(text) {
+      if (!text) {
+        playerStatus.textContent = "";
+        playerStatus.classList.remove("show");
+      } else {
+        playerStatus.textContent = text;
+        playerStatus.classList.add("show");
+      }
+    }
 
     function sanitizeSource(raw) {
       const v = (raw || "").trim();
@@ -375,6 +396,18 @@
       if (/eja\.tv/i.test(v)) return v.startsWith("http") ? v : "https://" + v;
       if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(v)) return "https://" + v;
       return v;
+    }
+
+    function openInMxPlayer(url) {
+      if (!url) {
+        alert("سەرەتا کەناڵێک هەڵبژێرە.");
+        return;
+      }
+      const isHttps = /^https:\/\//i.test(url);
+      const scheme = isHttps ? "https" : "http";
+      const cleanUrl = url.replace(/^https?:\/\//i, "");
+      const mxIntent = `intent://${cleanUrl}#Intent;scheme=${scheme};package=com.mxtech.videoplayer.ad;S.title=BARZAN%204K;end`;
+      window.location.href = mxIntent;
     }
 
     function renumberChannels() {
@@ -440,29 +473,52 @@
       document.getElementById("currentChannelMeta").textContent = ` (${q})`;
 
       destroyPlayers();
+      setStatus("");
+
       if (!src) {
-        alert("لینکی پەخش بۆ ئەم کەناڵە دانەنراوە. لە ئەدمین بە دەست زیادی بکە.");
+        setStatus("لینکی پەخش بۆ ئەم کەناڵە دانەنراوە. لە ئەدمین بە دەست زیادی بکە.");
         return;
       }
 
       const lower = src.toLowerCase();
       if (window.location.protocol === "https:" && lower.startsWith("http://")) {
-        alert("ئەم لینکە HTTPـە؛ ئەگەر لە وێب نەکرایەوە، (کردنەوە لە دەرەوە) بەکاربهێنە.");
+        setStatus("ئەم لینکە HTTPـە؛ ئەگەر لە ناو وێب نەپەخشی، کلیک لە «کردنەوە لە MX Player» بکە.");
       }
 
-      if (lower.includes(".m3u8") && window.Hls && window.Hls.isSupported()) {
-        hlsInstance = new Hls({ enableWorker: true });
-        hlsInstance.loadSource(src);
-        hlsInstance.attachMedia(videoPlayer);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
-      } else if ((lower.includes(".ts") || lower.includes("mpegts")) && window.mpegts && mpegts.isSupported()) {
-        mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src });
-        mpegtsPlayer.attachMediaElement(videoPlayer);
-        mpegtsPlayer.load();
-        mpegtsPlayer.play().catch(() => {});
-      } else {
-        videoPlayer.src = src;
-        videoPlayer.play().catch(() => {});
+      try {
+        if ((lower.includes(".m3u8") || lower.includes("m3u8")) && window.Hls && window.Hls.isSupported()) {
+          hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+          hlsInstance.loadSource(src);
+          hlsInstance.attachMedia(videoPlayer);
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
+          hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+            if (data.fatal) {
+              setStatus("پەخش لە ناو وێب ڕاگیرا. کلیک لە «کردنەوە لە MX Player» بکە.");
+            }
+          });
+        } else if ((lower.includes(".ts") || lower.includes("mpegts")) && window.mpegts && mpegts.isSupported()) {
+          mpegtsPlayer = mpegts.createPlayer({
+            type: "mpegts",
+            isLive: true,
+            url: src,
+            cors: true
+          });
+          mpegtsPlayer.attachMediaElement(videoPlayer);
+          mpegtsPlayer.load();
+          mpegtsPlayer.play().catch(() => {
+            setStatus("فۆرماتی .ts لە ناو Chrome ڕاگیرا. کلیک لە «کردنەوە لە MX Player» بکە.");
+          });
+          mpegtsPlayer.on(mpegts.Events.ERROR, () => {
+            setStatus("سێرڤەر ڕێگە بە وێب نادات. کلیک لە «کردنەوە لە MX Player» بکە.");
+          });
+        } else {
+          videoPlayer.src = src;
+          videoPlayer.play().catch(() => {
+            setStatus("ئەگەر ڤیدیۆکە نەکرایەوە، کلیک لە «کردنەوە لە MX Player» بکە.");
+          });
+        }
+      } catch {
+        setStatus("کێشەیەک ڕوویدا لە وێب. کلیک لە «کردنەوە لە MX Player» بکە.");
       }
     }
 
@@ -540,9 +596,8 @@
       reader.readAsDataURL(file);
     });
 
-    document.getElementById("openExternalBtn").addEventListener("click", () => {
-      if (!currentSource) return alert("سەرەتا کەناڵێک هەڵبژێرە.");
-      window.open(currentSource, "_blank", "noopener,noreferrer");
+    document.getElementById("openMxBtn").addEventListener("click", () => {
+      openInMxPlayer(currentSource);
     });
 
     document.getElementById("addChBtn").addEventListener("click", () => {
