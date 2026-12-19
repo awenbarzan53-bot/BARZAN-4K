@@ -1,1 +1,538 @@
-index.html
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARZAN 4K</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #141b29;
+      --accent: #00d4ff;
+      --accent-2: #ffb703;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --danger: #ff4d6d;
+      --ok: #2ec4b6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #101622;
+      border-bottom: 1px solid #222d42;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+    }
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 1.05rem;
+    }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0,212,255,0.14);
+      color: var(--accent);
+      border: 1px solid rgba(0,212,255,0.35);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .banner {
+      background: linear-gradient(135deg, #162238, #0f1726);
+      border: 1px solid #283856;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .banner.hidden { display: none; }
+    .player-box {
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #243047;
+      margin-bottom: 14px;
+    }
+    video {
+      width: 100%;
+      max-height: 55vh;
+      display: block;
+      background: #000;
+    }
+    .now-playing {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--card);
+      font-size: 0.92rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .ch-card {
+      background: var(--card);
+      border: 1px solid #222e45;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .ch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .ch-num {
+      font-size: 0.78rem;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .ch-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+    .ch-cat {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 20, 0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    .lock-screen.hidden { display: none; }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid #2b3a56;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .modal-card h2, .modal-card h3 {
+      margin: 0 0 8px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #2e3d5c;
+      background: #0d1320;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+    button {
+      background: var(--accent);
+      color: #061018;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #23304a;
+      color: var(--text);
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .row > * { flex: 1 1 140px; }
+    .admin-panel {
+      background: var(--card);
+      border: 1px solid #35496e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+    .admin-panel.hidden { display: none; }
+    .msg {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--accent-2);
+    }
+    .update-bar {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(46, 196, 182, 0.12);
+      border: 1px solid rgba(46, 196, 182, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- قفڵی شاردراوەی بینەر -->
+  <div id="viewerLock" class="lock-screen">
+    <div class="modal-card">
+      <div class="brand" style="margin-bottom:12px;">
+        <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">BARZAN 4K</div>
+          <div class="ch-cat">چوونەژوورەوەی بینەران</div>
+        </div>
+      </div>
+      <label for="viewerCode">کۆدی بینەر بنووسە</label>
+      <input id="viewerCode" type="password" placeholder="کۆدی بینەر..." autocomplete="off" />
+      <button id="unlockViewerBtn">کردنەوە</button>
+      <div id="viewerMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <header>
+    <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
+      <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
+      <span class="brand-title">BARZAN 4K</span>
+      <span class="badge">LIVE</span>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="updateBar" class="update-bar">
+      <span id="updateText">وەشانی نوێ بەردەستە</span>
+      <a id="updateLink" href="#" target="_blank" style="color:var(--ok); font-weight:700;">نوێکردنەوە</a>
+    </div>
+
+    <!-- بانەری 6 چرکەیی سەتەلایتی -->
+    <div id="satBanner" class="banner">
+      <div>
+        <strong>📡 سەتەلایت و پەخشی ڕاستەوخۆ</strong>
+        <div class="ch-cat">BARZAN 4K — SD / HD / 4K</div>
+      </div>
+      <span class="badge" id="bannerTimer">6s</span>
+    </div>
+
+    <div class="player-box">
+      <video id="videoPlayer" controls playsinline></video>
+      <div class="now-playing">
+        <div>
+          <strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong>
+          <span id="currentChannelMeta" class="ch-cat"></span>
+        </div>
+        <div class="row" style="width:auto; margin:0;">
+          <select id="qualitySelect" style="width:auto; margin:0; padding:5px 10px;">
+            <option value="4K">4K</option>
+            <option value="HD" selected>HD</option>
+            <option value="SD">SD</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="channelsGrid" class="grid"></div>
+
+    <!-- پانێڵی ئەدمین -->
+    <section id="adminPanel" class="admin-panel hidden">
+      <h3>⚙️ بەڕێوەبردنی ئەدمین (BARZAN 4K)</h3>
+      <div class="row">
+        <input id="chNum" type="number" min="2" placeholder="ژمارەی کەناڵ (2 بە سەرەوە)" />
+        <input id="chName" type="text" placeholder="ناوی کەناڵ" />
+        <input id="chCat" type="text" placeholder="پۆل (وەک: ⚽ وەرزش)" />
+        <input id="chUrl" type="url" placeholder="لینکی M3U8 / Stream" />
+      </div>
+      <div class="row">
+        <button id="addChBtn">زیادکردنی کەناڵ</button>
+        <button id="exportJsonBtn" class="secondary">داگرتنی channel.json</button>
+        <button id="lockAdminBtn" class="secondary">داخستنی ئەدمین</button>
+      </div>
+      <div id="adminMsg" class="msg"></div>
+    </section>
+  </main>
+
+  <!-- مۆدالی قفڵی ئەدمین -->
+  <div id="adminLock" class="lock-screen hidden">
+    <div class="modal-card">
+      <h3>🔐 قفڵی ئەدمین</h3>
+      <p class="ch-cat">کۆدی ئەدمین بنووسە بۆ کردنەوەی پانێڵ.</p>
+      <input id="adminCode" type="password" placeholder="کۆدی ئەدمین..." autocomplete="off" />
+      <div class="row">
+        <button id="unlockAdminBtn">چوونەژوورەوە</button>
+        <button id="cancelAdminBtn" class="secondary">پاشگەزبوونەوە</button>
+      </div>
+      <div id="adminLockMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const VIEWER_PASS = "BARZAN 4K";
+    const ADMIN_PASS = "Barzan tv4K";
+
+    const DEFAULT_CHANNELS = [
+      {
+        number: 1,
+        name: "BASK",
+        category: "📡 سەرەکی",
+        url: "",
+        lockedSlot: true
+      }
+    ];
+
+    let channels = [];
+    let adminClicks = 0;
+    let adminTimer = null;
+
+    const viewerLock = document.getElementById("viewerLock");
+    const viewerCode = document.getElementById("viewerCode");
+    const viewerMsg = document.getElementById("viewerMsg");
+    const adminLock = document.getElementById("adminLock");
+    const adminCode = document.getElementById("adminCode");
+    const adminLockMsg = document.getElementById("adminLockMsg");
+    const adminPanel = document.getElementById("adminPanel");
+    const channelsGrid = document.getElementById("channelsGrid");
+    const videoPlayer = document.getElementById("videoPlayer");
+
+    function initViewerLock() {
+      if (sessionStorage.getItem("barzan_viewer_ok") === "1") {
+        viewerLock.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("unlockViewerBtn").addEventListener("click", () => {
+      if (viewerCode.value.trim() === VIEWER_PASS) {
+        sessionStorage.setItem("barzan_viewer_ok", "1");
+        viewerLock.classList.add("hidden");
+        viewerMsg.textContent = "";
+      } else {
+        viewerMsg.textContent = "کۆدی بینەر هەڵەیە.";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("barzan_viewer_ok");
+      sessionStorage.removeItem("barzan_admin_ok");
+      adminPanel.classList.add("hidden");
+      viewerCode.value = "";
+      viewerLock.classList.remove("hidden");
+    });
+
+    // 5 جار کلیک لەسەر لۆگۆ/ناو بۆ کردنەوەی قفڵی ئەدمین
+    document.getElementById("brandTrigger").addEventListener("click", () => {
+      adminClicks++;
+      clearTimeout(adminTimer);
+      adminTimer = setTimeout(() => { adminClicks = 0; }, 2200);
+      if (adminClicks >= 5) {
+        adminClicks = 0;
+        if (sessionStorage.getItem("barzan_admin_ok") === "1") {
+          adminPanel.classList.toggle("hidden");
+        } else {
+          adminCode.value = "";
+          adminLockMsg.textContent = "";
+          adminLock.classList.remove("hidden");
+        }
+      }
+    });
+
+    document.getElementById("cancelAdminBtn").addEventListener("click", () => {
+      adminLock.classList.add("hidden");
+    });
+
+    document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+      if (adminCode.value === ADMIN_PASS) {
+        sessionStorage.setItem("barzan_admin_ok", "1");
+        adminLock.classList.add("hidden");
+        adminPanel.classList.remove("hidden");
+      } else {
+        adminLockMsg.textContent = "کۆدی ئەدمین هەڵەیە.";
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("barzan_admin_ok");
+      adminPanel.classList.add("hidden");
+    });
+
+    function startSatelliteBanner() {
+      const banner = document.getElementById("satBanner");
+      const timerEl = document.getElementById("bannerTimer");
+      let left = 6;
+      banner.classList.remove("hidden");
+      timerEl.textContent = left + "s";
+      const iv = setInterval(() => {
+        left--;
+        if (left <= 0) {
+          clearInterval(iv);
+          banner.classList.add("hidden");
+        } else {
+          timerEl.textContent = left + "s";
+        }
+      }, 1000);
+    }
+
+    function normalizeChannels(list) {
+      const savedCustom = JSON.parse(localStorage.getItem("barzan_custom_channels") || "[]");
+      const base = Array.isArray(list) && list.length ? list : DEFAULT_CHANNELS;
+      const merged = [...base];
+
+      for (const item of savedCustom) {
+        if (Number(item.number) === 1) continue;
+        const idx = merged.findIndex(c => Number(c.number) === Number(item.number));
+        if (idx >= 0) merged[idx] = item;
+        else merged.push(item);
+      }
+
+      // جێگیرکردنی BASK لە ژمارە 1
+      const baskIndex = merged.findIndex(c => Number(c.number) === 1);
+      const baskObj = {
+        number: 1,
+        name: "BASK",
+        category: (baskIndex >= 0 && merged[baskIndex].category) || "📡 سەرەکی",
+        url: (baskIndex >= 0 && merged[baskIndex].url) || "",
+        lockedSlot: true
+      };
+      if (baskIndex >= 0) merged.splice(baskIndex, 1);
+      merged.unshift(baskObj);
+
+      return merged.sort((a, b) => Number(a.number) - Number(b.number));
+    }
+
+    function renderChannels() {
+      channelsGrid.innerHTML = "";
+      channels.forEach(ch => {
+        const card = document.createElement("div");
+        card.className = "ch-card";
+        card.innerHTML = `
+          <div class="ch-num">#${ch.number} ${ch.lockedSlot ? "• جێگیر" : ""}</div>
+          <div class="ch-name">${ch.name}</div>
+          <div class="ch-cat">${ch.category || "گشتی"}</div>
+        `;
+        card.addEventListener("click", () => playChannel(ch));
+        channelsGrid.appendChild(card);
+      });
+    }
+
+    function playChannel(ch) {
+      const q = document.getElementById("qualitySelect").value;
+      document.getElementById("currentChannelTitle").textContent = `#${ch.number} - ${ch.name}`;
+      document.getElementById("currentChannelMeta").textContent = ` (${q})`;
+      if (!ch.url) {
+        videoPlayer.removeAttribute("src");
+        videoPlayer.load();
+        alert("لینکی پەخش بۆ ئەم کەناڵە دانەنراوە.");
+        return;
+      }
+      videoPlayer.src = ch.url;
+      videoPlayer.play().catch(() => {});
+    }
+
+    document.getElementById("addChBtn").addEventListener("click", () => {
+      const num = Number(document.getElementById("chNum").value);
+      const name = document.getElementById("chName").value.trim();
+      const cat = document.getElementById("chCat").value.trim() || "گشتی";
+      const url = document.getElementById("chUrl").value.trim();
+      const adminMsg = document.getElementById("adminMsg");
+
+      if (!num || num < 2 || !name) {
+        adminMsg.textContent = "ژمارە (2 بە سەرەوە) و ناوی کەناڵ بنووسە. ژمارە 1 بۆ BASK پارێزراوە.";
+        return;
+      }
+      const savedCustom = JSON.parse(localStorage.getItem("barzan_custom_channels") || "[]");
+      const existing = savedCustom.findIndex(c => Number(c.number) === num);
+      const entry = { number: num, name, category: cat, url };
+      if (existing >= 0) savedCustom[existing] = entry;
+      else savedCustom.push(entry);
+
+      localStorage.setItem("barzan_custom_channels", JSON.stringify(savedCustom));
+      channels = normalizeChannels(channels);
+      renderChannels();
+      adminMsg.textContent = `کەناڵی #${num} (${name}) زیاد کرا.`;
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ channels }, null, 2));
+      const a = document.createElement("a");
+      a.href = dataStr;
+      a.download = "channel.json";
+      a.click();
+    });
+
+    async function loadChannelsJson() {
+      try {
+        const res = await fetch("./channel.json?t=" + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          channels = normalizeChannels(data.channels || data);
+        } else {
+          channels = normalizeChannels(DEFAULT_CHANNELS);
+        }
+      } catch {
+        channels = normalizeChannels(DEFAULT_CHANNELS);
+      }
+      renderChannels();
+      if (channels[0]) {
+        document.getElementById("currentChannelTitle").textContent = `#1 - ${channels[0].name}`;
+      }
+    }
+
+    async function checkVersionJson() {
+      try {
+        const res = await fetch("./version.json?t=" + Date.now());
+        if (!res.ok) return;
+        const v = await res.json();
+        if (v && v.latestVersion && v.latestVersion !== "1.0.0") {
+          const bar = document.getElementById("updateBar");
+          document.getElementById("updateText").textContent =
+            `${v.title || "BARZAN 4K"} (${v.latestVersion}): ${v.message || "وەشانی نوێ بەردەستە"}`;
+          const link = document.getElementById("updateLink");
+          link.href = v.updateUrl || "#";
+          bar.style.display = "flex";
+        }
+      } catch {}
+    }
+
+    initViewerLock();
+    startSatelliteBanner();
+    loadChannelsJson();
+    checkVersionJson();
+  </script>
+</body>
+</html>
