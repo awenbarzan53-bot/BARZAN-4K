@@ -387,7 +387,7 @@
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
       <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
-      <span class="badge">SAT OSD + VLC</span>
+      <span class="badge">SAT OSD + XPlayer</span>
     </div>
     <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
   </header>
@@ -456,14 +456,15 @@
         </div>
         <div class="player-actions">
           <select id="modeSelect" style="margin:0; padding:6px 10px;">
-            <option value="vlc" selected>VLC for Android</option>
+            <option value="xplayer" selected>XPlayer</option>
+            <option value="vlc">VLC for Android</option>
             <option value="html5">HTML5 Video Player</option>
             <option value="hls">HLS (.m3u8)</option>
             <option value="ts">MPEG-TS (.ts)</option>
             <option value="embed">وێب / Embed</option>
           </select>
           <select id="qualitySelect" style="margin:0; padding:6px 10px;">
-            <option value="AUTO" selected>خۆکار (FHD/4K)</option>
+            <option value="AUTO" selected>Auto (FHD/4K)</option>
             <option value="4K">4K</option>
             <option value="FHD">FHD</option>
             <option value="HD">HD</option>
@@ -670,7 +671,7 @@
       return v;
     }
 
-    function openInVlc(url, title = "BARZAN 4K") {
+    function openExternalPlayer(url, pkg, title = "BARZAN 4K") {
       if (!url) return;
       if (/^intent:\/\//i.test(url)) {
         window.location.href = url;
@@ -680,7 +681,7 @@
       const scheme = isHttps ? "https" : "http";
       const cleanUrl = url.replace(/^https?:\/\//i, "");
       const safeTitle = encodeURIComponent(title || "BARZAN 4K");
-      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;S.title=${safeTitle};end`;
+      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=${pkg};S.title=${safeTitle};end`;
     }
 
     function renumberChannels() {
@@ -770,16 +771,23 @@
       videoPlayer.play().catch(() => {});
     }
 
-    function startPlayback(src, forcedMode = "vlc", title = "BARZAN 4K") {
+    function startPlayback(src, forcedMode = "xplayer", title = "BARZAN 4K") {
       destroyPlayers();
-      clearInterval(window.__vlcCountdownTimer);
-      clearTimeout(window.__vlcOpenTimer);
+      clearInterval(window.__extCountdownTimer);
+      clearTimeout(window.__extOpenTimer);
 
       if (!src) return;
 
+      if (forcedMode === "xplayer") {
+        window.__extOpenTimer = setTimeout(() => {
+          openExternalPlayer(src, "video.player", title);
+        }, 6000);
+        return;
+      }
+
       if (forcedMode === "vlc") {
-        window.__vlcOpenTimer = setTimeout(() => {
-          openInVlc(src, title);
+        window.__extOpenTimer = setTimeout(() => {
+          openExternalPlayer(src, "org.videolan.vlc", title);
         }, 6000);
         return;
       }
