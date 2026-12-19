@@ -274,20 +274,9 @@
     }
     .player-actions {
       display: grid;
-      grid-template-columns: auto minmax(150px, 1fr) minmax(120px, 1fr);
+      grid-template-columns: minmax(170px, 1fr) minmax(110px, 1fr);
       gap: 8px;
       align-items: center;
-    }
-    .tivimate-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: #0f87e6;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255,255,255,0.28);
-      flex-shrink: 0;
     }
     .grid {
       display: grid;
@@ -403,7 +392,7 @@
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
       <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
-      <span class="badge">SAT OSD + TiviMate</span>
+      <span class="badge">HTTP/HTTPS/TS/EJA</span>
     </div>
     <button id="logoutBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">دەرچوون</button>
   </header>
@@ -469,19 +458,12 @@
           <span id="currentChannelMeta" class="ch-cat"></span>
         </div>
         <div class="player-actions">
-          <span class="tivimate-icon" title="TiviMate">
-            <svg viewBox="0 0 36 36" width="24" height="24" aria-hidden="true">
-              <rect x="2" y="2" width="32" height="32" rx="9" fill="#0f87e6"/>
-              <path d="M10 10h8v4h-2.5v12h-3.5V14H10v-4zm9.5 4h3.7l2.8 8.3L28.8 14h3.7l-4.5 12h-4l-4.5-12z" fill="#ffffff"/>
-            </svg>
-          </span>
           <select id="modeSelect" style="margin:0; padding:6px 10px;">
-            <option value="tivimate" selected>TiviMate</option>
-            <option value="vlc">VLC for Android</option>
-            <option value="html5">HTML5 Video Player</option>
-            <option value="hls">HLS (.m3u8)</option>
+            <option value="smart" selected>خۆکار (HTTP/TS/EJA)</option>
+            <option value="hls">HLS / HTTPS (.m3u8)</option>
             <option value="ts">MPEG-TS (.ts)</option>
-            <option value="embed">وێب / Embed</option>
+            <option value="http">HTTP / HTTPS Direct</option>
+            <option value="embed">eja.tv / Embed</option>
           </select>
           <select id="qualitySelect" style="margin:0; padding:6px 10px;">
             <option value="AUTO" selected>Auto</option>
@@ -692,23 +674,12 @@
     function sanitizeSource(raw) {
       const v = (raw || "").trim();
       if (!v) return "";
-      if (/^(https?:\/\/|rtmp:\/\/|intent:\/\/)/i.test(v)) return v;
-      if (/eja\.tv/i.test(v)) return v.startsWith("http") ? v : "https://" + v;
-      if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(v)) return "https://" + v;
-      return v;
-    }
-
-    function openExternalPlayer(url, pkg, title = "BARZAN 4K") {
-      if (!url) return;
-      if (/^intent:\/\//i.test(url)) {
-        window.location.href = url;
-        return;
-      }
-      const isHttps = /^https:\/\//i.test(url);
-      const scheme = isHttps ? "https" : "http";
-      const cleanUrl = url.replace(/^https?:\/\//i, "");
-      const safeTitle = encodeURIComponent(title || "BARZAN 4K");
-      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=${pkg};S.title=${safeTitle};end`;
+      const iframeMatch = v.match(/src=["']([^"']+)["']/i);
+      const clean = iframeMatch ? iframeMatch[1].trim() : v;
+      if (/^(https?:\/\/|rtmp:\/\/)/i.test(clean)) return clean;
+      if (/eja\.tv/i.test(clean)) return clean.startsWith("http") ? clean : "https://" + clean;
+      if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(clean)) return "https://" + clean;
+      return clean;
     }
 
     function renumberChannels() {
@@ -739,321 +710,4 @@
           const res = await fetch("channel.json", { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
-            if (Array.isArray(data.channels) && data.channels.length) {
-              channels = data.channels.map((c, i) => ({
-                number: i + 1,
-                name: c.name || "کەناڵ",
-                category: normalizeCat(c.category),
-                logo: c.logo || DEFAULT_LOGO,
-                url: c.url || ""
-              }));
-              saveChannels();
-            }
-          }
-        } catch {}
-      }
-      renderChannels();
-    }
-
-    function saveChannels() {
-      renumberChannels();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(channels));
-    }
-
-    function renderCategoryBar() {
-      categoryBar.innerHTML = "";
-      CATEGORIES.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "cat-chip" + (normalizeCat(cat) === normalizeCat(activeCategory) ? " active" : "");
-        btn.textContent = cat;
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          activeCategory = cat;
-          renderCategoryBar();
-          renderChannels();
-        });
-        categoryBar.appendChild(btn);
-      });
-    }
-
-    function destroyPlayers() {
-      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
-      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
-      videoPlayer.pause();
-      videoPlayer.removeAttribute("src");
-      videoPlayer.load();
-      embedPlayer.src = "about:blank";
-      embedPlayer.classList.add("hidden");
-      videoPlayer.classList.remove("hidden");
-    }
-
-    function playHtml5Direct(src) {
-      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
-      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
-      embedPlayer.src = "about:blank";
-      embedPlayer.classList.add("hidden");
-      videoPlayer.classList.remove("hidden");
-      videoPlayer.src = src;
-      videoPlayer.load();
-      videoPlayer.play().catch(() => {});
-    }
-
-    function startPlayback(src, forcedMode = "tivimate", title = "BARZAN 4K") {
-      destroyPlayers();
-      clearTimeout(window.__extOpenTimer);
-
-      if (!src) return;
-
-      if (forcedMode === "tivimate") {
-        window.__extOpenTimer = setTimeout(() => {
-          openExternalPlayer(src, "ar.tvplayer.tv", title);
-        }, 6000);
-        return;
-      }
-
-      if (forcedMode === "vlc") {
-        window.__extOpenTimer = setTimeout(() => {
-          openExternalPlayer(src, "org.videolan.vlc", title);
-        }, 6000);
-        return;
-      }
-
-      const lower = src.toLowerCase();
-      if (forcedMode === "html5") return playHtml5Direct(src);
-      if (forcedMode === "embed" || lower.includes("eja.tv")) {
-        videoPlayer.classList.add("hidden");
-        embedPlayer.classList.remove("hidden");
-        embedPlayer.src = src;
-        return;
-      }
-      if ((lower.includes(".m3u8") || forcedMode === "hls") && window.Hls && window.Hls.isSupported()) {
-        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
-        hlsInstance.loadSource(src);
-        hlsInstance.attachMedia(videoPlayer);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
-        hlsInstance.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) playHtml5Direct(src); });
-      } else if ((lower.includes(".ts") || forcedMode === "ts") && window.mpegts && mpegts.isSupported()) {
-        mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
-        mpegtsPlayer.attachMediaElement(videoPlayer);
-        mpegtsPlayer.load();
-        mpegtsPlayer.play().catch(() => playHtml5Direct(src));
-      } else {
-        playHtml5Direct(src);
-      }
-    }
-
-    function playChannel(ch) {
-      const q = document.getElementById("qualitySelect").value;
-      const mode = document.getElementById("modeSelect").value;
-      const src = sanitizeSource(ch.url);
-      currentSource = src;
-      activeChannelNum = ch.number;
-
-      const codecLabel = applyCodecProfile(ch, q);
-      document.getElementById("currentChannelNum").textContent = String(ch.number);
-      document.getElementById("currentChannelTitle").textContent = ch.name;
-
-      showSatOsd(ch, codecLabel);
-      renderChannels();
-      startPlayback(src, mode, ch.name);
-      playerShell.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function moveChannel(chNumber, direction) {
-      const idx = channels.findIndex(c => Number(c.number) === Number(chNumber));
-      if (idx < 0) return;
-      const targetIdx = idx + direction;
-      if (targetIdx < 0 || targetIdx >= channels.length) return;
-      const temp = channels[idx];
-      channels[idx] = channels[targetIdx];
-      channels[targetIdx] = temp;
-      saveChannels();
-      renderChannels();
-    }
-
-    function deleteChannel(chNumber) {
-      channels = channels.filter(x => Number(x.number) !== Number(chNumber));
-      if (activeChannelNum === chNumber) {
-        activeChannelNum = null;
-        currentSource = "";
-        destroyPlayers();
-      }
-      saveChannels();
-      renderChannels();
-    }
-
-    function renderChannels() {
-      channelsGrid.innerHTML = "";
-      const normActive = normalizeCat(activeCategory);
-      const list = normActive === "📺 هەمووی"
-        ? channels
-        : channels.filter(c => normalizeCat(c.category) === normActive);
-
-      if (!list.length) {
-        channelsGrid.innerHTML = `<div class="ch-cat" style="grid-column:1/-1; padding:14px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە. لە ئەدمین کەناڵ زیاد بکە.</div>`;
-        return;
-      }
-
-      list.forEach(ch => {
-        const card = document.createElement("div");
-        card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
-        card.innerHTML = `
-          <div class="ch-top">
-            <img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" onerror="this.src='${DEFAULT_LOGO}'" />
-            <div>
-              <div class="ch-num">${ch.number}</div>
-              <div class="ch-name">${ch.name}</div>
-            </div>
-          </div>
-          <div class="ch-cat">${ch.category || "📡 گشتی"}</div>
-        `;
-        card.addEventListener("click", () => playChannel(ch));
-
-        const actions = document.createElement("div");
-        actions.className = "ch-actions";
-
-        const upBtn = document.createElement("button");
-        upBtn.type = "button";
-        upBtn.className = "secondary";
-        upBtn.textContent = "▲ سەرەوە";
-        upBtn.addEventListener("click", (e) => { e.stopPropagation(); moveChannel(ch.number, -1); });
-
-        const downBtn = document.createElement("button");
-        downBtn.type = "button";
-        downBtn.className = "secondary";
-        downBtn.textContent = "▼ خوارەوە";
-        downBtn.addEventListener("click", (e) => { e.stopPropagation(); moveChannel(ch.number, 1); });
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "danger";
-        delBtn.textContent = "سڕینەوە";
-        delBtn.addEventListener("click", (e) => { e.stopPropagation(); deleteChannel(ch.number); });
-
-        actions.appendChild(upBtn);
-        actions.appendChild(downBtn);
-        actions.appendChild(delBtn);
-        card.appendChild(actions);
-        channelsGrid.appendChild(card);
-      });
-    }
-
-    document.getElementById("modeSelect").addEventListener("change", () => {
-      const title = document.getElementById("currentChannelTitle").textContent || "BARZAN 4K";
-      if (currentSource) startPlayback(currentSource, document.getElementById("modeSelect").value, title);
-    });
-
-    document.getElementById("qualitySelect").addEventListener("change", () => {
-      const ch = channels.find(c => c.number === activeChannelNum);
-      if (ch) {
-        const codecLabel = applyCodecProfile(ch, document.getElementById("qualitySelect").value);
-        showSatOsd(ch, codecLabel);
-      }
-    });
-
-    document.getElementById("pickLogoBtn").addEventListener("click", () => chLogoFile.click());
-    chLogoFile.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        currentLogoData = reader.result;
-        logoPreview.src = currentLogoData;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("addChBtn").addEventListener("click", () => {
-      const nameInput = document.getElementById("chName").value.trim();
-      const cat = normalizeCat(document.getElementById("chCat").value);
-      const url = sanitizeSource(document.getElementById("chUrl").value);
-      const msg = document.getElementById("adminMsg");
-
-      if (!nameInput) { msg.textContent = "ناوی کەناڵ بنووسە."; return; }
-      channels.push({
-        number: channels.length + 1,
-        name: nameInput,
-        category: cat,
-        logo: currentLogoData || DEFAULT_LOGO,
-        url
-      });
-      saveChannels();
-      renderChannels();
-      msg.textContent = `کەناڵی ${channels.length} (${nameInput}) زیاد کرا.`;
-    });
-
-    document.getElementById("clearFormBtn").addEventListener("click", () => {
-      currentLogoData = DEFAULT_LOGO;
-      logoPreview.src = DEFAULT_LOGO;
-      chLogoFile.value = "";
-      document.getElementById("chName").value = "";
-      document.getElementById("chCat").value = "⚽ وەرزش";
-      document.getElementById("chUrl").value = "";
-      document.getElementById("adminMsg").textContent = "";
-    });
-
-    document.getElementById("unlockViewerBtn").addEventListener("click", () => {
-      if (document.getElementById("viewerCode").value.trim() === VIEWER_PASS) {
-        sessionStorage.setItem("barzan_viewer_ok", "1");
-        viewerLock.classList.add("hidden");
-      } else {
-        document.getElementById("viewerMsg").textContent = "کۆدی بینەر هەڵەیە.";
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("barzan_viewer_ok");
-      sessionStorage.removeItem("barzan_admin_ok");
-      adminPanel.classList.add("hidden");
-      renderChannels();
-      viewerLock.classList.remove("hidden");
-    });
-
-    document.getElementById("brandTrigger").addEventListener("click", () => {
-      adminClicks++;
-      clearTimeout(adminTimer);
-      adminTimer = setTimeout(() => { adminClicks = 0; }, 2200);
-      if (adminClicks >= 5) {
-        adminClicks = 0;
-        if (sessionStorage.getItem("barzan_admin_ok") === "1") {
-          adminPanel.classList.toggle("hidden");
-          renderChannels();
-        } else {
-          document.getElementById("adminCode").value = "";
-          document.getElementById("adminLockMsg").textContent = "";
-          adminLock.classList.remove("hidden");
-        }
-      }
-    });
-
-    document.getElementById("cancelAdminBtn").addEventListener("click", () => adminLock.classList.add("hidden"));
-    document.getElementById("unlockAdminBtn").addEventListener("click", () => {
-      if (document.getElementById("adminCode").value === ADMIN_PASS) {
-        sessionStorage.setItem("barzan_admin_ok", "1");
-        adminLock.classList.add("hidden");
-        adminPanel.classList.remove("hidden");
-        renderChannels();
-      } else {
-        document.getElementById("adminLockMsg").textContent = "کۆدی ئەدمین هەڵەیە.";
-      }
-    });
-    document.getElementById("lockAdminBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("barzan_admin_ok");
-      adminPanel.classList.add("hidden");
-      renderChannels();
-    });
-
-    (function init() {
-      if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden");
-      updateClockAndDate();
-      setInterval(updateClockAndDate, 1000);
-      fetchSulaymaniyahWeather();
-      setInterval(fetchSulaymaniyahWeather, 15 * 60 * 1000);
-      renderCategoryBar();
-      initChannels();
-    })();
-  </script>
-</body>
-</html>
+            if (Array.isArray(data.channels) && data.channels.length)
