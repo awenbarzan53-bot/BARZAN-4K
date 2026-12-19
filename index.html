@@ -198,8 +198,8 @@
     }
     .ch-name { font-size: 1.02rem; font-weight: 700; margin: 3px 0 0; }
     .ch-cat { font-size: 0.78rem; color: var(--muted); }
-    .ch-actions { display: flex; gap: 6px; margin-top: 10px; }
-    .ch-actions button { padding: 6px 8px; font-size: 0.76rem; margin: 0; }
+    .ch-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .ch-actions button { padding: 6px 8px; font-size: 0.76rem; margin: 0; flex: 1 1 auto; }
     .lock-screen {
       position: fixed;
       inset: 0;
@@ -316,7 +316,6 @@
         <div class="player-actions">
           <button id="openVlcBtn" class="vlc-btn" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">▶ کردنەوە لە VLC</button>
           <button id="fullscreenBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">⛶ پڕ شاشە</button>
-          <button id="copyUrlBtn" class="secondary" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem;">کۆپی لینک</button>
           <select id="modeSelect" style="width:auto; margin:0; padding:6px 10px;">
             <option value="auto" selected>خۆکار (Auto)</option>
             <option value="hls">HLS (.m3u8)</option>
@@ -371,9 +370,8 @@
       </div>
       <div id="adminMsg" class="msg"></div>
       <div class="hint">
-        • ژمارەی کەناڵ خۆکارانە دادەنرێت (1، 2، 3...) بە بێ هێمای # و بە قەبارەی گەورەتر.<br />
-        • هەموو کەناڵەکان دەسڕدرێنەوە و دەستکاری دەکرێن.<br />
-        • لینکەکانی <code>http://</code> و <code>.ts</code> لە وێب بە هۆی HTTPS/CORS ڕەنگە نەکرێنەوە؛ کلیک لە <strong>کردنەوە لە VLC</strong> بکە.
+        • ژمارەی کەناڵ خۆکارانە دادەنرێت (1، 2، 3...) بە بێ هێمای #.<br />
+        • کەناڵەکان لەسەر هەمان لیستی هاوبەش دەمێننەوە بۆ بینەر و ئەدمین.
       </div>
     </section>
   </main>
@@ -393,7 +391,7 @@
   <script>
     const VIEWER_PASS = "BARZAN 4K";
     const ADMIN_PASS = "Barzan tv4K";
-    const STORAGE_KEY = "barzan_4k_channels_v5";
+    const STORAGE_KEY = "barzan_4k_channels_shared_v1";
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
 
     const CATEGORIES = [
@@ -413,7 +411,6 @@
     let channels = [];
     let activeCategory = "📺 هەمووی";
     let activeChannelNum = null;
-    let editingNumber = null;
     let currentLogoData = DEFAULT_LOGO;
     let currentSource = "";
     let hlsInstance = null;
@@ -457,8 +454,7 @@
       const isHttps = /^https:\/\//i.test(url);
       const scheme = isHttps ? "https" : "http";
       const cleanUrl = url.replace(/^https?:\/\//i, "");
-      const vlcIntent = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;S.title=BARZAN%204K;end`;
-      window.location.href = vlcIntent;
+      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;S.title=BARZAN%204K;end`;
     }
 
     async function enterLandscapeFullscreen() {
@@ -478,14 +474,44 @@
       channels = channels.map((c, idx) => ({ ...c, number: idx + 1 }));
     }
 
-    function loadChannels() {
-      try {
-        const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        channels = Array.isArray(local) ? local : [];
-      } catch {
-        channels = [];
+    function loadChannelsFromStorage() {
+      const keys = [STORAGE_KEY, "barzan_4k_channels_v5", "barzan_4k_channels_v4", "barzan_4k_channels_v3"];
+      for (const k of keys) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k) || "null");
+          if (Array.isArray(parsed) && parsed.length) {
+            channels = parsed;
+            renumberChannels();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(channels));
+            return true;
+          }
+        } catch {}
       }
-      renumberChannels();
+      channels = [];
+      return false;
+    }
+
+    async function initChannels() {
+      const hadLocal = loadChannelsFromStorage();
+      if (!hadLocal) {
+        try {
+          const res = await fetch("channel.json", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.channels) && data.channels.length) {
+              channels = data.channels.map((c, i) => ({
+                number: i + 1,
+                name: c.name || "کەناڵ",
+                category: c.category || "📡 گشتی",
+                logo: c.logo || DEFAULT_LOGO,
+                url: c.url || ""
+              }));
+              saveChannels();
+            }
+          }
+        } catch {}
+      }
+      renderChannels();
     }
 
     function saveChannels() {
@@ -552,9 +578,7 @@
           hlsInstance.attachMedia(videoPlayer);
           hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
           hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-            if (data.fatal) {
-              setStatus("ستریمی HLS لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە.");
-            }
+            if (data.fatal) setStatus("ستریمی HLS لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە.");
           });
         } else {
           videoPlayer.src = src;
@@ -567,12 +591,8 @@
           mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
           mpegtsPlayer.attachMediaElement(videoPlayer);
           mpegtsPlayer.load();
-          mpegtsPlayer.play().catch(() => {
-            setStatus("فۆرماتی .ts لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە.");
-          });
-          mpegtsPlayer.on(mpegts.Events.ERROR, () => {
-            setStatus("سێرڤەر ڕێگە بە وێب نادات؛ کلیک لە «کردنەوە لە VLC» بکە.");
-          });
+          mpegtsPlayer.play().catch(() => setStatus("فۆرماتی .ts لە وێب نەکرایەوە؛ کلیک لە «کردنەوە لە VLC» بکە."));
+          mpegtsPlayer.on(mpegts.Events.ERROR, () => setStatus("سێرڤەر ڕێگە بە وێب نادات؛ کلیک لە «کردنەوە لە VLC» بکە."));
         } else {
           videoPlayer.src = src;
           videoPlayer.play().catch(() => {});
@@ -588,9 +608,7 @@
         tryTs();
       } else {
         videoPlayer.src = src;
-        videoPlayer.play().catch(() => {
-          setStatus("ئەگەر پەخش نەبوو، کلیک لە «کردنەوە لە VLC» بکە.");
-        });
+        videoPlayer.play().catch(() => setStatus("ئەگەر پەخش نەبوو، کلیک لە «کردنەوە لە VLC» بکە."));
       }
     }
 
@@ -610,8 +628,30 @@
       enterLandscapeFullscreen();
     }
 
+    function moveChannel(chNumber, direction) {
+      const idx = channels.findIndex(c => Number(c.number) === Number(chNumber));
+      if (idx < 0) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= channels.length) return;
+      const temp = channels[idx];
+      channels[idx] = channels[targetIdx];
+      channels[targetIdx] = temp;
+      saveChannels();
+      renderChannels();
+    }
+
+    function deleteChannel(chNumber) {
+      channels = channels.filter(x => Number(x.number) !== Number(chNumber));
+      if (activeChannelNum === chNumber) {
+        activeChannelNum = null;
+        currentSource = "";
+        destroyPlayers();
+      }
+      saveChannels();
+      renderChannels();
+    }
+
     function renderChannels() {
-      const isAdminOpen = !adminPanel.classList.contains("hidden");
       channelsGrid.innerHTML = "";
 
       const list = activeCategory === "📺 هەمووی"
@@ -638,44 +678,41 @@
         `;
         card.addEventListener("click", () => playChannel(ch));
 
-        if (isAdminOpen) {
-          const actions = document.createElement("div");
-          actions.className = "ch-actions";
+        const actions = document.createElement("div");
+        actions.className = "ch-actions";
 
-          const editBtn = document.createElement("button");
-          editBtn.type = "button";
-          editBtn.className = "secondary";
-          editBtn.textContent = "دەستکاری";
-          editBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            editingNumber = ch.number;
-            document.getElementById("chName").value = ch.name;
-            document.getElementById("chCat").value = CATEGORIES.includes(ch.category) ? ch.category : "📡 گشتی";
-            document.getElementById("chUrl").value = ch.url || "";
-            currentLogoData = ch.logo || DEFAULT_LOGO;
-            logoPreview.src = currentLogoData;
-            document.getElementById("adminMsg").textContent = `دەستکاریی کەناڵی ${ch.number} (${ch.name})`;
-          });
-          actions.appendChild(editBtn);
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "secondary";
+        upBtn.textContent = "▲ سەرەوە";
+        upBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          moveChannel(ch.number, -1);
+        });
 
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "danger";
-          delBtn.textContent = "سڕینەوە";
-          delBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            channels = channels.filter(x => Number(x.number) !== Number(ch.number));
-            if (activeChannelNum === ch.number) {
-              activeChannelNum = null;
-              destroyPlayers();
-            }
-            saveChannels();
-            renderChannels();
-          });
-          actions.appendChild(delBtn);
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "secondary";
+        downBtn.textContent = "▼ خوارەوە";
+        downBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          moveChannel(ch.number, 1);
+        });
 
-          card.appendChild(actions);
-        }
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "سڕینەوە";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteChannel(ch.number);
+        });
+
+        actions.appendChild(upBtn);
+        actions.appendChild(downBtn);
+        actions.appendChild(delBtn);
+        card.appendChild(actions);
+
         channelsGrid.appendChild(card);
       });
     }
@@ -685,16 +722,6 @@
 
     document.getElementById("modeSelect").addEventListener("change", () => {
       if (currentSource) startPlayback(currentSource, document.getElementById("modeSelect").value);
-    });
-
-    document.getElementById("copyUrlBtn").addEventListener("click", async () => {
-      if (!currentSource) return alert("سەرەتا کەناڵێک هەڵبژێرە.");
-      try {
-        await navigator.clipboard.writeText(currentSource);
-        setStatus("لینک کۆپی کرا.");
-      } catch {
-        setStatus("کۆپی نەکرا؛ لینک: " + currentSource);
-      }
     });
 
     document.getElementById("pickLogoBtn").addEventListener("click", () => chLogoFile.click());
@@ -715,24 +742,6 @@
       const url = sanitizeSource(document.getElementById("chUrl").value);
       const msg = document.getElementById("adminMsg");
 
-      if (editingNumber !== null) {
-        const idx = channels.findIndex(c => Number(c.number) === Number(editingNumber));
-        if (idx >= 0) {
-          channels[idx] = {
-            ...channels[idx],
-            name: nameInput || channels[idx].name,
-            category: cat,
-            logo: currentLogoData || DEFAULT_LOGO,
-            url
-          };
-          saveChannels();
-          renderChannels();
-          msg.textContent = `کەناڵی ${channels[idx].number} نوێ کرایەوە.`;
-          editingNumber = null;
-          return;
-        }
-      }
-
       if (!nameInput) {
         msg.textContent = "ناوی کەناڵ بنووسە.";
         return;
@@ -751,7 +760,6 @@
     });
 
     document.getElementById("clearFormBtn").addEventListener("click", () => {
-      editingNumber = null;
       currentLogoData = DEFAULT_LOGO;
       logoPreview.src = DEFAULT_LOGO;
       chLogoFile.value = "";
@@ -822,9 +830,8 @@
         if (left <= 0) { clearInterval(iv); banner.classList.add("hidden"); }
         else timerEl.textContent = left + "s";
       }, 1000);
-      loadChannels();
       renderCategoryBar();
-      renderChannels();
+      initChannels();
     })();
   </script>
 </body>
