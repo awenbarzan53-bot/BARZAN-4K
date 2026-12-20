@@ -17,7 +17,10 @@
       --muted: #98b4dc;
       --danger: #ff4d6d;
     }
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
@@ -41,7 +44,7 @@
       backdrop-filter: blur(8px);
     }
     .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; justify-self: start; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); -webkit-touch-callout: none; }
     .brand-title { font-weight: 900; font-size: 0.92rem; color: #fff; line-height: 1.08; }
     .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 12px; padding: 3px 12px; line-height: 1.2; }
     .header-clock-main { font-size: 0.74rem; font-weight: 800; color: #e6f2ff; white-space: nowrap; }
@@ -59,58 +62,40 @@
     }
     .hamburger-btn span { display: block; height: 2.6px; border-radius: 999px; background: #fff; }
 
-    /* داشبۆردی دوورخراوە و پانی: شاشە لە سەرەوە تا خوارەوە، بەش و کەناڵەکان لە ژێر شاشە */
     .dashboard-wrap { width: 100%; overflow: hidden; }
     .dashboard {
-      width: 100%;
-      max-width: 100%;
-      margin: 0;
-      padding: 12px 14px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      width: 100%; max-width: 100%; margin: 0; padding: 12px 14px 28px;
+      display: flex; flex-direction: column; gap: 14px;
     }
-
-    body.force-landscape .dashboard-wrap {
-      position: relative;
-      width: 100vw;
-      height: calc(100vw * 1.55);
-      overflow: hidden;
-    }
+    body.force-landscape .dashboard-wrap { position: relative; width: 100vw; height: calc(100vw * 1.55); overflow: hidden; }
     body.force-landscape .dashboard {
-      position: absolute;
-      top: 0;
-      left: 100vw;
-      width: calc(100vh - 54px);
-      min-width: 720px;
-      height: 100vw;
-      transform: rotate(90deg);
-      transform-origin: top left;
-      overflow-y: auto;
+      position: absolute; top: 0; left: 100vw; width: calc(100vh - 54px); min-width: 720px; height: 100vw;
+      transform: rotate(90deg); transform-origin: top left; overflow-y: auto;
     }
 
     .player-shell {
-      width: 100%;
-      background: var(--panel);
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(116, 178, 255, 0.35);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      width: 100%; background: var(--panel); border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(116, 178, 255, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
-    .player-stage {
-      position: relative;
-      background: #000;
-      width: 100%;
-      aspect-ratio: 16 / 9;
+    .player-engine-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px;
+      background: rgba(6, 17, 38, 0.9); border-bottom: 1px solid rgba(116, 178, 255, 0.22);
     }
+    .engine-pill {
+      width: auto; margin: 0; padding: 5px 10px; border-radius: 999px;
+      background: #12284e; border: 1px solid #2e538d; color: #dbe9ff;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+    .engine-pill.active { background: var(--accent-2); color: #091324; border-color: var(--accent-2); }
+
+    .player-stage { position: relative; background: #000; width: 100%; aspect-ratio: 16 / 9; }
     video, iframe.embed-player { width: 100%; height: 100%; display: block; border: 0; background: #000; }
     iframe.embed-player.hidden, video.hidden { display: none; }
 
     .corner-logo {
-      position: absolute; top: 10px; right: 10px; z-index: 6;
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(10, 16, 30, 0.82); border: 1px solid rgba(255,255,255,0.24);
-      border-radius: 9px; padding: 4px 8px; transition: opacity 0.35s ease, transform 0.35s ease;
+      position: absolute; top: 10px; right: 10px; z-index: 6; display: flex; align-items: center; gap: 6px;
+      background: rgba(10, 16, 30, 0.82); border: 1px solid rgba(255,255,255,0.24); border-radius: 9px; padding: 4px 8px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .corner-logo.hidden { opacity: 0; transform: translateY(-8px); pointer-events: none; }
     .corner-logo img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; }
@@ -136,38 +121,12 @@
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
     .player-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* بەشەکان لە ژێر شاشەی پلەیەر بە شێوەی پانی */
-    .sidebar {
-      width: 100%;
-      background: rgba(9, 25, 54, 0.92);
-      border: 1px solid rgba(116, 178, 255, 0.3);
-      border-radius: 14px;
-      padding: 8px;
-    }
-    .cat-list-horizontal {
-      display: flex;
-      flex-wrap: nowrap;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: thin;
-    }
+    .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 8px; }
+    .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
     .cat-row-btn {
-      width: auto;
-      flex: 0 0 auto;
-      margin: 0;
-      padding: 8px 12px;
-      border-radius: 11px;
-      background: rgba(16, 42, 86, 0.85);
-      border: 1px solid rgba(120, 180, 255, 0.25);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      white-space: nowrap;
+      width: auto; flex: 0 0 auto; margin: 0; padding: 8px 12px; border-radius: 11px;
+      background: rgba(16, 42, 86, 0.85); border: 1px solid rgba(120, 180, 255, 0.25);
+      color: var(--text); font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
     }
     .cat-row-btn.active { background: linear-gradient(90deg, #0088ff, #00b8ff); color: #fff; border-color: #79d8ff; }
     .cat-count { background: rgba(4, 15, 36, 0.65); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.7rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; }
@@ -177,6 +136,12 @@
     @media (min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); } }
     @media (min-width: 1180px) { .grid { grid-template-columns: repeat(6, 1fr); } }
 
+    .ch-card, .ch-card * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -webkit-touch-callout: none !important;
+      -webkit-user-drag: none !important;
+    }
     .ch-card {
       background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96));
       border: 1.5px solid rgba(124, 184, 255, 0.34); border-radius: 14px; padding: 10px; cursor: pointer;
@@ -186,9 +151,9 @@
     .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 900; color: #d6e7ff; }
     .fav-btn { width: auto; margin: 0; padding: 0 3px; background: transparent; color: #cfe2ff; font-size: 1rem; }
     .fav-btn.active { color: var(--accent-2); }
-    .ch-logo-wrap { display: flex; justify-content: center; margin: 5px 0 6px; }
-    .ch-logo { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; background: #08152b; border: 1px solid rgba(255,255,255,0.2); }
-    .ch-name { text-align: center; font-size: 0.82rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-logo-wrap { display: flex; justify-content: center; margin: 5px 0 6px; pointer-events: none; }
+    .ch-logo { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; background: #08152b; border: 1px solid rgba(255,255,255,0.2); pointer-events: none; }
+    .ch-name { text-align: center; font-size: 0.82rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
     .ch-actions { display: flex; gap: 4px; margin-top: 6px; }
     .ch-actions button { padding: 4px 6px; font-size: 0.68rem; margin: 0; flex: 1; }
 
@@ -241,7 +206,7 @@
   <div id="viewerLock" class="lock-screen">
     <div class="modal-card">
       <div class="brand" style="margin-bottom:12px;">
-        <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
+        <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" draggable="false" onerror="this.style.display='none'" />
         <div>
           <div class="brand-title">BARZAN 4K</div>
           <div class="msg" style="margin:0;">چوونەژوورەوەی بینەران</div>
@@ -256,13 +221,13 @@
 
   <header>
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
-      <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
+      <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" draggable="false" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">22:54 • 20/12</div>
-      <div id="headerDaySub" class="header-day-sub">یەکشەممە</div>
+      <div id="headerClockMain" class="header-clock-main">00:00 • 21/12</div>
+      <div id="headerDaySub" class="header-day-sub">دووشەممە</div>
     </div>
 
     <div class="header-left">
@@ -336,7 +301,7 @@
         <span class="fb-icon">f</span>
       </a>
       <a class="social-card-stacked" href="https://www.facebook.com/share/g/1554xMJ5X9f/" target="_blank" rel="noopener noreferrer">
-        <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_4.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" onerror="this.style.display='none'" />
+        <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_4.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" draggable="false" onerror="this.style.display='none'" />
         <div class="social-row-inline">
           <span class="social-label">گرووپ فیسبوک تەکنەلۆژیا و زانیاری</span>
           <span class="fb-icon">f</span>
@@ -348,9 +313,17 @@
   <div class="dashboard-wrap">
     <main class="dashboard">
       <div id="playerShell" class="player-shell">
+        <div class="player-engine-bar" id="playerEngineBar">
+          <button type="button" class="engine-pill active" data-engine="smart">Auto Player (HLS/TS/HTTP)</button>
+          <button type="button" class="engine-pill" data-engine="hls">HLS.js (.m3u8)</button>
+          <button type="button" class="engine-pill" data-engine="ts">MPEG-TS (.ts)</button>
+          <button type="button" class="engine-pill" data-engine="embed">Embed / eja.tv</button>
+          <button type="button" class="engine-pill" data-engine="vlc">VLC for Android</button>
+        </div>
+
         <div class="player-stage">
           <div id="cornerLogoBox" class="corner-logo hidden">
-            <img id="cornerLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
+            <img id="cornerLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" draggable="false" onerror="this.style.display='none'" />
             <span id="cornerTitle">BARZAN 4K</span>
           </div>
           <video id="videoPlayer" controls playsinline autoplay preload="auto"></video>
@@ -370,7 +343,7 @@
                   <span class="osd-tag" data-tag="4K">4K</span>
                 </div>
               </div>
-              <img id="osdLogo" class="osd-logo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
+              <img id="osdLogo" class="osd-logo" src="1797005465988_edit_770941057343297.jpg" alt="logo" draggable="false" onerror="this.style.display='none'" />
             </div>
           </div>
         </div>
@@ -383,12 +356,12 @@
           </div>
           <div class="player-actions">
             <select id="modeSelect" style="margin:0; padding:7px 9px;">
-              <option value="vlc" selected>VLC for Android</option>
-              <option value="smart">خۆکار (HTTP/TS/EJA)</option>
+              <option value="smart" selected>Auto Player (HLS/TS/HTTP)</option>
               <option value="hls">HLS / HTTPS (.m3u8)</option>
               <option value="ts">MPEG-TS (.ts)</option>
               <option value="http">HTTP / HTTPS Direct</option>
               <option value="embed">eja.tv / Embed</option>
+              <option value="vlc">VLC for Android</option>
             </select>
             <select id="qualitySelect" style="margin:0; padding:7px 9px;">
               <option value="AUTO" selected>Auto</option>
@@ -410,7 +383,7 @@
           <h3>⚙️ زیادکردنی کەناڵ بە دەست (BARZAN 4K)</h3>
           <input id="chName" type="text" placeholder="ناوی کەناڵ..." />
           <div class="logo-picker">
-            <img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" />
+            <img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" draggable="false" />
             <div style="flex:1;">
               <button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ هەڵبژاردنی لۆگۆی کەناڵ</button>
               <input id="chLogoFile" type="file" accept="image/*" style="display:none;" />
@@ -490,6 +463,27 @@
     const chLogoFile = document.getElementById("chLogoFile");
     const logoPreview = document.getElementById("logoPreview");
     const menuBackdrop = document.getElementById("menuBackdrop");
+    const modeSelect = document.getElementById("modeSelect");
+
+    function syncEnginePills(mode) {
+      document.querySelectorAll("#playerEngineBar .engine-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.engine === mode);
+      });
+    }
+
+    document.querySelectorAll("#playerEngineBar .engine-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.engine;
+        modeSelect.value = mode;
+        syncEnginePills(mode);
+        if (currentSource) startPlayback(currentSource, mode);
+      });
+    });
+
+    modeSelect.addEventListener("change", () => {
+      syncEnginePills(modeSelect.value);
+      if (currentSource) startPlayback(currentSource, modeSelect.value);
+    });
 
     document.getElementById("rotateDashBtn").addEventListener("click", () => {
       document.body.classList.toggle("force-landscape");
@@ -686,27 +680,63 @@
       window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
     }
 
-    function startPlayback(src, mode = "vlc") {
+    function startPlayback(src, mode = "smart") {
       if (!src) return;
       if (mode === "vlc") { openInVlcAndroid(src); return; }
       destroyPlayers();
       const lower = src.toLowerCase();
-      if (mode === "embed" || lower.includes("eja.tv")) { videoPlayer.classList.add("hidden"); embedPlayer.classList.remove("hidden"); embedPlayer.src = src; return; }
-      if ((mode === "ts" || lower.includes(".ts")) && window.mpegts && mpegts.isSupported()) {
-        mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
-        mpegtsPlayer.attachMediaElement(videoPlayer); mpegtsPlayer.load(); mpegtsPlayer.play().catch(() => {}); return;
+
+      if (mode === "embed" || (mode === "smart" && lower.includes("eja.tv"))) {
+        videoPlayer.classList.add("hidden");
+        embedPlayer.classList.remove("hidden");
+        embedPlayer.src = src;
+        return;
       }
-      if ((mode === "hls" || lower.includes(".m3u8")) && window.Hls && window.Hls.isSupported()) {
-        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
-        hlsInstance.loadSource(src); hlsInstance.attachMedia(videoPlayer);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {})); return;
+
+      const playTs = () => {
+        if (window.mpegts && mpegts.isSupported()) {
+          mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
+          mpegtsPlayer.attachMediaElement(videoPlayer);
+          mpegtsPlayer.load();
+          mpegtsPlayer.play().catch(() => {});
+          return true;
+        }
+        return false;
+      };
+
+      const playHls = () => {
+        if (window.Hls && window.Hls.isSupported()) {
+          hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+          hlsInstance.loadSource(src);
+          hlsInstance.attachMedia(videoPlayer);
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
+          hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+            if (data.fatal && mode === "smart") {
+              hlsInstance.destroy(); hlsInstance = null;
+              if (!playTs()) { videoPlayer.src = src; videoPlayer.play().catch(() => {}); }
+            }
+          });
+          return true;
+        }
+        return false;
+      };
+
+      if (mode === "ts") { if (!playTs()) { videoPlayer.src = src; videoPlayer.play().catch(() => {}); } return; }
+      if (mode === "hls") { if (!playHls()) { videoPlayer.src = src; videoPlayer.play().catch(() => {}); } return; }
+      if (mode === "http") { videoPlayer.src = src; videoPlayer.load(); videoPlayer.play().catch(() => {}); return; }
+
+      if (lower.includes(".ts")) { if (playTs()) return; }
+      if (lower.includes(".m3u8") || videoPlayer.canPlayType("application/vnd.apple.mpegurl")) {
+        if (playHls()) return;
       }
-      videoPlayer.src = src; videoPlayer.load(); videoPlayer.play().catch(() => {});
+      videoPlayer.src = src;
+      videoPlayer.load();
+      videoPlayer.play().catch(() => { if (!playHls()) playTs(); });
     }
 
     function playChannel(ch) {
       const q = document.getElementById("qualitySelect").value;
-      const mode = document.getElementById("modeSelect").value;
+      const mode = modeSelect.value;
       const src = sanitizeSource(ch.url);
       currentSource = src; activeChannelNum = ch.number;
       const codecLabel = applyCodecProfile(ch, q);
@@ -726,7 +756,8 @@
       list.forEach(ch => {
         const isFav = favorites.includes(ch.name);
         const card = document.createElement("div"); card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
-        card.innerHTML = `<div class="ch-card-top"><span>${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}" title="دڵخواز">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
+        card.innerHTML = `<div class="ch-card-top"><span>${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}" title="دڵخواز">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" draggable="false" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
+        card.addEventListener("contextmenu", (e) => e.preventDefault());
         card.querySelector(".fav-btn").addEventListener("click", (e) => toggleFav(ch.name, e));
         card.addEventListener("click", () => playChannel(ch));
         if (adminMode) {
@@ -821,7 +852,7 @@
     (function init() {
       if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden");
       updateHeaderClock(); setInterval(updateHeaderClock, 1000);
-      loadStorage(); renderCategoryList(); renderChannels();
+      loadStorage(); renderCategoryList(); renderChannels(); syncEnginePills(modeSelect.value);
     })();
   </script>
 </body>
