@@ -32,7 +32,7 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 12px;
       background: rgba(6, 17, 38, 0.96);
       border-bottom: 1px solid rgba(110, 175, 255, 0.28);
       position: sticky;
@@ -42,7 +42,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; justify-self: start; }
     .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); }
-    .brand-title { font-weight: 900; font-size: 0.94rem; color: #fff; line-height: 1.08; }
+    .brand-title { font-weight: 900; font-size: 0.92rem; color: #fff; line-height: 1.08; }
     .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 12px; padding: 3px 12px; line-height: 1.2; }
     .header-clock-main { font-size: 0.74rem; font-weight: 800; color: #e6f2ff; white-space: nowrap; }
     .header-day-sub { font-size: 0.64rem; font-weight: 700; color: var(--accent-2); }
@@ -50,7 +50,7 @@
     .rotate-btn {
       width: auto; margin: 0; padding: 6px 9px; border-radius: 9px;
       background: #132c57; border: 1px solid #3567b8; color: var(--accent-2);
-      font-size: 0.74rem; font-weight: 800; cursor: pointer;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .hamburger-btn {
       width: 38px; height: 34px; margin: 0; padding: 6px; border-radius: 9px;
@@ -59,31 +59,22 @@
     }
     .hamburger-btn span { display: block; height: 2.6px; border-radius: 999px; background: #fff; }
 
-    /* داشبۆردی پانی */
-    .dashboard-wrap {
-      width: 100%;
-      overflow: hidden;
-    }
+    /* داشبۆردی دوورخراوە و پانی: شاشە لە سەرەوە تا خوارەوە، بەش و کەناڵەکان لە ژێر شاشە */
+    .dashboard-wrap { width: 100%; overflow: hidden; }
     .dashboard {
       width: 100%;
       max-width: 100%;
       margin: 0;
-      padding: 8px 10px;
-      display: grid;
-      grid-template-columns: 164px minmax(0, 1fr);
-      gap: 10px;
-      align-items: start;
-      min-height: calc(100vh - 54px);
-    }
-    @media (min-width: 1024px) {
-      .dashboard { grid-template-columns: 230px minmax(0, 1fr); gap: 14px; padding: 12px 16px; }
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    /* کاتێک بەکارهێنەر باری پانی زۆرەملێ (portrait-forced) هەڵدەبژێرێت لەسەر مۆبایل */
     body.force-landscape .dashboard-wrap {
       position: relative;
       width: 100vw;
-      height: calc(100vw * 1.45);
+      height: calc(100vw * 1.55);
       overflow: hidden;
     }
     body.force-landscape .dashboard {
@@ -91,38 +82,46 @@
       top: 0;
       left: 100vw;
       width: calc(100vh - 54px);
-      min-width: 680px;
+      min-width: 720px;
       height: 100vw;
       transform: rotate(90deg);
       transform-origin: top left;
-      grid-template-columns: 150px minmax(0, 1fr);
       overflow-y: auto;
     }
 
-    .sidebar { background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 6px; position: sticky; top: 58px; }
-    .cat-list-vertical { display: flex; flex-direction: column; gap: 5px; max-height: calc(100vh - 76px); overflow-y: auto; }
-    .cat-row-btn {
-      width: 100%; margin: 0; padding: 7px 8px; border-radius: 10px;
-      background: rgba(16, 42, 86, 0.85); border: 1px solid rgba(120, 180, 255, 0.25);
-      color: var(--text); font-size: 0.76rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: space-between; gap: 4px; cursor: pointer; text-align: right;
+    .player-shell {
+      width: 100%;
+      background: var(--panel);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(116, 178, 255, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
-    .cat-row-btn.active { background: linear-gradient(90deg, #0088ff, #00b8ff); color: #fff; border-color: #79d8ff; }
-    .cat-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cat-count { background: rgba(4, 15, 36, 0.6); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.68rem; font-weight: 900; padding: 1px 6px; border-radius: 999px; flex-shrink: 0; }
-
-    .main-right { display: grid; grid-template-columns: minmax(240px, 0.95fr) minmax(260px, 1.45fr); gap: 10px; align-items: start; min-width: 0; }
-    .player-shell { background: var(--panel); border-radius: 14px; overflow: hidden; border: 1px solid rgba(116, 178, 255, 0.32); position: sticky; top: 58px; }
-    .player-stage { position: relative; background: #000; aspect-ratio: 16 / 9; max-height: 58vh; width: 100%; }
+    .player-stage {
+      position: relative;
+      background: #000;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
     video, iframe.embed-player { width: 100%; height: 100%; display: block; border: 0; background: #000; }
     iframe.embed-player.hidden, video.hidden { display: none; }
 
-    .corner-logo { position: absolute; top: 10px; right: 10px; z-index: 6; display: flex; align-items: center; gap: 6px; background: rgba(10, 16, 30, 0.82); border: 1px solid rgba(255,255,255,0.24); border-radius: 9px; padding: 4px 8px; transition: opacity 0.35s ease, transform 0.35s ease; }
+    .corner-logo {
+      position: absolute; top: 10px; right: 10px; z-index: 6;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(10, 16, 30, 0.82); border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 9px; padding: 4px 8px; transition: opacity 0.35s ease, transform 0.35s ease;
+    }
     .corner-logo.hidden { opacity: 0; transform: translateY(-8px); pointer-events: none; }
     .corner-logo img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; }
     .corner-logo span { font-weight: 800; font-size: 0.76rem; }
 
-    .sat-osd { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 10; background: linear-gradient(135deg, rgba(20, 56, 122, 0.96), rgba(11, 28, 66, 0.96)); border: 1px solid rgba(155, 198, 255, 0.5); border-radius: 14px; padding: 8px 12px; transition: opacity 0.35s ease, transform 0.35s ease; }
+    .sat-osd {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 10;
+      background: linear-gradient(135deg, rgba(20, 56, 122, 0.96), rgba(11, 28, 66, 0.96));
+      border: 1px solid rgba(155, 198, 255, 0.5); border-radius: 14px; padding: 8px 12px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
     .sat-osd.hidden { opacity: 0; transform: translateY(14px); pointer-events: none; }
     .osd-row-main { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
     .osd-num { background: var(--accent-2); color: #0b1324; font-weight: 900; font-size: 1.15rem; padding: 7px 11px; border-radius: 10px; text-align: center; }
@@ -132,29 +131,66 @@
     .osd-tag.active { background: var(--accent-2); color: #0b1324; border-color: var(--accent-2); }
     .osd-logo { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
 
-    .player-controls { padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; background: #0a1b38; }
-    .player-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.8rem; }
-    .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 2px 8px; border-radius: 7px; }
-    .player-actions { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(80px, 1fr); gap: 6px; }
+    .player-controls { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: #0a1b38; }
+    .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
+    .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
+    .player-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .right-panel-stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (min-width: 1280px) { .grid { grid-template-columns: repeat(5, 1fr); gap: 10px; } }
+    /* بەشەکان لە ژێر شاشەی پلەیەر بە شێوەی پانی */
+    .sidebar {
+      width: 100%;
+      background: rgba(9, 25, 54, 0.92);
+      border: 1px solid rgba(116, 178, 255, 0.3);
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .cat-list-horizontal {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .cat-row-btn {
+      width: auto;
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: rgba(16, 42, 86, 0.85);
+      border: 1px solid rgba(120, 180, 255, 0.25);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-row-btn.active { background: linear-gradient(90deg, #0088ff, #00b8ff); color: #fff; border-color: #79d8ff; }
+    .cat-count { background: rgba(4, 15, 36, 0.65); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.7rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; }
+
+    .channels-section { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1180px) { .grid { grid-template-columns: repeat(6, 1fr); } }
 
     .ch-card {
       background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96));
-      border: 1.5px solid rgba(124, 184, 255, 0.34); border-radius: 13px; padding: 8px; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 116px;
+      border: 1.5px solid rgba(124, 184, 255, 0.34); border-radius: 14px; padding: 10px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 124px;
     }
     .ch-card:hover, .ch-card.active { border-color: var(--accent); transform: translateY(-2px); }
-    .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; font-weight: 900; color: #d6e7ff; }
-    .fav-btn { width: auto; margin: 0; padding: 0 3px; background: transparent; color: #cfe2ff; font-size: 0.96rem; }
+    .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 900; color: #d6e7ff; }
+    .fav-btn { width: auto; margin: 0; padding: 0 3px; background: transparent; color: #cfe2ff; font-size: 1rem; }
     .fav-btn.active { color: var(--accent-2); }
-    .ch-logo-wrap { display: flex; justify-content: center; margin: 4px 0 5px; }
-    .ch-logo { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: #08152b; border: 1px solid rgba(255,255,255,0.2); }
-    .ch-name { text-align: center; font-size: 0.76rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-logo-wrap { display: flex; justify-content: center; margin: 5px 0 6px; }
+    .ch-logo { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; background: #08152b; border: 1px solid rgba(255,255,255,0.2); }
+    .ch-name { text-align: center; font-size: 0.82rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ch-actions { display: flex; gap: 4px; margin-top: 6px; }
-    .ch-actions button { padding: 3px 5px; font-size: 0.65rem; margin: 0; flex: 1; }
+    .ch-actions button { padding: 4px 6px; font-size: 0.68rem; margin: 0; flex: 1; }
 
     .menu-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 15, 0.72); z-index: 40; display: flex; justify-content: flex-start; }
     .menu-backdrop.hidden { display: none; }
@@ -178,7 +214,6 @@
     .srv-actions { display: flex; gap: 6px; margin-top: 8px; }
     .srv-actions button { margin: 0; padding: 5px 8px; font-size: 0.74rem; }
 
-    /* کارتی گرووپ فیسبوک بە وێنەی سەر و پاڵ */
     .social-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #12264a; border: 1px solid #2c4e87; border-radius: 12px; padding: 10px; text-decoration: none; color: var(--text); }
     .social-card-stacked { display: flex; flex-direction: column; gap: 8px; background: #12264a; border: 1px solid #2c4e87; border-radius: 12px; padding: 10px; text-decoration: none; color: var(--text); }
     .social-banner-img { width: 100%; height: 112px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.22); }
@@ -226,7 +261,7 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">22:14 • 20/12</div>
+      <div id="headerClockMain" class="header-clock-main">22:54 • 20/12</div>
       <div id="headerDaySub" class="header-day-sub">یەکشەممە</div>
     </div>
 
@@ -312,102 +347,100 @@
 
   <div class="dashboard-wrap">
     <main class="dashboard">
+      <div id="playerShell" class="player-shell">
+        <div class="player-stage">
+          <div id="cornerLogoBox" class="corner-logo hidden">
+            <img id="cornerLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
+            <span id="cornerTitle">BARZAN 4K</span>
+          </div>
+          <video id="videoPlayer" controls playsinline autoplay preload="auto"></video>
+          <iframe id="embedPlayer" class="embed-player hidden" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+          <div id="satOsd" class="sat-osd hidden">
+            <div class="osd-row-main">
+              <div id="osdNum" class="osd-num">01</div>
+              <div>
+                <div id="osdTitle" class="osd-title">BARZAN 4K</div>
+                <div class="osd-tags-line" id="osdTags">
+                  <span class="osd-tag" data-tag="SD">SD</span>
+                  <span class="osd-tag" data-tag="HD">HD</span>
+                  <span class="osd-tag" data-tag="FHD">FHD 1080p</span>
+                  <span class="osd-tag" data-tag="H264">H.264</span>
+                  <span class="osd-tag" data-tag="H265">H.265</span>
+                  <span class="osd-tag" data-tag="HDR">HDR</span>
+                  <span class="osd-tag" data-tag="4K">4K</span>
+                </div>
+              </div>
+              <img id="osdLogo" class="osd-logo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
+            </div>
+          </div>
+        </div>
+
+        <div id="playerControls" class="player-controls">
+          <div class="player-meta">
+            <span id="currentChannelNum" class="player-num">-</span>
+            <strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong>
+            <span id="currentChannelMeta" class="msg" style="margin:0; font-size:0.78rem;"></span>
+          </div>
+          <div class="player-actions">
+            <select id="modeSelect" style="margin:0; padding:7px 9px;">
+              <option value="vlc" selected>VLC for Android</option>
+              <option value="smart">خۆکار (HTTP/TS/EJA)</option>
+              <option value="hls">HLS / HTTPS (.m3u8)</option>
+              <option value="ts">MPEG-TS (.ts)</option>
+              <option value="http">HTTP / HTTPS Direct</option>
+              <option value="embed">eja.tv / Embed</option>
+            </select>
+            <select id="qualitySelect" style="margin:0; padding:7px 9px;">
+              <option value="AUTO" selected>Auto</option>
+              <option value="4K">4K</option>
+              <option value="FHD">FHD</option>
+              <option value="HD">HD</option>
+              <option value="SD">SD</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <aside class="sidebar">
-        <div id="categoryList" class="cat-list-vertical"></div>
+        <div id="categoryList" class="cat-list-horizontal"></div>
       </aside>
 
-      <section class="main-right">
-        <div id="playerShell" class="player-shell">
-          <div class="player-stage">
-            <div id="cornerLogoBox" class="corner-logo hidden">
-              <img id="cornerLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
-              <span id="cornerTitle">BARZAN 4K</span>
-            </div>
-            <video id="videoPlayer" controls playsinline autoplay preload="auto"></video>
-            <iframe id="embedPlayer" class="embed-player hidden" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
-            <div id="satOsd" class="sat-osd hidden">
-              <div class="osd-row-main">
-                <div id="osdNum" class="osd-num">01</div>
-                <div>
-                  <div id="osdTitle" class="osd-title">BARZAN 4K</div>
-                  <div class="osd-tags-line" id="osdTags">
-                    <span class="osd-tag" data-tag="SD">SD</span>
-                    <span class="osd-tag" data-tag="HD">HD</span>
-                    <span class="osd-tag" data-tag="FHD">FHD 1080p</span>
-                    <span class="osd-tag" data-tag="H264">H.264</span>
-                    <span class="osd-tag" data-tag="H265">H.265</span>
-                    <span class="osd-tag" data-tag="HDR">HDR</span>
-                    <span class="osd-tag" data-tag="4K">4K</span>
-                  </div>
-                </div>
-                <img id="osdLogo" class="osd-logo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
-              </div>
+      <section class="channels-section">
+        <section id="adminPanel" class="admin-panel hidden">
+          <h3>⚙️ زیادکردنی کەناڵ بە دەست (BARZAN 4K)</h3>
+          <input id="chName" type="text" placeholder="ناوی کەناڵ..." />
+          <div class="logo-picker">
+            <img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" />
+            <div style="flex:1;">
+              <button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ هەڵبژاردنی لۆگۆی کەناڵ</button>
+              <input id="chLogoFile" type="file" accept="image/*" style="display:none;" />
             </div>
           </div>
-
-          <div id="playerControls" class="player-controls">
-            <div class="player-meta">
-              <span id="currentChannelNum" class="player-num">-</span>
-              <strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong>
-              <span id="currentChannelMeta" class="msg" style="margin:0; font-size:0.74rem;"></span>
-            </div>
-            <div class="player-actions">
-              <select id="modeSelect" style="margin:0; padding:6px 8px;">
-                <option value="vlc" selected>VLC for Android</option>
-                <option value="smart">خۆکار (HTTP/TS/EJA)</option>
-                <option value="hls">HLS / HTTPS (.m3u8)</option>
-                <option value="ts">MPEG-TS (.ts)</option>
-                <option value="http">HTTP / HTTPS Direct</option>
-                <option value="embed">eja.tv / Embed</option>
-              </select>
-              <select id="qualitySelect" style="margin:0; padding:6px 8px;">
-                <option value="AUTO" selected>Auto</option>
-                <option value="4K">4K</option>
-                <option value="FHD">FHD</option>
-                <option value="HD">HD</option>
-                <option value="SD">SD</option>
-              </select>
-            </div>
+          <select id="chCat">
+            <option value="📺 هەموو کەناڵەکان">📺 هەموو کەناڵەکان</option>
+            <option value="⭐ دڵخوازەکان">⭐ دڵخوازەکان</option>
+            <option value="📰 هەواڵ">📰 هەواڵ</option>
+            <option value="⚽ وەرزش" selected>⚽ وەرزش</option>
+            <option value="🕌 ئاینی">🕌 ئاینی</option>
+            <option value="🧸 منداڵان">🧸 منداڵان</option>
+            <option value="🎬 فلیم">🎬 فلیم</option>
+            <option value="✨ 4K">✨ 4K</option>
+            <option value="🏛️ کلتوری">🏛️ کلتوری</option>
+            <option value="🎞️ دێکۆمنتاری">🎞️ دێکۆمنتاری</option>
+            <option value="🎭 دراما">🎭 دراما</option>
+            <option value="🎵 میوزیک">🎵 میوزیک</option>
+            <option value="📡 گشتی">📡 گشتی</option>
+          </select>
+          <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .m3u8 / .ts / eja.tv)" />
+          <div class="row">
+            <button id="addChBtn">پاشەکەوت / نوێکردنەوەی کەناڵ</button>
+            <button id="clearFormBtn" class="secondary">پاککردنەوە</button>
+            <button id="lockAdminBtn" class="secondary">داخستنی ئەدمین</button>
           </div>
-        </div>
+          <div id="adminMsg" class="msg"></div>
+        </section>
 
-        <div class="right-panel-stack">
-          <section id="adminPanel" class="admin-panel hidden">
-            <h3>⚙️ زیادکردنی کەناڵ بە دەست (BARZAN 4K)</h3>
-            <input id="chName" type="text" placeholder="ناوی کەناڵ..." />
-            <div class="logo-picker">
-              <img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" />
-              <div style="flex:1;">
-                <button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ هەڵبژاردنی لۆگۆی کەناڵ</button>
-                <input id="chLogoFile" type="file" accept="image/*" style="display:none;" />
-              </div>
-            </div>
-            <select id="chCat">
-              <option value="📺 هەموو کەناڵەکان">📺 هەموو کەناڵەکان</option>
-              <option value="⭐ دڵخوازەکان">⭐ دڵخوازەکان</option>
-              <option value="📰 هەواڵ">📰 هەواڵ</option>
-              <option value="⚽ وەرزش" selected>⚽ وەرزش</option>
-              <option value="🕌 ئاینی">🕌 ئاینی</option>
-              <option value="🧸 منداڵان">🧸 منداڵان</option>
-              <option value="🎬 فلیم">🎬 فلیم</option>
-              <option value="✨ 4K">✨ 4K</option>
-              <option value="🏛️ کلتوری">🏛️ کلتوری</option>
-              <option value="🎞️ دێکۆمنتاری">🎞️ دێکۆمنتاری</option>
-              <option value="🎭 دراما">🎭 دراما</option>
-              <option value="🎵 میوزیک">🎵 میوزیک</option>
-              <option value="📡 گشتی">📡 گشتی</option>
-            </select>
-            <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .m3u8 / .ts / eja.tv)" />
-            <div class="row">
-              <button id="addChBtn">پاشەکەوت / نوێکردنەوەی کەناڵ</button>
-              <button id="clearFormBtn" class="secondary">پاککردنەوە</button>
-              <button id="lockAdminBtn" class="secondary">داخستنی ئەدمین</button>
-            </div>
-            <div id="adminMsg" class="msg"></div>
-          </section>
-
-          <div id="channelsGrid" class="grid"></div>
-        </div>
+        <div id="channelsGrid" class="grid"></div>
       </section>
     </main>
   </div>
