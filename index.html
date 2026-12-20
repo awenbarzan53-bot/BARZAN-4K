@@ -77,16 +77,6 @@
       width: 100%; background: var(--panel); border-radius: 16px; overflow: hidden;
       border: 1px solid rgba(116, 178, 255, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
-    .player-engine-bar {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px;
-      background: rgba(6, 17, 38, 0.9); border-bottom: 1px solid rgba(116, 178, 255, 0.22);
-    }
-    .engine-pill {
-      width: auto; margin: 0; padding: 5px 10px; border-radius: 999px;
-      background: #12284e; border: 1px solid #2e538d; color: #dbe9ff;
-      font-size: 0.74rem; font-weight: 800; cursor: pointer;
-    }
-    .engine-pill.active { background: var(--accent-2); color: #091324; border-color: var(--accent-2); }
 
     .player-stage { position: relative; background: #000; width: 100%; aspect-ratio: 16 / 9; }
     video, iframe.embed-player { width: 100%; height: 100%; display: block; border: 0; background: #000; }
@@ -120,6 +110,16 @@
     .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
     .player-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .player-engine-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px;
+      border-top: 1px solid rgba(116, 178, 255, 0.2);
+    }
+    .engine-pill {
+      width: auto; margin: 0; padding: 5px 10px; border-radius: 999px;
+      background: #12284e; border: 1px solid #2e538d; color: #dbe9ff;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+    .engine-pill.active { background: var(--accent-2); color: #091324; border-color: var(--accent-2); }
 
     .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 8px; }
     .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -148,7 +148,8 @@
       display: flex; flex-direction: column; justify-content: space-between; min-height: 124px;
     }
     .ch-card:hover, .ch-card.active { border-color: var(--accent); transform: translateY(-2px); }
-    .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 900; color: #d6e7ff; }
+    .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; font-weight: 900; color: var(--accent-2); }
+    .ch-num { color: var(--accent-2); font-weight: 900; }
     .fav-btn { width: auto; margin: 0; padding: 0 3px; background: transparent; color: #cfe2ff; font-size: 1rem; }
     .fav-btn.active { color: var(--accent-2); }
     .ch-logo-wrap { display: flex; justify-content: center; margin: 5px 0 6px; pointer-events: none; }
@@ -226,7 +227,7 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">00:00 • 21/12</div>
+      <div id="headerClockMain" class="header-clock-main">00:19 • 21/12</div>
       <div id="headerDaySub" class="header-day-sub">دووشەممە</div>
     </div>
 
@@ -313,14 +314,6 @@
   <div class="dashboard-wrap">
     <main class="dashboard">
       <div id="playerShell" class="player-shell">
-        <div class="player-engine-bar" id="playerEngineBar">
-          <button type="button" class="engine-pill active" data-engine="smart">Auto Player (HLS/TS/HTTP)</button>
-          <button type="button" class="engine-pill" data-engine="hls">HLS.js (.m3u8)</button>
-          <button type="button" class="engine-pill" data-engine="ts">MPEG-TS (.ts)</button>
-          <button type="button" class="engine-pill" data-engine="embed">Embed / eja.tv</button>
-          <button type="button" class="engine-pill" data-engine="vlc">VLC for Android</button>
-        </div>
-
         <div class="player-stage">
           <div id="cornerLogoBox" class="corner-logo hidden">
             <img id="cornerLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" draggable="false" onerror="this.style.display='none'" />
@@ -356,12 +349,12 @@
           </div>
           <div class="player-actions">
             <select id="modeSelect" style="margin:0; padding:7px 9px;">
-              <option value="smart" selected>Auto Player (HLS/TS/HTTP)</option>
+              <option value="vlc" selected>VLC for Android</option>
+              <option value="smart">Auto Player (HLS/TS/HTTP)</option>
               <option value="hls">HLS / HTTPS (.m3u8)</option>
               <option value="ts">MPEG-TS (.ts)</option>
               <option value="http">HTTP / HTTPS Direct</option>
               <option value="embed">eja.tv / Embed</option>
-              <option value="vlc">VLC for Android</option>
             </select>
             <select id="qualitySelect" style="margin:0; padding:7px 9px;">
               <option value="AUTO" selected>Auto</option>
@@ -370,6 +363,13 @@
               <option value="HD">HD</option>
               <option value="SD">SD</option>
             </select>
+          </div>
+          <div class="player-engine-bar" id="playerEngineBar">
+            <button type="button" class="engine-pill active" data-engine="vlc">VLC for Android</button>
+            <button type="button" class="engine-pill" data-engine="smart">Auto Player (HLS/TS/HTTP)</button>
+            <button type="button" class="engine-pill" data-engine="hls">HLS.js (.m3u8)</button>
+            <button type="button" class="engine-pill" data-engine="ts">MPEG-TS (.ts)</button>
+            <button type="button" class="engine-pill" data-engine="embed">Embed / eja.tv</button>
           </div>
         </div>
       </div>
@@ -680,7 +680,7 @@
       window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
     }
 
-    function startPlayback(src, mode = "smart") {
+    function startPlayback(src, mode = "vlc") {
       if (!src) return;
       if (mode === "vlc") { openInVlcAndroid(src); return; }
       destroyPlayers();
@@ -756,7 +756,7 @@
       list.forEach(ch => {
         const isFav = favorites.includes(ch.name);
         const card = document.createElement("div"); card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
-        card.innerHTML = `<div class="ch-card-top"><span>${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}" title="دڵخواز">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" draggable="false" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
+        card.innerHTML = `<div class="ch-card-top"><span class="ch-num">${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}" title="دڵخواز">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" draggable="false" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
         card.addEventListener("contextmenu", (e) => e.preventDefault());
         card.querySelector(".fav-btn").addEventListener("click", (e) => toggleFav(ch.name, e));
         card.addEventListener("click", () => playChannel(ch));
