@@ -11,7 +11,6 @@
       --bg: #051126;
       --panel: #0b1d3d;
       --card: #0f2954;
-      --card-hover: #163a75;
       --accent: #00b4ff;
       --accent-2: #ffd43b;
       --text: #f4f8ff;
@@ -27,14 +26,13 @@
       min-height: 100vh;
     }
 
-    /* هێدەری سەرەوە: ڕاست لۆگۆ+BARZAN 4K، ناوەڕاست کاژێر و ڕۆژ، چەپ مینیوی 3 هێڵ */
     header {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background: rgba(6, 17, 38, 0.94);
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(6, 17, 38, 0.95);
       border-bottom: 1px solid rgba(110, 175, 255, 0.28);
       position: sticky;
       top: 0;
@@ -44,42 +42,36 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       user-select: none;
       justify-self: start;
     }
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       object-fit: cover;
       border: 1px solid var(--accent);
     }
-    .brand-title { font-weight: 900; letter-spacing: 0.6px; font-size: 1rem; color: #fff; }
-    .header-clock {
+    .brand-title { font-weight: 900; font-size: 0.95rem; color: #fff; line-height: 1.1; }
+    .header-clock-box {
       justify-self: center;
       text-align: center;
-      background: rgba(17, 45, 92, 0.85);
+      background: rgba(17, 45, 92, 0.88);
       border: 1px solid rgba(130, 190, 255, 0.35);
-      border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #e6f2ff;
-      white-space: nowrap;
+      border-radius: 14px;
+      padding: 4px 12px;
+      line-height: 1.25;
     }
-    .header-left {
-      justify-self: end;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-clock-main { font-size: 0.78rem; font-weight: 800; color: #e6f2ff; white-space: nowrap; }
+    .header-day-sub { font-size: 0.66rem; font-weight: 700; color: var(--accent-2); }
+    .header-left { justify-self: end; display: flex; align-items: center; gap: 6px; }
     .hamburger-btn {
-      width: 42px;
-      height: 38px;
+      width: 40px;
+      height: 36px;
       margin: 0;
-      padding: 8px;
+      padding: 7px;
       border-radius: 10px;
       background: #132c57;
       border: 1px solid #3567b8;
@@ -88,51 +80,49 @@
       justify-content: space-between;
       cursor: pointer;
     }
-    .hamburger-btn span { display: block; height: 3px; border-radius: 999px; background: #fff; }
+    .hamburger-btn span { display: block; height: 2.8px; border-radius: 999px; background: #fff; }
 
-    /* داشبۆردی سەرەکی: چەپ لیستەی بەشەکان، ڕاست کەناڵەکان */
+    /* داشبۆردی هەمیشە دوو ستوونی (چەپ بەشەکان، ڕاست کەناڵەکان) */
     .dashboard {
-      max-width: 1340px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 10px;
       display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 14px;
+      grid-template-columns: 126px 1fr;
+      gap: 10px;
       align-items: start;
     }
-    @media (max-width: 820px) {
-      .dashboard { grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .dashboard {
+        grid-template-columns: 230px 1fr;
+        gap: 14px;
+        padding: 14px;
+      }
     }
 
-    /* ستوونی دەستە چەپ */
     .sidebar {
       background: rgba(9, 25, 54, 0.92);
       border: 1px solid rgba(116, 178, 255, 0.3);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 8px;
       position: sticky;
-      top: 70px;
+      top: 66px;
     }
-    .sidebar-head {
+    .sidebar-top-dots {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(116, 178, 255, 0.22);
+      justify-content: flex-start;
+      margin-bottom: 6px;
     }
-    .sidebar-title { font-size: 1.08rem; font-weight: 900; margin: 0; }
-    .sidebar-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
     .dots-btn {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 32px;
       margin: 0;
       padding: 0;
-      border-radius: 10px;
+      border-radius: 9px;
       background: #143263;
       border: 1px solid #3c6ec2;
       color: #fff;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -141,60 +131,65 @@
     .cat-list-vertical {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 74vh;
+      gap: 6px;
+      max-height: 78vh;
       overflow-y: auto;
-      padding-left: 2px;
     }
     .cat-row-btn {
       width: 100%;
       margin: 0;
-      padding: 11px 13px;
-      border-radius: 13px;
+      padding: 8px 8px;
+      border-radius: 11px;
       background: rgba(16, 42, 86, 0.85);
-      border: 1px solid rgba(120, 180, 255, 0.26);
+      border: 1px solid rgba(120, 180, 255, 0.25);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.76rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px;
       cursor: pointer;
+      text-align: right;
+    }
+    @media (min-width: 768px) {
+      .cat-row-btn { padding: 10px 12px; font-size: 0.88rem; }
     }
     .cat-row-btn.active {
       background: linear-gradient(90deg, #0088ff, #00b8ff);
       color: #fff;
       border-color: #79d8ff;
-      box-shadow: 0 0 18px rgba(0, 180, 255, 0.35);
+      box-shadow: 0 0 14px rgba(0, 180, 255, 0.35);
+    }
+    .cat-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .cat-count {
-      background: rgba(4, 15, 36, 0.55);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(4, 15, 36, 0.6);
+      border: 1px solid rgba(255,255,255,0.2);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-weight: 900;
-      padding: 2px 9px;
+      padding: 1px 6px;
       border-radius: 999px;
-      min-width: 34px;
-      text-align: center;
+      flex-shrink: 0;
     }
 
-    /* ستوونی دەستە ڕاست */
-    .main-right { display: flex; flex-direction: column; gap: 12px; }
+    .main-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
     .player-shell {
       background: var(--panel);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid rgba(116, 178, 255, 0.32);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
     }
     .player-stage {
       position: relative;
       background: #000;
       aspect-ratio: 16 / 9;
-      max-height: 54vh;
+      max-height: 46vh;
       width: 100%;
     }
     video, iframe.embed-player { width: 100%; height: 100%; display: block; border: 0; background: #000; }
@@ -202,185 +197,100 @@
 
     .corner-logo {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       z-index: 6;
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(10, 16, 30, 0.8);
+      gap: 6px;
+      background: rgba(10, 16, 30, 0.82);
       border: 1px solid rgba(255,255,255,0.24);
-      border-radius: 10px;
-      padding: 5px 9px;
-      backdrop-filter: blur(6px);
+      border-radius: 9px;
+      padding: 4px 8px;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .corner-logo.hidden { opacity: 0; transform: translateY(-8px); pointer-events: none; }
-    .corner-logo img { width: 30px; height: 30px; border-radius: 7px; object-fit: cover; }
-    .corner-logo span { font-weight: 800; font-size: 0.85rem; }
+    .corner-logo img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; }
+    .corner-logo span { font-weight: 800; font-size: 0.78rem; }
 
     .sat-osd {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
       z-index: 10;
       background: linear-gradient(135deg, rgba(20, 56, 122, 0.96), rgba(11, 28, 66, 0.96));
       border: 1px solid rgba(155, 198, 255, 0.5);
-      border-radius: 18px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 8px 12px;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    .sat-osd.hidden { opacity: 0; transform: translateY(16px); pointer-events: none; }
-    .osd-row-main { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+    .sat-osd.hidden { opacity: 0; transform: translateY(14px); pointer-events: none; }
+    .osd-row-main { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
     .osd-num {
-      background: var(--accent-2);
-      color: #0b1324;
-      font-weight: 900;
-      font-size: 1.6rem;
-      padding: 10px 14px;
-      border-radius: 12px;
-      min-width: 64px;
-      text-align: center;
+      background: var(--accent-2); color: #0b1324; font-weight: 900; font-size: 1.2rem;
+      padding: 8px 12px; border-radius: 10px; text-align: center;
     }
-    .osd-title { font-size: 1.1rem; font-weight: 900; }
-    .osd-tags-line { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .osd-title { font-size: 0.95rem; font-weight: 900; }
+    .osd-tags-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
     .osd-tag {
-      background: rgba(8, 17, 38, 0.78);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #dce8ff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 7px;
+      background: rgba(8, 17, 38, 0.78); border: 1px solid rgba(255,255,255,0.2);
+      color: #dce8ff; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px;
     }
     .osd-tag.active { background: var(--accent-2); color: #0b1324; border-color: var(--accent-2); }
-    .osd-logo { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; border: 2px solid rgba(255,255,255,0.35); }
+    .osd-logo { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; }
 
     .player-controls {
-      padding: 10px 14px;
+      padding: 8px 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: #0a1b38;
     }
-    .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .player-num {
-      background: #143263;
-      color: var(--accent-2);
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 8px;
-    }
-    .player-actions { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(105px, 1fr); gap: 8px; }
+    .player-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.84rem; }
+    .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 2px 8px; border-radius: 7px; }
+    .player-actions { display: grid; grid-template-columns: minmax(135px, 1fr) minmax(85px, 1fr); gap: 6px; }
 
-    /* کارتی کەناڵەکان بە شێوازی وێنەکە */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
     }
     .ch-card {
       background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96));
       border: 1.5px solid rgba(124, 184, 255, 0.34);
-      border-radius: 16px;
-      padding: 10px;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 148px;
-    }
-    .ch-card:hover, .ch-card.active {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 0 18px rgba(0, 180, 255, 0.32);
-    }
-    .ch-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.86rem;
-      font-weight: 900;
-      color: #d6e7ff;
-      margin-bottom: 8px;
-    }
-    .fav-btn {
-      width: auto;
-      margin: 0;
-      padding: 0 4px;
-      background: transparent;
-      border: none;
-      color: #cfe2ff;
-      font-size: 1.15rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .fav-btn.active { color: var(--accent-2); }
-    .ch-logo-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 4px 0 8px;
-    }
-    .ch-logo {
-      width: 66px;
-      height: 66px;
       border-radius: 14px;
-      object-fit: cover;
-      background: #08152b;
-      border: 1px solid rgba(255,255,255,0.22);
-    }
-    .ch-name {
-      text-align: center;
-      font-size: 0.9rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ch-actions { display: flex; gap: 4px; margin-top: 8px; }
-    .ch-actions button { padding: 4px 6px; font-size: 0.7rem; margin: 0; flex: 1; }
-
-    /* مینیوەی لایەنی */
-    .menu-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 8, 15, 0.72);
-      z-index: 40;
-      display: flex;
-      justify-content: flex-start;
-    }
-    .menu-backdrop.hidden { display: none; }
-    .side-menu {
-      width: 100%;
-      max-width: 360px;
-      height: 100%;
-      background: #0b1933;
-      border-left: 1px solid #2d4e85;
-      padding: 16px;
-      overflow-y: auto;
+      padding: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      min-height: 124px;
     }
+    .ch-card:hover, .ch-card.active { border-color: var(--accent); transform: translateY(-2px); }
+    .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 900; color: #d6e7ff; }
+    .fav-btn { width: auto; margin: 0; padding: 0 3px; background: transparent; color: #cfe2ff; font-size: 1rem; }
+    .fav-btn.active { color: var(--accent-2); }
+    .ch-logo-wrap { display: flex; justify-content: center; margin: 4px 0 6px; }
+    .ch-logo { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; background: #08152b; border: 1px solid rgba(255,255,255,0.2); }
+    .ch-name { text-align: center; font-size: 0.8rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-actions { display: flex; gap: 4px; margin-top: 6px; }
+    .ch-actions button { padding: 3px 5px; font-size: 0.66rem; margin: 0; flex: 1; }
+
+    .menu-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 15, 0.72); z-index: 40; display: flex; justify-content: flex-start; }
+    .menu-backdrop.hidden { display: none; }
+    .side-menu { width: 100%; max-width: 360px; height: 100%; background: #0b1933; border-left: 1px solid #2d4e85; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     .menu-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #223c69; }
     .menu-section-title { font-size: 0.78rem; color: var(--muted); margin-top: 6px; font-weight: 700; }
-    .menu-item-btn {
-      width: 100%; margin: 0; text-align: right; background: #13294f; color: var(--text);
-      border: 1px solid #2b4e87; padding: 11px 12px; border-radius: 11px; font-weight: 700;
-    }
+    .menu-item-btn { width: 100%; margin: 0; text-align: right; background: #13294f; color: var(--text); border: 1px solid #2b4e87; padding: 11px 12px; border-radius: 11px; font-weight: 700; }
     .menu-item-btn.danger-btn { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.45); color: #ff9eb0; }
-    .server-toggle-btn {
-      margin: 0; background: linear-gradient(135deg, #1479d6, #00a8e8); color: #fff;
-      font-weight: 800; border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between;
-    }
+    .server-toggle-btn { margin: 0; background: linear-gradient(135deg, #1479d6, #00a8e8); color: #fff; font-weight: 800; border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; }
     .server-drawer { background: #0f2345; border: 1px solid #2c4e87; border-radius: 14px; padding: 12px; }
     .server-drawer.hidden { display: none; }
     .server-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -395,38 +305,25 @@
     .srv-actions { display: flex; gap: 6px; margin-top: 8px; }
     .srv-actions button { margin: 0; padding: 5px 8px; font-size: 0.74rem; }
 
-    .social-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: #12264a; border: 1px solid #2c4e87; border-radius: 12px; padding: 10px;
-      text-decoration: none; color: var(--text);
-    }
+    .social-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #12264a; border: 1px solid #2c4e87; border-radius: 12px; padding: 10px; text-decoration: none; color: var(--text); }
     .social-label { font-weight: 800; font-size: 0.86rem; }
-    .fb-icon {
-      width: 42px; height: 42px; border-radius: 10px; background: #1877f2; color: #fff;
-      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900; flex-shrink: 0;
-    }
+    .fb-icon { width: 42px; height: 42px; border-radius: 10px; background: #1877f2; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900; flex-shrink: 0; }
     .group-thumb { width: 64px; height: 42px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
 
-    .lock-screen {
-      position: fixed; inset: 0; background: rgba(5, 13, 28, 0.97);
-      display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px;
-    }
+    .lock-screen { position: fixed; inset: 0; background: rgba(5, 13, 28, 0.97); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
     .lock-screen.hidden { display: none; }
     .modal-card { width: 100%; max-width: 420px; background: #0d2244; border: 1px solid #2e548f; border-radius: 16px; padding: 22px; }
-    input, select, button {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #2f548f;
-      background: #08152b; color: var(--text); font-size: 0.92rem; margin-top: 8px;
-    }
+    input, select, button { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid #2f548f; background: #08152b; color: var(--text); font-size: 0.88rem; margin-top: 8px; }
     button { background: var(--accent); color: #041324; font-weight: 800; border: none; cursor: pointer; }
     button.secondary { background: #1b3663; color: var(--text); }
     button.danger { background: var(--danger); color: #fff; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
     .row > * { flex: 1 1 140px; }
-    .admin-panel { background: #0d2244; border: 1px solid #3c6ab3; border-radius: 16px; padding: 16px; }
+    .admin-panel { background: #0d2244; border: 1px solid #3c6ab3; border-radius: 14px; padding: 14px; }
     .admin-panel.hidden { display: none; }
-    .logo-picker { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 10px; border-radius: 12px; border: 1px dashed #4370b5; background: #08152b; }
-    .logo-preview { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; border: 1px solid var(--accent); }
-    .msg { margin-top: 8px; font-size: 0.85rem; color: var(--accent-2); }
+    .logo-picker { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px; border-radius: 10px; border: 1px dashed #4370b5; background: #08152b; }
+    .logo-preview { width: 46px; height: 46px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); }
+    .msg { margin-top: 8px; font-size: 0.84rem; color: var(--accent-2); }
   </style>
 </head>
 <body>
@@ -436,7 +333,7 @@
         <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
         <div>
           <div class="brand-title">BARZAN 4K</div>
-          <div class="sidebar-sub">چوونەژوورەوەی بینەران</div>
+          <div class="msg" style="margin:0;">چوونەژوورەوەی بینەران</div>
         </div>
       </div>
       <label for="viewerCode">کۆدی بینەر بنووسە</label>
@@ -452,7 +349,10 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
 
-    <div id="headerClock" class="header-clock">18:41 • 20/12</div>
+    <div class="header-clock-box">
+      <div id="headerClockMain" class="header-clock-main">18:49 • 20/12</div>
+      <div id="headerDaySub" class="header-day-sub">یەکشەممە</div>
+    </div>
 
     <div class="header-left">
       <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="مینیو" title="مینیو">
@@ -524,19 +424,13 @@
   </div>
 
   <main class="dashboard">
-    <!-- دەستە چەپ: پەلەی لیستەکان بە ڕیزبەندی بۆ خوار + ژمارەی کەناڵ لە پاڵیان -->
     <aside class="sidebar">
-      <div class="sidebar-head">
-        <div>
-          <h2 class="sidebar-title">پەلەی لیستەکان</h2>
-          <div class="sidebar-sub">بەشی بەردەست <span id="catTotalCount">13</span></div>
-        </div>
+      <div class="sidebar-top-dots">
         <button type="button" id="dotsMenuBtn" class="dots-btn" title="مینیوی لیستەکان">⋮</button>
       </div>
       <div id="categoryList" class="cat-list-vertical"></div>
     </aside>
 
-    <!-- دەستە ڕاست: پلەیەر + کەناڵەکانی بەشی هەڵبژێردراو -->
     <section class="main-right">
       <div id="playerShell" class="player-shell">
         <div class="player-stage">
@@ -570,10 +464,10 @@
           <div class="player-meta">
             <span id="currentChannelNum" class="player-num">-</span>
             <strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong>
-            <span id="currentChannelMeta" class="sidebar-sub"></span>
+            <span id="currentChannelMeta" class="msg" style="margin:0; font-size:0.76rem;"></span>
           </div>
           <div class="player-actions">
-            <select id="modeSelect" style="margin:0; padding:6px 10px;">
+            <select id="modeSelect" style="margin:0; padding:6px 8px;">
               <option value="vlc" selected>VLC for Android</option>
               <option value="smart">خۆکار (HTTP/TS/EJA)</option>
               <option value="hls">HLS / HTTPS (.m3u8)</option>
@@ -581,7 +475,7 @@
               <option value="http">HTTP / HTTPS Direct</option>
               <option value="embed">eja.tv / Embed</option>
             </select>
-            <select id="qualitySelect" style="margin:0; padding:6px 10px;">
+            <select id="qualitySelect" style="margin:0; padding:6px 8px;">
               <option value="AUTO" selected>Auto</option>
               <option value="4K">4K</option>
               <option value="FHD">FHD</option>
@@ -668,23 +562,11 @@
       "📡 گشتی"
     ];
 
-    let sharedChannels = [];
-    let viewerChannels = [];
-    let sharedServers = [];
-    let viewerServers = [];
-    let favorites = [];
-    let channels = [];
-    let activeCategory = "📺 هەموو کەناڵەکان";
-    let activeChannelNum = null;
-    let activeServerTab = "m3u";
-    let currentLogoData = DEFAULT_LOGO;
-    let currentSource = "";
-    let hlsInstance = null;
-    let mpegtsPlayer = null;
-    let osdHideTimer = null;
-    let cornerLogoTimer = null;
-    let adminClicks = 0;
-    let adminTimer = null;
+    let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
+    let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "m3u";
+    let currentLogoData = DEFAULT_LOGO, currentSource = "";
+    let hlsInstance = null, mpegtsPlayer = null, osdHideTimer = null, cornerLogoTimer = null;
+    let adminClicks = 0, adminTimer = null;
 
     const viewerLock = document.getElementById("viewerLock");
     const adminLock = document.getElementById("adminLock");
@@ -709,7 +591,9 @@
       const mm = String(now.getMinutes()).padStart(2, "0");
       const dd = String(now.getDate()).padStart(2, "0");
       const mo = String(now.getMonth() + 1).padStart(2, "0");
-      document.getElementById("headerClock").textContent = `${hh}:${mm} • ${dd}/${mo}`;
+      const days = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
+      document.getElementById("headerClockMain").textContent = `${hh}:${mm} • ${dd}/${mo}`;
+      document.getElementById("headerDaySub").textContent = days[now.getDay()];
     }
 
     function openMenu() { menuBackdrop.classList.remove("hidden"); }
@@ -726,27 +610,17 @@
     document.getElementById("menuAllChannelsBtn").addEventListener("click", () => {
       closeMenu();
       activeCategory = "📺 هەموو کەناڵەکان";
-      renderCategoryList();
-      renderChannels();
+      renderCategoryList(); renderChannels();
     });
     document.getElementById("menuAdminBtn").addEventListener("click", () => {
       closeMenu();
-      if (isAdminUnlocked()) {
-        adminPanel.classList.remove("hidden");
-        renderSavedServersList();
-        renderChannels();
-      } else {
-        document.getElementById("adminCode").value = "";
-        document.getElementById("adminLockMsg").textContent = "";
-        adminLock.classList.remove("hidden");
-      }
+      if (isAdminUnlocked()) { adminPanel.classList.remove("hidden"); renderSavedServersList(); renderChannels(); }
+      else { document.getElementById("adminCode").value = ""; document.getElementById("adminLockMsg").textContent = ""; adminLock.classList.remove("hidden"); }
     });
     document.getElementById("menuLogoutBtn").addEventListener("click", () => {
       closeMenu();
-      sessionStorage.removeItem("barzan_viewer_ok");
-      sessionStorage.removeItem("barzan_admin_ok");
-      adminPanel.classList.add("hidden");
-      viewerLock.classList.remove("hidden");
+      sessionStorage.removeItem("barzan_viewer_ok"); sessionStorage.removeItem("barzan_admin_ok");
+      adminPanel.classList.add("hidden"); viewerLock.classList.remove("hidden");
     });
 
     function sanitizeSource(raw) {
@@ -832,15 +706,8 @@
             const delBtn = document.createElement("button");
             delBtn.type = "button"; delBtn.className = "danger"; delBtn.textContent = "سڕینەوە";
             delBtn.onclick = () => {
-              if (isShared) {
-                sharedServers = sharedServers.filter(s => s.id !== srv.id);
-                sharedChannels = sharedChannels.filter(c => c.serverId !== srv.id);
-                saveSharedChannels();
-              } else {
-                viewerServers = viewerServers.filter(s => s.id !== srv.id);
-                viewerChannels = viewerChannels.filter(c => c.serverId !== srv.id);
-                saveViewerChannels();
-              }
+              if (isShared) { sharedServers = sharedServers.filter(s => s.id !== srv.id); sharedChannels = sharedChannels.filter(c => c.serverId !== srv.id); saveSharedChannels(); }
+              else { viewerServers = viewerServers.filter(s => s.id !== srv.id); viewerChannels = viewerChannels.filter(c => c.serverId !== srv.id); saveViewerChannels(); }
               renderSavedServersList(); renderCategoryList(); renderChannels();
             };
             actions.appendChild(delBtn);
@@ -848,8 +715,7 @@
           card.appendChild(actions); box.appendChild(card);
         });
       };
-      renderGroup(sharedServers, true);
-      renderGroup(viewerServers, false);
+      renderGroup(sharedServers, true); renderGroup(viewerServers, false);
     }
 
     function loadStorage() {
@@ -871,13 +737,13 @@
 
     function renderCategoryList() {
       categoryList.innerHTML = "";
-      document.getElementById("catTotalCount").textContent = String(CATEGORIES.length);
       CATEGORIES.forEach(cat => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "cat-row-btn" + (normalizeCat(cat) === normalizeCat(activeCategory) ? " active" : "");
-        btn.innerHTML = `<span>${cat}</span><span class="cat-count">${getCategoryCount(cat)}</span>`;
-        btn.addEventListener("click", () => {
+        btn.innerHTML = `<span class="cat-label">${cat}</span><span class="cat-count">${getCategoryCount(cat)}</span>`;
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
           activeCategory = cat;
           renderCategoryList();
           renderChannels();
@@ -965,7 +831,6 @@
       showSatOsd(ch, codecLabel);
       renderChannels();
       startPlayback(src, mode);
-      playerShell.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function toggleFav(name, e) {
@@ -973,8 +838,7 @@
       if (favorites.includes(name)) favorites = favorites.filter(x => x !== name);
       else favorites.push(name);
       saveFavorites();
-      renderCategoryList();
-      renderChannels();
+      renderCategoryList(); renderChannels();
     }
 
     function renderChannels() {
@@ -987,7 +851,7 @@
           : channels.filter(c => normalizeCat(c.category) === norm);
 
       if (!list.length) {
-        channelsGrid.innerHTML = `<div class="sidebar-sub" style="grid-column:1/-1; padding:16px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە.</div>`;
+        channelsGrid.innerHTML = `<div class="msg" style="grid-column:1/-1; padding:12px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە.</div>`;
         return;
       }
 
@@ -1027,7 +891,6 @@
       });
     }
 
-    // سێرڤەرەکان
     const serverDrawer = document.getElementById("serverDrawer");
     const serverToggleArrow = document.getElementById("serverToggleArrow");
     document.getElementById("toggleServersBtn").addEventListener("click", () => {
@@ -1045,7 +908,7 @@
 
     async function addServerChannels(parsedList, typeLabel, srvName) {
       const msg = document.getElementById("serverMsg");
-      if (!parsedList.length) { msg.textContent = "هیچ کەناڵێک نەدۆزرایەوە."; return; }
+      if (!parsedList.length) { msg.textContent = "هیچ کەناڵێک لەم سێرڤەرە نەدۆزرایەوە."; return; }
       const serverId = "srv_" + Date.now();
       const tagged = parsedList.map(c => ({ ...c, serverId }));
       const meta = { id: serverId, name: srvName || typeLabel, type: typeLabel, count: tagged.length, enabled: true };
