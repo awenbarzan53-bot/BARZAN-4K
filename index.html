@@ -110,16 +110,6 @@
     .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
     .player-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .player-engine-bar {
-      display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px;
-      border-top: 1px solid rgba(116, 178, 255, 0.2);
-    }
-    .engine-pill {
-      width: auto; margin: 0; padding: 5px 10px; border-radius: 999px;
-      background: #12284e; border: 1px solid #2e538d; color: #dbe9ff;
-      font-size: 0.74rem; font-weight: 800; cursor: pointer;
-    }
-    .engine-pill.active { background: var(--accent-2); color: #091324; border-color: var(--accent-2); }
 
     .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 8px; }
     .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -227,7 +217,7 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">00:19 • 21/12</div>
+      <div id="headerClockMain" class="header-clock-main">00:30 • 21/12</div>
       <div id="headerDaySub" class="header-day-sub">دووشەممە</div>
     </div>
 
@@ -364,13 +354,6 @@
               <option value="SD">SD</option>
             </select>
           </div>
-          <div class="player-engine-bar" id="playerEngineBar">
-            <button type="button" class="engine-pill active" data-engine="vlc">VLC for Android</button>
-            <button type="button" class="engine-pill" data-engine="smart">Auto Player (HLS/TS/HTTP)</button>
-            <button type="button" class="engine-pill" data-engine="hls">HLS.js (.m3u8)</button>
-            <button type="button" class="engine-pill" data-engine="ts">MPEG-TS (.ts)</button>
-            <button type="button" class="engine-pill" data-engine="embed">Embed / eja.tv</button>
-          </div>
         </div>
       </div>
 
@@ -465,23 +448,7 @@
     const menuBackdrop = document.getElementById("menuBackdrop");
     const modeSelect = document.getElementById("modeSelect");
 
-    function syncEnginePills(mode) {
-      document.querySelectorAll("#playerEngineBar .engine-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.engine === mode);
-      });
-    }
-
-    document.querySelectorAll("#playerEngineBar .engine-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const mode = btn.dataset.engine;
-        modeSelect.value = mode;
-        syncEnginePills(mode);
-        if (currentSource) startPlayback(currentSource, mode);
-      });
-    });
-
     modeSelect.addEventListener("change", () => {
-      syncEnginePills(modeSelect.value);
       if (currentSource) startPlayback(currentSource, modeSelect.value);
     });
 
@@ -852,7 +819,7 @@
     (function init() {
       if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden");
       updateHeaderClock(); setInterval(updateHeaderClock, 1000);
-      loadStorage(); renderCategoryList(); renderChannels(); syncEnginePills(modeSelect.value);
+      loadStorage(); renderCategoryList(); renderChannels();
     })();
   </script>
 </body>
