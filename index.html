@@ -95,7 +95,7 @@
     .menu-backdrop.hidden { display: none; }
     .side-menu {
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
       height: 100%;
       background: #0e1524;
       border-left: 1px solid #273959;
@@ -179,7 +179,6 @@
     }
 
     .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
-    .server-toggle-wrap { margin-bottom: 10px; }
     .server-toggle-btn {
       margin: 0;
       background: linear-gradient(135deg, #1479d6, #00a8e8);
@@ -195,8 +194,7 @@
       background: var(--card);
       border: 1px solid #2b3e61;
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 12px;
     }
     .server-drawer.hidden { display: none; }
     .server-tabs {
@@ -208,8 +206,8 @@
     .server-tab {
       width: auto;
       margin: 0;
-      padding: 7px 12px;
-      font-size: 0.82rem;
+      padding: 6px 10px;
+      font-size: 0.8rem;
       border-radius: 999px;
       background: #1b273d;
       color: var(--text);
@@ -224,7 +222,7 @@
     .server-fields.hidden { display: none; }
     .saved-servers-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 8px;
       margin-top: 12px;
     }
@@ -240,10 +238,11 @@
       justify-content: space-between;
       gap: 6px;
     }
-    .srv-name { font-weight: 800; font-size: 0.9rem; color: var(--accent-2); }
-    .srv-meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .srv-name { font-weight: 800; font-size: 0.88rem; color: var(--accent-2); }
+    .srv-meta { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
     .srv-actions { display: flex; gap: 6px; margin-top: 8px; }
     .srv-actions button { margin: 0; padding: 5px 8px; font-size: 0.74rem; }
+
     .cat-bar {
       display: flex;
       gap: 8px;
@@ -295,7 +294,6 @@
     }
     iframe.embed-player.hidden, video.hidden { display: none; }
 
-    /* لۆگۆ و ناوی سەر شاشە - دوای 2 چرکە خۆکارانە دەشاردرێتەوە */
     .corner-logo {
       position: absolute;
       top: 12px;
@@ -595,9 +593,54 @@
         <button type="button" id="closeMenuBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px;">✕</button>
       </div>
 
+      <div class="menu-section-title">سێرڤەرەکان (بۆ ئەدمین و بینەر)</div>
+      <button type="button" id="toggleServersBtn" class="server-toggle-btn">
+        <span>📡 زیادکردنی سێرڤەرەکان</span>
+        <span id="serverToggleArrow">▲</span>
+      </button>
+
+      <div id="serverDrawer" class="server-drawer">
+        <input id="srvName" type="text" placeholder="ناوی سێرڤەر (بۆ نموونە: سێرڤەری 1 - وەرزش)" />
+
+        <div class="server-tabs" style="margin-top:10px;">
+          <button type="button" class="server-tab active" data-srv="m3u">m3u . m3u8</button>
+          <button type="button" class="server-tab" data-srv="xtream">Exream</button>
+          <button type="button" class="server-tab" data-srv="stalker">Stalker portal</button>
+          <button type="button" class="server-tab" data-srv="file">فایلی m3u</button>
+        </div>
+
+        <div id="srvFields_m3u" class="server-fields">
+          <input id="srvM3uUrl" type="text" placeholder="لینکی m3u یان m3u8..." />
+        </div>
+
+        <div id="srvFields_xtream" class="server-fields hidden">
+          <input id="srvXtHost" type="text" placeholder="Host / Server (http://domain:port)" />
+          <div class="row">
+            <input id="srvXtUser" type="text" placeholder="Username" />
+            <input id="srvXtPass" type="text" placeholder="Password" />
+          </div>
+        </div>
+
+        <div id="srvFields_stalker" class="server-fields hidden">
+          <input id="srvStPortal" type="text" placeholder="Portal URL" />
+          <input id="srvStMac" type="text" placeholder="MAC Address (00:1A:79:...)" />
+        </div>
+
+        <div id="srvFields_file" class="server-fields hidden">
+          <input id="srvM3uFile" type="file" accept=".m3u,.m3u8,text/plain" />
+        </div>
+
+        <div class="row">
+          <button type="button" id="importServerBtn">زیادکردنی سێرڤەر</button>
+          <button type="button" id="clearViewerServersBtn" class="secondary">سڕینەوەی سێرڤەرەکانی خۆم</button>
+        </div>
+        <div id="serverMsg" class="msg"></div>
+
+        <div id="savedServersList" class="saved-servers-list"></div>
+      </div>
+
       <div class="menu-section-title">بەشە پێویستەکان</div>
       <button type="button" id="menuSettingsBtn" class="menu-item-btn">⚙️ Setting (ڕێکخستن و کوالێتی)</button>
-      <button type="button" id="menuServersBtn" class="menu-item-btn">📡 زیادکردنی سێرڤەرەکان</button>
       <button type="button" id="menuAllChannelsBtn" class="menu-item-btn">📺 هەموو کەناڵەکان</button>
       <button type="button" id="menuAdminBtn" class="menu-item-btn">🔐 پانێڵی ئەدمین</button>
       <button type="button" id="menuLogoutBtn" class="menu-item-btn danger-btn">🚪 دەرچوون</button>
@@ -693,53 +736,6 @@
           </select>
         </div>
       </div>
-    </div>
-
-    <div class="server-toggle-wrap">
-      <button type="button" id="toggleServersBtn" class="server-toggle-btn">
-        <span>زیادکردنی سێرڤەرەکان</span>
-        <span id="serverToggleArrow">▼</span>
-      </button>
-    </div>
-
-    <div id="serverDrawer" class="server-drawer hidden">
-      <input id="srvName" type="text" placeholder="ناوی سێرڤەر (بۆ نموونە: سێرڤەری 1 - وەرزش)" />
-
-      <div class="server-tabs" style="margin-top:10px;">
-        <button type="button" class="server-tab active" data-srv="m3u">m3u . m3u8</button>
-        <button type="button" class="server-tab" data-srv="xtream">Exream</button>
-        <button type="button" class="server-tab" data-srv="stalker">Stalker portal</button>
-        <button type="button" class="server-tab" data-srv="file">فایلی m3u</button>
-      </div>
-
-      <div id="srvFields_m3u" class="server-fields">
-        <input id="srvM3uUrl" type="text" placeholder="لینکی m3u یان m3u8..." />
-      </div>
-
-      <div id="srvFields_xtream" class="server-fields hidden">
-        <input id="srvXtHost" type="text" placeholder="Host / Server (http://domain:port)" />
-        <div class="row">
-          <input id="srvXtUser" type="text" placeholder="Username" />
-          <input id="srvXtPass" type="text" placeholder="Password" />
-        </div>
-      </div>
-
-      <div id="srvFields_stalker" class="server-fields hidden">
-        <input id="srvStPortal" type="text" placeholder="Portal URL" />
-        <input id="srvStMac" type="text" placeholder="MAC Address (00:1A:79:...)" />
-      </div>
-
-      <div id="srvFields_file" class="server-fields hidden">
-        <input id="srvM3uFile" type="file" accept=".m3u,.m3u8,text/plain" />
-      </div>
-
-      <div class="row">
-        <button type="button" id="importServerBtn">زیادکردنی سێرڤەر</button>
-        <button type="button" id="clearViewerServersBtn" class="secondary">سڕینەوەی سێرڤەرەکانی خۆم</button>
-      </div>
-      <div id="serverMsg" class="msg"></div>
-
-      <div id="savedServersList" class="saved-servers-list"></div>
     </div>
 
     <div id="categoryBar" class="cat-bar"></div>
@@ -881,13 +877,6 @@
       document.getElementById("playerControls").scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
-    document.getElementById("menuServersBtn").addEventListener("click", () => {
-      closeMenu();
-      serverDrawer.classList.remove("hidden");
-      serverToggleArrow.textContent = "▲";
-      document.getElementById("toggleServersBtn").scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-
     document.getElementById("menuAllChannelsBtn").addEventListener("click", () => {
       closeMenu();
       activeCategory = "📺 هەمووی";
@@ -1004,7 +993,6 @@
       document.getElementById("cornerTitle").textContent = ch.name;
       document.getElementById("currentChannelMeta").textContent = `(${codecLabel})`;
 
-      // لۆگۆ و ناوی سەر شاشە بۆ 2 چرکە دەردەکەوێت و پاشان خۆکارانە دەشاردرێتەوە
       cornerLogoBox.classList.remove("hidden");
       clearTimeout(cornerLogoTimer);
       cornerLogoTimer = setTimeout(() => cornerLogoBox.classList.add("hidden"), 2000);
