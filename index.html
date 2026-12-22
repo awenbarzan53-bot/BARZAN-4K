@@ -217,8 +217,8 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">00:30 • 21/12</div>
-      <div id="headerDaySub" class="header-day-sub">دووشەممە</div>
+      <div id="headerClockMain" class="header-clock-main">13:20 • 22/12</div>
+      <div id="headerDaySub" class="header-day-sub">سێشەممە</div>
     </div>
 
     <div class="header-left">
@@ -244,6 +244,10 @@
 
       <div id="serverDrawer" class="server-drawer">
         <input id="srvName" type="text" placeholder="ناوی سێرڤەر..." />
+        <div class="row">
+          <input id="srvGlobalUser" type="text" placeholder="username" autocomplete="off" />
+          <input id="srvGlobalPass" type="password" placeholder="password" autocomplete="off" />
+        </div>
         <div class="server-tabs" style="margin-top:10px;">
           <button type="button" class="server-tab active" data-srv="mixmedia">mixmedia</button>
           <button type="button" class="server-tab" data-srv="m3u">m3u . m3u8</button>
@@ -260,8 +264,8 @@
         <div id="srvFields_xtream" class="server-fields hidden">
           <input id="srvXtHost" type="text" placeholder="Host / Server" />
           <div class="row">
-            <input id="srvXtUser" type="text" placeholder="Username" />
-            <input id="srvXtPass" type="text" placeholder="Password" />
+            <input id="srvXtUser" type="text" placeholder="username" autocomplete="off" />
+            <input id="srvXtPass" type="password" placeholder="password" autocomplete="off" />
           </div>
         </div>
         <div id="srvFields_stalker" class="server-fields hidden">
@@ -340,6 +344,7 @@
           <div class="player-actions">
             <select id="modeSelect" style="margin:0; padding:7px 9px;">
               <option value="vlc" selected>VLC for Android</option>
+              <option value="exo">Exo Player</option>
               <option value="smart">Auto Player (HLS/TS/HTTP)</option>
               <option value="hls">HLS / HTTPS (.m3u8)</option>
               <option value="ts">MPEG-TS (.ts)</option>
@@ -640,16 +645,17 @@
       embedPlayer.src = "about:blank"; embedPlayer.classList.add("hidden"); videoPlayer.classList.remove("hidden");
     }
 
-    function openInVlcAndroid(src) {
+    function openInExternalPlayer(src, pkgName) {
       if (!src) return;
       const cleanUrl = src.replace(/^https?:\/\//i, "");
       const scheme = /^https:\/\//i.test(src) ? "https" : "http";
-      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
+      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=${pkgName};action=android.intent.action.VIEW;end`;
     }
 
     function startPlayback(src, mode = "vlc") {
       if (!src) return;
-      if (mode === "vlc") { openInVlcAndroid(src); return; }
+      if (mode === "vlc") { openInExternalPlayer(src, "org.videolan.vlc"); return; }
+      if (mode === "exo") { openInExternalPlayer(src, "com.google.android.exoplayer2.demo"); return; }
       destroyPlayers();
       const lower = src.toLowerCase();
 
@@ -749,6 +755,12 @@
       });
     });
 
+    function appendCredsToUrl(url, u, p) {
+      if (!url || (!u && !p)) return url;
+      const sep = url.includes("?") ? "&" : "?";
+      return `${url}${sep}username=${encodeURIComponent(u || "")}&password=${encodeURIComponent(p || "")}`;
+    }
+
     async function addServerChannels(parsedList, typeLabel, srvName) {
       const msg = document.getElementById("serverMsg");
       if (!parsedList.length) { msg.textContent = "هیچ کەناڵێک لەم سێرڤەرە نەدۆزرایەوە."; return; }
@@ -761,37 +773,48 @@
       renderSavedServersList(); renderCategoryList(); renderChannels();
     }
 
-    function parseMixmediaCode(rawCode) {
+    function parseMixmediaCode(rawCode, u, p) {
       const clean = (rawCode || "").trim();
       if (!clean) return [];
       if (clean.includes("#EXTINF")) return parseM3uText(clean, "mixmedia");
       const parts = clean.split(/[\s,;]+/).filter(Boolean);
       const cats = ["📰 هەواڵ", "⚽ وەرزش", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری"];
-      return parts.map((item, i) => ({ name: `mixmedia ${i + 1}`, category: cats[i % cats.length], logo: DEFAULT_LOGO, url: sanitizeSource(item), sourceType: "mixmedia" }));
+      return parts.map((item, i) => ({
+        name: `mixmedia ${i + 1}`,
+        category: cats[i % cats.length],
+        logo: DEFAULT_LOGO,
+        url: appendCredsToUrl(sanitizeSource(item), u, p),
+        sourceType: "mixmedia"
+      }));
     }
 
     document.getElementById("importServerBtn").addEventListener("click", async () => {
       const srvName = document.getElementById("srvName").value.trim() || "mixmedia";
+      const gUser = document.getElementById("srvGlobalUser").value.trim();
+      const gPass = document.getElementById("srvGlobalPass").value.trim();
       const msg = document.getElementById("serverMsg");
+
       if (activeServerTab === "mixmedia") {
         const code = document.getElementById("srvMixCode").value.trim();
         if (!code) { msg.textContent = "کۆد یان لینکی mixmedia داخڵ بکە."; return; }
         if (/^https?:\/\//i.test(code) && !code.includes("#EXTINF")) {
           try { const r = await fetch(code); const parsed = parseM3uText(await r.text(), "mixmedia"); if (parsed.length) { await addServerChannels(parsed, "mixmedia", srvName); return; } } catch {}
         }
-        await addServerChannels(parseMixmediaCode(code), "mixmedia", srvName);
+        await addServerChannels(parseMixmediaCode(code, gUser, gPass), "mixmedia", srvName);
       } else if (activeServerTab === "m3u") {
-        const url = sanitizeSource(document.getElementById("srvM3uUrl").value);
+        const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass);
         if (!url) { msg.textContent = "لینک بنووسە."; return; }
         try { const r = await fetch(url); const list = parseM3uText(await r.text(), "M3U"); if (list.length) { await addServerChannels(list, "M3U", srvName); return; } } catch {}
         await addServerChannels([{ name: srvName || "M3U8", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8", srvName);
       } else if (activeServerTab === "xtream") {
         const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, "");
-        const u = document.getElementById("srvXtUser").value.trim(); const p = document.getElementById("srvXtPass").value.trim();
+        const u = document.getElementById("srvXtUser").value.trim() || gUser;
+        const p = document.getElementById("srvXtPass").value.trim() || gPass;
         if (!host || !u || !p) { msg.textContent = "خانەکان پڕ بکەوە."; return; }
         await addServerChannels([{ name: srvName || "Exream", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${host}/get.php?username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}&type=m3u_plus&output=ts` }], "Exream", srvName);
       } else if (activeServerTab === "stalker") {
-        const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, ""); const mac = document.getElementById("srvStMac").value.trim();
+        const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, "");
+        const mac = document.getElementById("srvStMac").value.trim();
         if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; }
         await addServerChannels([{ name: srvName || "Stalker", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${portal}?mac=${encodeURIComponent(mac)}` }], "Stalker", srvName);
       } else if (activeServerTab === "file") {
