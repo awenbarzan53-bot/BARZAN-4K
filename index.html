@@ -109,7 +109,18 @@
     .player-controls { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: #0a1b38; }
     .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
-    .player-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .player-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+    .tivimate-slot {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 10px; border-radius: 10px; text-decoration: none;
+      background: #0f2954; border: 1px solid #2e67b8; color: #fff;
+      font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+    }
+    .tv-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 6px;
+      background: #0088ff; color: #fff; font-weight: 900; font-size: 0.76rem;
+    }
 
     .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 8px; }
     .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -153,7 +164,7 @@
     .side-menu { width: 100%; max-width: 380px; height: 100%; background: #0b1933; border-left: 1px solid #2d4e85; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     .menu-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #223c69; }
     .menu-section-title { font-size: 0.78rem; color: var(--muted); margin-top: 6px; font-weight: 700; }
-    .menu-item-btn { width: 100%; margin: 0; text-align: right; background: #13294f; color: var(--text); border: 1px solid #2b4e87; padding: 11px 12px; border-radius: 11px; font-weight: 700; }
+    .menu-item-btn { width: 100%; margin: 0; text-align: right; background: #13294f; color: var(--text); border: 1px solid #2b4e87; padding: 11px 12px; border-radius: 11px; font-weight: 700; text-decoration: none; display: block; }
     .menu-item-btn.danger-btn { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.45); color: #ff9eb0; }
     .server-toggle-btn { margin: 0; background: linear-gradient(135deg, #1479d6, #00a8e8); color: #fff; font-weight: 800; border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; }
     .server-drawer { background: #0f2345; border: 1px solid #2c4e87; border-radius: 14px; padding: 12px; }
@@ -217,8 +228,8 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">13:20 • 22/12</div>
-      <div id="headerDaySub" class="header-day-sub">سێشەممە</div>
+      <div id="headerClockMain" class="header-clock-main">10:22 • 25/12</div>
+      <div id="headerDaySub" class="header-day-sub">هەینی</div>
     </div>
 
     <div class="header-left">
@@ -285,6 +296,7 @@
       </div>
 
       <div class="menu-section-title">بەشە پێویستەکان</div>
+      <a class="menu-item-btn" href="https://www.mediafire.com/file/7lmprqti4zqivsq/TiviMate.apk/file" target="_blank" rel="noopener noreferrer">tv tivimate.apk (21.12 م.ب)</a>
       <button type="button" id="menuSettingsBtn" class="menu-item-btn">⚙️ Setting (ڕێکخستن و کوالێتی)</button>
       <button type="button" id="menuAllChannelsBtn" class="menu-item-btn">📺 هەموو کەناڵەکان</button>
       <button type="button" id="menuAdminBtn" class="menu-item-btn">🔐 پانێڵی ئەدمین</button>
@@ -345,6 +357,7 @@
             <select id="modeSelect" style="margin:0; padding:7px 9px;">
               <option value="vlc" selected>VLC for Android</option>
               <option value="exo">Exo Player</option>
+              <option value="tivimate">TiviMate</option>
               <option value="smart">Auto Player (HLS/TS/HTTP)</option>
               <option value="hls">HLS / HTTPS (.m3u8)</option>
               <option value="ts">MPEG-TS (.ts)</option>
@@ -358,6 +371,10 @@
               <option value="HD">HD</option>
               <option value="SD">SD</option>
             </select>
+            <a class="tivimate-slot" href="https://www.mediafire.com/file/7lmprqti4zqivsq/TiviMate.apk/file" target="_blank" rel="noopener noreferrer" title="tivimate.apk (21.12 م.ب)">
+              <span class="tv-badge">tv</span>
+              <span>tivimate.apk</span>
+            </a>
           </div>
         </div>
       </div>
@@ -426,6 +443,7 @@
     const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1";
     const VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
     const FAV_KEY = "barzan_4k_favs_v1";
+    const TIVIMATE_APK_URL = "https://www.mediafire.com/file/7lmprqti4zqivsq/TiviMate.apk/file";
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
 
     const BASE_CATEGORIES = [
@@ -656,6 +674,7 @@
       if (!src) return;
       if (mode === "vlc") { openInExternalPlayer(src, "org.videolan.vlc"); return; }
       if (mode === "exo") { openInExternalPlayer(src, "com.google.android.exoplayer2.demo"); return; }
+      if (mode === "tivimate") { openInExternalPlayer(src, "ar.tvplayer.tv"); return; }
       destroyPlayers();
       const lower = src.toLowerCase();
 
