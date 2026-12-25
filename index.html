@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BARZAN 4K</title>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
   <style>
     :root {
       --bg: #051126;
@@ -78,9 +76,34 @@
       border: 1px solid rgba(116, 178, 255, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
-    .player-stage { position: relative; background: #000; width: 100%; aspect-ratio: 16 / 9; }
-    video, iframe.embed-player { width: 100%; height: 100%; display: block; border: 0; background: #000; }
-    iframe.embed-player.hidden, video.hidden { display: none; }
+    .player-stage {
+      position: relative;
+      background: radial-gradient(circle at center, #11346b 0%, #050d1d 100%);
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .vlc-stage-card {
+      text-align: center;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .vlc-badge {
+      background: linear-gradient(135deg, #ff8800, #ff5500);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 8px 16px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(255, 119, 0, 0.35);
+    }
+    .vlc-sub { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
 
     .corner-logo {
       position: absolute; top: 10px; right: 10px; z-index: 6; display: flex; align-items: center; gap: 6px;
@@ -109,7 +132,12 @@
     .player-controls { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: #0a1b38; }
     .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
-    .player-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+    .player-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+    .vlc-launch-btn {
+      width: auto; margin: 0; padding: 8px 12px; border-radius: 10px;
+      background: linear-gradient(135deg, #ff8800, #ff5500); color: #fff;
+      font-weight: 900; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+    }
 
     .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 8px; }
     .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -217,7 +245,7 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">10:33 • 25/12</div>
+      <div id="headerClockMain" class="header-clock-main">10:42 • 25/12</div>
       <div id="headerDaySub" class="header-day-sub">هەینی</div>
     </div>
 
@@ -313,8 +341,12 @@
             <img id="cornerLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" draggable="false" onerror="this.style.display='none'" />
             <span id="cornerTitle">BARZAN 4K</span>
           </div>
-          <video id="videoPlayer" controls playsinline autoplay preload="auto"></video>
-          <iframe id="embedPlayer" class="embed-player hidden" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+
+          <div class="vlc-stage-card">
+            <div class="vlc-badge">VLC for Android</div>
+            <div id="vlcStageStatus" class="vlc-sub">کەناڵێک هەڵبژێرە تا ڕاستەوخۆ لە VLC for Android بکرێتەوە.</div>
+          </div>
+
           <div id="satOsd" class="sat-osd hidden">
             <div class="osd-row-main">
               <div id="osdNum" class="osd-num">01</div>
@@ -342,14 +374,8 @@
             <span id="currentChannelMeta" class="msg" style="margin:0; font-size:0.78rem;"></span>
           </div>
           <div class="player-actions">
-            <select id="modeSelect" style="margin:0; padding:7px 9px;">
-              <option value="universal" selected>Universal Pro (All Formats)</option>
-              <option value="hls">HLS / M3U8 Engine</option>
-              <option value="ts">MPEG-TS (.ts) Engine</option>
-              <option value="direct">Direct MP4 / MKV / HTTP</option>
-              <option value="embed">Embed / eja.tv / Code</option>
-              <option value="vlc">VLC for Android</option>
-              <option value="exo">Exo Player</option>
+            <select id="modeSelect" style="margin:0; padding:7px 9px;" disabled>
+              <option value="vlc" selected>VLC for Android</option>
             </select>
             <select id="qualitySelect" style="margin:0; padding:7px 9px;">
               <option value="AUTO" selected>Auto</option>
@@ -358,6 +384,7 @@
               <option value="HD">HD</option>
               <option value="SD">SD</option>
             </select>
+            <button type="button" id="openVlcBtn" class="vlc-launch-btn">▶ VLC</button>
           </div>
         </div>
       </div>
@@ -436,7 +463,7 @@
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia";
     let currentLogoData = DEFAULT_LOGO, currentSource = "";
-    let hlsInstance = null, mpegtsPlayer = null, osdHideTimer = null, cornerLogoTimer = null;
+    let osdHideTimer = null, cornerLogoTimer = null;
     let adminClicks = 0, adminTimer = null;
 
     const viewerLock = document.getElementById("viewerLock");
@@ -446,16 +473,9 @@
     const categoryList = document.getElementById("categoryList");
     const satOsd = document.getElementById("satOsd");
     const cornerLogoBox = document.getElementById("cornerLogoBox");
-    const videoPlayer = document.getElementById("videoPlayer");
-    const embedPlayer = document.getElementById("embedPlayer");
     const chLogoFile = document.getElementById("chLogoFile");
     const logoPreview = document.getElementById("logoPreview");
     const menuBackdrop = document.getElementById("menuBackdrop");
-    const modeSelect = document.getElementById("modeSelect");
-
-    modeSelect.addEventListener("change", () => {
-      if (currentSource) startPlayback(currentSource, modeSelect.value);
-    });
 
     document.getElementById("rotateDashBtn").addEventListener("click", () => {
       document.body.classList.toggle("force-landscape");
@@ -639,95 +659,26 @@
       osdHideTimer = setTimeout(() => satOsd.classList.add("hidden"), 2000);
     }
 
-    function destroyPlayers() {
-      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
-      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
-      videoPlayer.pause(); videoPlayer.removeAttribute("src"); videoPlayer.load();
-      embedPlayer.src = "about:blank"; embedPlayer.classList.add("hidden"); videoPlayer.classList.remove("hidden");
-    }
-
-    function openInExternalPlayer(src, pkgName) {
+    function openInVlc(src) {
       if (!src) return;
       const cleanUrl = src.replace(/^https?:\/\//i, "");
       const scheme = /^https:\/\//i.test(src) ? "https" : "http";
-      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=${pkgName};action=android.intent.action.VIEW;end`;
+      document.getElementById("vlcStageStatus").textContent = `کردنەوە لە VLC for Android: ${src}`;
+      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
     }
 
-    function startPlayback(src, mode = "universal") {
-      if (!src) return;
-      if (mode === "vlc") { openInExternalPlayer(src, "org.videolan.vlc"); return; }
-      if (mode === "exo") { openInExternalPlayer(src, "com.google.android.exoplayer2.demo"); return; }
-      destroyPlayers();
-      const lower = src.toLowerCase();
-
-      const playEmbed = () => {
-        videoPlayer.classList.add("hidden");
-        embedPlayer.classList.remove("hidden");
-        embedPlayer.src = src;
-      };
-
-      const playTs = () => {
-        if (window.mpegts && mpegts.isSupported()) {
-          mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src, cors: true });
-          mpegtsPlayer.attachMediaElement(videoPlayer);
-          mpegtsPlayer.load();
-          mpegtsPlayer.play().catch(() => {});
-          return true;
-        }
-        return false;
-      };
-
-      const playHls = (fallbackToTs = false) => {
-        if (window.Hls && window.Hls.isSupported()) {
-          hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true, maxBufferLength: 30 });
-          hlsInstance.loadSource(src);
-          hlsInstance.attachMedia(videoPlayer);
-          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
-          hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-            if (data.fatal) {
-              hlsInstance.destroy(); hlsInstance = null;
-              if (fallbackToTs && !playTs()) {
-                videoPlayer.src = src; videoPlayer.load(); videoPlayer.play().catch(() => playEmbed());
-              }
-            }
-          });
-          return true;
-        }
-        return false;
-      };
-
-      if (mode === "embed") { playEmbed(); return; }
-      if (mode === "ts") { if (!playTs()) { videoPlayer.src = src; videoPlayer.play().catch(() => {}); } return; }
-      if (mode === "hls") { if (!playHls(false)) { videoPlayer.src = src; videoPlayer.play().catch(() => {}); } return; }
-      if (mode === "direct") { videoPlayer.src = src; videoPlayer.load(); videoPlayer.play().catch(() => {}); return; }
-
-      // Universal Pro auto-detection & fallback chain
-      if (lower.includes("eja.tv") || lower.includes("/embed") || lower.includes("player.")) {
-        playEmbed();
-        return;
-      }
-      if (lower.includes(".ts") || lower.includes("type=mpegts") || lower.includes("output=ts")) {
-        if (playTs()) return;
-      }
-      if (lower.includes(".m3u8") || videoPlayer.canPlayType("application/vnd.apple.mpegurl")) {
-        if (playHls(true)) return;
-      }
-      videoPlayer.src = src;
-      videoPlayer.load();
-      videoPlayer.play().catch(() => {
-        if (!playHls(true) && !playTs()) playEmbed();
-      });
-    }
+    document.getElementById("openVlcBtn").addEventListener("click", () => {
+      if (currentSource) openInVlc(currentSource);
+    });
 
     function playChannel(ch) {
       const q = document.getElementById("qualitySelect").value;
-      const mode = modeSelect.value;
       const src = sanitizeSource(ch.url);
       currentSource = src; activeChannelNum = ch.number;
       const codecLabel = applyCodecProfile(ch, q);
       document.getElementById("currentChannelNum").textContent = String(ch.number).padStart(2, "0");
       document.getElementById("currentChannelTitle").textContent = ch.name;
-      showSatOsd(ch, codecLabel); renderChannels(); startPlayback(src, mode);
+      showSatOsd(ch, codecLabel); renderChannels(); openInVlc(src);
     }
 
     function toggleFav(name, e) { e.stopPropagation(); if (favorites.includes(name)) favorites = favorites.filter(x => x !== name); else favorites.push(name); saveFavorites(); renderCategoryList(); renderChannels(); }
