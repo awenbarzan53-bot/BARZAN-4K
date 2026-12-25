@@ -109,18 +109,7 @@
     .player-controls { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: #0a1b38; }
     .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
-    .player-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
-    .tivimate-slot {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 10px; border-radius: 10px; text-decoration: none;
-      background: #0f2954; border: 1px solid #2e67b8; color: #fff;
-      font-size: 0.78rem; font-weight: 800; white-space: nowrap;
-    }
-    .tv-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 22px; height: 22px; border-radius: 6px;
-      background: #0088ff; color: #fff; font-weight: 900; font-size: 0.76rem;
-    }
+    .player-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
 
     .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 8px; }
     .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -228,7 +217,7 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">10:22 • 25/12</div>
+      <div id="headerClockMain" class="header-clock-main">10:33 • 25/12</div>
       <div id="headerDaySub" class="header-day-sub">هەینی</div>
     </div>
 
@@ -296,7 +285,6 @@
       </div>
 
       <div class="menu-section-title">بەشە پێویستەکان</div>
-      <a class="menu-item-btn" href="https://www.mediafire.com/file/7lmprqti4zqivsq/TiviMate.apk/file" target="_blank" rel="noopener noreferrer">tv tivimate.apk (21.12 م.ب)</a>
       <button type="button" id="menuSettingsBtn" class="menu-item-btn">⚙️ Setting (ڕێکخستن و کوالێتی)</button>
       <button type="button" id="menuAllChannelsBtn" class="menu-item-btn">📺 هەموو کەناڵەکان</button>
       <button type="button" id="menuAdminBtn" class="menu-item-btn">🔐 پانێڵی ئەدمین</button>
@@ -355,14 +343,13 @@
           </div>
           <div class="player-actions">
             <select id="modeSelect" style="margin:0; padding:7px 9px;">
-              <option value="vlc" selected>VLC for Android</option>
+              <option value="universal" selected>Universal Pro (All Formats)</option>
+              <option value="hls">HLS / M3U8 Engine</option>
+              <option value="ts">MPEG-TS (.ts) Engine</option>
+              <option value="direct">Direct MP4 / MKV / HTTP</option>
+              <option value="embed">Embed / eja.tv / Code</option>
+              <option value="vlc">VLC for Android</option>
               <option value="exo">Exo Player</option>
-              <option value="tivimate">TiviMate</option>
-              <option value="smart">Auto Player (HLS/TS/HTTP)</option>
-              <option value="hls">HLS / HTTPS (.m3u8)</option>
-              <option value="ts">MPEG-TS (.ts)</option>
-              <option value="http">HTTP / HTTPS Direct</option>
-              <option value="embed">eja.tv / Embed</option>
             </select>
             <select id="qualitySelect" style="margin:0; padding:7px 9px;">
               <option value="AUTO" selected>Auto</option>
@@ -371,10 +358,6 @@
               <option value="HD">HD</option>
               <option value="SD">SD</option>
             </select>
-            <a class="tivimate-slot" href="https://www.mediafire.com/file/7lmprqti4zqivsq/TiviMate.apk/file" target="_blank" rel="noopener noreferrer" title="tivimate.apk (21.12 م.ب)">
-              <span class="tv-badge">tv</span>
-              <span>tivimate.apk</span>
-            </a>
           </div>
         </div>
       </div>
@@ -409,7 +392,7 @@
             <option value="🎵 میوزیک">🎵 میوزیک</option>
             <option value="📡 گشتی">📡 گشتی</option>
           </select>
-          <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .m3u8 / .ts / eja.tv)" />
+          <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .m3u8 / .ts / mp4 / eja.tv)" />
           <div class="row">
             <button id="addChBtn">پاشەکەوت / نوێکردنەوەی کەناڵ</button>
             <button id="clearFormBtn" class="secondary">پاککردنەوە</button>
@@ -443,7 +426,6 @@
     const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1";
     const VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
     const FAV_KEY = "barzan_4k_favs_v1";
-    const TIVIMATE_APK_URL = "https://www.mediafire.com/file/7lmprqti4zqivsq/TiviMate.apk/file";
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
 
     const BASE_CATEGORIES = [
@@ -515,7 +497,8 @@
       const v = (raw || "").trim();
       if (!v) return "";
       const iframeMatch = v.match(/src=["']([^"']+)["']/i);
-      const clean = iframeMatch ? iframeMatch[1].trim() : v;
+      const urlMatch = v.match(/(https?:\/\/[^\s"'<>]+)/i);
+      const clean = iframeMatch ? iframeMatch[1].trim() : (urlMatch ? urlMatch[1].trim() : v);
       if (/^(https?:\/\/|rtmp:\/\/)/i.test(clean)) return clean;
       if (/eja\.tv/i.test(clean)) return clean.startsWith("http") ? clean : "https://" + clean;
       if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(clean)) return "https://" + clean;
@@ -670,20 +653,18 @@
       window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=${pkgName};action=android.intent.action.VIEW;end`;
     }
 
-    function startPlayback(src, mode = "vlc") {
+    function startPlayback(src, mode = "universal") {
       if (!src) return;
       if (mode === "vlc") { openInExternalPlayer(src, "org.videolan.vlc"); return; }
       if (mode === "exo") { openInExternalPlayer(src, "com.google.android.exoplayer2.demo"); return; }
-      if (mode === "tivimate") { openInExternalPlayer(src, "ar.tvplayer.tv"); return; }
       destroyPlayers();
       const lower = src.toLowerCase();
 
-      if (mode === "embed" || (mode === "smart" && lower.includes("eja.tv"))) {
+      const playEmbed = () => {
         videoPlayer.classList.add("hidden");
         embedPlayer.classList.remove("hidden");
         embedPlayer.src = src;
-        return;
-      }
+      };
 
       const playTs = () => {
         if (window.mpegts && mpegts.isSupported()) {
@@ -696,16 +677,18 @@
         return false;
       };
 
-      const playHls = () => {
+      const playHls = (fallbackToTs = false) => {
         if (window.Hls && window.Hls.isSupported()) {
-          hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+          hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true, maxBufferLength: 30 });
           hlsInstance.loadSource(src);
           hlsInstance.attachMedia(videoPlayer);
           hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
           hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-            if (data.fatal && mode === "smart") {
+            if (data.fatal) {
               hlsInstance.destroy(); hlsInstance = null;
-              if (!playTs()) { videoPlayer.src = src; videoPlayer.play().catch(() => {}); }
+              if (fallbackToTs && !playTs()) {
+                videoPlayer.src = src; videoPlayer.load(); videoPlayer.play().catch(() => playEmbed());
+              }
             }
           });
           return true;
@@ -713,17 +696,27 @@
         return false;
       };
 
+      if (mode === "embed") { playEmbed(); return; }
       if (mode === "ts") { if (!playTs()) { videoPlayer.src = src; videoPlayer.play().catch(() => {}); } return; }
-      if (mode === "hls") { if (!playHls()) { videoPlayer.src = src; videoPlayer.play().catch(() => {}); } return; }
-      if (mode === "http") { videoPlayer.src = src; videoPlayer.load(); videoPlayer.play().catch(() => {}); return; }
+      if (mode === "hls") { if (!playHls(false)) { videoPlayer.src = src; videoPlayer.play().catch(() => {}); } return; }
+      if (mode === "direct") { videoPlayer.src = src; videoPlayer.load(); videoPlayer.play().catch(() => {}); return; }
 
-      if (lower.includes(".ts")) { if (playTs()) return; }
+      // Universal Pro auto-detection & fallback chain
+      if (lower.includes("eja.tv") || lower.includes("/embed") || lower.includes("player.")) {
+        playEmbed();
+        return;
+      }
+      if (lower.includes(".ts") || lower.includes("type=mpegts") || lower.includes("output=ts")) {
+        if (playTs()) return;
+      }
       if (lower.includes(".m3u8") || videoPlayer.canPlayType("application/vnd.apple.mpegurl")) {
-        if (playHls()) return;
+        if (playHls(true)) return;
       }
       videoPlayer.src = src;
       videoPlayer.load();
-      videoPlayer.play().catch(() => { if (!playHls()) playTs(); });
+      videoPlayer.play().catch(() => {
+        if (!playHls(true) && !playTs()) playEmbed();
+      });
     }
 
     function playChannel(ch) {
