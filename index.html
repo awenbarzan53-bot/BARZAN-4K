@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BARZAN 4K</title>
-  <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
-  <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
   <style>
     :root {
       --bg: #051126;
@@ -89,23 +88,24 @@
       justify-content: center;
       overflow: hidden;
     }
-    #plyrWrap {
+    #smartPlayerWrap {
       width: 100%;
       height: 100%;
       display: none;
+      background: #000;
     }
-    #plyrWrap.active {
+    #smartPlayerWrap.active {
       display: block;
     }
-    #plyrWrap .plyr,
-    #plyrWrap video,
-    #plyrWrap iframe {
+    #smartPlayerWrap video,
+    #smartPlayerWrap iframe {
       width: 100%;
       height: 100%;
       border: 0;
       background: #000;
+      display: block;
     }
-    .vlc-stage-card {
+    .stage-card {
       text-align: center;
       max-width: 420px;
       display: flex;
@@ -114,17 +114,17 @@
       gap: 10px;
       padding: 16px;
     }
-    .vlc-stage-card.hidden { display: none; }
-    .vlc-badge {
-      background: linear-gradient(135deg, #ff8800, #ff5500);
-      color: #fff;
+    .stage-card.hidden { display: none; }
+    .stage-badge {
+      background: linear-gradient(135deg, #0088ff, #00c6ff);
+      color: #041324;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.96rem;
       padding: 8px 16px;
       border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(255, 119, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 180, 255, 0.32);
     }
-    .vlc-sub { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    .stage-sub { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
 
     .corner-logo {
       position: absolute; top: 10px; right: 10px; z-index: 6; display: flex; align-items: center; gap: 6px;
@@ -153,12 +153,7 @@
     .player-controls { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: #0a1b38; }
     .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
-    .player-actions { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; align-items: center; }
-    .vlc-launch-btn {
-      width: auto; margin: 0; padding: 8px 12px; border-radius: 10px;
-      background: linear-gradient(135deg, #ff8800, #ff5500); color: #fff;
-      font-weight: 900; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
-    }
+    .player-actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; align-items: center; }
 
     .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 8px; }
     .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -233,6 +228,19 @@
     .lock-screen { position: fixed; inset: 0; background: rgba(5, 13, 28, 0.97); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
     .lock-screen.hidden { display: none; }
     .modal-card { width: 100%; max-width: 420px; background: #0d2244; border: 1px solid #2e548f; border-radius: 16px; padding: 22px; }
+    .success-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      text-align: center;
+      line-height: 1.65;
+    }
+    .success-banner.hidden { display: none; }
+    .success-banner .s-top { font-size: 0.98rem; font-weight: 900; color: #6ee7b7; }
+    .success-banner .s-sub { font-size: 0.88rem; font-weight: 700; color: #f4f8ff; margin-top: 2px; }
+
     input, select, button { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid #2f548f; background: #08152b; color: var(--text); font-size: 0.88rem; margin-top: 8px; }
     button { background: var(--accent); color: #041324; font-weight: 800; border: none; cursor: pointer; }
     button.secondary { background: #1b3663; color: var(--text); }
@@ -260,6 +268,10 @@
       <input id="viewerCode" type="text" placeholder="barzantv4k" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
       <button type="button" id="unlockViewerBtn">کردنەوە</button>
       <div id="viewerMsg" class="msg"></div>
+      <div id="viewerSuccessBox" class="success-banner hidden">
+        <div class="s-top">داخڵ بون سه رکە وتو بو ✅</div>
+        <div class="s-sub">چێژله سه یرکردنی کە ناڵه کان ببینە 📺</div>
+      </div>
     </div>
   </div>
 
@@ -270,7 +282,7 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">23:19 • 26/12</div>
+      <div id="headerClockMain" class="header-clock-main">23:41 • 26/12</div>
       <div id="headerDaySub" class="header-day-sub">شەممە</div>
     </div>
 
@@ -340,7 +352,6 @@
       <div class="menu-section-title">بەشە پێویستەکان</div>
       <button type="button" id="menuSettingsBtn" class="menu-item-btn">⚙️ Setting (ڕێکخستن و کوالێتی)</button>
       <button type="button" id="menuAllChannelsBtn" class="menu-item-btn">📺 هەموو کەناڵەکان</button>
-      <button type="button" id="menuAdminBtn" class="menu-item-btn">🔐 پانێڵی ئەدمین</button>
       <button type="button" id="menuLogoutBtn" class="menu-item-btn danger-btn">🚪 دەرچوون</button>
 
       <div class="menu-section-title">تۆڕە کۆمەڵایەتییەکان</div>
@@ -349,7 +360,7 @@
         <span class="fb-icon">f</span>
       </a>
       <a class="social-card-stacked" href="https://www.facebook.com/share/g/1554xMJ5X9f/" target="_blank" rel="noopener noreferrer">
-        <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_2.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" draggable="false" onerror="this.style.display='none'" />
+        <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_3.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" draggable="false" onerror="this.style.display='none'" />
         <div class="social-row-inline">
           <span class="social-label">گرووپ فیسبوک تەکنەلۆژیا و زانیاری</span>
           <span class="fb-icon">f</span>
@@ -375,12 +386,12 @@
             <span id="cornerTitle">BARZAN 4K</span>
           </div>
 
-          <div id="vlcStageCard" class="vlc-stage-card">
-            <div class="vlc-badge">VLC for Android</div>
-            <div id="vlcStageStatus" class="vlc-sub">کەناڵێک هەڵبژێرە تا بە Plyr یان VLC for Android بکرێتەوە.</div>
+          <div id="stageCard" class="stage-card">
+            <div class="stage-badge">BARZAN Smart Player</div>
+            <div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە شێوەی زیرەک (HLS / TS / MP4 / Embed / VLC) بکرێتەوە.</div>
           </div>
 
-          <div id="plyrWrap"></div>
+          <div id="smartPlayerWrap"></div>
 
           <div id="satOsd" class="sat-osd hidden">
             <div class="osd-row-main">
@@ -410,7 +421,7 @@
           </div>
           <div class="player-actions">
             <select id="modeSelect" style="margin:0; padding:7px 9px;">
-              <option value="plyr" selected>Plyr Player</option>
+              <option value="smart" selected>BARZAN Smart Player</option>
               <option value="vlc">VLC for Android</option>
             </select>
             <select id="qualitySelect" style="margin:0; padding:7px 9px;">
@@ -420,7 +431,6 @@
               <option value="HD">HD</option>
               <option value="SD">SD</option>
             </select>
-            <button type="button" id="openVlcBtn" class="vlc-launch-btn">▶ VLC</button>
           </div>
         </div>
       </div>
@@ -443,8 +453,6 @@
           <select id="chCat">
             <option value="📺 هەموو کەناڵەکان">📺 هەموو کەناڵەکان</option>
             <option value="⭐ دڵخوازەکان">⭐ دڵخوازەکان</option>
-            <option value="🌐 جیهانی">🌐 جیهانی</option>
-            <option value="🇹🇷 Turki">🇹🇷 Turki</option>
             <option value="📰 هەواڵ">📰 هەواڵ</option>
             <option value="⚽ وەرزش" selected>⚽ وەرزش</option>
             <option value="🕌 ئاینی">🕌 ئاینی</option>
@@ -456,6 +464,8 @@
             <option value="🎭 دراما">🎭 دراما</option>
             <option value="🎵 میوزیک">🎵 میوزیک</option>
             <option value="📡 گشتی">📡 گشتی</option>
+            <option value="🌐 جیهانی">🌐 جیهانی</option>
+            <option value="🇹🇷 Turki">🇹🇷 Turki</option>
           </select>
           <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .m3u8 / .ts / mp4 / eja.tv)" />
           <div class="row">
@@ -494,20 +504,22 @@
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
 
     const BASE_CATEGORIES = [
-      "📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "🌐 جیهانی", "🇹🇷 Turki", "📰 هەواڵ",
+      "📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ",
       "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K",
-      "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی"
+      "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی",
+      "🌐 جیهانی", "🇹🇷 Turki"
     ];
 
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia";
     let currentLogoData = DEFAULT_LOGO, currentSource = "";
-    let hlsInstance = null, plyrInstance = null, osdHideTimer = null, cornerLogoTimer = null;
+    let hlsInstance = null, mpegtsPlayer = null, osdHideTimer = null, cornerLogoTimer = null;
     let adminClicks = 0, adminTimer = null;
 
     const viewerLock = document.getElementById("viewerLock");
     const viewerCodeInput = document.getElementById("viewerCode");
     const viewerMsg = document.getElementById("viewerMsg");
+    const viewerSuccessBox = document.getElementById("viewerSuccessBox");
     const adminLock = document.getElementById("adminLock");
     const adminPanel = document.getElementById("adminPanel");
     const channelsGrid = document.getElementById("channelsGrid");
@@ -518,16 +530,22 @@
     const logoPreview = document.getElementById("logoPreview");
     const menuBackdrop = document.getElementById("menuBackdrop");
     const modeSelect = document.getElementById("modeSelect");
-    const plyrWrap = document.getElementById("plyrWrap");
-    const vlcStageCard = document.getElementById("vlcStageCard");
+    const smartPlayerWrap = document.getElementById("smartPlayerWrap");
+    const stageCard = document.getElementById("stageCard");
+    const stageStatus = document.getElementById("stageStatus");
 
     function unlockViewer() {
       const val = (viewerCodeInput.value || "").replace(/\s+/g, "").toLowerCase();
       if (val === VIEWER_PASS.toLowerCase()) {
         try { sessionStorage.setItem("barzan_viewer_ok", "1"); } catch {}
         viewerMsg.textContent = "";
-        viewerLock.classList.add("hidden");
+        viewerSuccessBox.classList.remove("hidden");
+        setTimeout(() => {
+          viewerLock.classList.add("hidden");
+          viewerSuccessBox.classList.add("hidden");
+        }, 1600);
       } else {
+        viewerSuccessBox.classList.add("hidden");
         viewerMsg.textContent = "کۆدی بینەر هەڵەیە (barzantv4k).";
       }
     }
@@ -569,16 +587,12 @@
 
     document.getElementById("menuSettingsBtn").addEventListener("click", () => { closeMenu(); document.getElementById("playerControls").scrollIntoView({ behavior: "smooth", block: "center" }); });
     document.getElementById("menuAllChannelsBtn").addEventListener("click", () => { closeMenu(); activeCategory = "📺 هەموو کەناڵەکان"; renderCategoryList(); renderChannels(); });
-    document.getElementById("menuAdminBtn").addEventListener("click", () => {
-      closeMenu();
-      if (isAdminUnlocked()) { adminPanel.classList.remove("hidden"); renderSavedServersList(); renderChannels(); }
-      else { document.getElementById("adminCode").value = ""; document.getElementById("adminLockMsg").textContent = ""; adminLock.classList.remove("hidden"); }
-    });
     document.getElementById("menuLogoutBtn").addEventListener("click", () => {
       closeMenu();
       try { sessionStorage.removeItem("barzan_viewer_ok"); sessionStorage.removeItem("barzan_admin_ok"); } catch {}
       adminPanel.classList.add("hidden");
       viewerCodeInput.value = "";
+      viewerSuccessBox.classList.add("hidden");
       viewerLock.classList.remove("hidden");
     });
 
@@ -728,20 +742,20 @@
       osdHideTimer = setTimeout(() => satOsd.classList.add("hidden"), 2000);
     }
 
-    function destroyPlyr() {
+    function destroySmartPlayer() {
       if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
-      if (plyrInstance) { plyrInstance.destroy(); plyrInstance = null; }
-      plyrWrap.innerHTML = "";
-      plyrWrap.classList.remove("active");
+      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+      smartPlayerWrap.innerHTML = "";
+      smartPlayerWrap.classList.remove("active");
     }
 
     function openInVlc(src) {
       if (!src) return;
-      destroyPlyr();
-      vlcStageCard.classList.remove("hidden");
+      destroySmartPlayer();
+      stageCard.classList.remove("hidden");
       const cleanUrl = src.replace(/^https?:\/\//i, "");
       const scheme = /^https:\/\//i.test(src) ? "https" : "http";
-      document.getElementById("vlcStageStatus").textContent = `کردنەوە لە VLC for Android: ${src}`;
+      stageStatus.textContent = `کردنەوە لە VLC for Android: ${src}`;
       window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
     }
 
@@ -752,14 +766,14 @@
         return;
       }
 
-      destroyPlyr();
-      vlcStageCard.classList.add("hidden");
-      plyrWrap.classList.add("active");
-      document.getElementById("currentChannelMeta").textContent = "(Plyr Player)";
+      destroySmartPlayer();
+      stageCard.classList.add("hidden");
+      smartPlayerWrap.classList.add("active");
+      document.getElementById("currentChannelMeta").textContent = "(BARZAN Smart Player)";
 
       const lower = src.toLowerCase();
-      if (lower.includes("eja.tv") || lower.includes("/embed")) {
-        plyrWrap.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+      if (lower.includes("eja.tv") || lower.includes("/embed") || lower.includes("youtube.com") || lower.includes("youtu.be")) {
+        smartPlayerWrap.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
         return;
       }
 
@@ -767,31 +781,34 @@
       video.playsInline = true;
       video.autoplay = true;
       video.controls = true;
-      plyrWrap.appendChild(video);
+      smartPlayerWrap.appendChild(video);
 
-      if (window.Hls && window.Hls.isSupported() && lower.includes(".m3u8")) {
-        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+      if (window.Hls && window.Hls.isSupported() && (lower.includes(".m3u8") || lower.includes("m3u8"))) {
+        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true, maxBufferLength: 30 });
         hlsInstance.loadSource(src);
         hlsInstance.attachMedia(video);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-          plyrInstance = new Plyr(video, { controls: ["play-large", "play", "mute", "volume", "settings", "pip", "fullscreen"] });
-          video.play().catch(() => {});
-        });
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => { video.play().catch(() => {}); });
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {
-            document.getElementById("vlcStageStatus").textContent = "Plyr نەیتوانی بیکاتەوە؛ دوگمەی ▶ VLC دابگرە.";
+            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hlsInstance.startLoad();
+            else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hlsInstance.recoverMediaError();
+            else {
+              stageCard.classList.remove("hidden");
+              smartPlayerWrap.classList.remove("active");
+              stageStatus.textContent = "لینکەکە لە ناو وێبدا نەکرایەوە؛ لە خوارەوە VLC for Android هەڵبژێرە.";
+            }
           }
         });
+      } else if (window.mpegts && window.mpegts.isSupported() && (lower.includes(".ts") || lower.includes("output=ts"))) {
+        mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src });
+        mpegtsPlayer.attachMediaElement(video);
+        mpegtsPlayer.load();
+        mpegtsPlayer.play().catch(() => {});
       } else {
         video.src = src;
-        plyrInstance = new Plyr(video, { controls: ["play-large", "play", "mute", "volume", "settings", "pip", "fullscreen"] });
         video.play().catch(() => {});
       }
     }
-
-    document.getElementById("openVlcBtn").addEventListener("click", () => {
-      if (currentSource) openInVlc(currentSource);
-    });
 
     function playChannel(ch) {
       const q = document.getElementById("qualitySelect").value;
@@ -864,7 +881,7 @@
       if (!clean) return [];
       if (clean.includes("#EXTINF")) return parseM3uText(clean, "mixmedia");
       const parts = clean.split(/[\s,;]+/).filter(Boolean);
-      const cats = ["🌐 جیهانی", "🇹🇷 Turki", "📰 هەواڵ", "⚽ وەرزش", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری"];
+      const cats = ["📰 هەواڵ", "⚽ وەرزش", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🌐 جیهانی", "🇹🇷 Turki"];
       return parts.map((item, i) => ({
         name: `mixmedia ${i + 1}`,
         category: cats[i % cats.length],
