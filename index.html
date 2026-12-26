@@ -266,7 +266,7 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">15:46 • 26/12</div>
+      <div id="headerClockMain" class="header-clock-main">22:37 • 26/12</div>
       <div id="headerDaySub" class="header-day-sub">شەممە</div>
     </div>
 
@@ -431,6 +431,8 @@
           <select id="chCat">
             <option value="📺 هەموو کەناڵەکان">📺 هەموو کەناڵەکان</option>
             <option value="⭐ دڵخوازەکان">⭐ دڵخوازەکان</option>
+            <option value="🌐 جیهانی">🌐 جیهانی</option>
+            <option value="🇹🇷 Turki">🇹🇷 Turki</option>
             <option value="📰 هەواڵ">📰 هەواڵ</option>
             <option value="⚽ وەرزش" selected>⚽ وەرزش</option>
             <option value="🕌 ئاینی">🕌 ئاینی</option>
@@ -480,8 +482,9 @@
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
 
     const BASE_CATEGORIES = [
-      "📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی",
-      "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی"
+      "📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "🌐 جیهانی", "🇹🇷 Turki", "📰 هەواڵ",
+      "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K",
+      "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی"
     ];
 
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
@@ -849,7 +852,7 @@
       if (!clean) return [];
       if (clean.includes("#EXTINF")) return parseM3uText(clean, "mixmedia");
       const parts = clean.split(/[\s,;]+/).filter(Boolean);
-      const cats = ["📰 هەواڵ", "⚽ وەرزش", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری"];
+      const cats = ["🌐 جیهانی", "🇹🇷 Turki", "📰 هەواڵ", "⚽ وەرزش", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری"];
       return parts.map((item, i) => ({
         name: `mixmedia ${i + 1}`,
         category: cats[i % cats.length],
