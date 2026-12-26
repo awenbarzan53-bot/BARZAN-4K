@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BARZAN 4K</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <style>
     :root {
       --bg: #051126;
@@ -84,7 +85,21 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      overflow: hidden;
+    }
+    #customPlayerBox {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #customPlayerBox.active { display: flex; }
+    #customPlayerBox video, #customPlayerBox iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
     }
     .vlc-stage-card {
       text-align: center;
@@ -93,7 +108,9 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      padding: 16px;
     }
+    .vlc-stage-card.hidden { display: none; }
     .vlc-badge {
       background: linear-gradient(135deg, #ff8800, #ff5500);
       color: #fff;
@@ -132,7 +149,7 @@
     .player-controls { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: #0a1b38; }
     .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
-    .player-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+    .player-actions { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; align-items: center; }
     .vlc-launch-btn {
       width: auto; margin: 0; padding: 8px 12px; border-radius: 10px;
       background: linear-gradient(135deg, #ff8800, #ff5500); color: #fff;
@@ -245,8 +262,8 @@
     </div>
 
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">10:42 • 25/12</div>
-      <div id="headerDaySub" class="header-day-sub">هەینی</div>
+      <div id="headerClockMain" class="header-clock-main">15:32 • 26/12</div>
+      <div id="headerDaySub" class="header-day-sub">شەممە</div>
     </div>
 
     <div class="header-left">
@@ -342,10 +359,12 @@
             <span id="cornerTitle">BARZAN 4K</span>
           </div>
 
-          <div class="vlc-stage-card">
+          <div id="vlcStageCard" class="vlc-stage-card">
             <div class="vlc-badge">VLC for Android</div>
-            <div id="vlcStageStatus" class="vlc-sub">کەناڵێک هەڵبژێرە تا ڕاستەوخۆ لە VLC for Android بکرێتەوە.</div>
+            <div id="vlcStageStatus" class="vlc-sub">کەناڵێک هەڵبژێرە تا بە پلەیەری هەڵبژێردراو یان VLC for Android بکرێتەوە.</div>
           </div>
+
+          <div id="customPlayerBox"></div>
 
           <div id="satOsd" class="sat-osd hidden">
             <div class="osd-row-main">
@@ -374,8 +393,15 @@
             <span id="currentChannelMeta" class="msg" style="margin:0; font-size:0.78rem;"></span>
           </div>
           <div class="player-actions">
-            <select id="modeSelect" style="margin:0; padding:7px 9px;" disabled>
+            <select id="modeSelect" style="margin:0; padding:7px 9px;">
               <option value="vlc" selected>VLC for Android</option>
+              <option value="jwplayer">JW PLAYER 8</option>
+              <option value="llhls">LOW-LATENCY HLS</option>
+              <option value="vidstack">VIDSTACK PLAYER</option>
+              <option value="artplayer">ARTPLAYER</option>
+              <option value="clappr">CLAPPR PLAYER</option>
+              <option value="shaka">SHAKA PLAYER</option>
+              <option value="videojs">VIDEO.JS</option>
             </select>
             <select id="qualitySelect" style="margin:0; padding:7px 9px;">
               <option value="AUTO" selected>Auto</option>
@@ -460,10 +486,21 @@
       "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی"
     ];
 
+    const PLAYER_LABELS = {
+      vlc: "VLC for Android",
+      jwplayer: "JW PLAYER 8",
+      llhls: "LOW-LATENCY HLS",
+      vidstack: "VIDSTACK PLAYER",
+      artplayer: "ARTPLAYER",
+      clappr: "CLAPPR PLAYER",
+      shaka: "SHAKA PLAYER",
+      videojs: "VIDEO.JS"
+    };
+
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia";
     let currentLogoData = DEFAULT_LOGO, currentSource = "";
-    let osdHideTimer = null, cornerLogoTimer = null;
+    let hlsInstance = null, osdHideTimer = null, cornerLogoTimer = null;
     let adminClicks = 0, adminTimer = null;
 
     const viewerLock = document.getElementById("viewerLock");
@@ -476,9 +513,16 @@
     const chLogoFile = document.getElementById("chLogoFile");
     const logoPreview = document.getElementById("logoPreview");
     const menuBackdrop = document.getElementById("menuBackdrop");
+    const modeSelect = document.getElementById("modeSelect");
+    const customPlayerBox = document.getElementById("customPlayerBox");
+    const vlcStageCard = document.getElementById("vlcStageCard");
 
     document.getElementById("rotateDashBtn").addEventListener("click", () => {
       document.body.classList.toggle("force-landscape");
+    });
+
+    modeSelect.addEventListener("change", () => {
+      if (currentSource) runPlayerMode(currentSource, modeSelect.value);
     });
 
     function isAdminUnlocked() { return sessionStorage.getItem("barzan_admin_ok") === "1"; }
@@ -659,12 +703,68 @@
       osdHideTimer = setTimeout(() => satOsd.classList.add("hidden"), 2000);
     }
 
+    function destroyCustomPlayer() {
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      customPlayerBox.innerHTML = "";
+      customPlayerBox.classList.remove("active");
+    }
+
     function openInVlc(src) {
       if (!src) return;
+      destroyCustomPlayer();
+      vlcStageCard.classList.remove("hidden");
       const cleanUrl = src.replace(/^https?:\/\//i, "");
       const scheme = /^https:\/\//i.test(src) ? "https" : "http";
       document.getElementById("vlcStageStatus").textContent = `کردنەوە لە VLC for Android: ${src}`;
       window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
+    }
+
+    function runPlayerMode(src, mode) {
+      if (!src) return;
+      if (mode === "vlc") {
+        openInVlc(src);
+        return;
+      }
+
+      destroyCustomPlayer();
+      vlcStageCard.classList.add("hidden");
+      customPlayerBox.classList.add("active");
+
+      const playerTitle = PLAYER_LABELS[mode] || "Player";
+      document.getElementById("currentChannelMeta").textContent = `(${playerTitle})`;
+
+      const video = document.createElement("video");
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute("data-engine", mode);
+      customPlayerBox.appendChild(video);
+
+      const lower = src.toLowerCase();
+      if (lower.includes("eja.tv") || lower.includes("/embed")) {
+        customPlayerBox.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+        return;
+      }
+
+      if (window.Hls && window.Hls.isSupported() && (lower.includes(".m3u8") || mode === "llhls" || mode === "jwplayer" || mode === "shaka" || mode === "vidstack" || mode === "artplayer" || mode === "clappr" || mode === "videojs")) {
+        hlsInstance = new Hls({
+          enableWorker: true,
+          lowLatencyMode: mode === "llhls",
+          maxBufferLength: mode === "llhls" ? 6 : 20
+        });
+        hlsInstance.loadSource(src);
+        hlsInstance.attachMedia(video);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+        hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) {
+            document.getElementById("vlcStageStatus").textContent = `${playerTitle} نەیتوانی بیکاتەوە؛ دوگمەی ▶ VLC دابگرە.`;
+          }
+        });
+      } else {
+        video.src = src;
+        video.load();
+        video.play().catch(() => {});
+      }
     }
 
     document.getElementById("openVlcBtn").addEventListener("click", () => {
@@ -678,7 +778,8 @@
       const codecLabel = applyCodecProfile(ch, q);
       document.getElementById("currentChannelNum").textContent = String(ch.number).padStart(2, "0");
       document.getElementById("currentChannelTitle").textContent = ch.name;
-      showSatOsd(ch, codecLabel); renderChannels(); openInVlc(src);
+      showSatOsd(ch, codecLabel); renderChannels();
+      runPlayerMode(src, modeSelect.value);
     }
 
     function toggleFav(name, e) { e.stopPropagation(); if (favorites.includes(name)) favorites = favorites.filter(x => x !== name); else favorites.push(name); saveFavorites(); renderCategoryList(); renderChannels(); }
