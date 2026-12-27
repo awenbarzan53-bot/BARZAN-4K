@@ -159,11 +159,35 @@
     .car-cluster-wrap { width: 100%; flex: 1; background: #141416; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #292b30; min-height: 0; }
     .car-cluster-wrap svg { width: 100%; height: 100%; display: block; }
 
-    .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 8px; overflow-x: auto; padding-bottom: 2px; flex-shrink: 0; }
-    .car-barzan-badge { display: flex; align-items: center; gap: 8px; background: #1d2026; border: 1px solid #353944; border-radius: 10px; padding: 4px 10px; }
-    .car-barzan-badge img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent-2); }
-    .car-barzan-brand { font-size: 0.78rem; font-weight: 900; color: var(--accent-2); white-space: nowrap; }
-    .car-barzan-dt { font-size: 0.7rem; font-weight: 800; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
+    .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px; overflow-x: auto; padding-bottom: 2px; flex-shrink: 0; }
+    .car-barzan-badge { display: flex; align-items: center; gap: 6px; background: #1d2026; border: 1px solid #353944; border-radius: 10px; padding: 4px 8px; flex-shrink: 0; }
+    .car-barzan-badge img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; border: 1px solid var(--accent-2); }
+    .car-barzan-brand { font-size: 0.72rem; font-weight: 900; color: var(--accent-2); white-space: nowrap; }
+    .car-barzan-dt { font-size: 0.64rem; font-weight: 800; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
+
+    .car-top-actions-group { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .car-mode-btn {
+      width: auto; margin: 0; padding: 5px 8px; border-radius: 8px;
+      background: #ffffff; color: #0b111e; border: 1.5px solid #e2e8f0;
+      font-size: 0.64rem; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+    .car-mode-btn.active {
+      background: #f8fafc; color: #051126;
+      box-shadow: 0 0 0 2px #00b4ff;
+    }
+    .car-vol-btn {
+      width: auto; margin: 0; padding: 5px 8px; border-radius: 8px;
+      background: #0284c7; color: #ffffff; border: 1.5px solid #38bdf8;
+      font-size: 0.66rem; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+    .car-engine-btn {
+      width: auto; margin: 0; padding: 5px 9px; border-radius: 8px;
+      background: #1f2937; color: #f87171; border: 1.5px solid #ef4444;
+      font-size: 0.64rem; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+    .car-engine-btn.running {
+      background: #064e3b; color: #6ee7b7; border-color: #34d399;
+    }
 
     .car-apps-row { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; flex-shrink: 0; }
     .car-app-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: #1d2026; border: 1px solid #353944; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; cursor: pointer; }
@@ -320,6 +344,15 @@
             <span class="car-barzan-brand">BARZAN4K</span>
             <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 13:55:00 • <span class="day-green">یەکشەممە</span></div>
           </div>
+
+          <div class="car-top-actions-group">
+            <button type="button" class="car-mode-btn active" data-dmode="ECO">ECO</button>
+            <button type="button" class="car-mode-btn" data-dmode="NORMAL">NORMAL</button>
+            <button type="button" class="car-mode-btn" data-dmode="SPORT">SPORT</button>
+            <button type="button" id="carVolUpBtn" class="car-vol-btn" title="بەرزکردنەوەی دەنگ">🔊 +</button>
+            <button type="button" id="carVolDownBtn" class="car-vol-btn" title="کزکردنەوەی دەنگ">🔉 -</button>
+            <button type="button" id="carEngineToggleBtn" class="car-engine-btn">⏹ کوژاوە</button>
+          </div>
         </div>
 
         <div id="carClusterWrap" class="car-cluster-wrap"></div>
@@ -333,7 +366,6 @@
           <button type="button" class="car-app-btn" data-capp="call">📞 Call</button>
           <a class="car-app-btn" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">🗺️ Map</a>
           <a class="car-app-btn" href="https://waze.com/ul" target="_blank" rel="noopener noreferrer">🧭 Waze</a>
-          <button type="button" class="car-app-btn" data-capp="dashcam">🎥 Dashcam</button>
           <button type="button" class="car-app-btn" data-capp="settings">⚙️ Settings</button>
           <button type="button" id="closeCarLauncherBtn" class="car-app-btn" style="background:#3f1d24;border-color:#ff4d6d;color:#ffb3c1;">✕ گەڕانەوە</button>
         </div>
@@ -454,7 +486,7 @@
     let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, activeCarBrand = CAR_BRANDS[0];
     let mvInstances = [{ hls: null, mpegts: null }, { hls: null, mpegts: null }];
-    let engineRunning = true, ecuTick = 0, driveMode = "ECO";
+    let engineRunning = false, ecuTick = 0, driveMode = "ECO";
 
     const viewerLock = document.getElementById("viewerLock"), viewerCodeInput = document.getElementById("viewerCode");
     const viewerMsg = document.getElementById("viewerMsg"), viewerSuccessBox = document.getElementById("viewerSuccessBox");
@@ -508,8 +540,17 @@
         const found = CAR_BRANDS.find(b => b.id === cfg.brandId);
         if (found) activeCarBrand = found;
         if (cfg.driveMode) driveMode = cfg.driveMode;
-        if (typeof cfg.engineRunning === "boolean") engineRunning = cfg.engineRunning;
+        engineRunning = false;
       } catch {}
+    }
+
+    function syncCarControlsUI() {
+      document.querySelectorAll(".car-mode-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.dmode === driveMode));
+      const engBtn = document.getElementById("carEngineToggleBtn");
+      if (engBtn) {
+        engBtn.classList.toggle("running", engineRunning);
+        engBtn.textContent = engineRunning ? "⚡ ئیش دەکات" : "⏹ کوژاوە";
+      }
     }
 
     function renderClusterSvg(brand) {
@@ -630,6 +671,7 @@
       document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent);
       document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand);
       document.querySelectorAll(".car-brand-card").forEach(el => el.classList.toggle("active", el.dataset.carId === brand.id));
+      syncCarControlsUI();
       if (enterLandscape) document.body.classList.add("car-landscape-mode");
       if (isAdminUnlocked()) saveSharedCarConfig();
     }
@@ -648,6 +690,8 @@
 
     document.getElementById("menuCarLauncherBtn").addEventListener("click", () => {
       menuBackdrop.classList.add("hidden");
+      engineRunning = false;
+      ecuTick = 0;
       loadSharedCarConfig();
       renderCarBrandsGrid();
       selectCarBrand(activeCarBrand, false);
@@ -656,6 +700,33 @@
       if (!carHistoryPushed) {
         try { history.pushState({ carLauncher: 1 }, ""); carHistoryPushed = true; } catch {}
       }
+    });
+
+    document.querySelectorAll(".car-mode-btn").forEach(btn => btn.addEventListener("click", () => {
+      driveMode = btn.dataset.dmode;
+      syncCarControlsUI();
+      document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
+      if (isAdminUnlocked()) saveSharedCarConfig();
+    }));
+
+    function adjustCarVolume(delta) {
+      const slider = document.getElementById("volumeSlider");
+      const nextVal = Math.max(0, Math.min(100, Number(slider.value || 80) + delta));
+      slider.value = String(nextVal);
+      document.getElementById("volumeVal").textContent = `${nextVal}%`;
+      const vid = smartPlayerWrap.querySelector("video");
+      if (vid) { vid.volume = nextVal / 100; vid.muted = nextVal === 0; }
+      const mvVid = document.getElementById(`mvMedia${mvSoundIndex}`)?.querySelector("video");
+      if (mvVid) { mvVid.volume = nextVal / 100; mvVid.muted = nextVal === 0; }
+    }
+    document.getElementById("carVolUpBtn").addEventListener("click", () => adjustCarVolume(10));
+    document.getElementById("carVolDownBtn").addEventListener("click", () => adjustCarVolume(-10));
+
+    document.getElementById("carEngineToggleBtn").addEventListener("click", () => {
+      engineRunning = !engineRunning;
+      if (engineRunning) ecuTick = 1;
+      syncCarControlsUI();
+      document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
     });
 
     document.getElementById("carSwitchBtn").addEventListener("click", () => document.body.classList.remove("car-landscape-mode"));
