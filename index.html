@@ -70,21 +70,22 @@
     .hud-bottom { display: flex; flex-direction: column; gap: 4px; }
     .hud-badge { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.2); padding: 2px 5px; border-radius: 6px; color: var(--accent-2); font-size: 0.58rem; font-weight: 800; }
 
-    /* MultiView (دوو کەناڵ - جووت و پڕ شاشە) */
+    /* MultiView (دوو کەناڵ - جووت و دوورخراوە بۆ دەرکەوتنی تەواوی کەناڵ) */
     .multiview-stage {
+      position: relative;
       width: 100%; height: 100%; min-height: 220px;
       display: none; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr;
-      gap: 2px; padding: 0; background: #000;
+      gap: 4px; padding: 2px; background: #000;
     }
     .multiview-stage.active { display: grid; }
     .player-stage:fullscreen .multiview-stage,
     .player-stage:-webkit-full-screen .multiview-stage {
-      width: 100vw; height: 100vh; min-height: 100vh; padding: 0; gap: 2px;
+      width: 100vw; height: 100vh; min-height: 100vh; padding: 2px; gap: 4px;
     }
     .mv-pane {
       position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0;
-      overflow: hidden; background: #000; border-radius: 0;
-      border: 1px solid rgba(0, 180, 255, 0.38);
+      overflow: hidden; background: #000; border-radius: 4px;
+      border: 1px solid rgba(0, 180, 255, 0.35);
       display: flex; align-items: stretch; justify-content: stretch;
     }
     .mv-media { position: relative; width: 100%; height: 100%; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: #000; }
@@ -92,37 +93,58 @@
       position: absolute; inset: 0;
       width: 100% !important; height: 100% !important;
       max-width: none !important; max-height: none !important;
-      object-fit: cover; border: 0; display: block; background: #000;
+      object-fit: contain; transform: scale(0.86); transform-origin: center center;
+      border: 0; display: block; background: #000;
     }
-    .mv-top-bar { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 18; display: flex; align-items: center; justify-content: space-between; gap: 5px; pointer-events: none; }
-    .mv-title-wrap { display: flex; align-items: center; gap: 5px; max-width: 56%; min-width: 0; background: rgba(5,17,38,0.86); border: 1px solid rgba(255,255,255,0.22); padding: 3px 7px; border-radius: 7px; }
+    .mv-top-bar { position: absolute; top: 5px; left: 5px; right: 5px; z-index: 18; display: flex; align-items: center; justify-content: space-between; gap: 5px; pointer-events: none; }
+    .mv-title-wrap { display: flex; align-items: center; gap: 5px; max-width: 56%; min-width: 0; background: rgba(5,17,38,0.88); border: 1px solid rgba(255,255,255,0.22); padding: 2px 6px; border-radius: 7px; }
     .mv-logo-mini { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
-    .mv-title-pill { color: #fff; font-size: 0.62rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mv-title-pill { color: #fff; font-size: 0.6rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mv-controls { display: flex; align-items: center; gap: 3px; pointer-events: auto; flex-shrink: 0; }
     .mv-icon-btn {
-      width: auto; margin: 0; padding: 4px 6px; border-radius: 6px;
-      background: rgba(5,17,38,0.9); border: 1px solid rgba(130,190,255,0.45);
-      color: var(--accent-2); font-size: 0.64rem; font-weight: 900; cursor: pointer; line-height: 1;
+      width: auto; margin: 0; padding: 3px 6px; border-radius: 6px;
+      background: rgba(5,17,38,0.92); border: 1px solid rgba(130,190,255,0.45);
+      color: var(--accent-2); font-size: 0.62rem; font-weight: 900; cursor: pointer; line-height: 1;
     }
     .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
-    /* لیستی بچووکی کەناڵەکان لە کاتی کلیک لەسەر شاشەی MultiView */
-    .mv-quick-strip {
-      position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 22;
-      display: none; flex-wrap: nowrap; gap: 5px; overflow-x: auto;
-      padding: 6px; border-radius: 10px;
-      background: rgba(5, 17, 38, 0.92); border: 1px solid rgba(0, 180, 255, 0.55);
-      backdrop-filter: blur(6px);
+    /* لیستی گرووپ + کەناڵەکان بە عەموودی لە لای چەپ لە کاتی کلیک */
+    .mv-drawer-overlay {
+      position: absolute; top: 34px; bottom: 6px; left: 6px; z-index: 24;
+      display: none; flex-direction: row-reverse; gap: 4px;
+      max-width: 78%; pointer-events: auto;
     }
-    .mv-quick-strip.open { display: flex; }
-    .mv-quick-item {
-      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(16, 42, 86, 0.95); color: #fff; font-size: 0.62rem; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
+    .mv-drawer-overlay.open { display: flex; }
+    .mv-groups-col {
+      width: 112px; height: 100%; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 3px;
+      padding: 4px; border-radius: 8px;
+      background: rgba(5, 17, 38, 0.94); border: 1px solid rgba(0, 180, 255, 0.5);
+      scrollbar-width: thin;
     }
-    .mv-quick-item.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
-    .mv-quick-item img { width: 16px; height: 16px; border-radius: 3px; object-fit: cover; }
+    .mv-group-btn {
+      width: 100%; margin: 0; padding: 4px 6px; border-radius: 6px;
+      background: rgba(16, 42, 86, 0.9); border: 1px solid rgba(255,255,255,0.16);
+      color: #fff; font-size: 0.58rem; font-weight: 800; text-align: right;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+    }
+    .mv-group-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
+    .mv-channels-col {
+      width: 136px; height: 100%; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 4px; border-radius: 8px;
+      background: rgba(8, 22, 48, 0.96); border: 1px solid rgba(255, 212, 59, 0.55);
+      scrollbar-width: thin;
+    }
+    .mv-ch-item {
+      width: 100%; margin: 0; padding: 3px 6px; border-radius: 5px;
+      background: rgba(15, 41, 84, 0.9); border: 1px solid rgba(255,255,255,0.14);
+      color: #f4f8ff; font-size: 0.56rem; font-weight: 800;
+      display: flex; align-items: center; gap: 4px; text-align: right;
+      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mv-ch-item.active { background: var(--accent); color: #041324; }
+    .mv-ch-item img { width: 14px; height: 14px; border-radius: 3px; object-fit: cover; flex-shrink: 0; }
 
     .stage-card { text-align: center; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; }
     .stage-card.hidden { display: none; }
@@ -433,7 +455,10 @@
               <div id="mvMedia1" class="mv-media"></div>
             </div>
 
-            <div id="mvQuickStrip" class="mv-quick-strip" onclick="event.stopPropagation()"></div>
+            <div id="mvDrawerOverlay" class="mv-drawer-overlay" onclick="event.stopPropagation()">
+              <div id="mvGroupsCol" class="mv-groups-col"></div>
+              <div id="mvChannelsCol" class="mv-channels-col"></div>
+            </div>
           </div>
         </div>
 
@@ -493,7 +518,7 @@
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia", isGroupView = true;
     let currentLogoData = DEFAULT_LOGO, currentSource = "", hlsInstance = null, mpegtsPlayer = null;
     let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
-    let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvTargetPane = 0, activeCarBrand = CAR_BRANDS[0];
+    let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvTargetPane = 0, mvSelectedGroup = "📺 هەموو کەناڵەکان", activeCarBrand = CAR_BRANDS[0];
     let mvInstances = [{ hls: null, mpegts: null, audioCtx: null, gainNode: null }, { hls: null, mpegts: null, audioCtx: null, gainNode: null }];
     let engineRunning = false, ecuTick = 0, driveMode = "ECO";
 
@@ -506,7 +531,7 @@
     const smartPlayerWrap = document.getElementById("smartPlayerWrap"), multiviewStage = document.getElementById("multiviewStage");
     const toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn"), stageCard = document.getElementById("stageCard");
     const stageStatus = document.getElementById("stageStatus"), iptvHud = document.getElementById("iptvHud"), playerStage = document.getElementById("playerStage");
-    const mvQuickStrip = document.getElementById("mvQuickStrip");
+    const mvDrawerOverlay = document.getElementById("mvDrawerOverlay"), mvGroupsCol = document.getElementById("mvGroupsCol"), mvChannelsCol = document.getElementById("mvChannelsCol");
 
     function isAnyFullscreen() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
     function enterStageFullscreen() { lockLandscapeMode(true); if (!isAnyFullscreen()) { const req = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen; req?.call(playerStage)?.catch?.(() => {}); } }
@@ -514,16 +539,18 @@
 
     playerStage.addEventListener("click", (e) => {
       if (multiviewEnabled) {
-        if (e.target.closest(".mv-controls, #mvQuickStrip")) return;
+        if (e.target.closest(".mv-controls, #mvDrawerOverlay")) return;
         const pane = e.target.closest(".mv-pane");
         if (pane) {
           const idx = Number(pane.dataset.pane || 0);
-          if (mvQuickStrip.classList.contains("open") && mvTargetPane === idx) {
-            mvQuickStrip.classList.remove("open");
+          if (mvDrawerOverlay.classList.contains("open") && mvTargetPane === idx) {
+            mvDrawerOverlay.classList.remove("open");
           } else {
             mvTargetPane = idx;
-            renderMvQuickStrip();
-            mvQuickStrip.classList.add("open");
+            const currentCh = channels[mvIndices[idx]];
+            mvSelectedGroup = currentCh?.category || "📺 هەموو کەناڵەکان";
+            renderMvDrawer();
+            mvDrawerOverlay.classList.add("open");
           }
         }
         return;
@@ -532,20 +559,43 @@
       if (iptvHud.classList.contains("hidden")) showHudTemp(); else { clearTimeout(hudTimer); iptvHud.classList.add("hidden"); }
     });
 
-    function renderMvQuickStrip() {
-      mvQuickStrip.innerHTML = "";
-      if (!channels.length) return;
-      channels.forEach((ch, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "mv-quick-item" + (mvIndices[mvTargetPane] === idx ? " active" : "");
-        btn.innerHTML = `<img src="${ch.logo || DEFAULT_LOGO}" alt="" onerror="this.style.display='none'" /><span>${String(ch.number).padStart(2, "0")} • ${ch.name}</span>`;
-        btn.addEventListener("click", () => {
-          mvIndices[mvTargetPane] = idx;
-          loadMultiviewPane(mvTargetPane);
-          mvQuickStrip.classList.remove("open");
+    function renderMvDrawer() {
+      mvGroupsCol.innerHTML = "";
+      const cats = getAllCategories();
+      cats.forEach(cat => {
+        const gBtn = document.createElement("button");
+        gBtn.type = "button";
+        gBtn.className = "mv-group-btn" + (normalizeCat(cat) === normalizeCat(mvSelectedGroup) ? " active" : "");
+        gBtn.textContent = cat;
+        gBtn.addEventListener("click", () => {
+          mvSelectedGroup = cat;
+          renderMvDrawer();
         });
-        mvQuickStrip.appendChild(btn);
+        mvGroupsCol.appendChild(gBtn);
+      });
+
+      mvChannelsCol.innerHTML = "";
+      const norm = normalizeCat(mvSelectedGroup);
+      const list = norm === "📺 هەموو کەناڵەکان"
+        ? channels
+        : norm === "⭐ دڵخوازەکان"
+          ? channels.filter(c => favorites.includes(c.name))
+          : channels.filter(c => normalizeCat(c.category) === norm);
+
+      list.forEach(ch => {
+        const chIdx = channels.findIndex(x => x.number === ch.number);
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "mv-ch-item" + (mvIndices[mvTargetPane] === chIdx ? " active" : "");
+        item.innerHTML = `<img src="${ch.logo || DEFAULT_LOGO}" alt="" onerror="this.style.display='none'" /><span>${String(ch.number).padStart(2, "0")} ${ch.name}</span>`;
+        item.addEventListener("click", () => {
+          if (chIdx >= 0) {
+            mvIndices[mvTargetPane] = chIdx;
+            loadMultiviewPane(mvTargetPane);
+          }
+          mvDrawerOverlay.classList.remove("open");
+        });
+        mvChannelsCol.appendChild(item);
       });
     }
 
@@ -753,7 +803,7 @@
 
     function setMultiviewMode(enable, fromPopstate = false) {
       multiviewEnabled = enable; toggleMultiviewBtn.classList.toggle("active", enable);
-      mvQuickStrip.classList.remove("open");
+      mvDrawerOverlay.classList.remove("open");
       if (enable) {
         if (!mvHistoryPushed) { try { history.pushState({ mv: 1 }, ""); mvHistoryPushed = true; } catch {} }
         destroySmartPlayer(); stageCard.classList.add("hidden"); clearTimeout(hudTimer); iptvHud.classList.add("hidden"); multiviewStage.classList.add("active");
