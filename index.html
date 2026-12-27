@@ -52,34 +52,20 @@
     #smartPlayerWrap.active { display: block; }
     #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: contain; }
 
-    .iptv-hud {
-      position: absolute; inset: 0; z-index: 14;
-      background: linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.72) 100%);
-      display: flex; flex-direction: column; justify-content: space-between; padding: 6px 8px;
-      transition: opacity 0.16s ease;
-    }
+    .iptv-hud { position: absolute; inset: 0; z-index: 14; background: linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.72) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 6px 8px; transition: opacity 0.16s ease; }
     .iptv-hud.hidden { opacity: 0; pointer-events: none; }
-    .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .hud-top, .hud-mid, .hud-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
     .hud-ch-info { display: flex; flex-direction: column; gap: 1px; background: rgba(5,17,38,0.68); padding: 3px 7px; border-radius: 8px; max-width: 42%; }
     .hud-ch-name { font-size: 0.72rem; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hud-ch-cat { font-size: 0.58rem; color: var(--accent-2); font-weight: 700; }
-    .hud-q-pills { display: flex; gap: 3px; }
-    .hud-q-btn { width: auto; margin: 0; padding: 3px 6px; border-radius: 7px; font-size: 0.62rem; font-weight: 900; background: rgba(15,29,64,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; }
+    .hud-q-pills, .hud-top-actions, .hud-badges, .hud-bar-pills, .hud-transport { display: flex; gap: 4px; align-items: center; }
+    .hud-q-btn, .hud-icon-btn, .hud-step-btn, .hud-pill-btn { width: auto; margin: 0; padding: 3px 7px; border-radius: 7px; font-size: 0.62rem; font-weight: 800; background: rgba(15,29,64,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; }
     .hud-q-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
-    .hud-top-actions { display: flex; gap: 3px; }
-    .hud-icon-btn { width: auto; margin: 0; padding: 3px 6px; border-radius: 7px; font-size: 0.68rem; font-weight: 800; background: rgba(15,29,64,0.82); color: #fff; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; }
-    .hud-mid { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .hud-play-btn { width: 38px; height: 38px; border-radius: 50%; margin: 0; padding: 0; font-size: 0.92rem; background: rgba(255,255,255,0.92); color: #051126; display: flex; align-items: center; justify-content: center; }
     .hud-side-slider { display: flex; flex-direction: column; align-items: center; gap: 2px; background: rgba(5,17,38,0.62); padding: 4px 5px; border-radius: 8px; font-size: 0.56rem; font-weight: 800; }
     .hud-side-slider input[type="range"] { width: 50px; height: 12px; margin: 0; accent-color: var(--accent-2); cursor: pointer; }
-    .hud-transport { display: flex; align-items: center; gap: 7px; }
-    .hud-play-btn { width: 38px; height: 38px; border-radius: 50%; margin: 0; padding: 0; font-size: 0.92rem; background: rgba(255,255,255,0.92); color: #051126; display: flex; align-items: center; justify-content: center; }
-    .hud-step-btn { width: auto; margin: 0; padding: 5px 8px; border-radius: 8px; background: rgba(15,29,64,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.25); font-size: 0.72rem; font-weight: 900; }
     .hud-bottom { display: flex; flex-direction: column; gap: 4px; }
-    .hud-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; font-size: 0.58rem; font-weight: 800; }
-    .hud-badges { display: flex; gap: 4px; flex-wrap: wrap; }
-    .hud-badge { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.2); padding: 2px 5px; border-radius: 6px; color: var(--accent-2); }
-    .hud-bar-pills { display: flex; gap: 4px; flex-wrap: wrap; }
-    .hud-pill-btn { width: auto; margin: 0; padding: 3px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 800; background: rgba(15,29,64,0.88); color: #fff; border: 1px solid rgba(130,190,255,0.38); cursor: pointer; }
+    .hud-badge { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.2); padding: 2px 5px; border-radius: 6px; color: var(--accent-2); font-size: 0.58rem; font-weight: 800; }
 
     .multiview-stage { width: 100%; height: 100%; display: none; grid-template-columns: 1fr 1fr; gap: 8px; padding: 5px; background: #040d1d; }
     .multiview-stage.active { display: grid; }
@@ -95,7 +81,6 @@
     .stage-card.hidden { display: none; }
     .stage-badge { background: linear-gradient(135deg, #0088ff, #00c6ff); color: #041324; font-weight: 900; font-size: 0.88rem; padding: 6px 14px; border-radius: 10px; }
     .stage-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
-
     .player-controls { padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; background: #0a1b38; border-radius: 0 0 14px 14px; }
     .player-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.82rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 2px 8px; border-radius: 7px; }
@@ -130,48 +115,66 @@
     .menu-item-btn.car-btn { background: linear-gradient(135deg, #16376b, #0c5896); border-color: #38bdf8; color: #fff; font-weight: 900; }
     .menu-item-btn.danger-btn { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.45); color: #ff9eb0; }
 
-    /* Car Launcher Modal */
-    .car-launcher-backdrop { position: fixed; inset: 0; background: #040b18; z-index: 60; overflow-y: auto; padding: 12px; }
+    /* Car Launcher (Landscape Analog Cluster) */
+    .car-launcher-backdrop { position: fixed; inset: 0; background: #0b0b0c; z-index: 60; overflow-y: auto; padding: 10px; }
     .car-launcher-backdrop.hidden { display: none; }
-    .car-shell { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .car-shell { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
     .car-topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      background: rgba(11, 26, 54, 0.95); border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px; padding: 8px 12px;
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+      background: #141416; border: 1px solid #2c2f36; border-radius: 14px; padding: 7px 12px;
     }
-    .car-mini-clock { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.72rem; font-weight: 800; color: var(--accent-2); }
-    .car-mini-pill { background: #07152e; border: 1px solid rgba(148, 188, 255, 0.28); padding: 3px 8px; border-radius: 999px; color: #e8f3ff; }
+    .car-brand-mini { display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 0.8rem; color: #fff; }
+    .car-brand-mini img { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; border: 1px solid #00b4ff; }
+    .car-date-stack { justify-self: center; text-align: center; line-height: 1.25; }
+    .car-date-top { font-size: 0.72rem; font-weight: 800; color: var(--accent-2); }
+    .car-clock-under { font-size: 0.68rem; font-weight: 800; color: #38bdf8; margin-top: 1px; }
+
     .car-brands-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .car-brand-card {
-      background: linear-gradient(145deg, #0d2246, #07142b); border: 1.4px solid rgba(120, 185, 255, 0.3);
-      border-radius: 13px; padding: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(145deg, #17181c, #0f1014); border: 1.4px solid #30343d;
+      border-radius: 13px; padding: 9px 10px; cursor: pointer; display: flex; align-items: center; gap: 10px;
     }
     .car-brand-card.active { border-color: var(--car-accent, #00b4ff); box-shadow: 0 0 0 1px var(--car-accent, #00b4ff); }
-    .car-emblem { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); flex-shrink: 0; }
+    .car-logo-svg-wrap { width: 48px; height: 48px; border-radius: 11px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .car-brand-name { font-size: 0.84rem; font-weight: 900; color: #fff; }
-    .car-brand-sub { font-size: 0.65rem; color: var(--muted); }
+    .car-brand-sub { font-size: 0.64rem; color: #a1a8b5; }
 
     .car-dash-panel {
-      background: radial-gradient(circle at top, rgba(0, 180, 255, 0.16), rgba(7, 17, 36, 0.96) 70%);
-      border: 1.5px solid var(--car-accent, #00b4ff); border-radius: 18px; padding: 14px;
-      display: flex; flex-direction: column; gap: 12px;
+      background: #141416; border: 1.5px solid var(--car-accent, #00b4ff); border-radius: 16px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px; width: 100%;
     }
-    .car-dash-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .car-gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .car-gauge {
-      background: rgba(4, 12, 26, 0.85); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 14px; padding: 10px; text-align: center;
+    .car-cluster-wrap {
+      width: 100%; background: #141416; border-radius: 12px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid #292b30;
     }
-    .car-gauge-val { font-size: 1.25rem; font-weight: 900; color: var(--car-accent, #ffd43b); }
-    .car-gauge-lbl { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
-    .car-apps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .car-cluster-wrap svg { width: 100%; max-height: 280px; height: auto; display: block; }
+
+    /* Single compact horizontal row for bottom Car Launcher apps */
+    .car-apps-row {
+      display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 3px;
+      scrollbar-width: thin;
+    }
     .car-app-btn {
-      margin: 0; padding: 10px 6px; border-radius: 12px; background: #0d2144;
-      border: 1px solid rgba(125, 185, 255, 0.28); color: #fff; font-size: 0.74rem; font-weight: 800;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px;
+      background: #1d2026; border: 1px solid #353944; color: #fff;
+      font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
+      white-space: nowrap;
     }
-    .car-app-btn.active { background: var(--car-accent, #00b4ff); color: #041324; border-color: transparent; }
-    .car-app-box { background: #061226; border: 1px solid rgba(125, 185, 255, 0.24); border-radius: 14px; padding: 12px; font-size: 0.8rem; }
+    .car-app-btn.active { background: var(--car-accent, #00b4ff); color: #050a12; border-color: transparent; }
+    .car-app-box { background: #101114; border: 1px solid #2c303a; border-radius: 11px; padding: 9px 11px; font-size: 0.78rem; }
+
+    /* Full landscape view when a car dashboard is selected */
+    body.car-landscape-mode .car-launcher-backdrop {
+      position: fixed; inset: 0; overflow: hidden; padding: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    body.car-landscape-mode .car-shell {
+      width: calc(100vh - 12px); max-width: none; height: calc(100vw - 12px);
+      transform: rotate(90deg); transform-origin: center center;
+      justify-content: space-between; overflow-y: auto;
+    }
+    body.car-landscape-mode .car-brands-grid { display: none; }
 
     .server-toggle-btn { margin: 0; background: linear-gradient(135deg, #1479d6, #00a8e8); color: #fff; font-weight: 800; border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; }
     .server-drawer { background: #0f2345; border: 1px solid #2c4e87; border-radius: 14px; padding: 12px; }
@@ -222,19 +225,13 @@
     <div class="modal-card">
       <div class="brand" style="margin-bottom:12px;">
         <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
-        <div>
-          <div class="brand-title">BARZAN 4K</div>
-          <div class="msg" style="margin:0;">چوونەژوورەوەی بینەران</div>
-        </div>
+        <div><div class="brand-title">BARZAN 4K</div><div class="msg" style="margin:0;">چوونەژوورەوەی بینەران</div></div>
       </div>
       <label for="viewerCode">کۆدی بینەر بنووسە</label>
       <input id="viewerCode" type="text" placeholder="barzantv4k" autocomplete="off" />
       <button type="button" id="unlockViewerBtn">کردنەوە</button>
       <div id="viewerMsg" class="msg"></div>
-      <div id="viewerSuccessBox" class="success-banner hidden">
-        <div class="s-top">داخڵ بون سه رکە وتو بو ✅</div>
-        <div class="s-sub">چێژله سه یرکردنی کە ناڵه کان ببینە 📺</div>
-      </div>
+      <div id="viewerSuccessBox" class="success-banner hidden"><div class="s-top">داخڵ بون سه رکە وتو بو ✅</div><div class="s-sub">چێژله سه یرکردنی کە ناڵه کان ببینە 📺</div></div>
     </div>
   </div>
 
@@ -244,7 +241,7 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">06:25 • 27/12</div>
+      <div id="headerClockMain" class="header-clock-main">06:39 • 27/12</div>
       <div id="headerDaySub" class="header-day-sub">یەکشەممە</div>
     </div>
     <div class="header-left">
@@ -260,32 +257,19 @@
         <button type="button" id="closeMenuBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px;">✕</button>
       </div>
       <div class="menu-section-title">سێرڤەرەکان (بۆ ئەدمین و بینەر)</div>
-      <button type="button" id="toggleServersBtn" class="server-toggle-btn">
-        <span>📡 زیادکردنی سێرڤەرەکان</span>
-        <span id="serverToggleArrow">▲</span>
-      </button>
+      <button type="button" id="toggleServersBtn" class="server-toggle-btn"><span>📡 زیادکردنی سێرڤەرەکان</span><span id="serverToggleArrow">▲</span></button>
       <div id="serverDrawer" class="server-drawer">
         <input id="srvName" type="text" placeholder="ناوی سێرڤەر..." />
-        <div class="row">
-          <input id="srvGlobalUser" type="text" placeholder="username" autocomplete="off" />
-          <input id="srvGlobalPass" type="password" placeholder="password" autocomplete="off" />
-        </div>
+        <div class="row"><input id="srvGlobalUser" type="text" placeholder="username" autocomplete="off" /><input id="srvGlobalPass" type="password" placeholder="password" autocomplete="off" /></div>
         <div class="server-tabs" style="margin-top:10px;">
-          <button type="button" class="server-tab active" data-srv="mixmedia">mixmedia</button>
-          <button type="button" class="server-tab" data-srv="m3u">m3u . m3u8</button>
-          <button type="button" class="server-tab" data-srv="xtream">Exream</button>
-          <button type="button" class="server-tab" data-srv="stalker">Stalker</button>
-          <button type="button" class="server-tab" data-srv="file">فایلی m3u</button>
+          <button type="button" class="server-tab active" data-srv="mixmedia">mixmedia</button><button type="button" class="server-tab" data-srv="m3u">m3u . m3u8</button><button type="button" class="server-tab" data-srv="xtream">Exream</button><button type="button" class="server-tab" data-srv="stalker">Stalker</button><button type="button" class="server-tab" data-srv="file">فایلی m3u</button>
         </div>
         <div id="srvFields_mixmedia" class="server-fields"><input id="srvMixCode" type="text" placeholder="کۆد یان لینکی mixmedia..." /></div>
         <div id="srvFields_m3u" class="server-fields hidden"><input id="srvM3uUrl" type="text" placeholder="لینکی m3u یان m3u8..." /></div>
         <div id="srvFields_xtream" class="server-fields hidden"><input id="srvXtHost" type="text" placeholder="Host / Server" /><div class="row"><input id="srvXtUser" type="text" placeholder="username" /><input id="srvXtPass" type="password" placeholder="password" /></div></div>
         <div id="srvFields_stalker" class="server-fields hidden"><input id="srvStPortal" type="text" placeholder="Portal URL" /><input id="srvStMac" type="text" placeholder="MAC Address" /></div>
         <div id="srvFields_file" class="server-fields hidden"><input id="srvM3uFile" type="file" accept=".m3u,.m3u8,text/plain" /></div>
-        <div class="row">
-          <button type="button" id="importServerBtn">زیادکردنی سێرڤەر</button>
-          <button type="button" id="clearViewerServersBtn" class="secondary">سڕینەوەی سێرڤەرەکانی خۆم</button>
-        </div>
+        <div class="row"><button type="button" id="importServerBtn">زیادکردنی سێرڤەر</button><button type="button" id="clearViewerServersBtn" class="secondary">سڕینەوەی سێرڤەرەکانی خۆم</button></div>
         <div id="serverMsg" class="msg"></div>
         <div id="savedServersList" class="saved-servers-list"></div>
       </div>
@@ -297,9 +281,7 @@
       <button type="button" id="menuLogoutBtn" class="menu-item-btn danger-btn">🚪 دەرچوون</button>
 
       <div class="menu-section-title">تۆڕە کۆمەڵایەتییەکان</div>
-      <a class="social-card" href="https://www.facebook.com/share/1DFyEHVNbJ/" target="_blank" rel="noopener noreferrer">
-        <span class="social-label">فیسبوک خاوەن ئەپ</span><span class="fb-icon">f</span>
-      </a>
+      <a class="social-card" href="https://www.facebook.com/share/1DFyEHVNbJ/" target="_blank" rel="noopener noreferrer"><span class="social-label">فیسبوک خاوەن ئەپ</span><span class="fb-icon">f</span></a>
       <a class="social-card-stacked" href="https://www.facebook.com/share/g/1554xMJ5X9f/" target="_blank" rel="noopener noreferrer">
         <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_4.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" onerror="this.style.display='none'" />
         <div class="social-row-inline"><span class="social-label">گرووپ فیسبوک تەکنەلۆژیا و زانیاری</span><span class="fb-icon">f</span></div>
@@ -315,40 +297,36 @@
   <div id="carLauncherBackdrop" class="car-launcher-backdrop hidden">
     <div class="car-shell">
       <div class="car-topbar">
-        <div class="car-mini-clock">
-          <span class="car-mini-pill" id="carClockTime">06:25</span>
-          <span class="car-mini-pill" id="carClockDay">یەکشەممە</span>
-          <span class="car-mini-pill" id="carClockDate">27/12/2026</span>
+        <div class="car-brand-mini">
+          <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN4K" onerror="this.style.display='none'" />
+          <span>BARZAN4K</span>
         </div>
-        <button type="button" id="closeCarLauncherBtn" class="secondary" style="width:auto; margin:0; padding:6px 12px;">✕ داخستن</button>
+        <div class="car-date-stack">
+          <div id="carDateLine" class="car-date-top">یەکشەممە • 27/12/2026</div>
+          <div id="carClockUnder" class="car-clock-under">06:39</div>
+        </div>
+        <button type="button" id="closeCarLauncherBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px; font-size:0.74rem;">✕ گەڕانەوە</button>
       </div>
 
       <div id="carBrandsGrid" class="car-brands-grid"></div>
 
       <div id="carDashPanel" class="car-dash-panel">
-        <div class="car-dash-head">
-          <div>
-            <strong id="carDashTitle" style="font-size:1.05rem;">BMW M-Power</strong>
-            <div id="carDashTag" class="msg" style="margin:0;">Sport Cockpit • Active</div>
-          </div>
-          <span id="carGearBadge" class="car-mini-pill">GEAR: D</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong id="carDashTitle" style="font-size:0.86rem;color:#fff;">BMW • Analog Cockpit</strong>
+          <button type="button" id="carShowListBtn" class="secondary" style="width:auto;margin:0;padding:4px 9px;font-size:0.68rem;">🔄 گۆڕینی سەیارە</button>
         </div>
 
-        <div class="car-gauges">
-          <div class="car-gauge"><div class="car-gauge-val" id="carSpeedVal">120</div><div class="car-gauge-lbl">KM/H</div></div>
-          <div class="car-gauge"><div class="car-gauge-val" id="carRpmVal">4.2</div><div class="car-gauge-lbl">RPM ×1000</div></div>
-          <div class="car-gauge"><div class="car-gauge-val" id="carBatteryVal">96%</div><div class="car-gauge-lbl">Battery / Fuel</div></div>
-        </div>
+        <div id="carClusterWrap" class="car-cluster-wrap"></div>
 
-        <div class="car-apps-grid">
-          <button type="button" class="car-app-btn active" data-capp="allapp">📱<span>All App</span></button>
-          <button type="button" class="car-app-btn" data-capp="music">🎵<span>Music</span></button>
-          <button type="button" class="car-app-btn" data-capp="radio">📻<span>Radio</span></button>
-          <button type="button" class="car-app-btn" data-capp="call">📞<span>Call</span></button>
-          <button type="button" class="car-app-btn" data-capp="map">🗺️<span>Map</span></button>
-          <button type="button" class="car-app-btn" data-capp="waze">🧭<span>Waze</span></button>
-          <button type="button" class="car-app-btn" data-capp="dashcam">🎥<span>Dashcam</span></button>
-          <button type="button" class="car-app-btn" data-capp="settings">⚙️<span>Settings</span></button>
+        <div class="car-apps-row">
+          <button type="button" class="car-app-btn active" data-capp="allapp">📱 All App</button>
+          <button type="button" class="car-app-btn" data-capp="music">🎵 Music</button>
+          <button type="button" class="car-app-btn" data-capp="radio">📻 Radio</button>
+          <button type="button" class="car-app-btn" data-capp="call">📞 Call</button>
+          <button type="button" class="car-app-btn" data-capp="map">🗺️ Map</button>
+          <button type="button" class="car-app-btn" data-capp="waze">🧭 Waze</button>
+          <button type="button" class="car-app-btn" data-capp="dashcam">🎥 Dashcam</button>
+          <button type="button" class="car-app-btn" data-capp="settings">⚙️ Settings</button>
         </div>
 
         <div id="carAppBox" class="car-app-box"></div>
@@ -360,57 +338,27 @@
     <main class="dashboard">
       <div id="playerShell" class="player-shell">
         <div class="player-stage" id="playerStage">
-          <div id="stageCard" class="stage-card">
-            <div class="stage-badge">BARZAN Pro IPTV Player</div>
-            <div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە ڕووکاری پێشکەوتوو (SD / HD / 4K / MultiView) بکرێتەوە.</div>
-          </div>
+          <div id="stageCard" class="stage-card"><div class="stage-badge">BARZAN Pro IPTV Player</div><div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە ڕووکاری پێشکەوتوو (SD / HD / 4K / MultiView) بکرێتەوە.</div></div>
           <div id="smartPlayerWrap"></div>
           <div id="iptvHud" class="iptv-hud hidden">
             <div class="hud-top">
-              <div class="hud-ch-info">
-                <span class="hud-ch-name" id="hudTitle">BARZAN 4K</span>
-                <span class="hud-ch-cat" id="hudCat">LIVE</span>
-              </div>
-              <div class="hud-q-pills">
-                <button type="button" class="hud-q-btn" data-q="SD">SD</button>
-                <button type="button" class="hud-q-btn" data-q="HD">HD</button>
-                <button type="button" class="hud-q-btn active" data-q="4K">4K</button>
-              </div>
-              <div class="hud-top-actions">
-                <button type="button" class="hud-icon-btn" id="hudFavBtn">♥</button>
-                <button type="button" class="hud-icon-btn" id="hudFsBtn">⛶</button>
-              </div>
+              <div class="hud-ch-info"><span class="hud-ch-name" id="hudTitle">BARZAN 4K</span><span class="hud-ch-cat" id="hudCat">LIVE</span></div>
+              <div class="hud-q-pills"><button type="button" class="hud-q-btn" data-q="SD">SD</button><button type="button" class="hud-q-btn" data-q="HD">HD</button><button type="button" class="hud-q-btn active" data-q="4K">4K</button></div>
+              <div class="hud-top-actions"><button type="button" class="hud-icon-btn" id="hudFavBtn">♥</button><button type="button" class="hud-icon-btn" id="hudFsBtn">⛶</button></div>
             </div>
             <div class="hud-mid">
               <div class="hud-side-slider"><span>☀ رووناکی</span><input type="range" id="brightnessSlider" min="45" max="135" value="100" /><span id="brightnessVal">100%</span></div>
-              <div class="hud-transport">
-                <button type="button" class="hud-step-btn" id="hudPrevCh">⏮</button>
-                <button type="button" class="hud-play-btn" id="hudPlayPause">❚❚</button>
-                <button type="button" class="hud-step-btn" id="hudNextCh">⏭</button>
-              </div>
+              <div class="hud-transport"><button type="button" class="hud-step-btn" id="hudPrevCh">⏮</button><button type="button" class="hud-play-btn" id="hudPlayPause">❚❚</button><button type="button" class="hud-step-btn" id="hudNextCh">⏭</button></div>
               <div class="hud-side-slider"><span>🔊 دەنگ</span><input type="range" id="volumeSlider" min="0" max="100" value="80" /><span id="volumeVal">80%</span></div>
             </div>
             <div class="hud-bottom">
-              <div class="hud-meta-row">
-                <div class="hud-badges"><span class="hud-badge" id="hudRes">1920 × 1080</span><span class="hud-badge" id="hudFps">AUTO ABR</span></div>
-                <span class="hud-badge" id="hudModeLabel">LIVE</span>
-              </div>
-              <div class="hud-bar-pills">
-                <button type="button" class="hud-pill-btn" id="hudSettingsPill">⚙️ سێتینگ</button>
-                <button type="button" class="hud-pill-btn" id="hudMvPill">⊞ MultiView</button>
-                <button type="button" class="hud-pill-btn" id="hudMorePill">☰ More Channels</button>
-              </div>
+              <div class="hud-meta-row"><div class="hud-badges"><span class="hud-badge" id="hudRes">1920 × 1080</span><span class="hud-badge" id="hudFps">AUTO ABR</span></div><span class="hud-badge" id="hudModeLabel">LIVE</span></div>
+              <div class="hud-bar-pills"><button type="button" class="hud-pill-btn" id="hudSettingsPill">⚙️ سێتینگ</button><button type="button" class="hud-pill-btn" id="hudMvPill">⊞ MultiView</button><button type="button" class="hud-pill-btn" id="hudMorePill">☰ More Channels</button></div>
             </div>
           </div>
           <div id="multiviewStage" class="multiview-stage">
-            <div class="mv-pane">
-              <div class="mv-top-bar"><span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span><div class="mv-controls"><button type="button" class="mv-icon-btn sound-on" id="mvSound0">🔊</button><button type="button" class="mv-icon-btn" id="mvPrev0">▲</button><button type="button" class="mv-icon-btn" id="mvNext0">▼</button></div></div>
-              <div id="mvMedia0" style="width:100%;height:100%;"></div>
-            </div>
-            <div class="mv-pane">
-              <div class="mv-top-bar"><span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span><div class="mv-controls"><button type="button" class="mv-icon-btn" id="mvSound1">🔇</button><button type="button" class="mv-icon-btn" id="mvPrev1">▲</button><button type="button" class="mv-icon-btn" id="mvNext1">▼</button></div></div>
-              <div id="mvMedia1" style="width:100%;height:100%;"></div>
-            </div>
+            <div class="mv-pane"><div class="mv-top-bar"><span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span><div class="mv-controls"><button type="button" class="mv-icon-btn sound-on" id="mvSound0">🔊</button><button type="button" class="mv-icon-btn" id="mvPrev0">▲</button><button type="button" class="mv-icon-btn" id="mvNext0">▼</button></div></div><div id="mvMedia0" style="width:100%;height:100%;"></div></div>
+            <div class="mv-pane"><div class="mv-top-bar"><span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span><div class="mv-controls"><button type="button" class="mv-icon-btn" id="mvSound1">🔇</button><button type="button" class="mv-icon-btn" id="mvPrev1">▲</button><button type="button" class="mv-icon-btn" id="mvNext1">▼</button></div></div><div id="mvMedia1" style="width:100%;height:100%;"></div></div>
           </div>
         </div>
         <div id="playerControls" class="player-controls">
@@ -425,15 +373,11 @@
       </div>
 
       <aside class="sidebar"><div id="categoryList" class="cat-list-horizontal"></div></aside>
-
       <section class="channels-section">
         <section id="adminPanel" class="admin-panel hidden">
           <h3>⚙️ زیادکردنی کەناڵ بە دەست (BARZAN 4K)</h3>
           <input id="chName" type="text" placeholder="ناوی کەناڵ..." />
-          <div class="logo-picker">
-            <img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" />
-            <div style="flex:1;"><button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ هەڵبژاردنی لۆگۆی کەناڵ</button><input id="chLogoFile" type="file" accept="image/*" style="display:none;" /></div>
-          </div>
+          <div class="logo-picker"><img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" /><div style="flex:1;"><button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ هەڵبژاردنی لۆگۆی کەناڵ</button><input id="chLogoFile" type="file" accept="image/*" style="display:none;" /></div></div>
           <select id="chCat">
             <option value="📺 هەموو کەناڵەکان">📺 هەموو کەناڵەکان</option><option value="⭐ دڵخوازەکان">⭐ دڵخوازەکان</option><option value="📰 هەواڵ">📰 هەواڵ</option><option value="⚽ وەرزش" selected>⚽ وەرزش</option><option value="🕌 ئاینی">🕌 ئاینی</option><option value="🧸 منداڵان">🧸 منداڵان</option><option value="🎬 فلیم">🎬 فلیم</option><option value="✨ 4K">✨ 4K</option><option value="🏛️ کلتوری">🏛️ کلتوری</option><option value="🎞️ دێکۆمنتاری">🎞️ دێکۆمنتاری</option><option value="🎭 دراما">🎭 دراما</option><option value="🎵 میوزیک">🎵 میوزیک</option><option value="📡 گشتی">📡 گشتی</option><option value="🌐 جیهانی">🌐 جیهانی</option><option value="🇹🇷 Turki">🇹🇷 Turki</option>
           </select>
@@ -463,14 +407,22 @@
     const BASE_CATEGORIES = ["📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی", "🌐 جیهانی", "🇹🇷 Turki"];
 
     const CAR_BRANDS = [
-      { id: "bmw", name: "BMW", sub: "M-Performance Cockpit", accent: "#00b4ff", gear: "S3", speed: 185, rpm: 5.8, bat: "92%", emblem: "BM" },
-      { id: "ferrari", name: "Ferrari", sub: "Rosso Corsa Telemetry", accent: "#ff2e4d", gear: "M4", speed: 240, rpm: 7.4, bat: "88%", emblem: "SF" },
-      { id: "amg", name: "Mercedes-AMG G 63", sub: "Off-Road Luxury HUD", accent: "#ffd43b", gear: "D", speed: 130, rpm: 3.6, bat: "95%", emblem: "AMG" },
-      { id: "supra", name: "Toyota Supra", sub: "GR Drift Cluster", accent: "#ff7b00", gear: "M3", speed: 165, rpm: 5.1, bat: "91%", emblem: "GR" },
-      { id: "challenger", name: "Dodge Challenger", sub: "SRT Muscle Gauges", accent: "#f97316", gear: "S2", speed: 155, rpm: 4.7, bat: "84%", emblem: "SRT" },
-      { id: "audi", name: "Audi RS", sub: "Virtual Cockpit Plus", accent: "#e11d48", gear: "D", speed: 172, rpm: 5.2, bat: "94%", emblem: "RS" },
-      { id: "porsche", name: "Porsche 911", sub: "Sport Chrono Dial", accent: "#22d3ee", gear: "M5", speed: 215, rpm: 6.7, bat: "97%", emblem: "911" },
-      { id: "rover", name: "Range Rover", sub: "Terrain Response HUD", accent: "#34d399", gear: "D", speed: 112, rpm: 2.9, bat: "99%", emblem: "RR" }
+      { id: "bmw", name: "BMW", sub: "M-Performance", accent: "#00b4ff", needle: "#ff334b", lcd: "#00d8ff", rpmDeg: -38, speedDeg: -22, km: 95,
+        logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="28" fill="#111" stroke="#cbd5e1" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="#fff"/><path d="M32 13 A19 19 0 0 1 51 32 L32 32 Z" fill="#009ada"/><path d="M13 32 A19 19 0 0 1 32 13 L32 32 Z" fill="#fff"/><path d="M32 51 A19 19 0 0 1 13 32 L32 32 Z" fill="#009ada"/></svg>` },
+      { id: "ferrari", name: "Ferrari", sub: "Rosso Corsa", accent: "#ff2e4d", needle: "#ffd43b", lcd: "#ff2e4d", rpmDeg: 18, speedDeg: 35, km: 148,
+        logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M16 10h32v26c0 12-16 20-16 20S16 48 16 36z" fill="#ffd43b" stroke="#111" stroke-width="2.5"/><path d="M16 10h32v7H16z" fill="#16a34a"/><path d="M16 17h32v4H16z" fill="#fff"/><path d="M16 21h32v4H16z" fill="#dc2626"/><text x="32" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#111">SF</text></svg>` },
+      { id: "amg", name: "Mercedes-AMG G 63", sub: "AMG HUD", accent: "#ffd43b", needle: "#ff4d4d", lcd: "#38bdf8", rpmDeg: -50, speedDeg: -10, km: 112,
+        logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="26" fill="none" stroke="#e2e8f0" stroke-width="3.5"/><path d="M32 8 L32 32 L12 46 M32 32 L52 46" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></svg>` },
+      { id: "supra", name: "Toyota Supra", sub: "GR Cluster", accent: "#ff7b00", needle: "#ff7b00", lcd: "#facc15", rpmDeg: 5, speedDeg: 16, km: 128,
+        logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><ellipse cx="32" cy="32" rx="26" ry="18" fill="none" stroke="#e5e7eb" stroke-width="3"/><ellipse cx="32" cy="32" rx="8" ry="17" fill="none" stroke="#e5e7eb" stroke-width="2.5"/><ellipse cx="32" cy="24" rx="18" ry="6" fill="none" stroke="#e5e7eb" stroke-width="2.5"/></svg>` },
+      { id: "challenger", name: "Dodge Challenger", sub: "SRT Muscle", accent: "#f97316", needle: "#ff2e2e", lcd: "#38bdf8", rpmDeg: -12, speedDeg: 4, km: 121,
+        logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><rect x="6" y="18" width="52" height="28" rx="6" fill="#18181b" stroke="#f97316" stroke-width="2.5"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="900" fill="#f97316">SRT</text></svg>` },
+      { id: "audi", name: "Audi RS", sub: "Virtual Cockpit", accent: "#e11d48", needle: "#ffffff", lcd: "#22d3ee", rpmDeg: -26, speedDeg: 10, km: 134,
+        logoSvg: `<svg viewBox="0 0 64 64" width="42" height="34"><circle cx="15" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.8"/><circle cx="26" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.8"/><circle cx="38" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.8"/><circle cx="49" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.8"/></svg>` },
+      { id: "porsche", name: "Porsche 911", sub: "Sport Chrono", accent: "#22d3ee", needle: "#22d3ee", lcd: "#38bdf8", rpmDeg: 28, speedDeg: 42, km: 176,
+        logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M14 10h36v26c0 12-18 20-18 20S14 48 14 36z" fill="#d97706" stroke="#fde68a" stroke-width="2.2"/><path d="M14 10h18v20H14zM32 30h18v12H32z" fill="#b91c1c" opacity="0.85"/><text x="32" y="38" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">911</text></svg>` },
+      { id: "rover", name: "Range Rover", sub: "Terrain HUD", accent: "#34d399", needle: "#34d399", lcd: "#34d399", rpmDeg: -60, speedDeg: -34, km: 78,
+        logoSvg: `<svg viewBox="0 0 64 64" width="42" height="36"><ellipse cx="32" cy="32" rx="26" ry="15" fill="#064e3b" stroke="#34d399" stroke-width="2.8"/><text x="32" y="36" text-anchor="middle" font-size="10" font-weight="900" fill="#d1fae5">ROVER</text></svg>` }
     ];
 
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
@@ -505,68 +457,104 @@
       try { if (enable && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); else if (!enable && screen.orientation && screen.orientation.unlock && !isAnyFullscreen()) screen.orientation.unlock(); } catch {}
     }
     document.addEventListener("fullscreenchange", () => { if (isAnyFullscreen()) lockLandscapeMode(true); else if (!multiviewEnabled && !stayFullscreenOnSwitch) lockLandscapeMode(false); });
-    window.addEventListener("popstate", () => { if (multiviewEnabled) { mvHistoryPushed = false; setMultiviewMode(false, true); showHudTemp(); } });
+    window.addEventListener("popstate", () => {
+      if (document.body.classList.contains("car-landscape-mode")) { document.body.classList.remove("car-landscape-mode"); return; }
+      if (multiviewEnabled) { mvHistoryPushed = false; setMultiviewMode(false, true); showHudTemp(); }
+    });
 
-    // Car Launcher Logic
-    function renderCarAppContent() {
-      const box = document.getElementById("carAppBox");
-      if (activeCarApp === "allapp") {
-        box.innerHTML = `<strong>All App</strong> • ئەپەکانی ناو داشبۆرد: BARZAN 4K TV، Music، Radio، Call، Map، Waze، Dashcam.`;
-      } else if (activeCarApp === "music") {
-        box.innerHTML = `<strong>Music</strong> • پلەیەری میوزیکی ئۆتۆمبێل (${activeCarBrand.name} Audio) — ئامادەیە بۆ لێدان.`;
-      } else if (activeCarApp === "radio") {
-        box.innerHTML = `<strong>Radio</strong> • FM 98.5 MHz • Kurdish Hits • FM 103.1 MHz • Sport Radio.`;
-      } else if (activeCarApp === "call") {
-        box.innerHTML = `<strong>Call</strong> • Bluetooth Hands-Free چالاکە — پەیوەندی خێرا و دەنگی ناو ئۆتۆمبێل.`;
-      } else if (activeCarApp === "map") {
-        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span><strong>Map</strong> • کردنەوەی نەخشەی Google Maps</span><a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);font-weight:800;">کردنەوە ↗</a></div>`;
-      } else if (activeCarApp === "waze") {
-        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span><strong>Waze</strong> • ڕێنمایی ڕێگا و قەرەباڵغی بە Waze</span><a href="https://waze.com/ul" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);font-weight:800;">کردنەوە ↗</a></div>`;
-      } else if (activeCarApp === "dashcam") {
-        box.innerHTML = `<strong>Dashcam</strong> • تۆمارکردنی ڤیدیۆی پێشەوە (1080p • Loop Recording) چالاکە.`;
-      } else {
-        box.innerHTML = `<strong>Settings</strong> • ڕووکاری ${activeCarBrand.name} چالاک کراوە • Bluetooth & HUD Sync.`;
-      }
+    function renderClusterSvg(brand) {
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      return `
+      <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="900" height="300" fill="#171617"/>
+        <polygon points="170,40 198,22 198,33 218,33 218,47 198,47 198,58" fill="#16d91e"/>
+        <polygon points="730,40 702,22 702,33 682,33 682,47 702,47 702,58" fill="#16d91e"/>
+        <g transform="translate(95,215)">
+          <path d="M-70,25 A90,90 0 0,1 -5,-85" fill="none" stroke="#fff" stroke-width="3"/>
+          <path d="M-66,22 A86,86 0 0,1 -7,-80" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="2 12"/>
+          <text x="-38" y="34" fill="#fff" font-size="22" font-weight="700">C</text>
+          <text x="-10" y="-92" fill="#fff" font-size="22" font-weight="700">H</text>
+          <g transform="rotate(-70)"><line x1="0" y1="0" x2="0" y2="-74" stroke="${brand.needle}" stroke-width="6" stroke-linecap="round"/></g>
+        </g>
+        <g transform="translate(310,165)">
+          <path d="M-85,80 A115,115 0 1,1 85,80" fill="none" stroke="#fff" stroke-width="4"/>
+          <path d="M-80,75 A109,109 0 1,1 80,75" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="2.5 8.5"/>
+          <text x="-66" y="64" fill="#fff" font-size="20">0</text><text x="-78" y="20" fill="#fff" font-size="20">1</text>
+          <text x="-72" y="-28" fill="#fff" font-size="20">2</text><text x="-38" y="-62" fill="#fff" font-size="20">3</text>
+          <text x="6" y="-74" fill="#fff" font-size="20">4</text><text x="48" y="-62" fill="#fff" font-size="20">5</text>
+          <text x="72" y="-24" fill="#fff" font-size="20">6</text><text x="74" y="24" fill="#fff" font-size="20">7</text>
+          <text x="62" y="64" fill="#fff" font-size="20">8</text>
+          <rect x="-34" y="68" width="68" height="30" rx="3" fill="${brand.lcd}"/>
+          <text x="0" y="90" text-anchor="middle" fill="#06121f" font-size="18" font-weight="900">${timeStr}</text>
+          <g transform="rotate(${brand.rpmDeg})"><line x1="0" y1="10" x2="0" y2="-92" stroke="${brand.needle}" stroke-width="7" stroke-linecap="round"/></g>
+        </g>
+        <g transform="translate(590,165)">
+          <path d="M-85,80 A115,115 0 1,1 85,80" fill="none" stroke="#fff" stroke-width="4"/>
+          <path d="M-80,75 A109,109 0 1,1 80,75" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="2.5 8.5"/>
+          <text x="0" y="-22" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">km/h</text>
+          <text x="-70" y="64" fill="#fff" font-size="16">0</text><text x="-82" y="24" fill="#fff" font-size="16">40</text>
+          <text x="-66" y="-26" fill="#fff" font-size="16">80</text><text x="-12" y="-74" fill="#fff" font-size="16">120</text>
+          <text x="48" y="-36" fill="#fff" font-size="16">160</text><text x="58" y="42" fill="#fff" font-size="16">200</text>
+          <rect x="-38" y="68" width="76" height="30" rx="3" fill="${brand.lcd}"/>
+          <text x="0" y="90" text-anchor="middle" fill="#06121f" font-size="16" font-weight="900">km ${brand.km}</text>
+          <g transform="rotate(${brand.speedDeg})"><line x1="0" y1="10" x2="0" y2="-92" stroke="${brand.needle}" stroke-width="7" stroke-linecap="round"/></g>
+        </g>
+        <g transform="translate(805,215)">
+          <path d="M70,25 A90,90 0 0,0 5,-85" fill="none" stroke="#fff" stroke-width="3"/>
+          <path d="M66,22 A86,86 0 0,0 7,-80" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="2 12"/>
+          <text x="26" y="34" fill="#fff" font-size="22" font-weight="700">E</text>
+          <text x="-4" y="-92" fill="#fff" font-size="22" font-weight="700">F</text>
+          <g transform="rotate(28)"><line x1="0" y1="0" x2="0" y2="-74" stroke="${brand.needle}" stroke-width="6" stroke-linecap="round"/></g>
+        </g>
+      </svg>`;
     }
 
-    function selectCarBrand(brand) {
+    function renderCarAppContent() {
+      const box = document.getElementById("carAppBox");
+      if (activeCarApp === "allapp") box.innerHTML = `<strong>All App</strong> • ئەپەکان: BARZAN 4K TV، Music، Radio، Call، Map، Waze، Dashcam.`;
+      else if (activeCarApp === "music") box.innerHTML = `<strong>Music</strong> • ${activeCarBrand.name} Audio Player چالاکە.`;
+      else if (activeCarApp === "radio") box.innerHTML = `<strong>Radio</strong> • FM 98.5 MHz • Kurdish Hits • Sport Radio.`;
+      else if (activeCarApp === "call") box.innerHTML = `<strong>Call</strong> • Bluetooth Hands-Free چالاکە.`;
+      else if (activeCarApp === "map") box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>Map</strong><a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);font-weight:800;">کردنەوەی نەخشە ↗</a></div>`;
+      else if (activeCarApp === "waze") box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>Waze</strong><a href="https://waze.com/ul" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);font-weight:800;">کردنەوەی Waze ↗</a></div>`;
+      else if (activeCarApp === "dashcam") box.innerHTML = `<strong>Dashcam</strong> • تۆمارکردنی پێشەوە (1080p Loop) چالاکە.`;
+      else box.innerHTML = `<strong>Settings</strong> • داشبۆردی ${activeCarBrand.name} چالاکە.`;
+    }
+
+    function selectCarBrand(brand, enterLandscape = false) {
       activeCarBrand = brand;
-      const panel = document.getElementById("carDashPanel");
-      panel.style.setProperty("--car-accent", brand.accent);
-      document.getElementById("carDashTitle").textContent = `${brand.name} Cockpit`;
-      document.getElementById("carDashTag").textContent = `${brand.sub} • Active`;
-      document.getElementById("carGearBadge").textContent = `GEAR: ${brand.gear}`;
-      document.getElementById("carSpeedVal").textContent = String(brand.speed);
-      document.getElementById("carRpmVal").textContent = String(brand.rpm);
-      document.getElementById("carBatteryVal").textContent = brand.bat;
+      document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent);
+      document.getElementById("carDashTitle").textContent = `${brand.name} • ${brand.sub}`;
+      document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand);
       document.querySelectorAll(".car-brand-card").forEach(el => el.classList.toggle("active", el.dataset.carId === brand.id));
       renderCarAppContent();
+      if (enterLandscape) document.body.classList.add("car-landscape-mode");
     }
 
     function renderCarBrandsGrid() {
-      const grid = document.getElementById("carBrandsGrid");
-      grid.innerHTML = "";
+      const grid = document.getElementById("carBrandsGrid"); grid.innerHTML = "";
       CAR_BRANDS.forEach(b => {
         const card = document.createElement("div");
         card.className = "car-brand-card" + (b.id === activeCarBrand.id ? " active" : "");
-        card.dataset.carId = b.id;
-        card.style.setProperty("--car-accent", b.accent);
-        card.innerHTML = `
-          <div class="car-emblem" style="color:${b.accent};font-weight:900;font-size:0.78rem;">${b.emblem}</div>
-          <div><div class="car-brand-name">${b.name}</div><div class="car-brand-sub">${b.sub}</div></div>
-        `;
-        card.addEventListener("click", () => selectCarBrand(b));
+        card.dataset.carId = b.id; card.style.setProperty("--car-accent", b.accent);
+        card.innerHTML = `<div class="car-logo-svg-wrap">${b.logoSvg}</div><div><div class="car-brand-name">${b.name}</div><div class="car-brand-sub">${b.sub}</div></div>`;
+        card.addEventListener("click", () => selectCarBrand(b, true));
         grid.appendChild(card);
       });
     }
 
     document.getElementById("menuCarLauncherBtn").addEventListener("click", () => {
       menuBackdrop.classList.add("hidden");
-      renderCarBrandsGrid();
-      selectCarBrand(activeCarBrand);
+      renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false);
+      document.body.classList.remove("car-landscape-mode");
       carLauncherBackdrop.classList.remove("hidden");
     });
-    document.getElementById("closeCarLauncherBtn").addEventListener("click", () => carLauncherBackdrop.classList.add("hidden"));
+    document.getElementById("carShowListBtn").addEventListener("click", () => document.body.classList.remove("car-landscape-mode"));
+    document.getElementById("closeCarLauncherBtn").addEventListener("click", () => {
+      document.body.classList.remove("car-landscape-mode");
+      carLauncherBackdrop.classList.add("hidden");
+    });
     document.querySelectorAll(".car-app-btn").forEach(btn => btn.addEventListener("click", () => {
       activeCarApp = btn.dataset.capp;
       document.querySelectorAll(".car-app-btn").forEach(b => b.classList.toggle("active", b === btn));
@@ -612,9 +600,8 @@
       const dayName = days[now.getDay()];
       document.getElementById("headerClockMain").textContent = `${hh}:${mm} • ${dd}/${mo}`;
       document.getElementById("headerDaySub").textContent = dayName;
-      document.getElementById("carClockTime").textContent = `${hh}:${mm}`;
-      document.getElementById("carClockDay").textContent = dayName;
-      document.getElementById("carClockDate").textContent = `${dd}/${mo}/${yy}`;
+      document.getElementById("carDateLine").textContent = `${dayName} • ${dd}/${mo}/${yy}`;
+      document.getElementById("carClockUnder").textContent = `${hh}:${mm}`;
     }
 
     document.getElementById("hamburgerBtn").addEventListener("click", () => menuBackdrop.classList.remove("hidden"));
@@ -789,7 +776,7 @@
     (function init() {
       try { if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden"); } catch {}
       updateHeaderClock(); setInterval(updateHeaderClock, 1000);
-      loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(CAR_BRANDS[0]);
+      loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(CAR_BRANDS[0], false);
     })();
   </script>
 </body>
