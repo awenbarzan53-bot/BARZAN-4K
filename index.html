@@ -52,7 +52,6 @@
     #smartPlayerWrap.active { display: block; }
     #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: contain; }
 
-    /* Compact IPTV HUD (auto-hide in 3s, toggle on tap) */
     .iptv-hud {
       position: absolute; inset: 0; z-index: 14;
       background: linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.72) 100%);
@@ -69,14 +68,12 @@
     .hud-q-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
     .hud-top-actions { display: flex; gap: 3px; }
     .hud-icon-btn { width: auto; margin: 0; padding: 3px 6px; border-radius: 7px; font-size: 0.68rem; font-weight: 800; background: rgba(15,29,64,0.82); color: #fff; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; }
-
     .hud-mid { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .hud-side-slider { display: flex; flex-direction: column; align-items: center; gap: 2px; background: rgba(5,17,38,0.62); padding: 4px 5px; border-radius: 8px; font-size: 0.56rem; font-weight: 800; }
     .hud-side-slider input[type="range"] { width: 50px; height: 12px; margin: 0; accent-color: var(--accent-2); cursor: pointer; }
     .hud-transport { display: flex; align-items: center; gap: 7px; }
     .hud-play-btn { width: 38px; height: 38px; border-radius: 50%; margin: 0; padding: 0; font-size: 0.92rem; background: rgba(255,255,255,0.92); color: #051126; display: flex; align-items: center; justify-content: center; }
     .hud-step-btn { width: auto; margin: 0; padding: 5px 8px; border-radius: 8px; background: rgba(15,29,64,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.25); font-size: 0.72rem; font-weight: 900; }
-
     .hud-bottom { display: flex; flex-direction: column; gap: 4px; }
     .hud-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; font-size: 0.58rem; font-weight: 800; }
     .hud-badges { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -84,7 +81,6 @@
     .hud-bar-pills { display: flex; gap: 4px; flex-wrap: wrap; }
     .hud-pill-btn { width: auto; margin: 0; padding: 3px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 800; background: rgba(15,29,64,0.88); color: #fff; border: 1px solid rgba(130,190,255,0.38); cursor: pointer; }
 
-    /* Multiview 2 Screens Spaced Apart + Full Logo Visible */
     .multiview-stage { width: 100%; height: 100%; display: none; grid-template-columns: 1fr 1fr; gap: 8px; padding: 5px; background: #040d1d; }
     .multiview-stage.active { display: grid; }
     .mv-pane { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; border-radius: 10px; border: 1.5px solid rgba(0, 180, 255, 0.45); }
@@ -115,7 +111,6 @@
 
     .channels-section { width: 100%; display: flex; flex-direction: column; gap: 10px; }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-
     .ch-card, .ch-card * { user-select: none !important; -webkit-user-select: none !important; -webkit-touch-callout: none !important; -webkit-user-drag: none !important; }
     .ch-card { background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96)); border: 1.2px solid rgba(124, 184, 255, 0.34); border-radius: 11px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; min-width: 0; touch-action: manipulation; }
     .ch-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
@@ -132,7 +127,52 @@
     .menu-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #223c69; }
     .menu-section-title { font-size: 0.78rem; color: var(--muted); margin-top: 6px; font-weight: 700; }
     .menu-item-btn { width: 100%; margin: 0; text-align: right; background: #13294f; color: var(--text); border: 1px solid #2b4e87; padding: 11px 12px; border-radius: 11px; font-weight: 700; text-decoration: none; display: block; }
+    .menu-item-btn.car-btn { background: linear-gradient(135deg, #16376b, #0c5896); border-color: #38bdf8; color: #fff; font-weight: 900; }
     .menu-item-btn.danger-btn { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.45); color: #ff9eb0; }
+
+    /* Car Launcher Modal */
+    .car-launcher-backdrop { position: fixed; inset: 0; background: #040b18; z-index: 60; overflow-y: auto; padding: 12px; }
+    .car-launcher-backdrop.hidden { display: none; }
+    .car-shell { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .car-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: rgba(11, 26, 54, 0.95); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px; padding: 8px 12px;
+    }
+    .car-mini-clock { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.72rem; font-weight: 800; color: var(--accent-2); }
+    .car-mini-pill { background: #07152e; border: 1px solid rgba(148, 188, 255, 0.28); padding: 3px 8px; border-radius: 999px; color: #e8f3ff; }
+    .car-brands-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .car-brand-card {
+      background: linear-gradient(145deg, #0d2246, #07142b); border: 1.4px solid rgba(120, 185, 255, 0.3);
+      border-radius: 13px; padding: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    }
+    .car-brand-card.active { border-color: var(--car-accent, #00b4ff); box-shadow: 0 0 0 1px var(--car-accent, #00b4ff); }
+    .car-emblem { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); flex-shrink: 0; }
+    .car-brand-name { font-size: 0.84rem; font-weight: 900; color: #fff; }
+    .car-brand-sub { font-size: 0.65rem; color: var(--muted); }
+
+    .car-dash-panel {
+      background: radial-gradient(circle at top, rgba(0, 180, 255, 0.16), rgba(7, 17, 36, 0.96) 70%);
+      border: 1.5px solid var(--car-accent, #00b4ff); border-radius: 18px; padding: 14px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .car-dash-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .car-gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .car-gauge {
+      background: rgba(4, 12, 26, 0.85); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px; padding: 10px; text-align: center;
+    }
+    .car-gauge-val { font-size: 1.25rem; font-weight: 900; color: var(--car-accent, #ffd43b); }
+    .car-gauge-lbl { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .car-apps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .car-app-btn {
+      margin: 0; padding: 10px 6px; border-radius: 12px; background: #0d2144;
+      border: 1px solid rgba(125, 185, 255, 0.28); color: #fff; font-size: 0.74rem; font-weight: 800;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .car-app-btn.active { background: var(--car-accent, #00b4ff); color: #041324; border-color: transparent; }
+    .car-app-box { background: #061226; border: 1px solid rgba(125, 185, 255, 0.24); border-radius: 14px; padding: 12px; font-size: 0.8rem; }
+
     .server-toggle-btn { margin: 0; background: linear-gradient(135deg, #1479d6, #00a8e8); color: #fff; font-weight: 800; border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; }
     .server-drawer { background: #0f2345; border: 1px solid #2c4e87; border-radius: 14px; padding: 12px; }
     .server-drawer.hidden { display: none; }
@@ -204,7 +244,7 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">06:02 • 27/12</div>
+      <div id="headerClockMain" class="header-clock-main">06:25 • 27/12</div>
       <div id="headerDaySub" class="header-day-sub">یەکشەممە</div>
     </div>
     <div class="header-left">
@@ -251,6 +291,7 @@
       </div>
 
       <div class="menu-section-title">بەشە پێویستەکان</div>
+      <button type="button" id="menuCarLauncherBtn" class="menu-item-btn car-btn">🚗 Car Launcher</button>
       <button type="button" id="menuSettingsBtn" class="menu-item-btn">⚙️ Setting (ڕێکخستن و کوالێتی)</button>
       <button type="button" id="menuAllChannelsBtn" class="menu-item-btn">📺 هەموو کەناڵەکان</button>
       <button type="button" id="menuLogoutBtn" class="menu-item-btn danger-btn">🚪 دەرچوون</button>
@@ -270,6 +311,51 @@
     </aside>
   </div>
 
+  <!-- Car Launcher Screen -->
+  <div id="carLauncherBackdrop" class="car-launcher-backdrop hidden">
+    <div class="car-shell">
+      <div class="car-topbar">
+        <div class="car-mini-clock">
+          <span class="car-mini-pill" id="carClockTime">06:25</span>
+          <span class="car-mini-pill" id="carClockDay">یەکشەممە</span>
+          <span class="car-mini-pill" id="carClockDate">27/12/2026</span>
+        </div>
+        <button type="button" id="closeCarLauncherBtn" class="secondary" style="width:auto; margin:0; padding:6px 12px;">✕ داخستن</button>
+      </div>
+
+      <div id="carBrandsGrid" class="car-brands-grid"></div>
+
+      <div id="carDashPanel" class="car-dash-panel">
+        <div class="car-dash-head">
+          <div>
+            <strong id="carDashTitle" style="font-size:1.05rem;">BMW M-Power</strong>
+            <div id="carDashTag" class="msg" style="margin:0;">Sport Cockpit • Active</div>
+          </div>
+          <span id="carGearBadge" class="car-mini-pill">GEAR: D</span>
+        </div>
+
+        <div class="car-gauges">
+          <div class="car-gauge"><div class="car-gauge-val" id="carSpeedVal">120</div><div class="car-gauge-lbl">KM/H</div></div>
+          <div class="car-gauge"><div class="car-gauge-val" id="carRpmVal">4.2</div><div class="car-gauge-lbl">RPM ×1000</div></div>
+          <div class="car-gauge"><div class="car-gauge-val" id="carBatteryVal">96%</div><div class="car-gauge-lbl">Battery / Fuel</div></div>
+        </div>
+
+        <div class="car-apps-grid">
+          <button type="button" class="car-app-btn active" data-capp="allapp">📱<span>All App</span></button>
+          <button type="button" class="car-app-btn" data-capp="music">🎵<span>Music</span></button>
+          <button type="button" class="car-app-btn" data-capp="radio">📻<span>Radio</span></button>
+          <button type="button" class="car-app-btn" data-capp="call">📞<span>Call</span></button>
+          <button type="button" class="car-app-btn" data-capp="map">🗺️<span>Map</span></button>
+          <button type="button" class="car-app-btn" data-capp="waze">🧭<span>Waze</span></button>
+          <button type="button" class="car-app-btn" data-capp="dashcam">🎥<span>Dashcam</span></button>
+          <button type="button" class="car-app-btn" data-capp="settings">⚙️<span>Settings</span></button>
+        </div>
+
+        <div id="carAppBox" class="car-app-box"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="dashboard-wrap">
     <main class="dashboard">
       <div id="playerShell" class="player-shell">
@@ -278,9 +364,7 @@
             <div class="stage-badge">BARZAN Pro IPTV Player</div>
             <div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە ڕووکاری پێشکەوتوو (SD / HD / 4K / MultiView) بکرێتەوە.</div>
           </div>
-
           <div id="smartPlayerWrap"></div>
-
           <div id="iptvHud" class="iptv-hud hidden">
             <div class="hud-top">
               <div class="hud-ch-info">
@@ -297,33 +381,18 @@
                 <button type="button" class="hud-icon-btn" id="hudFsBtn">⛶</button>
               </div>
             </div>
-
             <div class="hud-mid">
-              <div class="hud-side-slider">
-                <span>☀ رووناکی</span>
-                <input type="range" id="brightnessSlider" min="45" max="135" value="100" />
-                <span id="brightnessVal">100%</span>
-              </div>
-
+              <div class="hud-side-slider"><span>☀ رووناکی</span><input type="range" id="brightnessSlider" min="45" max="135" value="100" /><span id="brightnessVal">100%</span></div>
               <div class="hud-transport">
                 <button type="button" class="hud-step-btn" id="hudPrevCh">⏮</button>
                 <button type="button" class="hud-play-btn" id="hudPlayPause">❚❚</button>
                 <button type="button" class="hud-step-btn" id="hudNextCh">⏭</button>
               </div>
-
-              <div class="hud-side-slider">
-                <span>🔊 دەنگ</span>
-                <input type="range" id="volumeSlider" min="0" max="100" value="80" />
-                <span id="volumeVal">80%</span>
-              </div>
+              <div class="hud-side-slider"><span>🔊 دەنگ</span><input type="range" id="volumeSlider" min="0" max="100" value="80" /><span id="volumeVal">80%</span></div>
             </div>
-
             <div class="hud-bottom">
               <div class="hud-meta-row">
-                <div class="hud-badges">
-                  <span class="hud-badge" id="hudRes">1920 × 1080</span>
-                  <span class="hud-badge" id="hudFps">AUTO ABR</span>
-                </div>
+                <div class="hud-badges"><span class="hud-badge" id="hudRes">1920 × 1080</span><span class="hud-badge" id="hudFps">AUTO ABR</span></div>
                 <span class="hud-badge" id="hudModeLabel">LIVE</span>
               </div>
               <div class="hud-bar-pills">
@@ -333,59 +402,29 @@
               </div>
             </div>
           </div>
-
           <div id="multiviewStage" class="multiview-stage">
             <div class="mv-pane">
-              <div class="mv-top-bar">
-                <span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span>
-                <div class="mv-controls">
-                  <button type="button" class="mv-icon-btn sound-on" id="mvSound0">🔊</button>
-                  <button type="button" class="mv-icon-btn" id="mvPrev0">▲</button>
-                  <button type="button" class="mv-icon-btn" id="mvNext0">▼</button>
-                </div>
-              </div>
+              <div class="mv-top-bar"><span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span><div class="mv-controls"><button type="button" class="mv-icon-btn sound-on" id="mvSound0">🔊</button><button type="button" class="mv-icon-btn" id="mvPrev0">▲</button><button type="button" class="mv-icon-btn" id="mvNext0">▼</button></div></div>
               <div id="mvMedia0" style="width:100%;height:100%;"></div>
             </div>
             <div class="mv-pane">
-              <div class="mv-top-bar">
-                <span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span>
-                <div class="mv-controls">
-                  <button type="button" class="mv-icon-btn" id="mvSound1">🔇</button>
-                  <button type="button" class="mv-icon-btn" id="mvPrev1">▲</button>
-                  <button type="button" class="mv-icon-btn" id="mvNext1">▼</button>
-                </div>
-              </div>
+              <div class="mv-top-bar"><span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span><div class="mv-controls"><button type="button" class="mv-icon-btn" id="mvSound1">🔇</button><button type="button" class="mv-icon-btn" id="mvPrev1">▲</button><button type="button" class="mv-icon-btn" id="mvNext1">▼</button></div></div>
               <div id="mvMedia1" style="width:100%;height:100%;"></div>
             </div>
           </div>
         </div>
-
         <div id="playerControls" class="player-controls">
-          <div class="player-meta">
-            <span id="currentChannelNum" class="player-num">-</span>
-            <strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong>
-            <span id="currentChannelMeta" class="msg" style="margin:0; font-size:0.76rem;"></span>
-          </div>
+          <div class="player-meta"><span id="currentChannelNum" class="player-num">-</span><strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong><span id="currentChannelMeta" class="msg" style="margin:0; font-size:0.76rem;"></span></div>
           <div class="player-actions">
-            <select id="modeSelect" style="margin:0; padding:7px 8px;">
-              <option value="smart" selected>BARZAN Pro Player</option>
-              <option value="vlc">VLC for Android</option>
-            </select>
-            <select id="qualitySelect" style="margin:0; padding:7px 8px;">
-              <option value="AUTO" selected>Auto (خۆکار)</option>
-              <option value="4K">4K</option>
-              <option value="HD">HD</option>
-              <option value="SD">SD</option>
-            </select>
+            <select id="modeSelect" style="margin:0; padding:7px 8px;"><option value="smart" selected>BARZAN Pro Player</option><option value="vlc">VLC for Android</option></select>
+            <select id="qualitySelect" style="margin:0; padding:7px 8px;"><option value="AUTO" selected>Auto (خۆکار)</option><option value="4K">4K</option><option value="HD">HD</option><option value="SD">SD</option></select>
             <button type="button" id="toggleMultiviewBtn" class="mv-toggle-btn">⊞ MultiView</button>
             <button type="button" id="multiviewFsBtn" class="mv-fs-btn">⛶ فول</button>
           </div>
         </div>
       </div>
 
-      <aside class="sidebar">
-        <div id="categoryList" class="cat-list-horizontal"></div>
-      </aside>
+      <aside class="sidebar"><div id="categoryList" class="cat-list-horizontal"></div></aside>
 
       <section class="channels-section">
         <section id="adminPanel" class="admin-panel hidden">
@@ -393,37 +432,15 @@
           <input id="chName" type="text" placeholder="ناوی کەناڵ..." />
           <div class="logo-picker">
             <img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" />
-            <div style="flex:1;">
-              <button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ هەڵبژاردنی لۆگۆی کەناڵ</button>
-              <input id="chLogoFile" type="file" accept="image/*" style="display:none;" />
-            </div>
+            <div style="flex:1;"><button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ هەڵبژاردنی لۆگۆی کەناڵ</button><input id="chLogoFile" type="file" accept="image/*" style="display:none;" /></div>
           </div>
           <select id="chCat">
-            <option value="📺 هەموو کەناڵەکان">📺 هەموو کەناڵەکان</option>
-            <option value="⭐ دڵخوازەکان">⭐ دڵخوازەکان</option>
-            <option value="📰 هەواڵ">📰 هەواڵ</option>
-            <option value="⚽ وەرزش" selected>⚽ وەرزش</option>
-            <option value="🕌 ئاینی">🕌 ئاینی</option>
-            <option value="🧸 منداڵان">🧸 منداڵان</option>
-            <option value="🎬 فلیم">🎬 فلیم</option>
-            <option value="✨ 4K">✨ 4K</option>
-            <option value="🏛️ کلتوری">🏛️ کلتوری</option>
-            <option value="🎞️ دێکۆمنتاری">🎞️ دێکۆمنتاری</option>
-            <option value="🎭 دراما">🎭 دراما</option>
-            <option value="🎵 میوزیک">🎵 میوزیک</option>
-            <option value="📡 گشتی">📡 گشتی</option>
-            <option value="🌐 جیهانی">🌐 جیهانی</option>
-            <option value="🇹🇷 Turki">🇹🇷 Turki</option>
+            <option value="📺 هەموو کەناڵەکان">📺 هەموو کەناڵەکان</option><option value="⭐ دڵخوازەکان">⭐ دڵخوازەکان</option><option value="📰 هەواڵ">📰 هەواڵ</option><option value="⚽ وەرزش" selected>⚽ وەرزش</option><option value="🕌 ئاینی">🕌 ئاینی</option><option value="🧸 منداڵان">🧸 منداڵان</option><option value="🎬 فلیم">🎬 فلیم</option><option value="✨ 4K">✨ 4K</option><option value="🏛️ کلتوری">🏛️ کلتوری</option><option value="🎞️ دێکۆمنتاری">🎞️ دێکۆمنتاری</option><option value="🎭 دراما">🎭 دراما</option><option value="🎵 میوزیک">🎵 میوزیک</option><option value="📡 گشتی">📡 گشتی</option><option value="🌐 جیهانی">🌐 جیهانی</option><option value="🇹🇷 Turki">🇹🇷 Turki</option>
           </select>
           <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .m3u8 / .ts / mp4 / eja.tv)" />
-          <div class="row">
-            <button id="addChBtn">پاشەکەوت / نوێکردنەوەی کەناڵ</button>
-            <button id="clearFormBtn" class="secondary">پاککردنەوە</button>
-            <button id="lockAdminBtn" class="secondary">داخستنی ئەدمین</button>
-          </div>
+          <div class="row"><button id="addChBtn">پاشەکەوت / نوێکردنەوەی کەناڵ</button><button id="clearFormBtn" class="secondary">پاککردنەوە</button><button id="lockAdminBtn" class="secondary">داخستنی ئەدمین</button></div>
           <div id="adminMsg" class="msg"></div>
         </section>
-
         <div id="channelsGrid" class="grid"></div>
       </section>
     </main>
@@ -433,10 +450,7 @@
     <div class="modal-card">
       <h3>🔐 قفڵی ئەدمین</h3>
       <input id="adminCode" type="password" placeholder="کۆدی ئەدمین..." autocomplete="off" />
-      <div class="row">
-        <button id="unlockAdminBtn">چوونەژوورەوە</button>
-        <button id="cancelAdminBtn" class="secondary">پاشگەزبوونەوە</button>
-      </div>
+      <div class="row"><button id="unlockAdminBtn">چوونەژوورەوە</button><button id="cancelAdminBtn" class="secondary">پاشگەزبوونەوە</button></div>
       <div id="adminLockMsg" class="msg"></div>
     </div>
   </div>
@@ -446,81 +460,124 @@
     const STORAGE_KEY = "barzan_4k_channels_shared_v1", VIEWER_SERVER_KEY = "barzan_4k_viewer_servers_v1";
     const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1", VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
     const FAV_KEY = "barzan_4k_favs_v1", DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
+    const BASE_CATEGORIES = ["📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی", "🌐 جیهانی", "🇹🇷 Turki"];
 
-    const BASE_CATEGORIES = [
-      "📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی",
-      "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری",
-      "🎭 دراما", "🎵 میوزیک", "📡 گشتی", "🌐 جیهانی", "🇹🇷 Turki"
+    const CAR_BRANDS = [
+      { id: "bmw", name: "BMW", sub: "M-Performance Cockpit", accent: "#00b4ff", gear: "S3", speed: 185, rpm: 5.8, bat: "92%", emblem: "BM" },
+      { id: "ferrari", name: "Ferrari", sub: "Rosso Corsa Telemetry", accent: "#ff2e4d", gear: "M4", speed: 240, rpm: 7.4, bat: "88%", emblem: "SF" },
+      { id: "amg", name: "Mercedes-AMG G 63", sub: "Off-Road Luxury HUD", accent: "#ffd43b", gear: "D", speed: 130, rpm: 3.6, bat: "95%", emblem: "AMG" },
+      { id: "supra", name: "Toyota Supra", sub: "GR Drift Cluster", accent: "#ff7b00", gear: "M3", speed: 165, rpm: 5.1, bat: "91%", emblem: "GR" },
+      { id: "challenger", name: "Dodge Challenger", sub: "SRT Muscle Gauges", accent: "#f97316", gear: "S2", speed: 155, rpm: 4.7, bat: "84%", emblem: "SRT" },
+      { id: "audi", name: "Audi RS", sub: "Virtual Cockpit Plus", accent: "#e11d48", gear: "D", speed: 172, rpm: 5.2, bat: "94%", emblem: "RS" },
+      { id: "porsche", name: "Porsche 911", sub: "Sport Chrono Dial", accent: "#22d3ee", gear: "M5", speed: 215, rpm: 6.7, bat: "97%", emblem: "911" },
+      { id: "rover", name: "Range Rover", sub: "Terrain Response HUD", accent: "#34d399", gear: "D", speed: 112, rpm: 2.9, bat: "99%", emblem: "RR" }
     ];
 
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia", isGroupView = true;
     let currentLogoData = DEFAULT_LOGO, currentSource = "", hlsInstance = null, mpegtsPlayer = null;
     let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false;
-    let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0;
+    let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, activeCarBrand = CAR_BRANDS[0], activeCarApp = "allapp";
     let mvInstances = [{ hls: null, mpegts: null }, { hls: null, mpegts: null }];
 
     const viewerLock = document.getElementById("viewerLock"), viewerCodeInput = document.getElementById("viewerCode");
     const viewerMsg = document.getElementById("viewerMsg"), viewerSuccessBox = document.getElementById("viewerSuccessBox");
     const adminLock = document.getElementById("adminLock"), adminPanel = document.getElementById("adminPanel");
     const channelsGrid = document.getElementById("channelsGrid"), categoryList = document.getElementById("categoryList");
-    const menuBackdrop = document.getElementById("menuBackdrop"), modeSelect = document.getElementById("modeSelect");
-    const qualitySelect = document.getElementById("qualitySelect"), smartPlayerWrap = document.getElementById("smartPlayerWrap");
-    const multiviewStage = document.getElementById("multiviewStage"), toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn");
-    const stageCard = document.getElementById("stageCard"), stageStatus = document.getElementById("stageStatus");
-    const iptvHud = document.getElementById("iptvHud"), playerStage = document.getElementById("playerStage");
+    const menuBackdrop = document.getElementById("menuBackdrop"), carLauncherBackdrop = document.getElementById("carLauncherBackdrop");
+    const modeSelect = document.getElementById("modeSelect"), qualitySelect = document.getElementById("qualitySelect");
+    const smartPlayerWrap = document.getElementById("smartPlayerWrap"), multiviewStage = document.getElementById("multiviewStage");
+    const toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn"), stageCard = document.getElementById("stageCard");
+    const stageStatus = document.getElementById("stageStatus"), iptvHud = document.getElementById("iptvHud"), playerStage = document.getElementById("playerStage");
 
     function isAnyFullscreen() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
-
-    function enterStageFullscreen() {
-      lockLandscapeMode(true);
-      if (!isAnyFullscreen()) {
-        const req = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen;
-        req?.call(playerStage)?.catch?.(() => {});
-      }
-    }
-
-    function showHudTemp() {
-      iptvHud.classList.remove("hidden");
-      clearTimeout(hudTimer);
-      hudTimer = setTimeout(() => iptvHud.classList.add("hidden"), 3000);
-    }
+    function enterStageFullscreen() { lockLandscapeMode(true); if (!isAnyFullscreen()) { const req = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen; req?.call(playerStage)?.catch?.(() => {}); } }
+    function showHudTemp() { iptvHud.classList.remove("hidden"); clearTimeout(hudTimer); hudTimer = setTimeout(() => iptvHud.classList.add("hidden"), 3000); }
 
     playerStage.addEventListener("click", (e) => {
       if (multiviewEnabled) return;
       if (e.target.closest("button, input, select")) { showHudTemp(); return; }
-      if (iptvHud.classList.contains("hidden")) showHudTemp();
-      else { clearTimeout(hudTimer); iptvHud.classList.add("hidden"); }
+      if (iptvHud.classList.contains("hidden")) showHudTemp(); else { clearTimeout(hudTimer); iptvHud.classList.add("hidden"); }
     });
 
     function lockLandscapeMode(enable) {
       document.body.classList.toggle("force-landscape", enable);
-      try {
-        if (enable && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
-        else if (!enable && screen.orientation && screen.orientation.unlock && !isAnyFullscreen()) screen.orientation.unlock();
-      } catch {}
+      try { if (enable && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); else if (!enable && screen.orientation && screen.orientation.unlock && !isAnyFullscreen()) screen.orientation.unlock(); } catch {}
+    }
+    document.addEventListener("fullscreenchange", () => { if (isAnyFullscreen()) lockLandscapeMode(true); else if (!multiviewEnabled && !stayFullscreenOnSwitch) lockLandscapeMode(false); });
+    window.addEventListener("popstate", () => { if (multiviewEnabled) { mvHistoryPushed = false; setMultiviewMode(false, true); showHudTemp(); } });
+
+    // Car Launcher Logic
+    function renderCarAppContent() {
+      const box = document.getElementById("carAppBox");
+      if (activeCarApp === "allapp") {
+        box.innerHTML = `<strong>All App</strong> • ئەپەکانی ناو داشبۆرد: BARZAN 4K TV، Music، Radio، Call، Map، Waze، Dashcam.`;
+      } else if (activeCarApp === "music") {
+        box.innerHTML = `<strong>Music</strong> • پلەیەری میوزیکی ئۆتۆمبێل (${activeCarBrand.name} Audio) — ئامادەیە بۆ لێدان.`;
+      } else if (activeCarApp === "radio") {
+        box.innerHTML = `<strong>Radio</strong> • FM 98.5 MHz • Kurdish Hits • FM 103.1 MHz • Sport Radio.`;
+      } else if (activeCarApp === "call") {
+        box.innerHTML = `<strong>Call</strong> • Bluetooth Hands-Free چالاکە — پەیوەندی خێرا و دەنگی ناو ئۆتۆمبێل.`;
+      } else if (activeCarApp === "map") {
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span><strong>Map</strong> • کردنەوەی نەخشەی Google Maps</span><a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);font-weight:800;">کردنەوە ↗</a></div>`;
+      } else if (activeCarApp === "waze") {
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span><strong>Waze</strong> • ڕێنمایی ڕێگا و قەرەباڵغی بە Waze</span><a href="https://waze.com/ul" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);font-weight:800;">کردنەوە ↗</a></div>`;
+      } else if (activeCarApp === "dashcam") {
+        box.innerHTML = `<strong>Dashcam</strong> • تۆمارکردنی ڤیدیۆی پێشەوە (1080p • Loop Recording) چالاکە.`;
+      } else {
+        box.innerHTML = `<strong>Settings</strong> • ڕووکاری ${activeCarBrand.name} چالاک کراوە • Bluetooth & HUD Sync.`;
+      }
     }
 
-    document.addEventListener("fullscreenchange", () => {
-      if (isAnyFullscreen()) lockLandscapeMode(true);
-      else if (!multiviewEnabled && !stayFullscreenOnSwitch) lockLandscapeMode(false);
-    });
+    function selectCarBrand(brand) {
+      activeCarBrand = brand;
+      const panel = document.getElementById("carDashPanel");
+      panel.style.setProperty("--car-accent", brand.accent);
+      document.getElementById("carDashTitle").textContent = `${brand.name} Cockpit`;
+      document.getElementById("carDashTag").textContent = `${brand.sub} • Active`;
+      document.getElementById("carGearBadge").textContent = `GEAR: ${brand.gear}`;
+      document.getElementById("carSpeedVal").textContent = String(brand.speed);
+      document.getElementById("carRpmVal").textContent = String(brand.rpm);
+      document.getElementById("carBatteryVal").textContent = brand.bat;
+      document.querySelectorAll(".car-brand-card").forEach(el => el.classList.toggle("active", el.dataset.carId === brand.id));
+      renderCarAppContent();
+    }
 
-    // Back button inside MultiView returns to single channel + HUD instead of exiting app
-    window.addEventListener("popstate", () => {
-      if (multiviewEnabled) {
-        mvHistoryPushed = false;
-        setMultiviewMode(false, true);
-        showHudTemp();
-      }
+    function renderCarBrandsGrid() {
+      const grid = document.getElementById("carBrandsGrid");
+      grid.innerHTML = "";
+      CAR_BRANDS.forEach(b => {
+        const card = document.createElement("div");
+        card.className = "car-brand-card" + (b.id === activeCarBrand.id ? " active" : "");
+        card.dataset.carId = b.id;
+        card.style.setProperty("--car-accent", b.accent);
+        card.innerHTML = `
+          <div class="car-emblem" style="color:${b.accent};font-weight:900;font-size:0.78rem;">${b.emblem}</div>
+          <div><div class="car-brand-name">${b.name}</div><div class="car-brand-sub">${b.sub}</div></div>
+        `;
+        card.addEventListener("click", () => selectCarBrand(b));
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("menuCarLauncherBtn").addEventListener("click", () => {
+      menuBackdrop.classList.add("hidden");
+      renderCarBrandsGrid();
+      selectCarBrand(activeCarBrand);
+      carLauncherBackdrop.classList.remove("hidden");
     });
+    document.getElementById("closeCarLauncherBtn").addEventListener("click", () => carLauncherBackdrop.classList.add("hidden"));
+    document.querySelectorAll(".car-app-btn").forEach(btn => btn.addEventListener("click", () => {
+      activeCarApp = btn.dataset.capp;
+      document.querySelectorAll(".car-app-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderCarAppContent();
+    }));
 
     function unlockViewer() {
       const val = (viewerCodeInput.value || "").replace(/\s+/g, "").toLowerCase();
       if (val === VIEWER_PASS.toLowerCase()) {
         try { sessionStorage.setItem("barzan_viewer_ok", "1"); } catch {}
-        viewerMsg.textContent = "";
-        viewerSuccessBox.classList.remove("hidden");
+        viewerMsg.textContent = ""; viewerSuccessBox.classList.remove("hidden");
         setTimeout(() => { viewerLock.classList.add("hidden"); viewerSuccessBox.classList.add("hidden"); }, 1600);
       } else { viewerSuccessBox.classList.add("hidden"); viewerMsg.textContent = "کۆدی بینەر هەڵەیە (barzantv4k)."; }
     }
@@ -529,13 +586,7 @@
     document.getElementById("rotateDashBtn").addEventListener("click", () => lockLandscapeMode(!document.body.classList.contains("force-landscape")));
     modeSelect.addEventListener("change", () => { if (!multiviewEnabled && currentSource) runPlayerMode(currentSource, modeSelect.value); });
 
-    function setQuality(q) {
-      qualitySelect.value = q;
-      document.querySelectorAll(".hud-q-btn").forEach(b => b.classList.toggle("active", b.dataset.q === q));
-      if (multiviewEnabled) { loadMultiviewPane(0); loadMultiviewPane(1); }
-      else if (currentSource) runPlayerMode(currentSource, modeSelect.value);
-      showHudTemp();
-    }
+    function setQuality(q) { qualitySelect.value = q; document.querySelectorAll(".hud-q-btn").forEach(b => b.classList.toggle("active", b.dataset.q === q)); if (multiviewEnabled) { loadMultiviewPane(0); loadMultiviewPane(1); } else if (currentSource) runPlayerMode(currentSource, modeSelect.value); showHudTemp(); }
     qualitySelect.addEventListener("change", () => setQuality(qualitySelect.value));
     document.querySelectorAll(".hud-q-btn").forEach(b => b.addEventListener("click", () => setQuality(b.dataset.q)));
 
@@ -549,26 +600,21 @@
     document.getElementById("hudMvPill").addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
     document.getElementById("hudMorePill").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); isGroupView = true; renderChannels(); channelsGrid.scrollIntoView({ behavior: "smooth" }); });
 
-    function stepChannel(dir) {
-      if (!channels.length) return;
-      stayFullscreenOnSwitch = isAnyFullscreen();
-      const curIdx = activeChannelNum ? activeChannelNum - 1 : 0;
-      const nextIdx = ((curIdx + dir) % channels.length + channels.length) % channels.length;
-      playChannel(channels[nextIdx]);
-      if (stayFullscreenOnSwitch) enterStageFullscreen();
-      setTimeout(() => { stayFullscreenOnSwitch = false; }, 500);
-    }
-
+    function stepChannel(dir) { if (!channels.length) return; stayFullscreenOnSwitch = isAnyFullscreen(); const curIdx = activeChannelNum ? activeChannelNum - 1 : 0; const nextIdx = ((curIdx + dir) % channels.length + channels.length) % channels.length; playChannel(channels[nextIdx]); if (stayFullscreenOnSwitch) enterStageFullscreen(); setTimeout(() => { stayFullscreenOnSwitch = false; }, 500); }
     function isAdminUnlocked() { try { return sessionStorage.getItem("barzan_admin_ok") === "1"; } catch { return false; } }
     function normalizeCat(cat) { return (cat || "📡 گشتی").replace(/\s+/g, " ").trim(); }
 
     function updateHeaderClock() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0"), mo = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0"), mo = String(now.getMonth() + 1).padStart(2, "0"), yy = now.getFullYear();
       const days = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
+      const dayName = days[now.getDay()];
       document.getElementById("headerClockMain").textContent = `${hh}:${mm} • ${dd}/${mo}`;
-      document.getElementById("headerDaySub").textContent = days[now.getDay()];
+      document.getElementById("headerDaySub").textContent = dayName;
+      document.getElementById("carClockTime").textContent = `${hh}:${mm}`;
+      document.getElementById("carClockDay").textContent = dayName;
+      document.getElementById("carClockDate").textContent = `${dd}/${mo}/${yy}`;
     }
 
     document.getElementById("hamburgerBtn").addEventListener("click", () => menuBackdrop.classList.remove("hidden"));
@@ -578,61 +624,24 @@
     document.getElementById("menuAllChannelsBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); isGroupView = false; activeCategory = "📺 هەموو کەناڵەکان"; renderCategoryList(); renderChannels(); });
     document.getElementById("menuLogoutBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); try { sessionStorage.removeItem("barzan_viewer_ok"); sessionStorage.removeItem("barzan_admin_ok"); } catch {} adminPanel.classList.add("hidden"); viewerCodeInput.value = ""; viewerSuccessBox.classList.add("hidden"); viewerLock.classList.remove("hidden"); });
 
-    function sanitizeSource(raw) {
-      const v = (raw || "").trim(); if (!v) return "";
-      const iframeMatch = v.match(/src=["']([^"']+)["']/i), urlMatch = v.match(/(https?:\/\/[^\s"'<>]+)/i);
-      const clean = iframeMatch ? iframeMatch[1].trim() : (urlMatch ? urlMatch[1].trim() : v);
-      if (/^(https?:\/\/|rtmp:\/\/)/i.test(clean)) return clean;
-      if (/eja\.tv/i.test(clean)) return clean.startsWith("http") ? clean : "https://" + clean;
-      if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(clean)) return "https://" + clean;
-      return clean;
-    }
-
-    function parseM3uText(text, sourceType = "M3U") {
-      const lines = (text || "").split(/\r?\n/), parsed = [];
-      let pendingName = "", pendingLogo = DEFAULT_LOGO, pendingCat = "📡 گشتی";
-      for (const rawLine of lines) {
-        const line = rawLine.trim(); if (!line) continue;
-        if (line.startsWith("#EXTINF")) {
-          const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i), groupMatch = line.match(/group-title=["']([^"']+)["']/i), commaIdx = line.lastIndexOf(",");
-          pendingName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : "کەناڵ";
-          if (logoMatch) pendingLogo = logoMatch[1].trim();
-          if (groupMatch) pendingCat = normalizeCat(groupMatch[1]);
-        } else if (!line.startsWith("#")) {
-          parsed.push({ name: pendingName || `${sourceType} Channel`, category: pendingCat, logo: pendingLogo || DEFAULT_LOGO, url: sanitizeSource(line), sourceType });
-          pendingName = ""; pendingLogo = DEFAULT_LOGO; pendingCat = "📡 گشتی";
-        }
-      }
-      return parsed;
-    }
-
-    function rebuildCombinedChannels() {
-      const activeShared = sharedChannels.filter(c => { if (!c.serverId) return true; const srv = sharedServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; });
-      const activeViewer = viewerChannels.filter(c => { if (!c.serverId) return true; const srv = viewerServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; });
-      channels = [...activeShared, ...activeViewer].map((c, idx) => ({ ...c, number: idx + 1 }));
-    }
-
+    function sanitizeSource(raw) { const v = (raw || "").trim(); if (!v) return ""; const iframeMatch = v.match(/src=["']([^"']+)["']/i), urlMatch = v.match(/(https?:\/\/[^\s"'<>]+)/i); const clean = iframeMatch ? iframeMatch[1].trim() : (urlMatch ? urlMatch[1].trim() : v); if (/^(https?:\/\/|rtmp:\/\/)/i.test(clean)) return clean; if (/eja\.tv/i.test(clean)) return clean.startsWith("http") ? clean : "https://" + clean; if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(clean)) return "https://" + clean; return clean; }
+    function parseM3uText(text, sourceType = "M3U") { const lines = (text || "").split(/\r?\n/), parsed = []; let pendingName = "", pendingLogo = DEFAULT_LOGO, pendingCat = "📡 گشتی"; for (const rawLine of lines) { const line = rawLine.trim(); if (!line) continue; if (line.startsWith("#EXTINF")) { const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i), groupMatch = line.match(/group-title=["']([^"']+)["']/i), commaIdx = line.lastIndexOf(","); pendingName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : "کەناڵ"; if (logoMatch) pendingLogo = logoMatch[1].trim(); if (groupMatch) pendingCat = normalizeCat(groupMatch[1]); } else if (!line.startsWith("#")) { parsed.push({ name: pendingName || `${sourceType} Channel`, category: pendingCat, logo: pendingLogo || DEFAULT_LOGO, url: sanitizeSource(line), sourceType }); pendingName = ""; pendingLogo = DEFAULT_LOGO; pendingCat = "📡 گشتی"; } } return parsed; }
+    function rebuildCombinedChannels() { const activeShared = sharedChannels.filter(c => { if (!c.serverId) return true; const srv = sharedServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; }); const activeViewer = viewerChannels.filter(c => { if (!c.serverId) return true; const srv = viewerServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; }); channels = [...activeShared, ...activeViewer].map((c, idx) => ({ ...c, number: idx + 1 })); }
     function saveSharedChannels() { localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedChannels)); localStorage.setItem(SHARED_SERVERS_META_KEY, JSON.stringify(sharedServers)); rebuildCombinedChannels(); }
     function saveViewerChannels() { localStorage.setItem(VIEWER_SERVER_KEY, JSON.stringify(viewerChannels)); localStorage.setItem(VIEWER_SERVERS_META_KEY, JSON.stringify(viewerServers)); rebuildCombinedChannels(); }
     function saveFavorites() { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); }
 
     function renderSavedServersList() {
-      const box = document.getElementById("savedServersList"); box.innerHTML = "";
-      const adminMode = isAdminUnlocked();
+      const box = document.getElementById("savedServersList"); box.innerHTML = ""; const adminMode = isAdminUnlocked();
       const renderGroup = (list, isShared) => {
         list.forEach(srv => {
           const card = document.createElement("div"); card.className = "srv-item";
           card.innerHTML = `<div class="srv-item-top"><span class="srv-name">${srv.name}</span><span>${srv.type}</span></div><div class="srv-meta">${srv.count} کەناڵ • ${srv.enabled !== false ? "چالاک" : "ناچالاک"}</div>`;
           const actions = document.createElement("div"); actions.className = "srv-actions";
-          const toggleBtn = document.createElement("button"); toggleBtn.type = "button"; toggleBtn.className = "secondary";
-          toggleBtn.textContent = srv.enabled !== false ? "ناچالاک" : "چالاک";
+          const toggleBtn = document.createElement("button"); toggleBtn.type = "button"; toggleBtn.className = "secondary"; toggleBtn.textContent = srv.enabled !== false ? "ناچالاک" : "چالاک";
           toggleBtn.onclick = () => { srv.enabled = srv.enabled === false ? true : false; if (isShared) saveSharedChannels(); else saveViewerChannels(); renderSavedServersList(); renderCategoryList(); renderChannels(); };
           actions.appendChild(toggleBtn);
-          if (!isShared || adminMode) {
-            const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "danger"; delBtn.textContent = "سڕینەوە";
-            delBtn.onclick = () => { if (isShared) { sharedServers = sharedServers.filter(s => s.id !== srv.id); sharedChannels = sharedChannels.filter(c => c.serverId !== srv.id); saveSharedChannels(); } else { viewerServers = viewerServers.filter(s => s.id !== srv.id); viewerChannels = viewerChannels.filter(c => c.serverId !== srv.id); saveViewerChannels(); } renderSavedServersList(); renderCategoryList(); renderChannels(); };
-            actions.appendChild(delBtn);
-          }
+          if (!isShared || adminMode) { const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "danger"; delBtn.textContent = "سڕینەوە"; delBtn.onclick = () => { if (isShared) { sharedServers = sharedServers.filter(s => s.id !== srv.id); sharedChannels = sharedChannels.filter(c => c.serverId !== srv.id); saveSharedChannels(); } else { viewerServers = viewerServers.filter(s => s.id !== srv.id); viewerChannels = viewerChannels.filter(c => c.serverId !== srv.id); saveViewerChannels(); } renderSavedServersList(); renderCategoryList(); renderChannels(); }; actions.appendChild(delBtn); }
           card.appendChild(actions); box.appendChild(card);
         });
       };
@@ -648,90 +657,28 @@
       rebuildCombinedChannels(); renderSavedServersList();
     }
 
-    function getAllCategories() {
-      const dynamicCats = [];
-      channels.forEach(c => { const nc = normalizeCat(c.category); if (!BASE_CATEGORIES.some(b => normalizeCat(b) === nc) && !dynamicCats.includes(nc)) dynamicCats.push(nc); });
-      return [...BASE_CATEGORIES, ...dynamicCats];
-    }
+    function getAllCategories() { const dynamicCats = []; channels.forEach(c => { const nc = normalizeCat(c.category); if (!BASE_CATEGORIES.some(b => normalizeCat(b) === nc) && !dynamicCats.includes(nc)) dynamicCats.push(nc); }); return [...BASE_CATEGORIES, ...dynamicCats]; }
+    function getCategoryCount(cat) { const norm = normalizeCat(cat); if (norm === "📺 هەموو کەناڵەکان") return channels.length; if (norm === "⭐ دڵخوازەکان") return channels.filter(c => favorites.includes(c.name)).length; return channels.filter(c => normalizeCat(c.category) === norm).length; }
+    function renderCategoryList() { categoryList.innerHTML = ""; getAllCategories().forEach(cat => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "cat-row-btn" + (normalizeCat(cat) === normalizeCat(activeCategory) ? " active" : ""); btn.innerHTML = `<span class="cat-label">${cat}</span><span class="cat-count">${getCategoryCount(cat)}</span>`; btn.addEventListener("click", (e) => { e.preventDefault(); activeCategory = cat; isGroupView = false; renderCategoryList(); renderChannels(); }); categoryList.appendChild(btn); }); }
 
-    function getCategoryCount(cat) {
-      const norm = normalizeCat(cat);
-      if (norm === "📺 هەموو کەناڵەکان") return channels.length;
-      if (norm === "⭐ دڵخوازەکان") return channels.filter(c => favorites.includes(c.name)).length;
-      return channels.filter(c => normalizeCat(c.category) === norm).length;
-    }
-
-    function renderCategoryList() {
-      categoryList.innerHTML = "";
-      getAllCategories().forEach(cat => {
-        const btn = document.createElement("button"); btn.type = "button";
-        btn.className = "cat-row-btn" + (normalizeCat(cat) === normalizeCat(activeCategory) ? " active" : "");
-        btn.innerHTML = `<span class="cat-label">${cat}</span><span class="cat-count">${getCategoryCount(cat)}</span>`;
-        btn.addEventListener("click", (e) => { e.preventDefault(); activeCategory = cat; isGroupView = false; renderCategoryList(); renderChannels(); });
-        categoryList.appendChild(btn);
-      });
-    }
-
-    function destroySmartPlayer() {
-      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
-      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
-      smartPlayerWrap.innerHTML = ""; smartPlayerWrap.classList.remove("active");
-    }
-
-    function destroyMultiviewPane(idx) {
-      const inst = mvInstances[idx];
-      if (inst.hls) { inst.hls.destroy(); inst.hls = null; }
-      if (inst.mpegts) { inst.mpegts.destroy(); inst.mpegts = null; }
-      const container = document.getElementById(`mvMedia${idx}`);
-      if (container) container.innerHTML = "";
-    }
-
+    function destroySmartPlayer() { if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; } if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; } smartPlayerWrap.innerHTML = ""; smartPlayerWrap.classList.remove("active"); }
+    function destroyMultiviewPane(idx) { const inst = mvInstances[idx]; if (inst.hls) { inst.hls.destroy(); inst.hls = null; } if (inst.mpegts) { inst.mpegts.destroy(); inst.mpegts = null; } const container = document.getElementById(`mvMedia${idx}`); if (container) container.innerHTML = ""; }
     function getAbrCapLevel(q) { return q === "SD" ? 1 : q === "HD" ? 2 : -1; }
 
     function attachStreamToVideo(video, src, instRef, qualityVal) {
       const lower = src.toLowerCase();
-      if (lower.includes("eja.tv") || lower.includes("/embed") || lower.includes("youtube.com") || lower.includes("youtu.be")) {
-        const iframe = document.createElement("iframe"); iframe.src = src; iframe.allow = "autoplay; fullscreen; encrypted-media"; iframe.allowFullscreen = true;
-        video.parentElement.innerHTML = ""; video.parentElement.appendChild(iframe); return;
-      }
+      if (lower.includes("eja.tv") || lower.includes("/embed") || lower.includes("youtube.com") || lower.includes("youtu.be")) { const iframe = document.createElement("iframe"); iframe.src = src; iframe.allow = "autoplay; fullscreen; encrypted-media"; iframe.allowFullscreen = true; video.parentElement.innerHTML = ""; video.parentElement.appendChild(iframe); return; }
       if (window.Hls && window.Hls.isSupported() && (lower.includes(".m3u8") || lower.includes("m3u8"))) {
         const hls = new Hls({ enableWorker: true, lowLatencyMode: true, capLevelToPlayerSize: qualityVal === "AUTO", maxBufferLength: qualityVal === "SD" ? 10 : 24, startLevel: -1 });
         instRef.hls = hls; hls.loadSource(src); hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
-          const cap = getAbrCapLevel(qualityVal);
-          hls.autoLevelCapping = (cap >= 0 && data.levels && data.levels.length > cap) ? cap : -1;
-          const lvl = data.levels?.[hls.currentLevel] || data.levels?.[data.levels.length - 1];
-          if (lvl?.width && lvl?.height) document.getElementById("hudRes").textContent = `${lvl.width} × ${lvl.height}`;
-          video.play().catch(() => {});
-        });
+        hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => { const cap = getAbrCapLevel(qualityVal); hls.autoLevelCapping = (cap >= 0 && data.levels && data.levels.length > cap) ? cap : -1; const lvl = data.levels?.[hls.currentLevel] || data.levels?.[data.levels.length - 1]; if (lvl?.width && lvl?.height) document.getElementById("hudRes").textContent = `${lvl.width} × ${lvl.height}`; video.play().catch(() => {}); });
         hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) { if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad(); else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError(); } });
-      } else if (window.mpegts && window.mpegts.isSupported() && (lower.includes(".ts") || lower.includes("output=ts"))) {
-        const player = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src });
-        instRef.mpegts = player; player.attachMediaElement(video); player.load(); player.play().catch(() => {});
-      } else { video.src = src; video.play().catch(() => {}); }
+      } else if (window.mpegts && window.mpegts.isSupported() && (lower.includes(".ts") || lower.includes("output=ts"))) { const player = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src }); instRef.mpegts = player; player.attachMediaElement(video); player.load(); player.play().catch(() => {}); }
+      else { video.src = src; video.play().catch(() => {}); }
     }
 
-    function updateMultiviewSoundUI() {
-      [0, 1].forEach(i => {
-        const btn = document.getElementById(`mvSound${i}`), media = document.getElementById(`mvMedia${i}`)?.querySelector("video");
-        const isOn = mvSoundIndex === i;
-        if (media) media.muted = !isOn;
-        if (btn) { btn.textContent = isOn ? "🔊" : "🔇"; btn.classList.toggle("sound-on", isOn); }
-      });
-    }
-
-    function loadMultiviewPane(idx) {
-      if (!channels.length) return;
-      destroyMultiviewPane(idx);
-      const chIdx = ((mvIndices[idx] % channels.length) + channels.length) % channels.length;
-      mvIndices[idx] = chIdx;
-      const ch = channels[chIdx], src = sanitizeSource(ch.url);
-      document.getElementById(`mvTitle${idx}`).textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`;
-      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto"; video.muted = mvSoundIndex !== idx;
-      document.getElementById(`mvMedia${idx}`).appendChild(video);
-      if (src) attachStreamToVideo(video, src, mvInstances[idx], qualitySelect.value);
-      updateMultiviewSoundUI();
-    }
+    function updateMultiviewSoundUI() { [0, 1].forEach(i => { const btn = document.getElementById(`mvSound${i}`), media = document.getElementById(`mvMedia${i}`)?.querySelector("video"); const isOn = mvSoundIndex === i; if (media) media.muted = !isOn; if (btn) { btn.textContent = isOn ? "🔊" : "🔇"; btn.classList.toggle("sound-on", isOn); } }); }
+    function loadMultiviewPane(idx) { if (!channels.length) return; destroyMultiviewPane(idx); const chIdx = ((mvIndices[idx] % channels.length) + channels.length) % channels.length; mvIndices[idx] = chIdx; const ch = channels[chIdx], src = sanitizeSource(ch.url); document.getElementById(`mvTitle${idx}`).textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`; const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto"; video.muted = mvSoundIndex !== idx; document.getElementById(`mvMedia${idx}`).appendChild(video); if (src) attachStreamToVideo(video, src, mvInstances[idx], qualitySelect.value); updateMultiviewSoundUI(); }
 
     function setMultiviewMode(enable, fromPopstate = false) {
       multiviewEnabled = enable; toggleMultiviewBtn.classList.toggle("active", enable);
@@ -741,13 +688,11 @@
         const baseIdx = activeChannelNum ? Math.max(0, activeChannelNum - 1) : 0;
         mvIndices = [baseIdx, channels.length > 1 ? (baseIdx + 1) % channels.length : baseIdx];
         mvSoundIndex = 0; loadMultiviewPane(0); loadMultiviewPane(1);
-        document.getElementById("currentChannelMeta").textContent = "(MultiView • فوول سکرین)";
-        enterStageFullscreen();
+        document.getElementById("currentChannelMeta").textContent = "(MultiView • فوول سکرین)"; enterStageFullscreen();
       } else {
         destroyMultiviewPane(0); destroyMultiviewPane(1); multiviewStage.classList.remove("active");
         if (!fromPopstate && mvHistoryPushed) { mvHistoryPushed = false; try { history.back(); } catch {} }
-        if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {});
-        lockLandscapeMode(false);
+        if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); lockLandscapeMode(false);
         if (currentSource) runPlayerMode(currentSource, modeSelect.value); else stageCard.classList.remove("hidden");
       }
     }
@@ -760,53 +705,26 @@
     document.getElementById("mvPrev1").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[1] -= 1; loadMultiviewPane(1); enterStageFullscreen(); });
     document.getElementById("mvNext1").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[1] += 1; loadMultiviewPane(1); enterStageFullscreen(); });
 
-    function openInVlc(src) {
-      if (!src) return; destroySmartPlayer(); stageCard.classList.remove("hidden");
-      const cleanUrl = src.replace(/^https?:\/\//i, ""), scheme = /^https:\/\//i.test(src) ? "https" : "http";
-      stageStatus.textContent = `کردنەوە لە VLC for Android: ${src}`;
-      window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
-    }
-
-    function runPlayerMode(src, mode) {
-      if (!src) return;
-      if (mode === "vlc") { openInVlc(src); return; }
-      destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active");
-      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto";
-      video.volume = document.getElementById("volumeSlider").value / 100;
-      smartPlayerWrap.appendChild(video);
-      attachStreamToVideo(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } }, qualitySelect.value);
-      showHudTemp();
-    }
-
-    function setActiveCardHighlight(num) {
-      channelsGrid.querySelectorAll(".ch-card.active").forEach(el => el.classList.remove("active"));
-      const target = channelsGrid.querySelector(`.ch-card[data-ch-num="${num}"]`);
-      if (target) target.classList.add("active");
-    }
+    function openInVlc(src) { if (!src) return; destroySmartPlayer(); stageCard.classList.remove("hidden"); const cleanUrl = src.replace(/^https?:\/\//i, ""), scheme = /^https:\/\//i.test(src) ? "https" : "http"; stageStatus.textContent = `کردنەوە لە VLC for Android: ${src}`; window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`; }
+    function runPlayerMode(src, mode) { if (!src) return; if (mode === "vlc") { openInVlc(src); return; } destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active"); const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto"; video.volume = document.getElementById("volumeSlider").value / 100; smartPlayerWrap.appendChild(video); attachStreamToVideo(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } }, qualitySelect.value); showHudTemp(); }
+    function setActiveCardHighlight(num) { channelsGrid.querySelectorAll(".ch-card.active").forEach(el => el.classList.remove("active")); const target = channelsGrid.querySelector(`.ch-card[data-ch-num="${num}"]`); if (target) target.classList.add("active"); }
 
     function playChannel(ch) {
-      const src = sanitizeSource(ch.url);
-      currentSource = src; activeChannelNum = ch.number;
+      const src = sanitizeSource(ch.url); currentSource = src; activeChannelNum = ch.number;
       document.getElementById("currentChannelNum").textContent = String(ch.number).padStart(2, "0");
       document.getElementById("currentChannelTitle").textContent = ch.name;
       document.getElementById("hudTitle").textContent = ch.name;
       document.getElementById("hudCat").textContent = ch.category || "LIVE";
       document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name));
       setActiveCardHighlight(ch.number);
-      if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMultiviewPane(mvSoundIndex); enterStageFullscreen(); }
-      else runPlayerMode(src, modeSelect.value);
+      if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMultiviewPane(mvSoundIndex); enterStageFullscreen(); } else runPlayerMode(src, modeSelect.value);
     }
 
     function toggleFav(name, e) { e?.stopPropagation?.(); if (favorites.includes(name)) favorites = favorites.filter(x => x !== name); else favorites.push(name); saveFavorites(); renderCategoryList(); renderChannels(); }
-    document.getElementById("hudFavBtn").addEventListener("click", () => {
-      const ch = channels.find(c => c.number === activeChannelNum);
-      if (!ch) return; toggleFav(ch.name); document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name));
-    });
+    document.getElementById("hudFavBtn").addEventListener("click", () => { const ch = channels.find(c => c.number === activeChannelNum); if (!ch) return; toggleFav(ch.name); document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name)); });
 
     function renderChannels() {
-      const frag = document.createDocumentFragment();
-      channelsGrid.innerHTML = "";
-
+      const frag = document.createDocumentFragment(); channelsGrid.innerHTML = "";
       if (isGroupView && normalizeCat(activeCategory) === "📺 هەموو کەناڵەکان" && channels.length > 0) {
         const cats = getAllCategories().filter(c => normalizeCat(c) !== "📺 هەموو کەناڵەکان" && getCategoryCount(c) > 0);
         if (cats.length) {
@@ -817,19 +735,15 @@
             card.addEventListener("click", () => { activeCategory = cat; isGroupView = false; renderCategoryList(); renderChannels(); });
             frag.appendChild(card);
           });
-          channelsGrid.appendChild(frag);
-          return;
+          channelsGrid.appendChild(frag); return;
         }
       }
-
       const norm = normalizeCat(activeCategory);
       const list = norm === "📺 هەموو کەناڵەکان" ? channels : norm === "⭐ دڵخوازەکان" ? channels.filter(c => favorites.includes(c.name)) : channels.filter(c => normalizeCat(c.category) === norm);
       if (!list.length) { channelsGrid.innerHTML = `<div class="msg" style="grid-column:1/-1; padding:12px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە.</div>`; return; }
       list.forEach(ch => {
         const isFav = favorites.includes(ch.name);
-        const card = document.createElement("div");
-        card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
-        card.dataset.chNum = String(ch.number);
+        const card = document.createElement("div"); card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : ""); card.dataset.chNum = String(ch.number);
         card.innerHTML = `<div class="ch-card-top"><span>${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" loading="lazy" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
         card.querySelector(".fav-btn").addEventListener("click", (e) => toggleFav(ch.name, e));
         card.addEventListener("click", () => playChannel(ch));
@@ -844,46 +758,22 @@
     function appendCredsToUrl(url, u, p) { if (!url || (!u && !p)) return url; return `${url}${url.includes("?") ? "&" : "?"}username=${encodeURIComponent(u || "")}&password=${encodeURIComponent(p || "")}`; }
 
     async function addServerChannels(parsedList, typeLabel, srvName) {
-      const msg = document.getElementById("serverMsg");
-      if (!parsedList.length) { msg.textContent = "هیچ کەناڵێک لەم سێرڤەرە نەدۆزرایەوە."; return; }
+      const msg = document.getElementById("serverMsg"); if (!parsedList.length) { msg.textContent = "هیچ کەناڵێک لەم سێرڤەرە نەدۆزرایەوە."; return; }
       const serverId = "srv_" + Date.now(), tagged = parsedList.map(c => ({ ...c, serverId }));
       const meta = { id: serverId, name: srvName || typeLabel, type: typeLabel, count: tagged.length, enabled: true };
-      if (isAdminUnlocked()) { sharedServers.push(meta); sharedChannels.push(...tagged); saveSharedChannels(); }
-      else { viewerServers.push(meta); viewerChannels.push(...tagged); saveViewerChannels(); }
-      msg.textContent = `سێرڤەری (${meta.name}) بە ${tagged.length} کەناڵ زیاد کرا.`;
-      isGroupView = true; renderSavedServersList(); renderCategoryList(); renderChannels();
+      if (isAdminUnlocked()) { sharedServers.push(meta); sharedChannels.push(...tagged); saveSharedChannels(); } else { viewerServers.push(meta); viewerChannels.push(...tagged); saveViewerChannels(); }
+      msg.textContent = `سێرڤەری (${meta.name}) بە ${tagged.length} کەناڵ زیاد کرا.`; isGroupView = true; renderSavedServersList(); renderCategoryList(); renderChannels();
     }
 
-    function parseMixmediaCode(rawCode, u, p) {
-      const clean = (rawCode || "").trim(); if (!clean) return [];
-      if (clean.includes("#EXTINF")) return parseM3uText(clean, "mixmedia");
-      const parts = clean.split(/[\s,;]+/).filter(Boolean);
-      const cats = ["📰 هەواڵ", "⚽ وەرزش", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🌐 جیهانی", "🇹🇷 Turki"];
-      return parts.map((item, i) => ({ name: `mixmedia ${i + 1}`, category: cats[i % cats.length], logo: DEFAULT_LOGO, url: appendCredsToUrl(sanitizeSource(item), u, p), sourceType: "mixmedia" }));
-    }
+    function parseMixmediaCode(rawCode, u, p) { const clean = (rawCode || "").trim(); if (!clean) return []; if (clean.includes("#EXTINF")) return parseM3uText(clean, "mixmedia"); const parts = clean.split(/[\s,;]+/).filter(Boolean); const cats = ["📰 هەواڵ", "⚽ وەرزش", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🌐 جیهانی", "🇹🇷 Turki"]; return parts.map((item, i) => ({ name: `mixmedia ${i + 1}`, category: cats[i % cats.length], logo: DEFAULT_LOGO, url: appendCredsToUrl(sanitizeSource(item), u, p), sourceType: "mixmedia" })); }
 
     document.getElementById("importServerBtn").addEventListener("click", async () => {
       const srvName = document.getElementById("srvName").value.trim() || "mixmedia", gUser = document.getElementById("srvGlobalUser").value.trim(), gPass = document.getElementById("srvGlobalPass").value.trim(), msg = document.getElementById("serverMsg");
-      if (activeServerTab === "mixmedia") {
-        const code = document.getElementById("srvMixCode").value.trim(); if (!code) { msg.textContent = "کۆد یان لینک داخڵ بکە."; return; }
-        if (/^https?:\/\//i.test(code) && !code.includes("#EXTINF")) { try { const r = await fetch(code); const parsed = parseM3uText(await r.text(), "mixmedia"); if (parsed.length) { await addServerChannels(parsed, "mixmedia", srvName); return; } } catch {} }
-        await addServerChannels(parseMixmediaCode(code, gUser, gPass), "mixmedia", srvName);
-      } else if (activeServerTab === "m3u") {
-        const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass); if (!url) { msg.textContent = "لینک بنووسە."; return; }
-        try { const r = await fetch(url); const list = parseM3uText(await r.text(), "M3U"); if (list.length) { await addServerChannels(list, "M3U", srvName); return; } } catch {}
-        await addServerChannels([{ name: srvName || "M3U8", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8", srvName);
-      } else if (activeServerTab === "xtream") {
-        const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, ""), u = document.getElementById("srvXtUser").value.trim() || gUser, p = document.getElementById("srvXtPass").value.trim() || gPass;
-        if (!host || !u || !p) { msg.textContent = "خانەکان پڕ بکەوە."; return; }
-        await addServerChannels([{ name: srvName || "Exream", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${host}/get.php?username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}&type=m3u_plus&output=ts` }], "Exream", srvName);
-      } else if (activeServerTab === "stalker") {
-        const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, ""), mac = document.getElementById("srvStMac").value.trim();
-        if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; }
-        await addServerChannels([{ name: srvName || "Stalker", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${portal}?mac=${encodeURIComponent(mac)}` }], "Stalker", srvName);
-      } else if (activeServerTab === "file") {
-        const file = document.getElementById("srvM3uFile").files?.[0]; if (!file) { msg.textContent = "فایل هەڵبژێرە."; return; }
-        await addServerChannels(parseM3uText(await file.text(), "File"), "فایلی m3u", srvName || file.name);
-      }
+      if (activeServerTab === "mixmedia") { const code = document.getElementById("srvMixCode").value.trim(); if (!code) { msg.textContent = "کۆد یان لینک داخڵ بکە."; return; } if (/^https?:\/\//i.test(code) && !code.includes("#EXTINF")) { try { const r = await fetch(code); const parsed = parseM3uText(await r.text(), "mixmedia"); if (parsed.length) { await addServerChannels(parsed, "mixmedia", srvName); return; } } catch {} } await addServerChannels(parseMixmediaCode(code, gUser, gPass), "mixmedia", srvName); }
+      else if (activeServerTab === "m3u") { const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass); if (!url) { msg.textContent = "لینک بنووسە."; return; } try { const r = await fetch(url); const list = parseM3uText(await r.text(), "M3U"); if (list.length) { await addServerChannels(list, "M3U", srvName); return; } } catch {} await addServerChannels([{ name: srvName || "M3U8", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8", srvName); }
+      else if (activeServerTab === "xtream") { const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, ""), u = document.getElementById("srvXtUser").value.trim() || gUser, p = document.getElementById("srvXtPass").value.trim() || gPass; if (!host || !u || !p) { msg.textContent = "خانەکان پڕ بکەوە."; return; } await addServerChannels([{ name: srvName || "Exream", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${host}/get.php?username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}&type=m3u_plus&output=ts` }], "Exream", srvName); }
+      else if (activeServerTab === "stalker") { const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, ""), mac = document.getElementById("srvStMac").value.trim(); if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; } await addServerChannels([{ name: srvName || "Stalker", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${portal}?mac=${encodeURIComponent(mac)}` }], "Stalker", srvName); }
+      else if (activeServerTab === "file") { const file = document.getElementById("srvM3uFile").files?.[0]; if (!file) { msg.textContent = "فایل هەڵبژێرە."; return; } await addServerChannels(parseM3uText(await file.text(), "File"), "فایلی m3u", srvName || file.name); }
     });
 
     document.getElementById("clearViewerServersBtn").addEventListener("click", () => { viewerServers = []; viewerChannels = []; saveViewerChannels(); renderSavedServersList(); renderCategoryList(); renderChannels(); document.getElementById("serverMsg").textContent = "سێرڤەرەکانی خۆت سڕانەوە."; });
@@ -899,7 +789,7 @@
     (function init() {
       try { if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden"); } catch {}
       updateHeaderClock(); setInterval(updateHeaderClock, 1000);
-      loadStorage(); renderCategoryList(); renderChannels();
+      loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(CAR_BRANDS[0]);
     })();
   </script>
 </body>
