@@ -107,47 +107,45 @@
     }
     .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
-    /* لیستی گرووپ + کەناڵەکان بۆ هەردوو شاشە (بێ عەکسبوون و گەورەتر) */
+    /* لیستی گرووپ + کەناڵەکان: سەربەخۆ لەناو هەر شاشەیەکدا */
     .mv-drawer-overlay {
-      position: absolute; top: 38px; bottom: 8px; z-index: 30;
-      display: none; flex-direction: row-reverse; gap: 6px;
-      width: calc(50% - 10px); max-width: 520px; pointer-events: auto;
+      position: absolute; top: 38px; bottom: 8px; left: 6px; right: 6px; z-index: 30;
+      display: none; flex-direction: row-reverse; gap: 7px;
+      pointer-events: auto;
     }
-    .mv-drawer-overlay.pane-left { left: 4px; right: auto; }
-    .mv-drawer-overlay.pane-right { right: 4px; left: auto; }
     .mv-drawer-overlay.open { display: flex; }
 
     .mv-groups-col {
-      flex: 0 0 36%; min-width: 112px; height: 100%; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 4px;
-      padding: 6px; border-radius: 10px;
-      background: rgba(5, 17, 38, 0.97); border: 1.5px solid rgba(0, 180, 255, 0.7);
+      flex: 0 0 32%; min-width: 110px; height: 100%; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 7px; border-radius: 10px;
+      background: rgba(5, 17, 38, 0.98); border: 1.5px solid rgba(0, 180, 255, 0.75);
       scrollbar-width: thin;
     }
     .mv-group-btn {
-      display: block; width: 100%; margin: 0; padding: 7px 8px; border-radius: 7px;
+      display: block; width: 100%; margin: 0; padding: 8px 9px; border-radius: 8px;
       background: rgba(20, 54, 110, 0.96); border: 1px solid rgba(130,190,255,0.35);
-      color: #ffffff !important; font-size: 0.74rem; font-weight: 800; text-align: right;
+      color: #ffffff !important; font-size: 0.78rem; font-weight: 800; text-align: right;
       direction: rtl; line-height: 1.25; cursor: pointer;
     }
     .mv-group-btn.active { background: var(--accent-2) !important; color: #051126 !important; border-color: var(--accent-2); font-weight: 900; }
 
     .mv-channels-col {
-      flex: 1 1 64%; min-width: 185px; height: 100%; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 5px;
-      padding: 6px; border-radius: 10px;
-      background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.75);
+      flex: 1 1 68%; min-width: 220px; height: 100%; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 7px; border-radius: 10px;
+      background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.8);
       scrollbar-width: thin;
     }
     .mv-ch-item {
-      width: 100%; margin: 0; padding: 7px 9px; border-radius: 8px;
-      background: rgba(15, 41, 84, 0.96); border: 1px solid rgba(255,255,255,0.2);
-      color: #ffffff; font-size: 0.8rem; font-weight: 800;
-      display: flex; align-items: center; gap: 7px; text-align: right;
+      width: 100%; margin: 0; padding: 9px 10px; border-radius: 9px;
+      background: rgba(15, 41, 84, 0.97); border: 1px solid rgba(255,255,255,0.22);
+      color: #ffffff; font-size: 0.86rem; font-weight: 800;
+      display: flex; align-items: center; gap: 9px; text-align: right;
       cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .mv-ch-item.active { background: var(--accent); color: #041324; font-weight: 900; }
-    .mv-ch-item img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; flex-shrink: 0; }
+    .mv-ch-item img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
 
     .stage-card { text-align: center; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; }
     .stage-card.hidden { display: none; }
@@ -439,6 +437,10 @@
                 </div>
               </div>
               <div id="mvMedia0" class="mv-media"></div>
+              <div id="mvDrawer0" class="mv-drawer-overlay" onclick="event.stopPropagation()">
+                <div id="mvGroups0" class="mv-groups-col"></div>
+                <div id="mvChannels0" class="mv-channels-col"></div>
+              </div>
             </div>
 
             <div class="mv-pane" data-pane="1">
@@ -456,11 +458,10 @@
                 </div>
               </div>
               <div id="mvMedia1" class="mv-media"></div>
-            </div>
-
-            <div id="mvDrawerOverlay" class="mv-drawer-overlay pane-left" onclick="event.stopPropagation()">
-              <div id="mvGroupsCol" class="mv-groups-col"></div>
-              <div id="mvChannelsCol" class="mv-channels-col"></div>
+              <div id="mvDrawer1" class="mv-drawer-overlay" onclick="event.stopPropagation()">
+                <div id="mvGroups1" class="mv-groups-col"></div>
+                <div id="mvChannels1" class="mv-channels-col"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -521,7 +522,7 @@
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia", isGroupView = true;
     let currentLogoData = DEFAULT_LOGO, currentSource = "", hlsInstance = null, mpegtsPlayer = null;
     let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
-    let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvTargetPane = 0, mvSelectedGroup = "📺 هەموو کەناڵەکان", activeCarBrand = CAR_BRANDS[0];
+    let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvSelectedGroups = ["📺 هەموو کەناڵەکان", "📺 هەموو کەناڵەکان"], activeCarBrand = CAR_BRANDS[0];
     let mvInstances = [{ hls: null, mpegts: null, audioCtx: null, gainNode: null }, { hls: null, mpegts: null, audioCtx: null, gainNode: null }];
     let engineRunning = false, ecuTick = 0, driveMode = "ECO";
 
@@ -534,33 +535,31 @@
     const smartPlayerWrap = document.getElementById("smartPlayerWrap"), multiviewStage = document.getElementById("multiviewStage");
     const toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn"), stageCard = document.getElementById("stageCard");
     const stageStatus = document.getElementById("stageStatus"), iptvHud = document.getElementById("iptvHud"), playerStage = document.getElementById("playerStage");
-    const mvDrawerOverlay = document.getElementById("mvDrawerOverlay"), mvGroupsCol = document.getElementById("mvGroupsCol"), mvChannelsCol = document.getElementById("mvChannelsCol");
 
     function isAnyFullscreen() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
     function enterStageFullscreen() { lockLandscapeMode(true); if (!isAnyFullscreen()) { const req = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen; req?.call(playerStage)?.catch?.(() => {}); } }
     function showHudTemp() { iptvHud.classList.remove("hidden"); clearTimeout(hudTimer); hudTimer = setTimeout(() => iptvHud.classList.add("hidden"), 3000); }
 
-    function positionMvDrawer(paneIdx) {
-      /* لە RTL دا pane-0 چەپە و pane-1 ڕاستە؛ pane-left لە لای چەپ و pane-right لە لای ڕاست دەکرێتەوە */
-      mvDrawerOverlay.classList.toggle("pane-left", paneIdx === 0);
-      mvDrawerOverlay.classList.toggle("pane-right", paneIdx === 1);
+    function closeAllMvDrawers() {
+      document.getElementById("mvDrawer0")?.classList.remove("open");
+      document.getElementById("mvDrawer1")?.classList.remove("open");
     }
 
     playerStage.addEventListener("click", (e) => {
       if (multiviewEnabled) {
-        if (e.target.closest(".mv-controls, #mvDrawerOverlay")) return;
+        if (e.target.closest(".mv-controls, .mv-drawer-overlay")) return;
         const pane = e.target.closest(".mv-pane");
         if (pane) {
           const idx = Number(pane.dataset.pane || 0);
-          if (mvDrawerOverlay.classList.contains("open") && mvTargetPane === idx) {
-            mvDrawerOverlay.classList.remove("open");
+          const drawer = document.getElementById(`mvDrawer${idx}`);
+          if (drawer?.classList.contains("open")) {
+            drawer.classList.remove("open");
           } else {
-            mvTargetPane = idx;
-            positionMvDrawer(idx);
+            closeAllMvDrawers();
             const currentCh = channels[mvIndices[idx]];
-            mvSelectedGroup = currentCh?.category || "📺 هەموو کەناڵەکان";
-            renderMvDrawer();
-            mvDrawerOverlay.classList.add("open");
+            mvSelectedGroups[idx] = currentCh?.category || "📺 هەموو کەناڵەکان";
+            renderMvDrawer(idx);
+            drawer?.classList.add("open");
           }
         }
         return;
@@ -569,25 +568,29 @@
       if (iptvHud.classList.contains("hidden")) showHudTemp(); else { clearTimeout(hudTimer); iptvHud.classList.add("hidden"); }
     });
 
-    function renderMvDrawer() {
-      mvGroupsCol.innerHTML = "";
+    function renderMvDrawer(paneIdx) {
+      const groupsCol = document.getElementById(`mvGroups${paneIdx}`);
+      const channelsCol = document.getElementById(`mvChannels${paneIdx}`);
+      if (!groupsCol || !channelsCol) return;
+
+      groupsCol.innerHTML = "";
       const cats = getAllCategories();
       cats.forEach(cat => {
         const gBtn = document.createElement("button");
         gBtn.type = "button";
-        gBtn.className = "mv-group-btn" + (normalizeCat(cat) === normalizeCat(mvSelectedGroup) ? " active" : "");
+        gBtn.className = "mv-group-btn" + (normalizeCat(cat) === normalizeCat(mvSelectedGroups[paneIdx]) ? " active" : "");
         const count = getCategoryCount(cat);
         gBtn.textContent = `${cat} (${count})`;
         gBtn.title = `${cat} (${count})`;
         gBtn.addEventListener("click", () => {
-          mvSelectedGroup = cat;
-          renderMvDrawer();
+          mvSelectedGroups[paneIdx] = cat;
+          renderMvDrawer(paneIdx);
         });
-        mvGroupsCol.appendChild(gBtn);
+        groupsCol.appendChild(gBtn);
       });
 
-      mvChannelsCol.innerHTML = "";
-      const norm = normalizeCat(mvSelectedGroup);
+      channelsCol.innerHTML = "";
+      const norm = normalizeCat(mvSelectedGroups[paneIdx]);
       const list = norm === "📺 هەموو کەناڵەکان"
         ? channels
         : norm === "⭐ دڵخوازەکان"
@@ -599,7 +602,7 @@
         empty.className = "msg";
         empty.style.margin = "6px";
         empty.textContent = "هیچ کەناڵێک نییە";
-        mvChannelsCol.appendChild(empty);
+        channelsCol.appendChild(empty);
         return;
       }
 
@@ -607,7 +610,7 @@
         const chIdx = channels.findIndex(x => x.number === ch.number);
         const item = document.createElement("button");
         item.type = "button";
-        item.className = "mv-ch-item" + (mvIndices[mvTargetPane] === chIdx ? " active" : "");
+        item.className = "mv-ch-item" + (mvIndices[paneIdx] === chIdx ? " active" : "");
         const img = document.createElement("img");
         img.src = ch.logo || DEFAULT_LOGO;
         img.onerror = () => { img.style.display = "none"; };
@@ -617,12 +620,12 @@
         item.appendChild(span);
         item.addEventListener("click", () => {
           if (chIdx >= 0) {
-            mvIndices[mvTargetPane] = chIdx;
-            loadMultiviewPane(mvTargetPane);
+            mvIndices[paneIdx] = chIdx;
+            loadMultiviewPane(paneIdx);
           }
-          mvDrawerOverlay.classList.remove("open");
+          document.getElementById(`mvDrawer${paneIdx}`)?.classList.remove("open");
         });
-        mvChannelsCol.appendChild(item);
+        channelsCol.appendChild(item);
       });
     }
 
@@ -830,7 +833,7 @@
 
     function setMultiviewMode(enable, fromPopstate = false) {
       multiviewEnabled = enable; toggleMultiviewBtn.classList.toggle("active", enable);
-      mvDrawerOverlay.classList.remove("open");
+      closeAllMvDrawers();
       if (enable) {
         if (!mvHistoryPushed) { try { history.pushState({ mv: 1 }, ""); mvHistoryPushed = true; } catch {} }
         destroySmartPlayer(); stageCard.classList.add("hidden"); clearTimeout(hudTimer); iptvHud.classList.add("hidden"); multiviewStage.classList.add("active");
