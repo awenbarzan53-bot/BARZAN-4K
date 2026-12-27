@@ -118,7 +118,7 @@
     .car-launcher-backdrop { position: fixed; inset: 0; background: #0b0b0c; z-index: 60; overflow-y: auto; padding: 10px; }
     .car-launcher-backdrop.hidden { display: none; }
     .car-shell { width: 100%; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-    .car-topbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; background: #141416; border: 1px solid #2c2f36; border-radius: 14px; padding: 7px 12px; }
+    .car-topbar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; background: #141416; border: 1px solid #2c2f36; border-radius: 14px; padding: 7px 12px; }
     .car-brand-mini { display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 0.8rem; color: #fff; }
     .car-brand-mini img { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; border: 1px solid #00b4ff; }
     .car-date-stack { justify-self: center; text-align: center; line-height: 1.25; }
@@ -137,7 +137,10 @@
     .car-cluster-wrap { width: 100%; flex: 1; background: #141416; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #292b30; }
     .car-cluster-wrap svg { width: 100%; height: 100%; max-height: 345px; display: block; }
 
-    .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .car-barzan-badge { display: flex; align-items: center; gap: 8px; background: #1d2026; border: 1px solid #353944; border-radius: 10px; padding: 4px 10px; }
+    .car-barzan-badge img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent-2); }
+    .car-barzan-dt { font-size: 0.7rem; font-weight: 800; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
     .car-ign-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 12px; border-radius: 10px; background: #27272a; border: 1px solid #52525b; color: #e4e4e7; font-size: 0.72rem; font-weight: 900; white-space: nowrap; }
     .car-ign-btn.on { background: #16a34a; border-color: #4ade80; color: #052e16; }
 
@@ -219,7 +222,7 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">13:17 • 27/12</div>
+      <div id="headerClockMain" class="header-clock-main">13:40 • 27/12</div>
       <div id="headerDaySub" class="header-day-sub">یەکشەممە</div>
     </div>
     <div class="header-left">
@@ -281,16 +284,18 @@
         </div>
         <div class="car-date-stack">
           <div id="carDateLine" class="car-date-top">27/12/2026 • یەکشەممە</div>
-          <div id="carClockUnder" class="car-clock-under">13:17:00</div>
+          <div id="carClockUnder" class="car-clock-under">13:40:00</div>
         </div>
-        <button type="button" id="closeCarLauncherBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px; font-size:0.74rem;">✕ گەڕانەوە</button>
       </div>
 
       <div id="carBrandsGrid" class="car-brands-grid"></div>
 
       <div id="carDashPanel" class="car-dash-panel">
         <div class="car-controls-bar">
-          <strong id="carDashTitle" style="font-size:0.84rem;color:#fff;white-space:nowrap;">BARZAN4K • Cockpit</strong>
+          <div class="car-barzan-badge">
+            <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN4K" onerror="this.style.display='none'" />
+            <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 13:40:00</div>
+          </div>
           <button type="button" id="carIgnBtn" class="car-ign-btn">⚡ START / ECU AUTO</button>
         </div>
 
@@ -306,6 +311,7 @@
           <a class="car-app-btn" href="https://waze.com/ul" target="_blank" rel="noopener noreferrer">🧭 Waze</a>
           <button type="button" class="car-app-btn" data-capp="dashcam">🎥 Dashcam</button>
           <button type="button" class="car-app-btn" data-capp="settings">⚙️ Settings</button>
+          <button type="button" id="closeCarLauncherBtn" class="car-app-btn" style="background:#3f1d24;border-color:#ff4d6d;color:#ffb3c1;">✕ گەڕانەوە</button>
         </div>
       </div>
     </div>
@@ -464,80 +470,98 @@
       const rpmDeg = engineRunning ? brand.rpmActive + Math.sin(ecuTick * 0.9) * 14 : -125;
       const speedDeg = engineRunning ? brand.speedActive + Math.cos(ecuTick * 0.6) * 12 : -125;
       const kmVal = engineRunning ? brand.kmBase + Math.floor(ecuTick / 6) : 0;
+
       const blinkOn = engineRunning && (ecuTick % 2 === 0);
-      const leftColor = blinkOn && (ecuTick % 4 === 0) ? "#22ff44" : "#2f3530";
-      const rightColor = blinkOn && (ecuTick % 4 === 2) ? "#22ff44" : "#2f3530";
-      const beamColor = engineRunning ? "#38bdf8" : "#2a323d";
-      const doorColor = !engineRunning ? "#ff3b5c" : "#2a323d";
+      const leftSignalColor = blinkOn && (ecuTick % 4 === 0) ? "#ff8c00" : "#2b2f36";
+      const rightSignalColor = blinkOn && (ecuTick % 4 === 2) ? "#ff8c00" : "#2b2f36";
+      const headLightColor = engineRunning ? "#ffffff" : "#334155";
+      const brakeLightColor = engineRunning ? "#ff1e38" : "#4c151d";
+      const reverseLightColor = engineRunning ? "rgba(255,255,255,0.48)" : "rgba(255,255,255,0.12)";
+      const doorOpenColor = !engineRunning ? "#ff2e4d" : "#22c55e";
+
       return `
       <svg viewBox="0 0 1040 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="beamGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
         <rect width="1040" height="320" fill="#171617"/>
-        <polygon points="200,32 228,14 228,25 248,25 248,39 228,39 228,50" fill="${leftColor}"/>
-        <polygon points="840,32 812,14 812,25 792,25 792,39 812,39 812,50" fill="${rightColor}"/>
 
-        <!-- Temp Gauge (C/H) with red arc from mid to H -->
+        <!-- Left / Right Amber Turn Signals -->
+        <polygon points="200,32 228,14 228,25 248,25 248,39 228,39 228,50" fill="${leftSignalColor}"/>
+        <polygon points="840,32 812,14 812,25 792,25 792,39 812,39 812,50" fill="${rightSignalColor}"/>
+
+        <!-- Temp Gauge (C/H) - Clean, no red arc -->
         <g transform="translate(95,228)">
           <path d="M-70,25 A90,90 0 0,1 -5,-85" fill="none" stroke="#fff" stroke-width="3"/>
-          <path d="M-45,-44 A90,90 0 0,1 -5,-85" fill="none" stroke="#ff2e4d" stroke-width="7"/>
           <path d="M-66,22 A86,86 0 0,1 -7,-80" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="2 12"/>
           <text x="-38" y="34" fill="#fff" font-size="22" font-weight="700">C</text>
           <text x="-10" y="-92" fill="#fff" font-size="22" font-weight="700">H</text>
           <g transform="rotate(${tempDeg})"><line x1="0" y1="0" x2="0" y2="-74" stroke="${brand.needle}" stroke-width="6" stroke-linecap="round"/></g>
         </g>
 
-        <!-- RPM Gauge (0-8) with red arc from 4 to 8 -->
+        <!-- RPM Gauge (0-8) - Clean, no red arc -->
         <g transform="translate(298,174)">
           <path d="M-85,80 A115,115 0 1,1 85,80" fill="none" stroke="#fff" stroke-width="4"/>
-          <path d="M0,-115 A115,115 0 0,1 85,80" fill="none" stroke="#ff2e4d" stroke-width="8"/>
           <path d="M-80,75 A109,109 0 1,1 80,75" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="2.5 8.5"/>
           <text x="-66" y="64" fill="#fff" font-size="20">0</text><text x="-78" y="20" fill="#fff" font-size="20">1</text>
           <text x="-72" y="-28" fill="#fff" font-size="20">2</text><text x="-38" y="-62" fill="#fff" font-size="20">3</text>
-          <text x="6" y="-74" fill="#fff" font-size="20">4</text><text x="48" y="-62" fill="#ff6b81" font-size="20">5</text>
-          <text x="72" y="-24" fill="#ff6b81" font-size="20">6</text><text x="74" y="24" fill="#ff6b81" font-size="20">7</text>
-          <text x="62" y="64" fill="#ff6b81" font-size="20">8</text>
+          <text x="6" y="-74" fill="#fff" font-size="20">4</text><text x="48" y="-62" fill="#fff" font-size="20">5</text>
+          <text x="72" y="-24" fill="#fff" font-size="20">6</text><text x="74" y="24" fill="#fff" font-size="20">7</text>
+          <text x="62" y="64" fill="#fff" font-size="20">8</text>
           <rect x="-34" y="68" width="68" height="30" rx="3" fill="${brand.lcd}"/>
           <text x="0" y="90" text-anchor="middle" fill="#06121f" font-size="18" font-weight="900">${timeStr}</text>
           <g transform="rotate(${rpmDeg})"><line x1="0" y1="10" x2="0" y2="-92" stroke="${brand.needle}" stroke-width="7" stroke-linecap="round"/></g>
         </g>
 
-        <!-- Center Car ECU Silhouette -->
-        <g transform="translate(520,162)">
-          <rect x="-66" y="-96" width="132" height="206" rx="26" fill="#0e1218" stroke="#334155" stroke-width="2.5"/>
-          <path d="M-40,-56 Q0,-96 40,-56 L48,54 Q48,84 30,90 L-30,90 Q-48,84 -48,54 Z" fill="#1e293b" stroke="${brand.accent}" stroke-width="3.5"/>
-          <path d="M-32,-38 L32,-38 L26,-8 L-26,-8 Z" fill="#0b1320"/>
-          <path d="M-28,38 L28,38 L34,68 L-34,68 Z" fill="#0b1320"/>
-          <ellipse cx="-30" cy="-68" rx="12" ry="6" fill="${beamColor}"/>
-          <ellipse cx="30" cy="-68" rx="12" ry="6" fill="${beamColor}"/>
-          <line x1="-54" y1="-38" x2="-54" y2="58" stroke="${leftColor}" stroke-width="7" stroke-linecap="round"/>
-          <line x1="54" y1="-38" x2="54" y2="58" stroke="${rightColor}" stroke-width="7" stroke-linecap="round"/>
-          <line x1="-48" y1="10" x2="-30" y2="10" stroke="${doorColor}" stroke-width="6"/>
-          <line x1="30" y1="10" x2="48" y2="10" stroke="${doorColor}" stroke-width="6"/>
-          <text x="0" y="104" text-anchor="middle" fill="${engineRunning ? "#22c55e" : "#ff3b5c"}" font-size="12" font-weight="900">${engineRunning ? "ECU ACTIVE" : "OFF"}</text>
+        <!-- Realistic Center Car Silhouette: White headlights, Amber signals, Red doors/trunk & brake lights, Dim white reverse -->
+        <g transform="translate(520,160)">
+          <ellipse cx="-30" cy="-92" rx="22" ry="14" fill="url(#beamGlow)" opacity="${engineRunning ? "0.9" : "0.1"}"/>
+          <ellipse cx="30" cy="-92" rx="22" ry="14" fill="url(#beamGlow)" opacity="${engineRunning ? "0.9" : "0.1"}"/>
+          <rect x="-68" y="-98" width="136" height="214" rx="28" fill="#0d1117" stroke="#2c3545" stroke-width="2"/>
+          <path d="M-38,-62 Q0,-98 38,-62 L49,54 Q49,84 28,90 L-28,90 Q-49,84 -49,54 Z" fill="#1b2434" stroke="#94a3b8" stroke-width="2.5"/>
+          <path d="M-31,-42 L31,-42 L25,-12 L-25,-12 Z" fill="#0a1220"/>
+          <path d="M-27,36 L27,36 L34,66 L-34,66 Z" fill="#0a1220"/>
+          <!-- Headlights (White) -->
+          <ellipse cx="-29" cy="-73" rx="11" ry="5.5" fill="${headLightColor}"/>
+          <ellipse cx="29" cy="-73" rx="11" ry="5.5" fill="${headLightColor}"/>
+          <!-- Turn Signals (Amber) -->
+          <rect x="-56" y="-44" width="6" height="22" rx="3" fill="${leftSignalColor}"/>
+          <rect x="50" y="-44" width="6" height="22" rx="3" fill="${rightSignalColor}"/>
+          <!-- Doors & Trunk (Red when open) -->
+          <line x1="-49" y1="-8" x2="-49" y2="34" stroke="${doorOpenColor}" stroke-width="5" stroke-linecap="round"/>
+          <line x1="49" y1="-8" x2="49" y2="34" stroke="${doorOpenColor}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-26,86 L26,86" stroke="${doorOpenColor}" stroke-width="5" stroke-linecap="round"/>
+          <!-- Brake Lights (Red) & Dim Reverse Lights (White) -->
+          <rect x="-38" y="74" width="16" height="6" rx="2" fill="${brakeLightColor}"/>
+          <rect x="22" y="74" width="16" height="6" rx="2" fill="${brakeLightColor}"/>
+          <rect x="-9" y="75" width="18" height="4" rx="2" fill="${reverseLightColor}"/>
         </g>
 
-        <!-- Speedometer (20..220) with red arc from 100 to 220 -->
+        <!-- Speedometer (20..220) - Clean, no red arc -->
         <g transform="translate(742,174)">
           <path d="M-85,80 A115,115 0 1,1 85,80" fill="none" stroke="#fff" stroke-width="4"/>
-          <path d="M-24,-112 A115,115 0 1,1 85,80" fill="none" stroke="#ff2e4d" stroke-width="8"/>
           <path d="M-80,75 A109,109 0 1,1 80,75" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="2.5 8.5"/>
           <text x="0" y="-22" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">km/h</text>
           <text x="-70" y="64" fill="#fff" font-size="14">20</text>
           <text x="-82" y="28" fill="#fff" font-size="14">40</text>
           <text x="-76" y="-8" fill="#fff" font-size="14">60</text>
           <text x="-56" y="-44" fill="#fff" font-size="14">80</text>
-          <text x="-20" y="-74" fill="#ff6b81" font-size="14">100</text>
-          <text x="20" y="-74" fill="#ff6b81" font-size="14">120</text>
-          <text x="52" y="-52" fill="#ff6b81" font-size="14">140</text>
-          <text x="72" y="-20" fill="#ff6b81" font-size="14">160</text>
-          <text x="78" y="16" fill="#ff6b81" font-size="14">180</text>
-          <text x="68" y="52" fill="#ff6b81" font-size="14">200</text>
-          <text x="44" y="76" fill="#ff6b81" font-size="14">220</text>
+          <text x="-20" y="-74" fill="#fff" font-size="14">100</text>
+          <text x="20" y="-74" fill="#fff" font-size="14">120</text>
+          <text x="52" y="-52" fill="#fff" font-size="14">140</text>
+          <text x="72" y="-20" fill="#fff" font-size="14">160</text>
+          <text x="78" y="16" fill="#fff" font-size="14">180</text>
+          <text x="68" y="52" fill="#fff" font-size="14">200</text>
+          <text x="44" y="76" fill="#fff" font-size="14">220</text>
           <rect x="-38" y="68" width="76" height="30" rx="3" fill="${brand.lcd}"/>
           <text x="0" y="90" text-anchor="middle" fill="#06121f" font-size="16" font-weight="900">km ${kmVal}</text>
           <g transform="rotate(${speedDeg})"><line x1="0" y1="10" x2="0" y2="-92" stroke="${brand.needle}" stroke-width="7" stroke-linecap="round"/></g>
         </g>
 
-        <!-- Fuel Gauge (6 small ticks: 10..60) -->
+        <!-- Fuel Gauge (6 small ticks: 10..60) - Clean, no red arc -->
         <g transform="translate(945,228)">
           <path d="M70,25 A90,90 0 0,0 5,-85" fill="none" stroke="#fff" stroke-width="3"/>
           <line x1="58" y1="18" x2="66" y2="21" stroke="#fff" stroke-width="2.5"/><text x="42" y="25" fill="#cbd5e1" font-size="11">10</text>
@@ -554,7 +578,6 @@
     function selectCarBrand(brand, enterLandscape = false) {
       activeCarBrand = brand;
       document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent);
-      document.getElementById("carDashTitle").textContent = `${brand.name} • ${brand.sub}`;
       document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand);
       document.querySelectorAll(".car-brand-card").forEach(el => el.classList.toggle("active", el.dataset.carId === brand.id));
       if (enterLandscape) document.body.classList.add("car-landscape-mode");
@@ -634,6 +657,7 @@
       document.getElementById("headerDaySub").textContent = dayName;
       document.getElementById("carDateLine").textContent = `${dd}/${mo}/${yy} • ${dayName}`;
       document.getElementById("carClockUnder").textContent = `${hh}:${mm}:${ss}`;
+      document.getElementById("carBarzanDt").textContent = `${dd}/${mo}/${yy} • ${hh}:${mm}:${ss}`;
       if (!carLauncherBackdrop.classList.contains("hidden")) {
         if (engineRunning) ecuTick++;
         document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
