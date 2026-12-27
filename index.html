@@ -17,268 +17,111 @@
       --muted: #98b4dc;
       --danger: #ff4d6d;
     }
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top right, #0d2b5c 0%, var(--bg) 62%);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
+      color: var(--text); min-height: 100vh; overflow-x: hidden;
     }
 
     header {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      background: rgba(6, 17, 38, 0.96);
-      border-bottom: 1px solid rgba(110, 175, 255, 0.28);
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      backdrop-filter: blur(8px);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+      padding: 6px 12px; background: rgba(6, 17, 38, 0.96);
+      border-bottom: 1px solid rgba(110, 175, 255, 0.28); position: sticky; top: 0; z-index: 25; backdrop-filter: blur(8px);
     }
     .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; justify-self: start; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); -webkit-touch-callout: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); }
     .brand-title { font-weight: 900; font-size: 0.92rem; color: #fff; line-height: 1.08; }
     .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 12px; padding: 3px 12px; line-height: 1.2; }
     .header-clock-main { font-size: 0.74rem; font-weight: 800; color: #e6f2ff; white-space: nowrap; }
     .header-day-sub { font-size: 0.64rem; font-weight: 700; color: var(--accent-2); }
     .header-left { justify-self: end; display: flex; align-items: center; gap: 6px; }
-    .rotate-btn {
-      width: auto; margin: 0; padding: 6px 9px; border-radius: 9px;
-      background: #132c57; border: 1px solid #3567b8; color: var(--accent-2);
-      font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .hamburger-btn {
-      width: 38px; height: 34px; margin: 0; padding: 6px; border-radius: 9px;
-      background: #132c57; border: 1px solid #3567b8;
-      display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-    }
+    .rotate-btn { width: auto; margin: 0; padding: 6px 9px; border-radius: 9px; background: #132c57; border: 1px solid #3567b8; color: var(--accent-2); font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .hamburger-btn { width: 38px; height: 34px; margin: 0; padding: 6px; border-radius: 9px; background: #132c57; border: 1px solid #3567b8; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .hamburger-btn span { display: block; height: 2.6px; border-radius: 999px; background: #fff; }
 
     .dashboard-wrap { width: 100%; overflow: hidden; }
-    .dashboard {
-      width: 100%; max-width: 100%; margin: 0; padding: 12px 14px 28px;
-      display: flex; flex-direction: column; gap: 14px;
-    }
+    .dashboard { width: 100%; max-width: 100%; margin: 0; padding: 12px 14px 28px; display: flex; flex-direction: column; gap: 14px; }
     body.force-landscape .dashboard-wrap { position: relative; width: 100vw; height: calc(100vw * 1.55); overflow: hidden; }
-    body.force-landscape .dashboard {
-      position: absolute; top: 0; left: 100vw; width: calc(100vh - 54px); min-width: 720px; height: 100vw;
-      transform: rotate(90deg); transform-origin: top left; overflow-y: auto;
-    }
+    body.force-landscape .dashboard { position: absolute; top: 0; left: 100vw; width: calc(100vh - 54px); min-width: 720px; height: 100vw; transform: rotate(90deg); transform-origin: top left; overflow-y: auto; }
 
-    .player-shell {
-      width: 100%; background: var(--panel); border-radius: 16px; overflow: hidden;
-      border: 1px solid rgba(116, 178, 255, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
+    .player-shell { width: 100%; background: var(--panel); border-radius: 16px; overflow: hidden; border: 1px solid rgba(116, 178, 255, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
+    .player-stage { position: relative; background: #000; width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    #smartPlayerWrap { width: 100%; height: 100%; display: none; background: #000; }
+    #smartPlayerWrap.active { display: block; }
+    #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: cover; }
 
-    .player-stage {
-      position: relative;
-      background: radial-gradient(circle at center, #11346b 0%, #050d1d 100%);
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+    /* Custom IPTV Player Overlay (Inspired by attached screenshot) */
+    .iptv-hud {
+      position: absolute; inset: 0; z-index: 14;
+      background: linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.28) 50%, rgba(0,0,0,0.78) 100%);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 10px;
+      transition: opacity 0.25s ease;
     }
-    #smartPlayerWrap {
-      width: 100%;
-      height: 100%;
-      display: none;
-      background: #000;
-    }
-    #smartPlayerWrap.active {
-      display: block;
-    }
-    #smartPlayerWrap video,
-    #smartPlayerWrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: #000;
-      display: block;
-      object-fit: cover;
-    }
+    .iptv-hud.hidden { opacity: 0; pointer-events: none; }
+    .hud-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .hud-ch-info { display: flex; flex-direction: column; gap: 2px; background: rgba(5,17,38,0.65); padding: 5px 9px; border-radius: 10px; }
+    .hud-ch-name { font-size: 0.85rem; font-weight: 900; color: #fff; }
+    .hud-ch-cat { font-size: 0.68rem; color: var(--accent-2); font-weight: 700; }
+    .hud-q-pills { display: flex; gap: 5px; }
+    .hud-q-btn { width: auto; margin: 0; padding: 5px 9px; border-radius: 9px; font-size: 0.72rem; font-weight: 900; background: rgba(15,29,64,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.25); cursor: pointer; }
+    .hud-q-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
+    .hud-top-actions { display: flex; gap: 5px; }
+    .hud-icon-btn { width: auto; margin: 0; padding: 5px 8px; border-radius: 9px; font-size: 0.76rem; font-weight: 800; background: rgba(15,29,64,0.82); color: #fff; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; }
+
+    .hud-mid { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hud-side-slider { display: flex; flex-direction: column; align-items: center; gap: 4px; background: rgba(5,17,38,0.62); padding: 6px; border-radius: 10px; font-size: 0.66rem; font-weight: 800; }
+    .hud-side-slider input[type="range"] { width: 68px; margin: 0; accent-color: var(--accent-2); cursor: pointer; }
+    .hud-transport { display: flex; align-items: center; gap: 10px; }
+    .hud-play-btn { width: 52px; height: 52px; border-radius: 50%; margin: 0; padding: 0; font-size: 1.2rem; background: rgba(255,255,255,0.92); color: #051126; display: flex; align-items: center; justify-content: center; }
+    .hud-step-btn { width: auto; margin: 0; padding: 8px 11px; border-radius: 10px; background: rgba(15,29,64,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.25); font-weight: 900; }
+
+    .hud-bottom { display: flex; flex-direction: column; gap: 6px; }
+    .hud-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.7rem; font-weight: 800; }
+    .hud-badges { display: flex; gap: 5px; flex-wrap: wrap; }
+    .hud-badge { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.22); padding: 3px 7px; border-radius: 8px; color: var(--accent-2); }
+    .hud-bar-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hud-pill-btn { width: auto; margin: 0; padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: rgba(15,29,64,0.88); color: #fff; border: 1px solid rgba(130,190,255,0.4); cursor: pointer; }
 
     /* Multiview 2 Screens Fullscreen / Edge-to-Edge */
-    .multiview-stage {
-      width: 100%;
-      height: 100%;
-      display: none;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      background: #000;
-    }
-    .multiview-stage.active {
-      display: grid;
-    }
-    .multiview-stage:fullscreen,
-    .multiview-stage:-webkit-full-screen {
-      width: 100vw;
-      height: 100vh;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      background: #000;
-    }
-    .mv-pane {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-      border-left: 1px solid rgba(255, 255, 255, 0.14);
-    }
+    .multiview-stage { width: 100%; height: 100%; display: none; grid-template-columns: 1fr 1fr; gap: 0; background: #000; }
+    .multiview-stage.active { display: grid; }
+    .multiview-stage:fullscreen, .multiview-stage:-webkit-full-screen { width: 100vw; height: 100vh; grid-template-columns: 1fr 1fr; gap: 0; background: #000; }
+    .mv-pane { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; border-left: 1px solid rgba(255,255,255,0.14); }
     .mv-pane:last-child { border-left: 0; }
-    .mv-pane video,
-    .mv-pane iframe {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: 0;
-      display: block;
-      background: #000;
-    }
-    .mv-top-bar {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      right: 8px;
-      z-index: 12;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      pointer-events: none;
-    }
-    .mv-title-pill {
-      background: rgba(5, 17, 38, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 65%;
-    }
-    .mv-controls {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      pointer-events: auto;
-    }
-    .mv-icon-btn {
-      width: auto;
-      margin: 0;
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: rgba(5, 17, 38, 0.86);
-      border: 1px solid rgba(130, 190, 255, 0.45);
-      color: var(--accent-2);
-      font-size: 0.78rem;
-      font-weight: 900;
-      cursor: pointer;
-      line-height: 1;
-    }
-    .mv-icon-btn.sound-on {
-      background: var(--accent-2);
-      color: #051126;
-      border-color: var(--accent-2);
-    }
+    .mv-pane video, .mv-pane iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; background: #000; }
+    .mv-top-bar { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 16; display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none; }
+    .mv-title-pill { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 4px 8px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%; }
+    .mv-controls { display: flex; align-items: center; gap: 4px; pointer-events: auto; }
+    .mv-icon-btn { width: auto; margin: 0; padding: 5px 8px; border-radius: 8px; background: rgba(5,17,38,0.86); border: 1px solid rgba(130,190,255,0.45); color: var(--accent-2); font-size: 0.78rem; font-weight: 900; cursor: pointer; line-height: 1; }
+    .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
-    .stage-card {
-      text-align: center;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 16px;
-    }
+    .stage-card { text-align: center; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px; }
     .stage-card.hidden { display: none; }
-    .stage-badge {
-      background: linear-gradient(135deg, #0088ff, #00c6ff);
-      color: #041324;
-      font-weight: 900;
-      font-size: 0.96rem;
-      padding: 8px 16px;
-      border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(0, 180, 255, 0.32);
-    }
+    .stage-badge { background: linear-gradient(135deg, #0088ff, #00c6ff); color: #041324; font-weight: 900; font-size: 0.96rem; padding: 8px 16px; border-radius: 12px; }
     .stage-sub { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
-
-    .corner-logo {
-      position: absolute; top: 10px; right: 10px; z-index: 6; display: flex; align-items: center; gap: 6px;
-      background: rgba(10, 16, 30, 0.82); border: 1px solid rgba(255,255,255,0.24); border-radius: 9px; padding: 4px 8px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .corner-logo.hidden { opacity: 0; transform: translateY(-8px); pointer-events: none; }
-    .corner-logo img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; }
-    .corner-logo span { font-weight: 800; font-size: 0.76rem; }
-
-    .sat-osd {
-      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 10;
-      background: linear-gradient(135deg, rgba(20, 56, 122, 0.96), rgba(11, 28, 66, 0.96));
-      border: 1px solid rgba(155, 198, 255, 0.5); border-radius: 14px; padding: 8px 12px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .sat-osd.hidden { opacity: 0; transform: translateY(14px); pointer-events: none; }
-    .osd-row-main { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
-    .osd-num { background: var(--accent-2); color: #0b1324; font-weight: 900; font-size: 1.15rem; padding: 7px 11px; border-radius: 10px; text-align: center; }
-    .osd-title { font-size: 0.92rem; font-weight: 900; }
-    .osd-tags-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-    .osd-tag { background: rgba(8, 17, 38, 0.78); border: 1px solid rgba(255,255,255,0.2); color: #dce8ff; font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
-    .osd-tag.active { background: var(--accent-2); color: #0b1324; border-color: var(--accent-2); }
-    .osd-logo { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
 
     .player-controls { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: #0a1b38; }
     .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
     .player-actions { display: grid; grid-template-columns: 1.2fr 0.9fr auto auto; gap: 8px; align-items: center; }
-    .mv-toggle-btn, .mv-fs-btn {
-      width: auto; margin: 0; padding: 8px 10px; border-radius: 10px;
-      background: #143263; color: #fff; border: 1px solid #3567b8;
-      font-weight: 800; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
-    }
+    .mv-toggle-btn, .mv-fs-btn { width: auto; margin: 0; padding: 8px 10px; border-radius: 10px; background: #143263; color: #fff; border: 1px solid #3567b8; font-weight: 800; font-size: 0.78rem; cursor: pointer; white-space: nowrap; }
     .mv-toggle-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
     .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 8px; }
     .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-    .cat-row-btn {
-      width: auto; flex: 0 0 auto; margin: 0; padding: 8px 12px; border-radius: 11px;
-      background: rgba(16, 42, 86, 0.85); border: 1px solid rgba(120, 180, 255, 0.25);
-      color: var(--text); font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
-    }
+    .cat-row-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 8px 12px; border-radius: 11px; background: rgba(16, 42, 86, 0.85); border: 1px solid rgba(120, 180, 255, 0.25); color: var(--text); font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
     .cat-row-btn.active { background: linear-gradient(90deg, #0088ff, #00b8ff); color: #fff; border-color: #79d8ff; }
     .cat-count { background: rgba(4, 15, 36, 0.65); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.7rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; }
 
     .channels-section { width: 100%; display: flex; flex-direction: column; gap: 12px; }
-    /* 3 ڕیز بەرامبەر یەک بۆ کەناڵەکان */
+    /* هەموو گرووپ و کەناڵەکان بە 3 ڕیز بەرامبەر یەک */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
-    .ch-card, .ch-card * {
-      user-select: none !important;
-      -webkit-user-select: none !important;
-      -webkit-touch-callout: none !important;
-      -webkit-user-drag: none !important;
-    }
-    .ch-card {
-      background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96));
-      border: 1.5px solid rgba(124, 184, 255, 0.34); border-radius: 14px; padding: 10px; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 124px;
-    }
+    .ch-card, .ch-card * { user-select: none !important; -webkit-user-select: none !important; -webkit-touch-callout: none !important; -webkit-user-drag: none !important; }
+    .ch-card { background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96)); border: 1.5px solid rgba(124, 184, 255, 0.34); border-radius: 14px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 124px; }
     .ch-card:hover, .ch-card.active { border-color: var(--accent); transform: translateY(-2px); }
     .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; font-weight: 900; color: var(--accent-2); }
-    .ch-num { color: var(--accent-2); font-weight: 900; }
     .fav-btn { width: auto; margin: 0; padding: 0 3px; background: transparent; color: #cfe2ff; font-size: 1rem; }
     .fav-btn.active { color: var(--accent-2); }
     .ch-logo-wrap { display: flex; justify-content: center; margin: 5px 0 6px; pointer-events: none; }
@@ -315,23 +158,12 @@
     .social-row-inline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .social-label { font-weight: 800; font-size: 0.86rem; line-height: 1.3; }
     .fb-icon { width: 40px; height: 40px; border-radius: 10px; background: #1877f2; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 900; flex-shrink: 0; }
-    .tt-icon {
-      width: 40px; height: 40px; border-radius: 10px; background: #010101; color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .tt-icon { width: 40px; height: 40px; border-radius: 10px; background: #010101; color: #fff; border: 1px solid rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     .lock-screen { position: fixed; inset: 0; background: rgba(5, 13, 28, 0.97); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
     .lock-screen.hidden { display: none; }
     .modal-card { width: 100%; max-width: 420px; background: #0d2244; border: 1px solid #2e548f; border-radius: 16px; padding: 22px; }
-    .success-banner {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.55);
-      text-align: center;
-      line-height: 1.65;
-    }
+    .success-banner { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.55); text-align: center; line-height: 1.65; }
     .success-banner.hidden { display: none; }
     .success-banner .s-top { font-size: 0.98rem; font-weight: 900; color: #6ee7b7; }
     .success-banner .s-sub { font-size: 0.88rem; font-weight: 700; color: #f4f8ff; margin-top: 2px; }
@@ -353,14 +185,14 @@
   <div id="viewerLock" class="lock-screen">
     <div class="modal-card">
       <div class="brand" style="margin-bottom:12px;">
-        <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" draggable="false" onerror="this.style.display='none'" />
+        <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
         <div>
           <div class="brand-title">BARZAN 4K</div>
           <div class="msg" style="margin:0;">چوونەژوورەوەی بینەران</div>
         </div>
       </div>
       <label for="viewerCode">کۆدی بینەر بنووسە</label>
-      <input id="viewerCode" type="text" placeholder="barzantv4k" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+      <input id="viewerCode" type="text" placeholder="barzantv4k" autocomplete="off" />
       <button type="button" id="unlockViewerBtn">کردنەوە</button>
       <div id="viewerMsg" class="msg"></div>
       <div id="viewerSuccessBox" class="success-banner hidden">
@@ -372,20 +204,16 @@
 
   <header>
     <div id="brandTrigger" class="brand" title="5 جار کلیک بۆ قفڵی ئەدمین">
-      <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" draggable="false" onerror="this.style.display='none'" />
+      <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN 4K" onerror="this.style.display='none'" />
       <span class="brand-title">BARZAN 4K</span>
     </div>
-
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">23:41 • 26/12</div>
-      <div id="headerDaySub" class="header-day-sub">شەممە</div>
+      <div id="headerClockMain" class="header-clock-main">05:05 • 27/12</div>
+      <div id="headerDaySub" class="header-day-sub">یەکشەممە</div>
     </div>
-
     <div class="header-left">
-      <button type="button" id="rotateDashBtn" class="rotate-btn" title="گۆڕینی داشبۆرد بۆ باری پانی">↔ پانی</button>
-      <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="مینیو" title="مینیو">
-        <span></span><span></span><span></span>
-      </button>
+      <button type="button" id="rotateDashBtn" class="rotate-btn">↔ پانی</button>
+      <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="مینیو"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -395,13 +223,11 @@
         <strong>BARZAN 4K • مینیو</strong>
         <button type="button" id="closeMenuBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px;">✕</button>
       </div>
-
       <div class="menu-section-title">سێرڤەرەکان (بۆ ئەدمین و بینەر)</div>
       <button type="button" id="toggleServersBtn" class="server-toggle-btn">
         <span>📡 زیادکردنی سێرڤەرەکان</span>
         <span id="serverToggleArrow">▲</span>
       </button>
-
       <div id="serverDrawer" class="server-drawer">
         <input id="srvName" type="text" placeholder="ناوی سێرڤەر..." />
         <div class="row">
@@ -415,27 +241,11 @@
           <button type="button" class="server-tab" data-srv="stalker">Stalker</button>
           <button type="button" class="server-tab" data-srv="file">فایلی m3u</button>
         </div>
-
-        <div id="srvFields_mixmedia" class="server-fields">
-          <input id="srvMixCode" type="text" placeholder="کۆد یان لینکی mixmedia داخڵ بکە..." />
-          <div class="msg" style="font-size:0.74rem; color:var(--muted);">بە داخڵکردنی کۆد، بەشەکانی ناو لیستەکە خۆکارانە جیا دەکرێنەوە.</div>
-        </div>
+        <div id="srvFields_mixmedia" class="server-fields"><input id="srvMixCode" type="text" placeholder="کۆد یان لینکی mixmedia..." /></div>
         <div id="srvFields_m3u" class="server-fields hidden"><input id="srvM3uUrl" type="text" placeholder="لینکی m3u یان m3u8..." /></div>
-        <div id="srvFields_xtream" class="server-fields hidden">
-          <input id="srvXtHost" type="text" placeholder="Host / Server" />
-          <div class="row">
-            <input id="srvXtUser" type="text" placeholder="username" autocomplete="off" />
-            <input id="srvXtPass" type="password" placeholder="password" autocomplete="off" />
-          </div>
-        </div>
-        <div id="srvFields_stalker" class="server-fields hidden">
-          <input id="srvStPortal" type="text" placeholder="Portal URL" />
-          <input id="srvStMac" type="text" placeholder="MAC Address" />
-        </div>
-        <div id="srvFields_file" class="server-fields hidden">
-          <input id="srvM3uFile" type="file" accept=".m3u,.m3u8,text/plain" />
-        </div>
-
+        <div id="srvFields_xtream" class="server-fields hidden"><input id="srvXtHost" type="text" placeholder="Host / Server" /><div class="row"><input id="srvXtUser" type="text" placeholder="username" /><input id="srvXtPass" type="password" placeholder="password" /></div></div>
+        <div id="srvFields_stalker" class="server-fields hidden"><input id="srvStPortal" type="text" placeholder="Portal URL" /><input id="srvStMac" type="text" placeholder="MAC Address" /></div>
+        <div id="srvFields_file" class="server-fields hidden"><input id="srvM3uFile" type="file" accept=".m3u,.m3u8,text/plain" /></div>
         <div class="row">
           <button type="button" id="importServerBtn">زیادکردنی سێرڤەر</button>
           <button type="button" id="clearViewerServersBtn" class="secondary">سڕینەوەی سێرڤەرەکانی خۆم</button>
@@ -451,23 +261,15 @@
 
       <div class="menu-section-title">تۆڕە کۆمەڵایەتییەکان</div>
       <a class="social-card" href="https://www.facebook.com/share/1DFyEHVNbJ/" target="_blank" rel="noopener noreferrer">
-        <span class="social-label">فیسبوک خاوەن ئەپ</span>
-        <span class="fb-icon">f</span>
+        <span class="social-label">فیسبوک خاوەن ئەپ</span><span class="fb-icon">f</span>
       </a>
       <a class="social-card-stacked" href="https://www.facebook.com/share/g/1554xMJ5X9f/" target="_blank" rel="noopener noreferrer">
-        <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_4.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" draggable="false" onerror="this.style.display='none'" />
-        <div class="social-row-inline">
-          <span class="social-label">گرووپ فیسبوک تەکنەلۆژیا و زانیاری</span>
-          <span class="fb-icon">f</span>
-        </div>
+        <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_4.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" onerror="this.style.display='none'" />
+        <div class="social-row-inline"><span class="social-label">گرووپ فیسبوک تەکنەلۆژیا و زانیاری</span><span class="fb-icon">f</span></div>
       </a>
       <a class="social-card" href="https://www.tiktok.com/@barzanshamerane0" target="_blank" rel="noopener noreferrer">
         <span class="social-label">Tiktok</span>
-        <span class="tt-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-          </svg>
-        </span>
+        <span class="tt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span>
       </a>
     </aside>
   </div>
@@ -475,61 +277,89 @@
   <div class="dashboard-wrap">
     <main class="dashboard">
       <div id="playerShell" class="player-shell">
-        <div class="player-stage">
-          <div id="cornerLogoBox" class="corner-logo hidden">
-            <img id="cornerLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" draggable="false" onerror="this.style.display='none'" />
-            <span id="cornerTitle">BARZAN 4K</span>
-          </div>
-
+        <div class="player-stage" id="playerStage">
           <div id="stageCard" class="stage-card">
-            <div class="stage-badge">BARZAN Smart Player (ABR)</div>
-            <div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە شێوەی زیرەک (HLS ABR / TS / MP4 / VLC) یان Multiview بکرێتەوە.</div>
+            <div class="stage-badge">BARZAN Pro IPTV Player</div>
+            <div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە ڕووکاری پێشکەوتوو (SD / HD / 4K / MultiView) بکرێتەوە.</div>
           </div>
 
           <div id="smartPlayerWrap"></div>
 
+          <div id="iptvHud" class="iptv-hud hidden">
+            <div class="hud-top">
+              <div class="hud-ch-info">
+                <span class="hud-ch-name" id="hudTitle">BARZAN 4K</span>
+                <span class="hud-ch-cat" id="hudCat">LIVE</span>
+              </div>
+              <div class="hud-q-pills">
+                <button type="button" class="hud-q-btn" data-q="SD">SD</button>
+                <button type="button" class="hud-q-btn" data-q="HD">HD</button>
+                <button type="button" class="hud-q-btn active" data-q="4K">4K</button>
+              </div>
+              <div class="hud-top-actions">
+                <button type="button" class="hud-icon-btn" id="hudFavBtn">♥</button>
+                <button type="button" class="hud-icon-btn" id="hudFsBtn">⛶</button>
+              </div>
+            </div>
+
+            <div class="hud-mid">
+              <div class="hud-side-slider">
+                <span>☀ رووناکی</span>
+                <input type="range" id="brightnessSlider" min="45" max="135" value="100" />
+                <span id="brightnessVal">100%</span>
+              </div>
+
+              <div class="hud-transport">
+                <button type="button" class="hud-step-btn" id="hudPrevCh">⏮</button>
+                <button type="button" class="hud-play-btn" id="hudPlayPause">❚❚</button>
+                <button type="button" class="hud-step-btn" id="hudNextCh">⏭</button>
+              </div>
+
+              <div class="hud-side-slider">
+                <span>🔊 دەنگ</span>
+                <input type="range" id="volumeSlider" min="0" max="100" value="80" />
+                <span id="volumeVal">80%</span>
+              </div>
+            </div>
+
+            <div class="hud-bottom">
+              <div class="hud-meta-row">
+                <div class="hud-badges">
+                  <span class="hud-badge" id="hudRes">1920 × 1080</span>
+                  <span class="hud-badge" id="hudFps">AUTO ABR</span>
+                </div>
+                <span class="hud-badge" id="hudModeLabel">LIVE</span>
+              </div>
+              <div class="hud-bar-pills">
+                <button type="button" class="hud-pill-btn" id="hudSettingsPill">⚙️ سێتینگ</button>
+                <button type="button" class="hud-pill-btn" id="hudMvPill">⊞ MultiView</button>
+                <button type="button" class="hud-pill-btn" id="hudMorePill">☰ More Channels</button>
+              </div>
+            </div>
+          </div>
+
           <div id="multiviewStage" class="multiview-stage">
-            <div class="mv-pane" id="mvPane0">
+            <div class="mv-pane">
               <div class="mv-top-bar">
                 <span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span>
                 <div class="mv-controls">
-                  <button type="button" class="mv-icon-btn sound-on" id="mvSound0" title="دەنگی شاشەی 1">🔊</button>
-                  <button type="button" class="mv-icon-btn" id="mvPrev0" title="کەناڵی پێشوو">▲</button>
-                  <button type="button" class="mv-icon-btn" id="mvNext0" title="کەناڵی دواتر">▼</button>
+                  <button type="button" class="mv-icon-btn sound-on" id="mvSound0">🔊</button>
+                  <button type="button" class="mv-icon-btn" id="mvPrev0">▲</button>
+                  <button type="button" class="mv-icon-btn" id="mvNext0">▼</button>
                 </div>
               </div>
               <div id="mvMedia0" style="width:100%;height:100%;"></div>
             </div>
-
-            <div class="mv-pane" id="mvPane1">
+            <div class="mv-pane">
               <div class="mv-top-bar">
                 <span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span>
                 <div class="mv-controls">
-                  <button type="button" class="mv-icon-btn" id="mvSound1" title="دەنگی شاشەی 2">🔇</button>
-                  <button type="button" class="mv-icon-btn" id="mvPrev1" title="کەناڵی پێشوو">▲</button>
-                  <button type="button" class="mv-icon-btn" id="mvNext1" title="کەناڵی دواتر">▼</button>
+                  <button type="button" class="mv-icon-btn" id="mvSound1">🔇</button>
+                  <button type="button" class="mv-icon-btn" id="mvPrev1">▲</button>
+                  <button type="button" class="mv-icon-btn" id="mvNext1">▼</button>
                 </div>
               </div>
               <div id="mvMedia1" style="width:100%;height:100%;"></div>
-            </div>
-          </div>
-
-          <div id="satOsd" class="sat-osd hidden">
-            <div class="osd-row-main">
-              <div id="osdNum" class="osd-num">01</div>
-              <div>
-                <div id="osdTitle" class="osd-title">BARZAN 4K</div>
-                <div class="osd-tags-line" id="osdTags">
-                  <span class="osd-tag" data-tag="SD">SD</span>
-                  <span class="osd-tag" data-tag="HD">HD</span>
-                  <span class="osd-tag" data-tag="FHD">FHD 1080p</span>
-                  <span class="osd-tag" data-tag="H264">H.264</span>
-                  <span class="osd-tag" data-tag="H265">H.265</span>
-                  <span class="osd-tag" data-tag="HDR">HDR</span>
-                  <span class="osd-tag" data-tag="4K">4K</span>
-                </div>
-              </div>
-              <img id="osdLogo" class="osd-logo" src="1797005465988_edit_770941057343297.jpg" alt="logo" draggable="false" onerror="this.style.display='none'" />
             </div>
           </div>
         </div>
@@ -542,17 +372,16 @@
           </div>
           <div class="player-actions">
             <select id="modeSelect" style="margin:0; padding:7px 9px;">
-              <option value="smart" selected>BARZAN Smart Player</option>
+              <option value="smart" selected>BARZAN Pro Player</option>
               <option value="vlc">VLC for Android</option>
             </select>
             <select id="qualitySelect" style="margin:0; padding:7px 9px;">
               <option value="AUTO" selected>Auto (خۆکار)</option>
-              <option value="4K">4K (خێرا)</option>
-              <option value="FHD">FHD (مامناوەند)</option>
-              <option value="HD">HD (خاو)</option>
-              <option value="SD">SD (زۆر خاو)</option>
+              <option value="4K">4K</option>
+              <option value="HD">HD</option>
+              <option value="SD">SD</option>
             </select>
-            <button type="button" id="toggleMultiviewBtn" class="mv-toggle-btn">📺 Multiview</button>
+            <button type="button" id="toggleMultiviewBtn" class="mv-toggle-btn">⊞ MultiView</button>
             <button type="button" id="multiviewFsBtn" class="mv-fs-btn">⛶ فول</button>
           </div>
         </div>
@@ -567,7 +396,7 @@
           <h3>⚙️ زیادکردنی کەناڵ بە دەست (BARZAN 4K)</h3>
           <input id="chName" type="text" placeholder="ناوی کەناڵ..." />
           <div class="logo-picker">
-            <img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" draggable="false" />
+            <img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" />
             <div style="flex:1;">
               <button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ هەڵبژاردنی لۆگۆی کەناڵ</button>
               <input id="chLogoFile" type="file" accept="image/*" style="display:none;" />
@@ -617,57 +446,44 @@
   </div>
 
   <script>
-    const VIEWER_PASS = "barzantv4k";
-    const ADMIN_PASS = "Barzan tv4K";
-    const STORAGE_KEY = "barzan_4k_channels_shared_v1";
-    const VIEWER_SERVER_KEY = "barzan_4k_viewer_servers_v1";
-    const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1";
-    const VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
-    const FAV_KEY = "barzan_4k_favs_v1";
-    const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
+    const VIEWER_PASS = "barzantv4k", ADMIN_PASS = "Barzan tv4K";
+    const STORAGE_KEY = "barzan_4k_channels_shared_v1", VIEWER_SERVER_KEY = "barzan_4k_viewer_servers_v1";
+    const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1", VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
+    const FAV_KEY = "barzan_4k_favs_v1", DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
 
     const BASE_CATEGORIES = [
-      "📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ",
-      "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K",
-      "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی",
-      "🌐 جیهانی", "🇹🇷 Turki"
+      "📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی",
+      "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری",
+      "🎭 دراما", "🎵 میوزیک", "📡 گشتی", "🌐 جیهانی", "🇹🇷 Turki"
     ];
 
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
-    let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia";
-    let currentLogoData = DEFAULT_LOGO, currentSource = "";
-    let hlsInstance = null, mpegtsPlayer = null, osdHideTimer = null, cornerLogoTimer = null;
-    let adminClicks = 0, adminTimer = null;
+    let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia", isGroupView = true;
+    let currentLogoData = DEFAULT_LOGO, currentSource = "", hlsInstance = null, mpegtsPlayer = null;
+    let hudTimer = null, adminClicks = 0, adminTimer = null;
+    let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0;
+    let mvInstances = [{ hls: null, mpegts: null }, { hls: null, mpegts: null }];
 
-    // Multiview state
-    let multiviewEnabled = false;
-    let mvIndices = [0, 1];
-    let mvSoundIndex = 0;
-    let mvInstances = [
-      { hls: null, mpegts: null },
-      { hls: null, mpegts: null }
-    ];
+    const viewerLock = document.getElementById("viewerLock"), viewerCodeInput = document.getElementById("viewerCode");
+    const viewerMsg = document.getElementById("viewerMsg"), viewerSuccessBox = document.getElementById("viewerSuccessBox");
+    const adminLock = document.getElementById("adminLock"), adminPanel = document.getElementById("adminPanel");
+    const channelsGrid = document.getElementById("channelsGrid"), categoryList = document.getElementById("categoryList");
+    const menuBackdrop = document.getElementById("menuBackdrop"), modeSelect = document.getElementById("modeSelect");
+    const qualitySelect = document.getElementById("qualitySelect"), smartPlayerWrap = document.getElementById("smartPlayerWrap");
+    const multiviewStage = document.getElementById("multiviewStage"), toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn");
+    const stageCard = document.getElementById("stageCard"), stageStatus = document.getElementById("stageStatus");
+    const iptvHud = document.getElementById("iptvHud");
 
-    const viewerLock = document.getElementById("viewerLock");
-    const viewerCodeInput = document.getElementById("viewerCode");
-    const viewerMsg = document.getElementById("viewerMsg");
-    const viewerSuccessBox = document.getElementById("viewerSuccessBox");
-    const adminLock = document.getElementById("adminLock");
-    const adminPanel = document.getElementById("adminPanel");
-    const channelsGrid = document.getElementById("channelsGrid");
-    const categoryList = document.getElementById("categoryList");
-    const satOsd = document.getElementById("satOsd");
-    const cornerLogoBox = document.getElementById("cornerLogoBox");
-    const chLogoFile = document.getElementById("chLogoFile");
-    const logoPreview = document.getElementById("logoPreview");
-    const menuBackdrop = document.getElementById("menuBackdrop");
-    const modeSelect = document.getElementById("modeSelect");
-    const qualitySelect = document.getElementById("qualitySelect");
-    const smartPlayerWrap = document.getElementById("smartPlayerWrap");
-    const multiviewStage = document.getElementById("multiviewStage");
-    const toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn");
-    const stageCard = document.getElementById("stageCard");
-    const stageStatus = document.getElementById("stageStatus");
+    function showHudTemp() {
+      iptvHud.classList.remove("hidden");
+      clearTimeout(hudTimer);
+      hudTimer = setTimeout(() => iptvHud.classList.add("hidden"), 4500);
+    }
+    document.getElementById("playerStage").addEventListener("click", (e) => {
+      if (multiviewEnabled) return;
+      if (e.target.closest(".iptv-hud") && !e.target.classList.contains("iptv-hud")) return;
+      iptvHud.classList.toggle("hidden");
+    });
 
     function unlockViewer() {
       const val = (viewerCodeInput.value || "").replace(/\s+/g, "").toLowerCase();
@@ -675,76 +491,80 @@
         try { sessionStorage.setItem("barzan_viewer_ok", "1"); } catch {}
         viewerMsg.textContent = "";
         viewerSuccessBox.classList.remove("hidden");
-        setTimeout(() => {
-          viewerLock.classList.add("hidden");
-          viewerSuccessBox.classList.add("hidden");
-        }, 1600);
-      } else {
-        viewerSuccessBox.classList.add("hidden");
-        viewerMsg.textContent = "کۆدی بینەر هەڵەیە (barzantv4k).";
-      }
+        setTimeout(() => { viewerLock.classList.add("hidden"); viewerSuccessBox.classList.add("hidden"); }, 1600);
+      } else { viewerSuccessBox.classList.add("hidden"); viewerMsg.textContent = "کۆدی بینەر هەڵەیە (barzantv4k)."; }
     }
-
     document.getElementById("unlockViewerBtn").addEventListener("click", unlockViewer);
-    viewerCodeInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); unlockViewer(); }
-    });
+    viewerCodeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); unlockViewer(); } });
+    document.getElementById("rotateDashBtn").addEventListener("click", () => document.body.classList.toggle("force-landscape"));
+    modeSelect.addEventListener("change", () => { if (!multiviewEnabled && currentSource) runPlayerMode(currentSource, modeSelect.value); });
 
-    document.getElementById("rotateDashBtn").addEventListener("click", () => {
-      document.body.classList.toggle("force-landscape");
-    });
-
-    modeSelect.addEventListener("change", () => {
-      if (!multiviewEnabled && currentSource) runPlayerMode(currentSource, modeSelect.value);
-    });
-
-    qualitySelect.addEventListener("change", () => {
-      if (multiviewEnabled) {
-        loadMultiviewPane(0);
-        loadMultiviewPane(1);
-      } else if (currentSource) {
-        runPlayerMode(currentSource, modeSelect.value);
-      }
-    });
-
-    function isAdminUnlocked() {
-      try { return sessionStorage.getItem("barzan_admin_ok") === "1"; } catch { return false; }
+    function setQuality(q) {
+      qualitySelect.value = q;
+      document.querySelectorAll(".hud-q-btn").forEach(b => b.classList.toggle("active", b.dataset.q === q));
+      if (multiviewEnabled) { loadMultiviewPane(0); loadMultiviewPane(1); }
+      else if (currentSource) runPlayerMode(currentSource, modeSelect.value);
     }
+    qualitySelect.addEventListener("change", () => setQuality(qualitySelect.value));
+    document.querySelectorAll(".hud-q-btn").forEach(b => b.addEventListener("click", () => setQuality(b.dataset.q)));
+
+    document.getElementById("brightnessSlider").addEventListener("input", (e) => {
+      const v = e.target.value;
+      document.getElementById("brightnessVal").textContent = `${v}%`;
+      smartPlayerWrap.style.filter = `brightness(${v}%)`;
+    });
+    document.getElementById("volumeSlider").addEventListener("input", (e) => {
+      const v = e.target.value;
+      document.getElementById("volumeVal").textContent = `${v}%`;
+      const vid = smartPlayerWrap.querySelector("video");
+      if (vid) { vid.volume = v / 100; vid.muted = v == 0; }
+    });
+    document.getElementById("hudPlayPause").addEventListener("click", () => {
+      const vid = smartPlayerWrap.querySelector("video");
+      if (!vid) return;
+      if (vid.paused) { vid.play().catch(() => {}); document.getElementById("hudPlayPause").textContent = "❚❚"; }
+      else { vid.pause(); document.getElementById("hudPlayPause").textContent = "▶"; }
+    });
+    document.getElementById("hudPrevCh").addEventListener("click", () => stepChannel(-1));
+    document.getElementById("hudNextCh").addEventListener("click", () => stepChannel(1));
+    document.getElementById("hudFsBtn").addEventListener("click", () => {
+      const stage = document.getElementById("playerStage");
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else stage.requestFullscreen?.().catch(() => {});
+    });
+    document.getElementById("hudSettingsPill").addEventListener("click", () => document.getElementById("playerControls").scrollIntoView({ behavior: "smooth" }));
+    document.getElementById("hudMvPill").addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
+    document.getElementById("hudMorePill").addEventListener("click", () => { isGroupView = true; renderChannels(); channelsGrid.scrollIntoView({ behavior: "smooth" }); });
+
+    function stepChannel(dir) {
+      if (!channels.length) return;
+      const curIdx = activeChannelNum ? activeChannelNum - 1 : 0;
+      const nextIdx = ((curIdx + dir) % channels.length + channels.length) % channels.length;
+      playChannel(channels[nextIdx]);
+    }
+
+    function isAdminUnlocked() { try { return sessionStorage.getItem("barzan_admin_ok") === "1"; } catch { return false; } }
     function normalizeCat(cat) { return (cat || "📡 گشتی").replace(/\s+/g, " ").trim(); }
 
     function updateHeaderClock() {
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      const mo = String(now.getMonth() + 1).padStart(2, "0");
+      const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0"), mo = String(now.getMonth() + 1).padStart(2, "0");
       const days = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
       document.getElementById("headerClockMain").textContent = `${hh}:${mm} • ${dd}/${mo}`;
       document.getElementById("headerDaySub").textContent = days[now.getDay()];
     }
 
-    function openMenu() { menuBackdrop.classList.remove("hidden"); }
-    function closeMenu() { menuBackdrop.classList.add("hidden"); }
-    document.getElementById("hamburgerBtn").addEventListener("click", openMenu);
-    document.getElementById("closeMenuBtn").addEventListener("click", closeMenu);
-    menuBackdrop.addEventListener("click", closeMenu);
-
-    document.getElementById("menuSettingsBtn").addEventListener("click", () => { closeMenu(); document.getElementById("playerControls").scrollIntoView({ behavior: "smooth", block: "center" }); });
-    document.getElementById("menuAllChannelsBtn").addEventListener("click", () => { closeMenu(); activeCategory = "📺 هەموو کەناڵەکان"; renderCategoryList(); renderChannels(); });
-    document.getElementById("menuLogoutBtn").addEventListener("click", () => {
-      closeMenu();
-      try { sessionStorage.removeItem("barzan_viewer_ok"); sessionStorage.removeItem("barzan_admin_ok"); } catch {}
-      adminPanel.classList.add("hidden");
-      viewerCodeInput.value = "";
-      viewerSuccessBox.classList.add("hidden");
-      viewerLock.classList.remove("hidden");
-    });
+    document.getElementById("hamburgerBtn").addEventListener("click", () => menuBackdrop.classList.remove("hidden"));
+    document.getElementById("closeMenuBtn").addEventListener("click", () => menuBackdrop.classList.add("hidden"));
+    menuBackdrop.addEventListener("click", () => menuBackdrop.classList.add("hidden"));
+    document.getElementById("menuSettingsBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); document.getElementById("playerControls").scrollIntoView({ behavior: "smooth" }); });
+    document.getElementById("menuAllChannelsBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); isGroupView = false; activeCategory = "📺 هەموو کەناڵەکان"; renderCategoryList(); renderChannels(); });
+    document.getElementById("menuLogoutBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); try { sessionStorage.removeItem("barzan_viewer_ok"); sessionStorage.removeItem("barzan_admin_ok"); } catch {} adminPanel.classList.add("hidden"); viewerCodeInput.value = ""; viewerSuccessBox.classList.add("hidden"); viewerLock.classList.remove("hidden"); });
 
     function sanitizeSource(raw) {
-      const v = (raw || "").trim();
-      if (!v) return "";
-      const iframeMatch = v.match(/src=["']([^"']+)["']/i);
-      const urlMatch = v.match(/(https?:\/\/[^\s"'<>]+)/i);
+      const v = (raw || "").trim(); if (!v) return "";
+      const iframeMatch = v.match(/src=["']([^"']+)["']/i), urlMatch = v.match(/(https?:\/\/[^\s"'<>]+)/i);
       const clean = iframeMatch ? iframeMatch[1].trim() : (urlMatch ? urlMatch[1].trim() : v);
       if (/^(https?:\/\/|rtmp:\/\/)/i.test(clean)) return clean;
       if (/eja\.tv/i.test(clean)) return clean.startsWith("http") ? clean : "https://" + clean;
@@ -753,16 +573,12 @@
     }
 
     function parseM3uText(text, sourceType = "M3U") {
-      const lines = (text || "").split(/\r?\n/);
-      const parsed = [];
+      const lines = (text || "").split(/\r?\n/), parsed = [];
       let pendingName = "", pendingLogo = DEFAULT_LOGO, pendingCat = "📡 گشتی";
       for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line) continue;
+        const line = rawLine.trim(); if (!line) continue;
         if (line.startsWith("#EXTINF")) {
-          const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i);
-          const groupMatch = line.match(/group-title=["']([^"']+)["']/i);
-          const commaIdx = line.lastIndexOf(",");
+          const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i), groupMatch = line.match(/group-title=["']([^"']+)["']/i), commaIdx = line.lastIndexOf(",");
           pendingName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : "کەناڵ";
           if (logoMatch) pendingLogo = logoMatch[1].trim();
           if (groupMatch) pendingCat = normalizeCat(groupMatch[1]);
@@ -775,16 +591,8 @@
     }
 
     function rebuildCombinedChannels() {
-      const activeShared = sharedChannels.filter(c => {
-        if (!c.serverId) return true;
-        const srv = sharedServers.find(s => s.id === c.serverId);
-        return srv ? srv.enabled !== false : true;
-      });
-      const activeViewer = viewerChannels.filter(c => {
-        if (!c.serverId) return true;
-        const srv = viewerServers.find(s => s.id === c.serverId);
-        return srv ? srv.enabled !== false : true;
-      });
+      const activeShared = sharedChannels.filter(c => { if (!c.serverId) return true; const srv = sharedServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; });
+      const activeViewer = viewerChannels.filter(c => { if (!c.serverId) return true; const srv = viewerServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; });
       channels = [...activeShared, ...activeViewer].map((c, idx) => ({ ...c, number: idx + 1 }));
     }
 
@@ -793,26 +601,19 @@
     function saveFavorites() { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); }
 
     function renderSavedServersList() {
-      const box = document.getElementById("savedServersList");
-      box.innerHTML = "";
+      const box = document.getElementById("savedServersList"); box.innerHTML = "";
       const adminMode = isAdminUnlocked();
       const renderGroup = (list, isShared) => {
         list.forEach(srv => {
-          const card = document.createElement("div");
-          card.className = "srv-item";
+          const card = document.createElement("div"); card.className = "srv-item";
           card.innerHTML = `<div class="srv-item-top"><span class="srv-name">${srv.name}</span><span>${srv.type}</span></div><div class="srv-meta">${srv.count} کەناڵ • ${srv.enabled !== false ? "چالاک" : "ناچالاک"}</div>`;
           const actions = document.createElement("div"); actions.className = "srv-actions";
-          const toggleBtn = document.createElement("button"); toggleBtn.type = "button"; toggleBtn.className = "secondary";
-          toggleBtn.textContent = srv.enabled !== false ? "ناچالاک" : "چالاک";
+          const toggleBtn = document.createElement("button"); toggleBtn.type = "button"; toggleBtn.className = "secondary"; toggleBtn.textContent = srv.enabled !== false ? "ناچالاک" : "چالاک";
           toggleBtn.onclick = () => { srv.enabled = srv.enabled === false ? true : false; if (isShared) saveSharedChannels(); else saveViewerChannels(); renderSavedServersList(); renderCategoryList(); renderChannels(); };
           actions.appendChild(toggleBtn);
           if (!isShared || adminMode) {
             const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "danger"; delBtn.textContent = "سڕینەوە";
-            delBtn.onclick = () => {
-              if (isShared) { sharedServers = sharedServers.filter(s => s.id !== srv.id); sharedChannels = sharedChannels.filter(c => c.serverId !== srv.id); saveSharedChannels(); }
-              else { viewerServers = viewerServers.filter(s => s.id !== srv.id); viewerChannels = viewerChannels.filter(c => c.serverId !== srv.id); saveViewerChannels(); }
-              renderSavedServersList(); renderCategoryList(); renderChannels();
-            };
+            delBtn.onclick = () => { if (isShared) { sharedServers = sharedServers.filter(s => s.id !== srv.id); sharedChannels = sharedChannels.filter(c => c.serverId !== srv.id); saveSharedChannels(); } else { viewerServers = viewerServers.filter(s => s.id !== srv.id); viewerChannels = viewerChannels.filter(c => c.serverId !== srv.id); saveViewerChannels(); } renderSavedServersList(); renderCategoryList(); renderChannels(); };
             actions.appendChild(delBtn);
           }
           card.appendChild(actions); box.appendChild(card);
@@ -849,48 +650,15 @@
         const btn = document.createElement("button"); btn.type = "button";
         btn.className = "cat-row-btn" + (normalizeCat(cat) === normalizeCat(activeCategory) ? " active" : "");
         btn.innerHTML = `<span class="cat-label">${cat}</span><span class="cat-count">${getCategoryCount(cat)}</span>`;
-        btn.addEventListener("click", (e) => { e.preventDefault(); activeCategory = cat; renderCategoryList(); renderChannels(); });
+        btn.addEventListener("click", (e) => { e.preventDefault(); activeCategory = cat; isGroupView = false; renderCategoryList(); renderChannels(); });
         categoryList.appendChild(btn);
       });
-    }
-
-    function detectQuality(ch, selectedQuality) {
-      if (selectedQuality && selectedQuality !== "AUTO") return selectedQuality;
-      const text = `${ch.name || ""} ${ch.category || ""} ${ch.url || ""}`.toLowerCase();
-      if (text.includes("4k") || text.includes("uhd")) return "4K";
-      if (text.includes("sd")) return "SD";
-      return "FHD";
-    }
-
-    function applyCodecProfile(ch, selectedQuality) {
-      const q = detectQuality(ch, selectedQuality);
-      const tags = document.querySelectorAll("#osdTags .osd-tag");
-      tags.forEach(el => el.classList.remove("active"));
-      const act = (k) => { const el = document.querySelector(`#osdTags .osd-tag[data-tag="${k}"]`); if (el) el.classList.add("active"); };
-      if (q === "4K") { act("4K"); act("HDR"); act("H265"); return "4K • HDR • H.265"; }
-      if (q === "SD") { act("SD"); act("H264"); return "SD • H.264"; }
-      act("FHD"); act("H264"); return "FHD 1080p • H.264";
-    }
-
-    function showSatOsd(ch, codecLabel) {
-      const logo = ch.logo || DEFAULT_LOGO;
-      document.getElementById("osdNum").textContent = String(ch.number).padStart(2, "0");
-      document.getElementById("osdTitle").textContent = ch.name;
-      document.getElementById("osdLogo").src = logo;
-      document.getElementById("cornerLogo").src = logo;
-      document.getElementById("cornerTitle").textContent = ch.name;
-      document.getElementById("currentChannelMeta").textContent = `(${codecLabel})`;
-      cornerLogoBox.classList.remove("hidden"); clearTimeout(cornerLogoTimer);
-      cornerLogoTimer = setTimeout(() => cornerLogoBox.classList.add("hidden"), 2000);
-      satOsd.classList.remove("hidden"); clearTimeout(osdHideTimer);
-      osdHideTimer = setTimeout(() => satOsd.classList.add("hidden"), 2000);
     }
 
     function destroySmartPlayer() {
       if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
       if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
-      smartPlayerWrap.innerHTML = "";
-      smartPlayerWrap.classList.remove("active");
+      smartPlayerWrap.innerHTML = ""; smartPlayerWrap.classList.remove("active");
     }
 
     function destroyMultiviewPane(idx) {
@@ -901,73 +669,37 @@
       if (container) container.innerHTML = "";
     }
 
-    function getAbrCapLevel(q) {
-      if (q === "SD") return 1;
-      if (q === "HD") return 2;
-      if (q === "FHD") return 3;
-      return -1; // AUTO or 4K
-    }
+    function getAbrCapLevel(q) { return q === "SD" ? 1 : q === "HD" ? 2 : -1; }
 
     function attachStreamToVideo(video, src, instRef, qualityVal) {
       const lower = src.toLowerCase();
       if (lower.includes("eja.tv") || lower.includes("/embed") || lower.includes("youtube.com") || lower.includes("youtu.be")) {
-        const iframe = document.createElement("iframe");
-        iframe.src = src;
-        iframe.allow = "autoplay; fullscreen; encrypted-media";
-        iframe.allowFullscreen = true;
-        video.parentElement.innerHTML = "";
-        video.parentElement.appendChild(iframe);
-        return;
+        const iframe = document.createElement("iframe"); iframe.src = src; iframe.allow = "autoplay; fullscreen; encrypted-media"; iframe.allowFullscreen = true;
+        video.parentElement.innerHTML = ""; video.parentElement.appendChild(iframe); return;
       }
-
       if (window.Hls && window.Hls.isSupported() && (lower.includes(".m3u8") || lower.includes("m3u8"))) {
-        const hls = new Hls({
-          enableWorker: true,
-          lowLatencyMode: true,
-          capLevelToPlayerSize: qualityVal === "AUTO",
-          maxBufferLength: qualityVal === "SD" ? 12 : 30
-        });
-        instRef.hls = hls;
-        hls.loadSource(src);
-        hls.attachMedia(video);
+        const hls = new Hls({ enableWorker: true, lowLatencyMode: true, capLevelToPlayerSize: qualityVal === "AUTO", maxBufferLength: qualityVal === "SD" ? 12 : 30 });
+        instRef.hls = hls; hls.loadSource(src); hls.attachMedia(video);
         hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
           const cap = getAbrCapLevel(qualityVal);
-          if (cap >= 0 && data.levels && data.levels.length > cap) {
-            hls.autoLevelCapping = cap;
-          } else {
-            hls.autoLevelCapping = -1;
-          }
+          hls.autoLevelCapping = (cap >= 0 && data.levels && data.levels.length > cap) ? cap : -1;
+          const lvl = data.levels?.[hls.currentLevel] || data.levels?.[data.levels.length - 1];
+          if (lvl?.width && lvl?.height) document.getElementById("hudRes").textContent = `${lvl.width} × ${lvl.height}`;
           video.play().catch(() => {});
         });
-        hls.on(Hls.Events.ERROR, (_, data) => {
-          if (data.fatal) {
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
-            else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
-          }
-        });
+        hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) { if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad(); else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError(); } });
       } else if (window.mpegts && window.mpegts.isSupported() && (lower.includes(".ts") || lower.includes("output=ts"))) {
         const player = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src });
-        instRef.mpegts = player;
-        player.attachMediaElement(video);
-        player.load();
-        player.play().catch(() => {});
-      } else {
-        video.src = src;
-        video.play().catch(() => {});
-      }
+        instRef.mpegts = player; player.attachMediaElement(video); player.load(); player.play().catch(() => {});
+      } else { video.src = src; video.play().catch(() => {}); }
     }
 
     function updateMultiviewSoundUI() {
       [0, 1].forEach(i => {
-        const btn = document.getElementById(`mvSound${i}`);
-        const pane = document.getElementById(`mvMedia${i}`);
-        const media = pane ? pane.querySelector("video") : null;
+        const btn = document.getElementById(`mvSound${i}`), media = document.getElementById(`mvMedia${i}`)?.querySelector("video");
         const isOn = mvSoundIndex === i;
         if (media) media.muted = !isOn;
-        if (btn) {
-          btn.textContent = isOn ? "🔊" : "🔇";
-          btn.classList.toggle("sound-on", isOn);
-        }
+        if (btn) { btn.textContent = isOn ? "🔊" : "🔇"; btn.classList.toggle("sound-on", isOn); }
       });
     }
 
@@ -976,55 +708,32 @@
       destroyMultiviewPane(idx);
       const chIdx = ((mvIndices[idx] % channels.length) + channels.length) % channels.length;
       mvIndices[idx] = chIdx;
-      const ch = channels[chIdx];
-      const src = sanitizeSource(ch.url);
+      const ch = channels[chIdx], src = sanitizeSource(ch.url);
       document.getElementById(`mvTitle${idx}`).textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`;
-      const container = document.getElementById(`mvMedia${idx}`);
-      const video = document.createElement("video");
-      video.playsInline = true;
-      video.autoplay = true;
-      video.controls = false;
-      video.muted = mvSoundIndex !== idx;
-      container.appendChild(video);
+      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.muted = mvSoundIndex !== idx;
+      document.getElementById(`mvMedia${idx}`).appendChild(video);
       if (src) attachStreamToVideo(video, src, mvInstances[idx], qualitySelect.value);
       updateMultiviewSoundUI();
     }
 
     function setMultiviewMode(enable) {
-      multiviewEnabled = enable;
-      toggleMultiviewBtn.classList.toggle("active", enable);
+      multiviewEnabled = enable; toggleMultiviewBtn.classList.toggle("active", enable);
       if (enable) {
-        destroySmartPlayer();
-        stageCard.classList.add("hidden");
-        satOsd.classList.add("hidden");
-        cornerLogoBox.classList.add("hidden");
-        multiviewStage.classList.add("active");
+        destroySmartPlayer(); stageCard.classList.add("hidden"); iptvHud.classList.add("hidden"); multiviewStage.classList.add("active");
         const baseIdx = activeChannelNum ? Math.max(0, activeChannelNum - 1) : 0;
         mvIndices = [baseIdx, channels.length > 1 ? (baseIdx + 1) % channels.length : baseIdx];
-        mvSoundIndex = 0;
-        loadMultiviewPane(0);
-        loadMultiviewPane(1);
-        document.getElementById("currentChannelMeta").textContent = "(Multiview • 2 شاشە)";
+        mvSoundIndex = 0; loadMultiviewPane(0); loadMultiviewPane(1);
+        document.getElementById("currentChannelMeta").textContent = "(MultiView • 2 شاشە)";
       } else {
-        destroyMultiviewPane(0);
-        destroyMultiviewPane(1);
-        multiviewStage.classList.remove("active");
-        if (currentSource) runPlayerMode(currentSource, modeSelect.value);
-        else stageCard.classList.remove("hidden");
+        destroyMultiviewPane(0); destroyMultiviewPane(1); multiviewStage.classList.remove("active");
+        if (currentSource) runPlayerMode(currentSource, modeSelect.value); else stageCard.classList.remove("hidden");
       }
     }
-
     toggleMultiviewBtn.addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
-
     document.getElementById("multiviewFsBtn").addEventListener("click", () => {
-      const target = multiviewEnabled ? multiviewStage : document.querySelector(".player-stage");
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-      } else if (target && target.requestFullscreen) {
-        target.requestFullscreen().catch(() => {});
-      }
+      const target = multiviewEnabled ? multiviewStage : document.getElementById("playerStage");
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else target?.requestFullscreen?.().catch(() => {});
     });
-
     document.getElementById("mvSound0").addEventListener("click", () => { mvSoundIndex = 0; updateMultiviewSoundUI(); });
     document.getElementById("mvSound1").addEventListener("click", () => { mvSoundIndex = 1; updateMultiviewSoundUI(); });
     document.getElementById("mvPrev0").addEventListener("click", () => { mvIndices[0] -= 1; loadMultiviewPane(0); });
@@ -1033,73 +742,68 @@
     document.getElementById("mvNext1").addEventListener("click", () => { mvIndices[1] += 1; loadMultiviewPane(1); });
 
     function openInVlc(src) {
-      if (!src) return;
-      destroySmartPlayer();
-      stageCard.classList.remove("hidden");
-      const cleanUrl = src.replace(/^https?:\/\//i, "");
-      const scheme = /^https:\/\//i.test(src) ? "https" : "http";
+      if (!src) return; destroySmartPlayer(); stageCard.classList.remove("hidden");
+      const cleanUrl = src.replace(/^https?:\/\//i, ""), scheme = /^https:\/\//i.test(src) ? "https" : "http";
       stageStatus.textContent = `کردنەوە لە VLC for Android: ${src}`;
       window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
     }
 
     function runPlayerMode(src, mode) {
       if (!src) return;
-      if (mode === "vlc") {
-        openInVlc(src);
-        return;
-      }
-
-      destroySmartPlayer();
-      stageCard.classList.add("hidden");
-      smartPlayerWrap.classList.add("active");
-      document.getElementById("currentChannelMeta").textContent = `(BARZAN ABR • ${qualitySelect.value})`;
-
-      const video = document.createElement("video");
-      video.playsInline = true;
-      video.autoplay = true;
-      video.controls = true;
+      if (mode === "vlc") { openInVlc(src); return; }
+      destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active");
+      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false;
+      video.volume = document.getElementById("volumeSlider").value / 100;
       smartPlayerWrap.appendChild(video);
-
-      const instRef = {
-        get hls() { return hlsInstance; },
-        set hls(v) { hlsInstance = v; },
-        get mpegts() { return mpegtsPlayer; },
-        set mpegts(v) { mpegtsPlayer = v; }
-      };
-      attachStreamToVideo(video, src, instRef, qualitySelect.value);
+      attachStreamToVideo(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } }, qualitySelect.value);
+      showHudTemp();
     }
 
     function playChannel(ch) {
-      const q = qualitySelect.value;
       const src = sanitizeSource(ch.url);
-      currentSource = src;
-      activeChannelNum = ch.number;
-      const codecLabel = applyCodecProfile(ch, q);
+      currentSource = src; activeChannelNum = ch.number;
       document.getElementById("currentChannelNum").textContent = String(ch.number).padStart(2, "0");
       document.getElementById("currentChannelTitle").textContent = ch.name;
+      document.getElementById("hudTitle").textContent = ch.name;
+      document.getElementById("hudCat").textContent = ch.category || "LIVE";
+      document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name));
       renderChannels();
-      if (multiviewEnabled) {
-        mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1);
-        loadMultiviewPane(mvSoundIndex);
-      } else {
-        showSatOsd(ch, codecLabel);
-        runPlayerMode(src, modeSelect.value);
-      }
+      if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMultiviewPane(mvSoundIndex); }
+      else runPlayerMode(src, modeSelect.value);
     }
 
-    function toggleFav(name, e) { e.stopPropagation(); if (favorites.includes(name)) favorites = favorites.filter(x => x !== name); else favorites.push(name); saveFavorites(); renderCategoryList(); renderChannels(); }
+    function toggleFav(name, e) { e?.stopPropagation?.(); if (favorites.includes(name)) favorites = favorites.filter(x => x !== name); else favorites.push(name); saveFavorites(); renderCategoryList(); renderChannels(); }
+    document.getElementById("hudFavBtn").addEventListener("click", () => {
+      const ch = channels.find(c => c.number === activeChannelNum);
+      if (!ch) return; toggleFav(ch.name); document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name));
+    });
 
     function renderChannels() {
       channelsGrid.innerHTML = "";
+      const adminMode = isAdminUnlocked();
+
+      // ئەگەر گرووپەکان بە 3 ڕیز بەرامبەر یەک نیشان بدرێن (بە دۆخی سەرەکی)
+      if (isGroupView && normalizeCat(activeCategory) === "📺 هەموو کەناڵەکان" && channels.length > 0) {
+        const cats = getAllCategories().filter(c => normalizeCat(c) !== "📺 هەموو کەناڵەکان" && getCategoryCount(c) > 0);
+        if (cats.length) {
+          cats.forEach((cat, idx) => {
+            const firstCh = channels.find(c => normalizeCat(c.category) === normalizeCat(cat));
+            const card = document.createElement("div"); card.className = "ch-card";
+            card.innerHTML = `<div class="ch-card-top"><span>${String(idx + 1).padStart(2, "0")}</span><span>${getCategoryCount(cat)}</span></div><div class="ch-logo-wrap"><img class="ch-logo" src="${firstCh?.logo || DEFAULT_LOGO}" alt="${cat}" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${cat}</div>`;
+            card.addEventListener("click", () => { activeCategory = cat; isGroupView = false; renderCategoryList(); renderChannels(); });
+            channelsGrid.appendChild(card);
+          });
+          return;
+        }
+      }
+
       const norm = normalizeCat(activeCategory);
       const list = norm === "📺 هەموو کەناڵەکان" ? channels : norm === "⭐ دڵخوازەکان" ? channels.filter(c => favorites.includes(c.name)) : channels.filter(c => normalizeCat(c.category) === norm);
       if (!list.length) { channelsGrid.innerHTML = `<div class="msg" style="grid-column:1/-1; padding:12px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە.</div>`; return; }
-      const adminMode = isAdminUnlocked();
       list.forEach(ch => {
         const isFav = favorites.includes(ch.name);
         const card = document.createElement("div"); card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
-        card.innerHTML = `<div class="ch-card-top"><span class="ch-num">${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}" title="دڵخواز">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" draggable="false" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
-        card.addEventListener("contextmenu", (e) => e.preventDefault());
+        card.innerHTML = `<div class="ch-card-top"><span>${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
         card.querySelector(".fav-btn").addEventListener("click", (e) => toggleFav(ch.name, e));
         card.addEventListener("click", () => playChannel(ch));
         if (adminMode) {
@@ -1112,83 +816,50 @@
       });
     }
 
-    const serverDrawer = document.getElementById("serverDrawer");
-    const serverToggleArrow = document.getElementById("serverToggleArrow");
+    const serverDrawer = document.getElementById("serverDrawer"), serverToggleArrow = document.getElementById("serverToggleArrow");
     document.getElementById("toggleServersBtn").addEventListener("click", () => { const h = serverDrawer.classList.toggle("hidden"); serverToggleArrow.textContent = h ? "▼" : "▲"; });
-    document.querySelectorAll(".server-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        activeServerTab = tab.dataset.srv;
-        document.querySelectorAll(".server-tab").forEach(t => t.classList.toggle("active", t === tab));
-        document.querySelectorAll(".server-fields").forEach(f => f.classList.add("hidden"));
-        document.getElementById(`srvFields_${activeServerTab}`).classList.remove("hidden");
-      });
-    });
-
-    function appendCredsToUrl(url, u, p) {
-      if (!url || (!u && !p)) return url;
-      const sep = url.includes("?") ? "&" : "?";
-      return `${url}${sep}username=${encodeURIComponent(u || "")}&password=${encodeURIComponent(p || "")}`;
-    }
+    document.querySelectorAll(".server-tab").forEach(tab => tab.addEventListener("click", () => { activeServerTab = tab.dataset.srv; document.querySelectorAll(".server-tab").forEach(t => t.classList.toggle("active", t === tab)); document.querySelectorAll(".server-fields").forEach(f => f.classList.add("hidden")); document.getElementById(`srvFields_${activeServerTab}`).classList.remove("hidden"); }));
+    function appendCredsToUrl(url, u, p) { if (!url || (!u && !p)) return url; return `${url}${url.includes("?") ? "&" : "?"}username=${encodeURIComponent(u || "")}&password=${encodeURIComponent(p || "")}`; }
 
     async function addServerChannels(parsedList, typeLabel, srvName) {
       const msg = document.getElementById("serverMsg");
       if (!parsedList.length) { msg.textContent = "هیچ کەناڵێک لەم سێرڤەرە نەدۆزرایەوە."; return; }
-      const serverId = "srv_" + Date.now();
-      const tagged = parsedList.map(c => ({ ...c, serverId }));
+      const serverId = "srv_" + Date.now(), tagged = parsedList.map(c => ({ ...c, serverId }));
       const meta = { id: serverId, name: srvName || typeLabel, type: typeLabel, count: tagged.length, enabled: true };
       if (isAdminUnlocked()) { sharedServers.push(meta); sharedChannels.push(...tagged); saveSharedChannels(); }
       else { viewerServers.push(meta); viewerChannels.push(...tagged); saveViewerChannels(); }
-      msg.textContent = `سێرڤەری (${meta.name}) بە ${tagged.length} کەناڵ و بەشەکانی جیا کرانەوە.`;
-      renderSavedServersList(); renderCategoryList(); renderChannels();
+      msg.textContent = `سێرڤەری (${meta.name}) بە ${tagged.length} کەناڵ زیاد کرا.`;
+      isGroupView = true; renderSavedServersList(); renderCategoryList(); renderChannels();
     }
 
     function parseMixmediaCode(rawCode, u, p) {
-      const clean = (rawCode || "").trim();
-      if (!clean) return [];
+      const clean = (rawCode || "").trim(); if (!clean) return [];
       if (clean.includes("#EXTINF")) return parseM3uText(clean, "mixmedia");
       const parts = clean.split(/[\s,;]+/).filter(Boolean);
       const cats = ["📰 هەواڵ", "⚽ وەرزش", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🌐 جیهانی", "🇹🇷 Turki"];
-      return parts.map((item, i) => ({
-        name: `mixmedia ${i + 1}`,
-        category: cats[i % cats.length],
-        logo: DEFAULT_LOGO,
-        url: appendCredsToUrl(sanitizeSource(item), u, p),
-        sourceType: "mixmedia"
-      }));
+      return parts.map((item, i) => ({ name: `mixmedia ${i + 1}`, category: cats[i % cats.length], logo: DEFAULT_LOGO, url: appendCredsToUrl(sanitizeSource(item), u, p), sourceType: "mixmedia" }));
     }
 
     document.getElementById("importServerBtn").addEventListener("click", async () => {
-      const srvName = document.getElementById("srvName").value.trim() || "mixmedia";
-      const gUser = document.getElementById("srvGlobalUser").value.trim();
-      const gPass = document.getElementById("srvGlobalPass").value.trim();
-      const msg = document.getElementById("serverMsg");
-
+      const srvName = document.getElementById("srvName").value.trim() || "mixmedia", gUser = document.getElementById("srvGlobalUser").value.trim(), gPass = document.getElementById("srvGlobalPass").value.trim(), msg = document.getElementById("serverMsg");
       if (activeServerTab === "mixmedia") {
-        const code = document.getElementById("srvMixCode").value.trim();
-        if (!code) { msg.textContent = "کۆد یان لینکی mixmedia داخڵ بکە."; return; }
-        if (/^https?:\/\//i.test(code) && !code.includes("#EXTINF")) {
-          try { const r = await fetch(code); const parsed = parseM3uText(await r.text(), "mixmedia"); if (parsed.length) { await addServerChannels(parsed, "mixmedia", srvName); return; } } catch {}
-        }
+        const code = document.getElementById("srvMixCode").value.trim(); if (!code) { msg.textContent = "کۆد یان لینک داخڵ بکە."; return; }
+        if (/^https?:\/\//i.test(code) && !code.includes("#EXTINF")) { try { const r = await fetch(code); const parsed = parseM3uText(await r.text(), "mixmedia"); if (parsed.length) { await addServerChannels(parsed, "mixmedia", srvName); return; } } catch {} }
         await addServerChannels(parseMixmediaCode(code, gUser, gPass), "mixmedia", srvName);
       } else if (activeServerTab === "m3u") {
-        const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass);
-        if (!url) { msg.textContent = "لینک بنووسە."; return; }
+        const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass); if (!url) { msg.textContent = "لینک بنووسە."; return; }
         try { const r = await fetch(url); const list = parseM3uText(await r.text(), "M3U"); if (list.length) { await addServerChannels(list, "M3U", srvName); return; } } catch {}
         await addServerChannels([{ name: srvName || "M3U8", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8", srvName);
       } else if (activeServerTab === "xtream") {
-        const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, "");
-        const u = document.getElementById("srvXtUser").value.trim() || gUser;
-        const p = document.getElementById("srvXtPass").value.trim() || gPass;
+        const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, ""), u = document.getElementById("srvXtUser").value.trim() || gUser, p = document.getElementById("srvXtPass").value.trim() || gPass;
         if (!host || !u || !p) { msg.textContent = "خانەکان پڕ بکەوە."; return; }
         await addServerChannels([{ name: srvName || "Exream", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${host}/get.php?username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}&type=m3u_plus&output=ts` }], "Exream", srvName);
       } else if (activeServerTab === "stalker") {
-        const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, "");
-        const mac = document.getElementById("srvStMac").value.trim();
+        const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, ""), mac = document.getElementById("srvStMac").value.trim();
         if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; }
         await addServerChannels([{ name: srvName || "Stalker", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${portal}?mac=${encodeURIComponent(mac)}` }], "Stalker", srvName);
       } else if (activeServerTab === "file") {
-        const file = document.getElementById("srvM3uFile").files?.[0];
-        if (!file) { msg.textContent = "فایل هەڵبژێرە."; return; }
+        const file = document.getElementById("srvM3uFile").files?.[0]; if (!file) { msg.textContent = "فایل هەڵبژێرە."; return; }
         await addServerChannels(parseM3uText(await file.text(), "File"), "فایلی m3u", srvName || file.name);
       }
     });
@@ -1196,11 +867,7 @@
     document.getElementById("clearViewerServersBtn").addEventListener("click", () => { viewerServers = []; viewerChannels = []; saveViewerChannels(); renderSavedServersList(); renderCategoryList(); renderChannels(); document.getElementById("serverMsg").textContent = "سێرڤەرەکانی خۆت سڕانەوە."; });
     document.getElementById("pickLogoBtn").addEventListener("click", () => chLogoFile.click());
     chLogoFile.addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { currentLogoData = r.result; logoPreview.src = currentLogoData; }; r.readAsDataURL(f); });
-    document.getElementById("addChBtn").addEventListener("click", () => {
-      const name = document.getElementById("chName").value.trim(); const cat = normalizeCat(document.getElementById("chCat").value); const url = sanitizeSource(document.getElementById("chUrl").value);
-      if (!name) { document.getElementById("adminMsg").textContent = "ناوی کەناڵ بنووسە."; return; }
-      sharedChannels.push({ name, category: cat, logo: currentLogoData || DEFAULT_LOGO, url }); saveSharedChannels(); renderCategoryList(); renderChannels(); document.getElementById("adminMsg").textContent = `کەناڵی (${name}) زیاد کرا.`;
-    });
+    document.getElementById("addChBtn").addEventListener("click", () => { const name = document.getElementById("chName").value.trim(), cat = normalizeCat(document.getElementById("chCat").value), url = sanitizeSource(document.getElementById("chUrl").value); if (!name) { document.getElementById("adminMsg").textContent = "ناوی کەناڵ بنووسە."; return; } sharedChannels.push({ name, category: cat, logo: currentLogoData || DEFAULT_LOGO, url }); saveSharedChannels(); renderCategoryList(); renderChannels(); document.getElementById("adminMsg").textContent = `کەناڵی (${name}) زیاد کرا.`; });
     document.getElementById("clearFormBtn").addEventListener("click", () => { currentLogoData = DEFAULT_LOGO; logoPreview.src = DEFAULT_LOGO; document.getElementById("chName").value = ""; document.getElementById("chUrl").value = ""; });
     document.getElementById("brandTrigger").addEventListener("click", () => { adminClicks++; clearTimeout(adminTimer); adminTimer = setTimeout(() => { adminClicks = 0; }, 2200); if (adminClicks >= 5) { adminClicks = 0; if (isAdminUnlocked()) { adminPanel.classList.toggle("hidden"); renderChannels(); } else adminLock.classList.remove("hidden"); } });
     document.getElementById("cancelAdminBtn").addEventListener("click", () => adminLock.classList.add("hidden"));
