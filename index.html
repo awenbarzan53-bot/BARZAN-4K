@@ -104,7 +104,97 @@
       border: 0;
       background: #000;
       display: block;
+      object-fit: cover;
     }
+
+    /* Multiview 2 Screens Fullscreen / Edge-to-Edge */
+    .multiview-stage {
+      width: 100%;
+      height: 100%;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: #000;
+    }
+    .multiview-stage.active {
+      display: grid;
+    }
+    .multiview-stage:fullscreen,
+    .multiview-stage:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: #000;
+    }
+    .mv-pane {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .mv-pane:last-child { border-left: 0; }
+    .mv-pane video,
+    .mv-pane iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+    .mv-top-bar {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .mv-title-pill {
+      background: rgba(5, 17, 38, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 65%;
+    }
+    .mv-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: auto;
+    }
+    .mv-icon-btn {
+      width: auto;
+      margin: 0;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(5, 17, 38, 0.86);
+      border: 1px solid rgba(130, 190, 255, 0.45);
+      color: var(--accent-2);
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .mv-icon-btn.sound-on {
+      background: var(--accent-2);
+      color: #051126;
+      border-color: var(--accent-2);
+    }
+
     .stage-card {
       text-align: center;
       max-width: 420px;
@@ -153,7 +243,13 @@
     .player-controls { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: #0a1b38; }
     .player-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 3px 9px; border-radius: 7px; }
-    .player-actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; align-items: center; }
+    .player-actions { display: grid; grid-template-columns: 1.2fr 0.9fr auto auto; gap: 8px; align-items: center; }
+    .mv-toggle-btn, .mv-fs-btn {
+      width: auto; margin: 0; padding: 8px 10px; border-radius: 10px;
+      background: #143263; color: #fff; border: 1px solid #3567b8;
+      font-weight: 800; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
+    }
+    .mv-toggle-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
     .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 14px; padding: 8px; }
     .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -166,9 +262,8 @@
     .cat-count { background: rgba(4, 15, 36, 0.65); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.7rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; }
 
     .channels-section { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    /* 3 ڕیز بەرامبەر یەک بۆ کەناڵەکان */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-    @media (min-width: 1180px) { .grid { grid-template-columns: repeat(6, 1fr); } }
 
     .ch-card, .ch-card * {
       user-select: none !important;
@@ -360,7 +455,7 @@
         <span class="fb-icon">f</span>
       </a>
       <a class="social-card-stacked" href="https://www.facebook.com/share/g/1554xMJ5X9f/" target="_blank" rel="noopener noreferrer">
-        <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_3.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" draggable="false" onerror="this.style.display='none'" />
+        <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_4.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" draggable="false" onerror="this.style.display='none'" />
         <div class="social-row-inline">
           <span class="social-label">گرووپ فیسبوک تەکنەلۆژیا و زانیاری</span>
           <span class="fb-icon">f</span>
@@ -387,11 +482,37 @@
           </div>
 
           <div id="stageCard" class="stage-card">
-            <div class="stage-badge">BARZAN Smart Player</div>
-            <div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە شێوەی زیرەک (HLS / TS / MP4 / Embed / VLC) بکرێتەوە.</div>
+            <div class="stage-badge">BARZAN Smart Player (ABR)</div>
+            <div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە شێوەی زیرەک (HLS ABR / TS / MP4 / VLC) یان Multiview بکرێتەوە.</div>
           </div>
 
           <div id="smartPlayerWrap"></div>
+
+          <div id="multiviewStage" class="multiview-stage">
+            <div class="mv-pane" id="mvPane0">
+              <div class="mv-top-bar">
+                <span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span>
+                <div class="mv-controls">
+                  <button type="button" class="mv-icon-btn sound-on" id="mvSound0" title="دەنگی شاشەی 1">🔊</button>
+                  <button type="button" class="mv-icon-btn" id="mvPrev0" title="کەناڵی پێشوو">▲</button>
+                  <button type="button" class="mv-icon-btn" id="mvNext0" title="کەناڵی دواتر">▼</button>
+                </div>
+              </div>
+              <div id="mvMedia0" style="width:100%;height:100%;"></div>
+            </div>
+
+            <div class="mv-pane" id="mvPane1">
+              <div class="mv-top-bar">
+                <span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span>
+                <div class="mv-controls">
+                  <button type="button" class="mv-icon-btn" id="mvSound1" title="دەنگی شاشەی 2">🔇</button>
+                  <button type="button" class="mv-icon-btn" id="mvPrev1" title="کەناڵی پێشوو">▲</button>
+                  <button type="button" class="mv-icon-btn" id="mvNext1" title="کەناڵی دواتر">▼</button>
+                </div>
+              </div>
+              <div id="mvMedia1" style="width:100%;height:100%;"></div>
+            </div>
+          </div>
 
           <div id="satOsd" class="sat-osd hidden">
             <div class="osd-row-main">
@@ -425,12 +546,14 @@
               <option value="vlc">VLC for Android</option>
             </select>
             <select id="qualitySelect" style="margin:0; padding:7px 9px;">
-              <option value="AUTO" selected>Auto</option>
-              <option value="4K">4K</option>
-              <option value="FHD">FHD</option>
-              <option value="HD">HD</option>
-              <option value="SD">SD</option>
+              <option value="AUTO" selected>Auto (خۆکار)</option>
+              <option value="4K">4K (خێرا)</option>
+              <option value="FHD">FHD (مامناوەند)</option>
+              <option value="HD">HD (خاو)</option>
+              <option value="SD">SD (زۆر خاو)</option>
             </select>
+            <button type="button" id="toggleMultiviewBtn" class="mv-toggle-btn">📺 Multiview</button>
+            <button type="button" id="multiviewFsBtn" class="mv-fs-btn">⛶ فول</button>
           </div>
         </div>
       </div>
@@ -516,6 +639,15 @@
     let hlsInstance = null, mpegtsPlayer = null, osdHideTimer = null, cornerLogoTimer = null;
     let adminClicks = 0, adminTimer = null;
 
+    // Multiview state
+    let multiviewEnabled = false;
+    let mvIndices = [0, 1];
+    let mvSoundIndex = 0;
+    let mvInstances = [
+      { hls: null, mpegts: null },
+      { hls: null, mpegts: null }
+    ];
+
     const viewerLock = document.getElementById("viewerLock");
     const viewerCodeInput = document.getElementById("viewerCode");
     const viewerMsg = document.getElementById("viewerMsg");
@@ -530,7 +662,10 @@
     const logoPreview = document.getElementById("logoPreview");
     const menuBackdrop = document.getElementById("menuBackdrop");
     const modeSelect = document.getElementById("modeSelect");
+    const qualitySelect = document.getElementById("qualitySelect");
     const smartPlayerWrap = document.getElementById("smartPlayerWrap");
+    const multiviewStage = document.getElementById("multiviewStage");
+    const toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn");
     const stageCard = document.getElementById("stageCard");
     const stageStatus = document.getElementById("stageStatus");
 
@@ -560,7 +695,16 @@
     });
 
     modeSelect.addEventListener("change", () => {
-      if (currentSource) runPlayerMode(currentSource, modeSelect.value);
+      if (!multiviewEnabled && currentSource) runPlayerMode(currentSource, modeSelect.value);
+    });
+
+    qualitySelect.addEventListener("change", () => {
+      if (multiviewEnabled) {
+        loadMultiviewPane(0);
+        loadMultiviewPane(1);
+      } else if (currentSource) {
+        runPlayerMode(currentSource, modeSelect.value);
+      }
     });
 
     function isAdminUnlocked() {
@@ -749,6 +893,145 @@
       smartPlayerWrap.classList.remove("active");
     }
 
+    function destroyMultiviewPane(idx) {
+      const inst = mvInstances[idx];
+      if (inst.hls) { inst.hls.destroy(); inst.hls = null; }
+      if (inst.mpegts) { inst.mpegts.destroy(); inst.mpegts = null; }
+      const container = document.getElementById(`mvMedia${idx}`);
+      if (container) container.innerHTML = "";
+    }
+
+    function getAbrCapLevel(q) {
+      if (q === "SD") return 1;
+      if (q === "HD") return 2;
+      if (q === "FHD") return 3;
+      return -1; // AUTO or 4K
+    }
+
+    function attachStreamToVideo(video, src, instRef, qualityVal) {
+      const lower = src.toLowerCase();
+      if (lower.includes("eja.tv") || lower.includes("/embed") || lower.includes("youtube.com") || lower.includes("youtu.be")) {
+        const iframe = document.createElement("iframe");
+        iframe.src = src;
+        iframe.allow = "autoplay; fullscreen; encrypted-media";
+        iframe.allowFullscreen = true;
+        video.parentElement.innerHTML = "";
+        video.parentElement.appendChild(iframe);
+        return;
+      }
+
+      if (window.Hls && window.Hls.isSupported() && (lower.includes(".m3u8") || lower.includes("m3u8"))) {
+        const hls = new Hls({
+          enableWorker: true,
+          lowLatencyMode: true,
+          capLevelToPlayerSize: qualityVal === "AUTO",
+          maxBufferLength: qualityVal === "SD" ? 12 : 30
+        });
+        instRef.hls = hls;
+        hls.loadSource(src);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
+          const cap = getAbrCapLevel(qualityVal);
+          if (cap >= 0 && data.levels && data.levels.length > cap) {
+            hls.autoLevelCapping = cap;
+          } else {
+            hls.autoLevelCapping = -1;
+          }
+          video.play().catch(() => {});
+        });
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) {
+            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
+            else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
+          }
+        });
+      } else if (window.mpegts && window.mpegts.isSupported() && (lower.includes(".ts") || lower.includes("output=ts"))) {
+        const player = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src });
+        instRef.mpegts = player;
+        player.attachMediaElement(video);
+        player.load();
+        player.play().catch(() => {});
+      } else {
+        video.src = src;
+        video.play().catch(() => {});
+      }
+    }
+
+    function updateMultiviewSoundUI() {
+      [0, 1].forEach(i => {
+        const btn = document.getElementById(`mvSound${i}`);
+        const pane = document.getElementById(`mvMedia${i}`);
+        const media = pane ? pane.querySelector("video") : null;
+        const isOn = mvSoundIndex === i;
+        if (media) media.muted = !isOn;
+        if (btn) {
+          btn.textContent = isOn ? "🔊" : "🔇";
+          btn.classList.toggle("sound-on", isOn);
+        }
+      });
+    }
+
+    function loadMultiviewPane(idx) {
+      if (!channels.length) return;
+      destroyMultiviewPane(idx);
+      const chIdx = ((mvIndices[idx] % channels.length) + channels.length) % channels.length;
+      mvIndices[idx] = chIdx;
+      const ch = channels[chIdx];
+      const src = sanitizeSource(ch.url);
+      document.getElementById(`mvTitle${idx}`).textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`;
+      const container = document.getElementById(`mvMedia${idx}`);
+      const video = document.createElement("video");
+      video.playsInline = true;
+      video.autoplay = true;
+      video.controls = false;
+      video.muted = mvSoundIndex !== idx;
+      container.appendChild(video);
+      if (src) attachStreamToVideo(video, src, mvInstances[idx], qualitySelect.value);
+      updateMultiviewSoundUI();
+    }
+
+    function setMultiviewMode(enable) {
+      multiviewEnabled = enable;
+      toggleMultiviewBtn.classList.toggle("active", enable);
+      if (enable) {
+        destroySmartPlayer();
+        stageCard.classList.add("hidden");
+        satOsd.classList.add("hidden");
+        cornerLogoBox.classList.add("hidden");
+        multiviewStage.classList.add("active");
+        const baseIdx = activeChannelNum ? Math.max(0, activeChannelNum - 1) : 0;
+        mvIndices = [baseIdx, channels.length > 1 ? (baseIdx + 1) % channels.length : baseIdx];
+        mvSoundIndex = 0;
+        loadMultiviewPane(0);
+        loadMultiviewPane(1);
+        document.getElementById("currentChannelMeta").textContent = "(Multiview • 2 شاشە)";
+      } else {
+        destroyMultiviewPane(0);
+        destroyMultiviewPane(1);
+        multiviewStage.classList.remove("active");
+        if (currentSource) runPlayerMode(currentSource, modeSelect.value);
+        else stageCard.classList.remove("hidden");
+      }
+    }
+
+    toggleMultiviewBtn.addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
+
+    document.getElementById("multiviewFsBtn").addEventListener("click", () => {
+      const target = multiviewEnabled ? multiviewStage : document.querySelector(".player-stage");
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (target && target.requestFullscreen) {
+        target.requestFullscreen().catch(() => {});
+      }
+    });
+
+    document.getElementById("mvSound0").addEventListener("click", () => { mvSoundIndex = 0; updateMultiviewSoundUI(); });
+    document.getElementById("mvSound1").addEventListener("click", () => { mvSoundIndex = 1; updateMultiviewSoundUI(); });
+    document.getElementById("mvPrev0").addEventListener("click", () => { mvIndices[0] -= 1; loadMultiviewPane(0); });
+    document.getElementById("mvNext0").addEventListener("click", () => { mvIndices[0] += 1; loadMultiviewPane(0); });
+    document.getElementById("mvPrev1").addEventListener("click", () => { mvIndices[1] -= 1; loadMultiviewPane(1); });
+    document.getElementById("mvNext1").addEventListener("click", () => { mvIndices[1] += 1; loadMultiviewPane(1); });
+
     function openInVlc(src) {
       if (!src) return;
       destroySmartPlayer();
@@ -769,13 +1052,7 @@
       destroySmartPlayer();
       stageCard.classList.add("hidden");
       smartPlayerWrap.classList.add("active");
-      document.getElementById("currentChannelMeta").textContent = "(BARZAN Smart Player)";
-
-      const lower = src.toLowerCase();
-      if (lower.includes("eja.tv") || lower.includes("/embed") || lower.includes("youtube.com") || lower.includes("youtu.be")) {
-        smartPlayerWrap.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
-        return;
-      }
+      document.getElementById("currentChannelMeta").textContent = `(BARZAN ABR • ${qualitySelect.value})`;
 
       const video = document.createElement("video");
       video.playsInline = true;
@@ -783,42 +1060,31 @@
       video.controls = true;
       smartPlayerWrap.appendChild(video);
 
-      if (window.Hls && window.Hls.isSupported() && (lower.includes(".m3u8") || lower.includes("m3u8"))) {
-        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true, maxBufferLength: 30 });
-        hlsInstance.loadSource(src);
-        hlsInstance.attachMedia(video);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => { video.play().catch(() => {}); });
-        hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-          if (data.fatal) {
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hlsInstance.startLoad();
-            else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hlsInstance.recoverMediaError();
-            else {
-              stageCard.classList.remove("hidden");
-              smartPlayerWrap.classList.remove("active");
-              stageStatus.textContent = "لینکەکە لە ناو وێبدا نەکرایەوە؛ لە خوارەوە VLC for Android هەڵبژێرە.";
-            }
-          }
-        });
-      } else if (window.mpegts && window.mpegts.isSupported() && (lower.includes(".ts") || lower.includes("output=ts"))) {
-        mpegtsPlayer = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src });
-        mpegtsPlayer.attachMediaElement(video);
-        mpegtsPlayer.load();
-        mpegtsPlayer.play().catch(() => {});
-      } else {
-        video.src = src;
-        video.play().catch(() => {});
-      }
+      const instRef = {
+        get hls() { return hlsInstance; },
+        set hls(v) { hlsInstance = v; },
+        get mpegts() { return mpegtsPlayer; },
+        set mpegts(v) { mpegtsPlayer = v; }
+      };
+      attachStreamToVideo(video, src, instRef, qualitySelect.value);
     }
 
     function playChannel(ch) {
-      const q = document.getElementById("qualitySelect").value;
+      const q = qualitySelect.value;
       const src = sanitizeSource(ch.url);
-      currentSource = src; activeChannelNum = ch.number;
+      currentSource = src;
+      activeChannelNum = ch.number;
       const codecLabel = applyCodecProfile(ch, q);
       document.getElementById("currentChannelNum").textContent = String(ch.number).padStart(2, "0");
       document.getElementById("currentChannelTitle").textContent = ch.name;
-      showSatOsd(ch, codecLabel); renderChannels();
-      runPlayerMode(src, modeSelect.value);
+      renderChannels();
+      if (multiviewEnabled) {
+        mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1);
+        loadMultiviewPane(mvSoundIndex);
+      } else {
+        showSatOsd(ch, codecLabel);
+        runPlayerMode(src, modeSelect.value);
+      }
     }
 
     function toggleFav(name, e) { e.stopPropagation(); if (favorites.includes(name)) favorites = favorites.filter(x => x !== name); else favorites.push(name); saveFavorites(); renderCategoryList(); renderChannels(); }
