@@ -47,9 +47,10 @@
 
     .player-shell { width: 100%; background: var(--panel); border-radius: 14px; overflow: visible; border: 1px solid rgba(116, 178, 255, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
     .player-stage { position: relative; background: #000; width: 100%; aspect-ratio: 16 / 9; min-height: 205px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 14px 14px 0 0; cursor: pointer; }
-    #smartPlayerWrap { width: 100%; height: 100%; display: none; background: #000; }
+    .player-stage:fullscreen, .player-stage:-webkit-full-screen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
+    #smartPlayerWrap { width: 100%; height: 100%; display: none; background: #000; overflow: hidden; }
     #smartPlayerWrap.active { display: block; }
-    #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: contain; }
+    #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: cover; transform: scale(1.06); transform-origin: center; }
 
     /* Compact IPTV HUD (auto-hide in 3s, toggle on tap) */
     .iptv-hud {
@@ -83,13 +84,11 @@
     .hud-bar-pills { display: flex; gap: 4px; flex-wrap: wrap; }
     .hud-pill-btn { width: auto; margin: 0; padding: 3px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 800; background: rgba(15,29,64,0.88); color: #fff; border: 1px solid rgba(130,190,255,0.38); cursor: pointer; }
 
-    /* Multiview 2 Screens Fullscreen / Edge-to-Edge */
+    /* Multiview 2 Screens Edge-to-Edge + Zoomed Cover */
     .multiview-stage { width: 100%; height: 100%; display: none; grid-template-columns: 1fr 1fr; gap: 0; background: #000; }
     .multiview-stage.active { display: grid; }
-    .multiview-stage:fullscreen, .multiview-stage:-webkit-full-screen { width: 100vw; height: 100vh; grid-template-columns: 1fr 1fr; gap: 0; background: #000; }
-    .mv-pane { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; border-left: 1px solid rgba(255,255,255,0.14); }
-    .mv-pane:last-child { border-left: 0; }
-    .mv-pane video, .mv-pane iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; background: #000; }
+    .mv-pane { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    .mv-pane video, .mv-pane iframe { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); transform-origin: center; border: 0; display: block; background: #000; }
     .mv-top-bar { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 16; display: flex; align-items: center; justify-content: space-between; gap: 4px; pointer-events: none; }
     .mv-title-pill { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 0.64rem; font-weight: 800; padding: 3px 6px; border-radius: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
     .mv-controls { display: flex; align-items: center; gap: 3px; pointer-events: auto; }
@@ -115,15 +114,10 @@
     .cat-count { background: rgba(4, 15, 36, 0.65); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.66rem; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
 
     .channels-section { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-    /* 3 کەناڵ بە ڕیز + چوارچێوەی بچووک */
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 
     .ch-card, .ch-card * { user-select: none !important; -webkit-user-select: none !important; -webkit-touch-callout: none !important; -webkit-user-drag: none !important; }
-    .ch-card {
-      background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96));
-      border: 1.2px solid rgba(124, 184, 255, 0.34); border-radius: 11px; padding: 6px; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; min-width: 0;
-    }
+    .ch-card { background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96)); border: 1.2px solid rgba(124, 184, 255, 0.34); border-radius: 11px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; min-width: 0; }
     .ch-card:hover, .ch-card.active { border-color: var(--accent); transform: translateY(-1px); }
     .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; font-weight: 900; color: var(--accent-2); }
     .fav-btn { width: auto; margin: 0; padding: 0 2px; background: transparent; color: #cfe2ff; font-size: 0.84rem; }
@@ -212,7 +206,7 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">05:21 • 27/12</div>
+      <div id="headerClockMain" class="header-clock-main">05:34 • 27/12</div>
       <div id="headerDaySub" class="header-day-sub">یەکشەممە</div>
     </div>
     <div class="header-left">
@@ -464,7 +458,7 @@
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia", isGroupView = true;
     let currentLogoData = DEFAULT_LOGO, currentSource = "", hlsInstance = null, mpegtsPlayer = null;
-    let hudTimer = null, adminClicks = 0, adminTimer = null;
+    let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false;
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0;
     let mvInstances = [{ hls: null, mpegts: null }, { hls: null, mpegts: null }];
 
@@ -476,7 +470,19 @@
     const qualitySelect = document.getElementById("qualitySelect"), smartPlayerWrap = document.getElementById("smartPlayerWrap");
     const multiviewStage = document.getElementById("multiviewStage"), toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn");
     const stageCard = document.getElementById("stageCard"), stageStatus = document.getElementById("stageStatus");
-    const iptvHud = document.getElementById("iptvHud");
+    const iptvHud = document.getElementById("iptvHud"), playerStage = document.getElementById("playerStage");
+
+    function isAnyFullscreen() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function enterStageFullscreen() {
+      lockLandscapeMode(true);
+      if (!isAnyFullscreen()) {
+        const req = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen;
+        req?.call(playerStage)?.catch?.(() => {});
+      }
+    }
 
     function showHudTemp() {
       iptvHud.classList.remove("hidden");
@@ -484,12 +490,9 @@
       hudTimer = setTimeout(() => iptvHud.classList.add("hidden"), 3000);
     }
 
-    document.getElementById("playerStage").addEventListener("click", (e) => {
+    playerStage.addEventListener("click", (e) => {
       if (multiviewEnabled) return;
-      if (e.target.closest("button, input, select")) {
-        showHudTemp();
-        return;
-      }
+      if (e.target.closest("button, input, select")) { showHudTemp(); return; }
       if (iptvHud.classList.contains("hidden")) showHudTemp();
       else { clearTimeout(hudTimer); iptvHud.classList.add("hidden"); }
     });
@@ -499,11 +502,19 @@
       try {
         if (enable && screen.orientation && screen.orientation.lock) {
           screen.orientation.lock("landscape").catch(() => {});
-        } else if (!enable && screen.orientation && screen.orientation.unlock) {
+        } else if (!enable && screen.orientation && screen.orientation.unlock && !isAnyFullscreen()) {
           screen.orientation.unlock();
         }
       } catch {}
     }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (isAnyFullscreen()) {
+        lockLandscapeMode(true);
+      } else if (!multiviewEnabled && !stayFullscreenOnSwitch) {
+        lockLandscapeMode(false);
+      }
+    });
 
     function unlockViewer() {
       const val = (viewerCodeInput.value || "").replace(/\s+/g, "").toLowerCase();
@@ -529,42 +540,27 @@
     qualitySelect.addEventListener("change", () => setQuality(qualitySelect.value));
     document.querySelectorAll(".hud-q-btn").forEach(b => b.addEventListener("click", () => setQuality(b.dataset.q)));
 
-    document.getElementById("brightnessSlider").addEventListener("input", (e) => {
-      const v = e.target.value;
-      document.getElementById("brightnessVal").textContent = `${v}%`;
-      smartPlayerWrap.style.filter = `brightness(${v}%)`;
-      showHudTemp();
-    });
-    document.getElementById("volumeSlider").addEventListener("input", (e) => {
-      const v = e.target.value;
-      document.getElementById("volumeVal").textContent = `${v}%`;
-      const vid = smartPlayerWrap.querySelector("video");
-      if (vid) { vid.volume = v / 100; vid.muted = v == 0; }
-      showHudTemp();
-    });
-    document.getElementById("hudPlayPause").addEventListener("click", () => {
-      const vid = smartPlayerWrap.querySelector("video");
-      if (!vid) return;
-      if (vid.paused) { vid.play().catch(() => {}); document.getElementById("hudPlayPause").textContent = "❚❚"; }
-      else { vid.pause(); document.getElementById("hudPlayPause").textContent = "▶"; }
-      showHudTemp();
-    });
+    document.getElementById("brightnessSlider").addEventListener("input", (e) => { const v = e.target.value; document.getElementById("brightnessVal").textContent = `${v}%`; smartPlayerWrap.style.filter = `brightness(${v}%)`; showHudTemp(); });
+    document.getElementById("volumeSlider").addEventListener("input", (e) => { const v = e.target.value; document.getElementById("volumeVal").textContent = `${v}%`; const vid = smartPlayerWrap.querySelector("video"); if (vid) { vid.volume = v / 100; vid.muted = v == 0; } showHudTemp(); });
+    document.getElementById("hudPlayPause").addEventListener("click", () => { const vid = smartPlayerWrap.querySelector("video"); if (!vid) return; if (vid.paused) { vid.play().catch(() => {}); document.getElementById("hudPlayPause").textContent = "❚❚"; } else { vid.pause(); document.getElementById("hudPlayPause").textContent = "▶"; } showHudTemp(); });
     document.getElementById("hudPrevCh").addEventListener("click", () => stepChannel(-1));
     document.getElementById("hudNextCh").addEventListener("click", () => stepChannel(1));
     document.getElementById("hudFsBtn").addEventListener("click", () => {
-      const stage = document.getElementById("playerStage");
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-      else stage.requestFullscreen?.().catch(() => {});
+      if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {});
+      else enterStageFullscreen();
     });
-    document.getElementById("hudSettingsPill").addEventListener("click", () => document.getElementById("playerControls").scrollIntoView({ behavior: "smooth" }));
+    document.getElementById("hudSettingsPill").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); document.getElementById("playerControls").scrollIntoView({ behavior: "smooth" }); });
     document.getElementById("hudMvPill").addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
-    document.getElementById("hudMorePill").addEventListener("click", () => { isGroupView = true; renderChannels(); channelsGrid.scrollIntoView({ behavior: "smooth" }); });
+    document.getElementById("hudMorePill").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); isGroupView = true; renderChannels(); channelsGrid.scrollIntoView({ behavior: "smooth" }); });
 
     function stepChannel(dir) {
       if (!channels.length) return;
+      stayFullscreenOnSwitch = isAnyFullscreen();
       const curIdx = activeChannelNum ? activeChannelNum - 1 : 0;
       const nextIdx = ((curIdx + dir) % channels.length + channels.length) % channels.length;
       playChannel(channels[nextIdx]);
+      if (stayFullscreenOnSwitch) enterStageFullscreen();
+      setTimeout(() => { stayFullscreenOnSwitch = false; }, 500);
     }
 
     function isAdminUnlocked() { try { return sessionStorage.getItem("barzan_admin_ok") === "1"; } catch { return false; } }
@@ -743,29 +739,31 @@
 
     function setMultiviewMode(enable) {
       multiviewEnabled = enable; toggleMultiviewBtn.classList.toggle("active", enable);
-      lockLandscapeMode(enable);
       if (enable) {
         destroySmartPlayer(); stageCard.classList.add("hidden"); clearTimeout(hudTimer); iptvHud.classList.add("hidden"); multiviewStage.classList.add("active");
         const baseIdx = activeChannelNum ? Math.max(0, activeChannelNum - 1) : 0;
         mvIndices = [baseIdx, channels.length > 1 ? (baseIdx + 1) % channels.length : baseIdx];
         mvSoundIndex = 0; loadMultiviewPane(0); loadMultiviewPane(1);
-        document.getElementById("currentChannelMeta").textContent = "(MultiView • باری پانی)";
+        document.getElementById("currentChannelMeta").textContent = "(MultiView • فوول سکرین)";
+        enterStageFullscreen();
       } else {
         destroyMultiviewPane(0); destroyMultiviewPane(1); multiviewStage.classList.remove("active");
+        if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {});
+        lockLandscapeMode(false);
         if (currentSource) runPlayerMode(currentSource, modeSelect.value); else stageCard.classList.remove("hidden");
       }
     }
     toggleMultiviewBtn.addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
     document.getElementById("multiviewFsBtn").addEventListener("click", () => {
-      const target = multiviewEnabled ? multiviewStage : document.getElementById("playerStage");
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else target?.requestFullscreen?.().catch(() => {});
+      if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {});
+      else enterStageFullscreen();
     });
     document.getElementById("mvSound0").addEventListener("click", () => { mvSoundIndex = 0; updateMultiviewSoundUI(); });
     document.getElementById("mvSound1").addEventListener("click", () => { mvSoundIndex = 1; updateMultiviewSoundUI(); });
-    document.getElementById("mvPrev0").addEventListener("click", () => { mvIndices[0] -= 1; loadMultiviewPane(0); });
-    document.getElementById("mvNext0").addEventListener("click", () => { mvIndices[0] += 1; loadMultiviewPane(0); });
-    document.getElementById("mvPrev1").addEventListener("click", () => { mvIndices[1] -= 1; loadMultiviewPane(1); });
-    document.getElementById("mvNext1").addEventListener("click", () => { mvIndices[1] += 1; loadMultiviewPane(1); });
+    document.getElementById("mvPrev0").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[0] -= 1; loadMultiviewPane(0); enterStageFullscreen(); });
+    document.getElementById("mvNext0").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[0] += 1; loadMultiviewPane(0); enterStageFullscreen(); });
+    document.getElementById("mvPrev1").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[1] -= 1; loadMultiviewPane(1); enterStageFullscreen(); });
+    document.getElementById("mvNext1").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[1] += 1; loadMultiviewPane(1); enterStageFullscreen(); });
 
     function openInVlc(src) {
       if (!src) return; destroySmartPlayer(); stageCard.classList.remove("hidden");
@@ -794,7 +792,7 @@
       document.getElementById("hudCat").textContent = ch.category || "LIVE";
       document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name));
       renderChannels();
-      if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMultiviewPane(mvSoundIndex); }
+      if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMultiviewPane(mvSoundIndex); enterStageFullscreen(); }
       else runPlayerMode(src, modeSelect.value);
     }
 
