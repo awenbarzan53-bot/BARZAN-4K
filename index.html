@@ -50,14 +50,14 @@
     .player-stage:fullscreen, .player-stage:-webkit-full-screen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
     #smartPlayerWrap { width: 100%; height: 100%; display: none; background: #000; overflow: hidden; }
     #smartPlayerWrap.active { display: block; }
-    #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: cover; transform: scale(1.06); transform-origin: center; }
+    #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: contain; }
 
     /* Compact IPTV HUD (auto-hide in 3s, toggle on tap) */
     .iptv-hud {
       position: absolute; inset: 0; z-index: 14;
       background: linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.72) 100%);
       display: flex; flex-direction: column; justify-content: space-between; padding: 6px 8px;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.16s ease;
     }
     .iptv-hud.hidden { opacity: 0; pointer-events: none; }
     .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
@@ -84,15 +84,15 @@
     .hud-bar-pills { display: flex; gap: 4px; flex-wrap: wrap; }
     .hud-pill-btn { width: auto; margin: 0; padding: 3px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 800; background: rgba(15,29,64,0.88); color: #fff; border: 1px solid rgba(130,190,255,0.38); cursor: pointer; }
 
-    /* Multiview 2 Screens Edge-to-Edge + Zoomed Cover */
-    .multiview-stage { width: 100%; height: 100%; display: none; grid-template-columns: 1fr 1fr; gap: 0; background: #000; }
+    /* Multiview 2 Screens Spaced Apart + Full Logo Visible */
+    .multiview-stage { width: 100%; height: 100%; display: none; grid-template-columns: 1fr 1fr; gap: 8px; padding: 5px; background: #040d1d; }
     .multiview-stage.active { display: grid; }
-    .mv-pane { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
-    .mv-pane video, .mv-pane iframe { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); transform-origin: center; border: 0; display: block; background: #000; }
+    .mv-pane { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; border-radius: 10px; border: 1.5px solid rgba(0, 180, 255, 0.45); }
+    .mv-pane video, .mv-pane iframe { width: 100%; height: 100%; object-fit: contain; border: 0; display: block; background: #000; }
     .mv-top-bar { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 16; display: flex; align-items: center; justify-content: space-between; gap: 4px; pointer-events: none; }
-    .mv-title-pill { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 0.64rem; font-weight: 800; padding: 3px 6px; border-radius: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
+    .mv-title-pill { background: rgba(5,17,38,0.86); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 0.64rem; font-weight: 800; padding: 3px 7px; border-radius: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
     .mv-controls { display: flex; align-items: center; gap: 3px; pointer-events: auto; }
-    .mv-icon-btn { width: auto; margin: 0; padding: 4px 6px; border-radius: 7px; background: rgba(5,17,38,0.86); border: 1px solid rgba(130,190,255,0.45); color: var(--accent-2); font-size: 0.68rem; font-weight: 900; cursor: pointer; line-height: 1; }
+    .mv-icon-btn { width: auto; margin: 0; padding: 4px 6px; border-radius: 7px; background: rgba(5,17,38,0.88); border: 1px solid rgba(130,190,255,0.45); color: var(--accent-2); font-size: 0.68rem; font-weight: 900; cursor: pointer; line-height: 1; }
     .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
     .stage-card { text-align: center; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; }
@@ -117,16 +117,14 @@
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 
     .ch-card, .ch-card * { user-select: none !important; -webkit-user-select: none !important; -webkit-touch-callout: none !important; -webkit-user-drag: none !important; }
-    .ch-card { background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96)); border: 1.2px solid rgba(124, 184, 255, 0.34); border-radius: 11px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; min-width: 0; }
-    .ch-card:hover, .ch-card.active { border-color: var(--accent); transform: translateY(-1px); }
+    .ch-card { background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96)); border: 1.2px solid rgba(124, 184, 255, 0.34); border-radius: 11px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; min-width: 0; touch-action: manipulation; }
+    .ch-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
     .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; font-weight: 900; color: var(--accent-2); }
     .fav-btn { width: auto; margin: 0; padding: 0 2px; background: transparent; color: #cfe2ff; font-size: 0.84rem; }
     .fav-btn.active { color: var(--accent-2); }
     .ch-logo-wrap { display: flex; justify-content: center; margin: 3px 0; pointer-events: none; }
     .ch-logo { width: 42px; height: 42px; border-radius: 9px; object-fit: cover; background: #08152b; border: 1px solid rgba(255,255,255,0.2); pointer-events: none; }
     .ch-name { text-align: center; font-size: 0.72rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-    .ch-actions { display: flex; gap: 3px; margin-top: 4px; }
-    .ch-actions button { padding: 3px 4px; font-size: 0.62rem; margin: 0; flex: 1; }
 
     .menu-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 15, 0.72); z-index: 40; display: flex; justify-content: flex-start; }
     .menu-backdrop.hidden { display: none; }
@@ -206,7 +204,7 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">05:34 • 27/12</div>
+      <div id="headerClockMain" class="header-clock-main">06:02 • 27/12</div>
       <div id="headerDaySub" class="header-day-sub">یەکشەممە</div>
     </div>
     <div class="header-left">
@@ -458,7 +456,7 @@
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia", isGroupView = true;
     let currentLogoData = DEFAULT_LOGO, currentSource = "", hlsInstance = null, mpegtsPlayer = null;
-    let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false;
+    let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false;
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0;
     let mvInstances = [{ hls: null, mpegts: null }, { hls: null, mpegts: null }];
 
@@ -472,9 +470,7 @@
     const stageCard = document.getElementById("stageCard"), stageStatus = document.getElementById("stageStatus");
     const iptvHud = document.getElementById("iptvHud"), playerStage = document.getElementById("playerStage");
 
-    function isAnyFullscreen() {
-      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-    }
+    function isAnyFullscreen() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
 
     function enterStageFullscreen() {
       lockLandscapeMode(true);
@@ -500,19 +496,22 @@
     function lockLandscapeMode(enable) {
       document.body.classList.toggle("force-landscape", enable);
       try {
-        if (enable && screen.orientation && screen.orientation.lock) {
-          screen.orientation.lock("landscape").catch(() => {});
-        } else if (!enable && screen.orientation && screen.orientation.unlock && !isAnyFullscreen()) {
-          screen.orientation.unlock();
-        }
+        if (enable && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
+        else if (!enable && screen.orientation && screen.orientation.unlock && !isAnyFullscreen()) screen.orientation.unlock();
       } catch {}
     }
 
     document.addEventListener("fullscreenchange", () => {
-      if (isAnyFullscreen()) {
-        lockLandscapeMode(true);
-      } else if (!multiviewEnabled && !stayFullscreenOnSwitch) {
-        lockLandscapeMode(false);
+      if (isAnyFullscreen()) lockLandscapeMode(true);
+      else if (!multiviewEnabled && !stayFullscreenOnSwitch) lockLandscapeMode(false);
+    });
+
+    // Back button inside MultiView returns to single channel + HUD instead of exiting app
+    window.addEventListener("popstate", () => {
+      if (multiviewEnabled) {
+        mvHistoryPushed = false;
+        setMultiviewMode(false, true);
+        showHudTemp();
       }
     });
 
@@ -545,10 +544,7 @@
     document.getElementById("hudPlayPause").addEventListener("click", () => { const vid = smartPlayerWrap.querySelector("video"); if (!vid) return; if (vid.paused) { vid.play().catch(() => {}); document.getElementById("hudPlayPause").textContent = "❚❚"; } else { vid.pause(); document.getElementById("hudPlayPause").textContent = "▶"; } showHudTemp(); });
     document.getElementById("hudPrevCh").addEventListener("click", () => stepChannel(-1));
     document.getElementById("hudNextCh").addEventListener("click", () => stepChannel(1));
-    document.getElementById("hudFsBtn").addEventListener("click", () => {
-      if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {});
-      else enterStageFullscreen();
-    });
+    document.getElementById("hudFsBtn").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); else enterStageFullscreen(); });
     document.getElementById("hudSettingsPill").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); document.getElementById("playerControls").scrollIntoView({ behavior: "smooth" }); });
     document.getElementById("hudMvPill").addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
     document.getElementById("hudMorePill").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); isGroupView = true; renderChannels(); channelsGrid.scrollIntoView({ behavior: "smooth" }); });
@@ -699,7 +695,7 @@
         video.parentElement.innerHTML = ""; video.parentElement.appendChild(iframe); return;
       }
       if (window.Hls && window.Hls.isSupported() && (lower.includes(".m3u8") || lower.includes("m3u8"))) {
-        const hls = new Hls({ enableWorker: true, lowLatencyMode: true, capLevelToPlayerSize: qualityVal === "AUTO", maxBufferLength: qualityVal === "SD" ? 12 : 30 });
+        const hls = new Hls({ enableWorker: true, lowLatencyMode: true, capLevelToPlayerSize: qualityVal === "AUTO", maxBufferLength: qualityVal === "SD" ? 10 : 24, startLevel: -1 });
         instRef.hls = hls; hls.loadSource(src); hls.attachMedia(video);
         hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
           const cap = getAbrCapLevel(qualityVal);
@@ -731,15 +727,16 @@
       mvIndices[idx] = chIdx;
       const ch = channels[chIdx], src = sanitizeSource(ch.url);
       document.getElementById(`mvTitle${idx}`).textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`;
-      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.muted = mvSoundIndex !== idx;
+      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto"; video.muted = mvSoundIndex !== idx;
       document.getElementById(`mvMedia${idx}`).appendChild(video);
       if (src) attachStreamToVideo(video, src, mvInstances[idx], qualitySelect.value);
       updateMultiviewSoundUI();
     }
 
-    function setMultiviewMode(enable) {
+    function setMultiviewMode(enable, fromPopstate = false) {
       multiviewEnabled = enable; toggleMultiviewBtn.classList.toggle("active", enable);
       if (enable) {
+        if (!mvHistoryPushed) { try { history.pushState({ mv: 1 }, ""); mvHistoryPushed = true; } catch {} }
         destroySmartPlayer(); stageCard.classList.add("hidden"); clearTimeout(hudTimer); iptvHud.classList.add("hidden"); multiviewStage.classList.add("active");
         const baseIdx = activeChannelNum ? Math.max(0, activeChannelNum - 1) : 0;
         mvIndices = [baseIdx, channels.length > 1 ? (baseIdx + 1) % channels.length : baseIdx];
@@ -748,16 +745,14 @@
         enterStageFullscreen();
       } else {
         destroyMultiviewPane(0); destroyMultiviewPane(1); multiviewStage.classList.remove("active");
+        if (!fromPopstate && mvHistoryPushed) { mvHistoryPushed = false; try { history.back(); } catch {} }
         if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {});
         lockLandscapeMode(false);
         if (currentSource) runPlayerMode(currentSource, modeSelect.value); else stageCard.classList.remove("hidden");
       }
     }
     toggleMultiviewBtn.addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
-    document.getElementById("multiviewFsBtn").addEventListener("click", () => {
-      if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {});
-      else enterStageFullscreen();
-    });
+    document.getElementById("multiviewFsBtn").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); else enterStageFullscreen(); });
     document.getElementById("mvSound0").addEventListener("click", () => { mvSoundIndex = 0; updateMultiviewSoundUI(); });
     document.getElementById("mvSound1").addEventListener("click", () => { mvSoundIndex = 1; updateMultiviewSoundUI(); });
     document.getElementById("mvPrev0").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[0] -= 1; loadMultiviewPane(0); enterStageFullscreen(); });
@@ -776,11 +771,17 @@
       if (!src) return;
       if (mode === "vlc") { openInVlc(src); return; }
       destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active");
-      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false;
+      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto";
       video.volume = document.getElementById("volumeSlider").value / 100;
       smartPlayerWrap.appendChild(video);
       attachStreamToVideo(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } }, qualitySelect.value);
       showHudTemp();
+    }
+
+    function setActiveCardHighlight(num) {
+      channelsGrid.querySelectorAll(".ch-card.active").forEach(el => el.classList.remove("active"));
+      const target = channelsGrid.querySelector(`.ch-card[data-ch-num="${num}"]`);
+      if (target) target.classList.add("active");
     }
 
     function playChannel(ch) {
@@ -791,7 +792,7 @@
       document.getElementById("hudTitle").textContent = ch.name;
       document.getElementById("hudCat").textContent = ch.category || "LIVE";
       document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name));
-      renderChannels();
+      setActiveCardHighlight(ch.number);
       if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMultiviewPane(mvSoundIndex); enterStageFullscreen(); }
       else runPlayerMode(src, modeSelect.value);
     }
@@ -803,8 +804,8 @@
     });
 
     function renderChannels() {
+      const frag = document.createDocumentFragment();
       channelsGrid.innerHTML = "";
-      const adminMode = isAdminUnlocked();
 
       if (isGroupView && normalizeCat(activeCategory) === "📺 هەموو کەناڵەکان" && channels.length > 0) {
         const cats = getAllCategories().filter(c => normalizeCat(c) !== "📺 هەموو کەناڵەکان" && getCategoryCount(c) > 0);
@@ -812,10 +813,11 @@
           cats.forEach((cat, idx) => {
             const firstCh = channels.find(c => normalizeCat(c.category) === normalizeCat(cat));
             const card = document.createElement("div"); card.className = "ch-card";
-            card.innerHTML = `<div class="ch-card-top"><span>${String(idx + 1).padStart(2, "0")}</span><span>${getCategoryCount(cat)}</span></div><div class="ch-logo-wrap"><img class="ch-logo" src="${firstCh?.logo || DEFAULT_LOGO}" alt="${cat}" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${cat}</div>`;
+            card.innerHTML = `<div class="ch-card-top"><span>${String(idx + 1).padStart(2, "0")}</span><span>${getCategoryCount(cat)}</span></div><div class="ch-logo-wrap"><img class="ch-logo" src="${firstCh?.logo || DEFAULT_LOGO}" alt="${cat}" loading="lazy" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${cat}</div>`;
             card.addEventListener("click", () => { activeCategory = cat; isGroupView = false; renderCategoryList(); renderChannels(); });
-            channelsGrid.appendChild(card);
+            frag.appendChild(card);
           });
+          channelsGrid.appendChild(frag);
           return;
         }
       }
@@ -825,18 +827,15 @@
       if (!list.length) { channelsGrid.innerHTML = `<div class="msg" style="grid-column:1/-1; padding:12px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە.</div>`; return; }
       list.forEach(ch => {
         const isFav = favorites.includes(ch.name);
-        const card = document.createElement("div"); card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
-        card.innerHTML = `<div class="ch-card-top"><span>${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
+        const card = document.createElement("div");
+        card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
+        card.dataset.chNum = String(ch.number);
+        card.innerHTML = `<div class="ch-card-top"><span>${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" loading="lazy" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
         card.querySelector(".fav-btn").addEventListener("click", (e) => toggleFav(ch.name, e));
         card.addEventListener("click", () => playChannel(ch));
-        if (adminMode) {
-          const actions = document.createElement("div"); actions.className = "ch-actions";
-          const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "danger"; delBtn.textContent = "سڕینەوە";
-          delBtn.onclick = (e) => { e.stopPropagation(); const idx = ch.number - 1; if (idx < sharedChannels.length) { sharedChannels.splice(idx, 1); saveSharedChannels(); } else { viewerChannels.splice(idx - sharedChannels.length, 1); saveViewerChannels(); } renderCategoryList(); renderChannels(); };
-          actions.appendChild(delBtn); card.appendChild(actions);
-        }
-        channelsGrid.appendChild(card);
+        frag.appendChild(card);
       });
+      channelsGrid.appendChild(frag);
     }
 
     const serverDrawer = document.getElementById("serverDrawer"), serverToggleArrow = document.getElementById("serverToggleArrow");
