@@ -142,12 +142,16 @@
     .car-barzan-badge img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent-2); }
     .car-barzan-brand { font-size: 0.78rem; font-weight: 900; color: var(--accent-2); white-space: nowrap; }
     .car-barzan-dt { font-size: 0.7rem; font-weight: 800; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
-    .car-ign-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 12px; border-radius: 10px; background: #27272a; border: 1px solid #52525b; color: #e4e4e7; font-size: 0.72rem; font-weight: 900; white-space: nowrap; }
+    .car-quick-controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .car-mode-pill { width: auto; margin: 0; padding: 5px 8px; border-radius: 9px; background: #1d2026; border: 1px solid #3f4451; color: #cbd5e1; font-size: 0.66rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .car-mode-pill.active { background: var(--car-accent, #00b4ff); color: #06101c; border-color: transparent; }
+    .car-ign-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 5px 10px; border-radius: 10px; background: #27272a; border: 1px solid #52525b; color: #e4e4e7; font-size: 0.78rem; font-weight: 900; white-space: nowrap; cursor: pointer; }
     .car-ign-btn.on { background: #16a34a; border-color: #4ade80; color: #052e16; }
 
     .car-apps-row { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }
-    .car-app-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: #1d2026; border: 1px solid #353944; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; text-decoration: none; }
+    .car-app-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: #1d2026; border: 1px solid #353944; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; cursor: pointer; }
     .car-app-btn.active { background: var(--car-accent, #00b4ff); color: #050a12; border-color: transparent; }
+    .mx-mini-logo { width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, #1d4ed8, #38bdf8); color: #fff; font-size: 0.56rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; letter-spacing: -0.5px; }
 
     body.car-landscape-mode .car-launcher-backdrop { position: fixed; inset: 0; overflow: hidden; padding: 0; display: flex; align-items: center; justify-content: center; }
     body.car-landscape-mode .car-shell {
@@ -299,7 +303,12 @@
             <span class="car-barzan-brand">BARZAN4K</span>
             <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 13:55:00</div>
           </div>
-          <button type="button" id="carIgnBtn" class="car-ign-btn">⚡ START / ECU AUTO</button>
+          <div class="car-quick-controls">
+            <button type="button" class="car-mode-pill active" data-drive="ECO">ECO</button>
+            <button type="button" class="car-mode-pill" data-drive="NORMAL">NORMAL</button>
+            <button type="button" class="car-mode-pill" data-drive="SPORT">SPORT</button>
+            <button type="button" id="carIgnBtn" class="car-ign-btn">⚡</button>
+          </div>
         </div>
 
         <div id="carClusterWrap" class="car-cluster-wrap"></div>
@@ -308,6 +317,7 @@
           <button type="button" class="car-app-btn active" data-capp="allapp">📱 All App</button>
           <button type="button" id="carSwitchBtn" class="car-app-btn" style="background:#0ea5e9;color:#051126;">🔄 گۆڕینی سەیارە</button>
           <button type="button" class="car-app-btn" data-capp="music">🎵 Music</button>
+          <button type="button" id="carMxBtn" class="car-app-btn" data-capp="mxplayer"><span class="mx-mini-logo">MX</span> MX Player</button>
           <button type="button" class="car-app-btn" data-capp="radio">📻 Radio</button>
           <button type="button" class="car-app-btn" data-capp="call">📞 Call</button>
           <a class="car-app-btn" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">🗺️ Map</a>
@@ -389,51 +399,51 @@
     const VIEWER_PASS = "barzantv4k", ADMIN_PASS = "Barzan tv4K";
     const STORAGE_KEY = "barzan_4k_channels_shared_v1", VIEWER_SERVER_KEY = "barzan_4k_viewer_servers_v1";
     const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1", VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
-    const FAV_KEY = "barzan_4k_favs_v1", DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
+    const FAV_KEY = "barzan_4k_favs_v1", CAR_CONFIG_KEY = "barzan_4k_shared_car_config_v1", DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
     const BASE_CATEGORIES = ["📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی", "🌐 جیهانی", "🇹🇷 Turki"];
 
     const CAR_BRANDS = [
-      { id: "barzan4k", name: "BARZAN4K", sub: "4K Cockpit", accent: "#ff2e4d", needle: "#ffd43b", lcd: "#ff2e4d", rpmActive: 18, speedActive: 35, kmBase: 148,
+      { id: "barzan4k", name: "BARZAN4K", sub: "4K Cockpit", layout: "sport", accent: "#ff2e4d", needle: "#ffd43b", lcd: "#ff2e4d", rpmActive: 18, speedActive: 35, kmBase: 148,
         logoSvg: `<img src="${DEFAULT_LOGO}" alt="BARZAN4K" onerror="this.style.display='none'" />` },
-      { id: "bmw", name: "BMW", sub: "M-Performance", accent: "#00b4ff", needle: "#ff334b", lcd: "#00d8ff", rpmActive: -38, speedActive: -22, kmBase: 95,
+      { id: "bmw", name: "BMW", sub: "M-Performance", layout: "ring", accent: "#00b4ff", needle: "#ff334b", lcd: "#00d8ff", rpmActive: -38, speedActive: -22, kmBase: 95,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="28" fill="#111" stroke="#cbd5e1" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="#fff"/><path d="M32 13 A19 19 0 0 1 51 32 L32 32 Z" fill="#009ada"/><path d="M32 51 A19 19 0 0 1 13 32 L32 32 Z" fill="#009ada"/></svg>` },
-      { id: "amg", name: "Mercedes-AMG G 63", sub: "AMG HUD", accent: "#ffd43b", needle: "#ff4d4d", lcd: "#38bdf8", rpmActive: -50, speedActive: -10, kmBase: 112,
+      { id: "amg", name: "Mercedes-AMG G 63", sub: "AMG HUD", layout: "luxury", accent: "#ffd43b", needle: "#ff4d4d", lcd: "#38bdf8", rpmActive: -50, speedActive: -10, kmBase: 112,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="26" fill="none" stroke="#e2e8f0" stroke-width="3.5"/><path d="M32 8 L32 32 L12 46 M32 32 L52 46" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></svg>` },
-      { id: "supra", name: "Toyota Supra", sub: "GR Cluster", accent: "#ff7b00", needle: "#ff7b00", lcd: "#facc15", rpmActive: 5, speedActive: 16, kmBase: 128,
+      { id: "supra", name: "Toyota Supra", sub: "GR Cluster", layout: "sport", accent: "#ff7b00", needle: "#ff7b00", lcd: "#facc15", rpmActive: 5, speedActive: 16, kmBase: 128,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><ellipse cx="32" cy="32" rx="26" ry="18" fill="none" stroke="#e5e7eb" stroke-width="3"/><ellipse cx="32" cy="32" rx="8" ry="17" fill="none" stroke="#e5e7eb" stroke-width="2.5"/></svg>` },
-      { id: "challenger", name: "Dodge Challenger", sub: "SRT Muscle", accent: "#f97316", needle: "#ff2e2e", lcd: "#38bdf8", rpmActive: -12, speedActive: 4, kmBase: 121,
+      { id: "challenger", name: "Dodge Challenger", sub: "SRT Muscle", layout: "muscle", accent: "#f97316", needle: "#ff2e2e", lcd: "#38bdf8", rpmActive: -12, speedActive: 4, kmBase: 121,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><rect x="6" y="18" width="52" height="28" rx="6" fill="#18181b" stroke="#f97316" stroke-width="2.5"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="900" fill="#f97316">SRT</text></svg>` },
-      { id: "audi", name: "Audi RS", sub: "Virtual Cockpit", accent: "#e11d48", needle: "#ffffff", lcd: "#22d3ee", rpmActive: -26, speedActive: 10, kmBase: 134,
+      { id: "audi", name: "Audi RS", sub: "Virtual Cockpit", layout: "ring", accent: "#e11d48", needle: "#ffffff", lcd: "#22d3ee", rpmActive: -26, speedActive: 10, kmBase: 134,
         logoSvg: `<svg viewBox="0 0 64 64" width="42" height="34"><circle cx="15" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.8"/><circle cx="26" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.8"/><circle cx="38" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.8"/><circle cx="49" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.8"/></svg>` },
-      { id: "porsche", name: "Porsche 911", sub: "Sport Chrono", accent: "#22d3ee", needle: "#22d3ee", lcd: "#38bdf8", rpmActive: 28, speedActive: 42, kmBase: 176,
+      { id: "porsche", name: "Porsche 911", sub: "Sport Chrono", layout: "sport", accent: "#22d3ee", needle: "#22d3ee", lcd: "#38bdf8", rpmActive: 28, speedActive: 42, kmBase: 176,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M14 10h36v26c0 12-18 20-18 20S14 48 14 36z" fill="#d97706" stroke="#fde68a" stroke-width="2.2"/><text x="32" y="38" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">911</text></svg>` },
-      { id: "rover", name: "Range Rover", sub: "Terrain HUD", accent: "#34d399", needle: "#34d399", lcd: "#34d399", rpmActive: -60, speedActive: -34, kmBase: 78,
+      { id: "rover", name: "Range Rover", sub: "Terrain HUD", layout: "luxury", accent: "#34d399", needle: "#34d399", lcd: "#34d399", rpmActive: -60, speedActive: -34, kmBase: 78,
         logoSvg: `<svg viewBox="0 0 64 64" width="42" height="36"><ellipse cx="32" cy="32" rx="26" ry="15" fill="#064e3b" stroke="#34d399" stroke-width="2.8"/><text x="32" y="36" text-anchor="middle" font-size="10" font-weight="900" fill="#d1fae5">ROVER</text></svg>` },
-      { id: "hyundai", name: "Hyundai", sub: "N-Line Cluster", accent: "#38bdf8", needle: "#38bdf8", lcd: "#38bdf8", rpmActive: -30, speedActive: -12, kmBase: 88,
+      { id: "hyundai", name: "Hyundai", sub: "N-Line Cluster", layout: "ring", accent: "#38bdf8", needle: "#38bdf8", lcd: "#38bdf8", rpmActive: -30, speedActive: -12, kmBase: 88,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><ellipse cx="32" cy="32" rx="25" ry="17" fill="none" stroke="#cbd5e1" stroke-width="3"/><path d="M22 20 L38 44 M42 20 L26 44 M20 32 L44 32" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/></svg>` },
-      { id: "kia", name: "Kia", sub: "GT-Line HUD", accent: "#f8fafc", needle: "#ef4444", lcd: "#f8fafc", rpmActive: -20, speedActive: 2, kmBase: 104,
+      { id: "kia", name: "Kia", sub: "GT-Line HUD", layout: "ring", accent: "#f8fafc", needle: "#ef4444", lcd: "#f8fafc", rpmActive: -20, speedActive: 2, kmBase: 104,
         logoSvg: `<svg viewBox="0 0 64 64" width="42" height="34"><rect x="4" y="18" width="56" height="28" rx="6" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">KIA</text></svg>` },
-      { id: "nissan", name: "Nissan", sub: "GT-R Telemetry", accent: "#e11d48", needle: "#e11d48", lcd: "#f43f5e", rpmActive: 14, speedActive: 26, kmBase: 159,
+      { id: "nissan", name: "Nissan", sub: "GT-R Telemetry", layout: "sport", accent: "#e11d48", needle: "#e11d48", lcd: "#f43f5e", rpmActive: 14, speedActive: 26, kmBase: 159,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="24" fill="none" stroke="#e2e8f0" stroke-width="3"/><rect x="6" y="24" width="52" height="16" fill="#111827" stroke="#e2e8f0" stroke-width="2.5"/><text x="32" y="36" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">NISSAN</text></svg>` },
-      { id: "mazda", name: "Mazda", sub: "Skyactiv HUD", accent: "#fb7185", needle: "#fb7185", lcd: "#fda4af", rpmActive: -16, speedActive: 8, kmBase: 118,
+      { id: "mazda", name: "Mazda", sub: "Skyactiv HUD", layout: "luxury", accent: "#fb7185", needle: "#fb7185", lcd: "#fda4af", rpmActive: -16, speedActive: 8, kmBase: 118,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><ellipse cx="32" cy="32" rx="25" ry="18" fill="none" stroke="#e2e8f0" stroke-width="3"/><path d="M18 36 L32 22 L46 36" fill="none" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/></svg>` },
-      { id: "lexus", name: "Lexus", sub: "F-Sport Dial", accent: "#a855f7", needle: "#c084fc", lcd: "#d8b4fe", rpmActive: -24, speedActive: 12, kmBase: 132,
+      { id: "lexus", name: "Lexus", sub: "F-Sport Dial", layout: "luxury", accent: "#a855f7", needle: "#c084fc", lcd: "#d8b4fe", rpmActive: -24, speedActive: 12, kmBase: 132,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><ellipse cx="32" cy="32" rx="24" ry="19" fill="none" stroke="#e2e8f0" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">L</text></svg>` },
-      { id: "mustang", name: "Ford Mustang", sub: "GT Track HUD", accent: "#3b82f6", needle: "#60a5fa", lcd: "#93c5fd", rpmActive: 22, speedActive: 32, kmBase: 168,
+      { id: "mustang", name: "Ford Mustang", sub: "GT Track HUD", layout: "muscle", accent: "#3b82f6", needle: "#60a5fa", lcd: "#93c5fd", rpmActive: 22, speedActive: 32, kmBase: 168,
         logoSvg: `<svg viewBox="0 0 64 64" width="42" height="34"><rect x="4" y="16" width="56" height="32" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="2.4"/><text x="32" y="37" text-anchor="middle" font-size="12" font-weight="900" fill="#eff6ff">GT 5.0</text></svg>` },
-      { id: "camaro", name: "Chevrolet Camaro", sub: "ZL1 Cluster", accent: "#eab308", needle: "#facc15", lcd: "#fde047", rpmActive: 26, speedActive: 38, kmBase: 182,
+      { id: "camaro", name: "Chevrolet Camaro", sub: "ZL1 Cluster", layout: "muscle", accent: "#eab308", needle: "#facc15", lcd: "#fde047", rpmActive: 26, speedActive: 38, kmBase: 182,
         logoSvg: `<svg viewBox="0 0 64 64" width="42" height="34"><polygon points="6,24 24,24 32,32 40,24 58,24 52,40 38,40 32,34 26,40 12,40" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/></svg>` },
-      { id: "golf", name: "Volkswagen Golf R", sub: "R-Performance", accent: "#0ea5e9", needle: "#38bdf8", lcd: "#7dd3fc", rpmActive: -10, speedActive: 20, kmBase: 141,
+      { id: "golf", name: "Volkswagen Golf R", sub: "R-Performance", layout: "ring", accent: "#0ea5e9", needle: "#38bdf8", lcd: "#7dd3fc", rpmActive: -10, speedActive: 20, kmBase: 141,
         logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="25" fill="none" stroke="#38bdf8" stroke-width="3.2"/><text x="32" y="40" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">R</text></svg>` }
     ];
 
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia", isGroupView = true;
     let currentLogoData = DEFAULT_LOGO, currentSource = "", hlsInstance = null, mpegtsPlayer = null;
-    let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false;
+    let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, activeCarBrand = CAR_BRANDS[0];
     let mvInstances = [{ hls: null, mpegts: null }, { hls: null, mpegts: null }];
-    let engineRunning = false, ecuTick = 0;
+    let engineRunning = false, ecuTick = 0, driveMode = "ECO";
 
     const viewerLock = document.getElementById("viewerLock"), viewerCodeInput = document.getElementById("viewerCode");
     const viewerMsg = document.getElementById("viewerMsg"), viewerSuccessBox = document.getElementById("viewerSuccessBox");
@@ -460,18 +470,51 @@
       try { if (enable && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); else if (!enable && screen.orientation && screen.orientation.unlock && !isAnyFullscreen()) screen.orientation.unlock(); } catch {}
     }
     document.addEventListener("fullscreenchange", () => { if (isAnyFullscreen()) lockLandscapeMode(true); else if (!multiviewEnabled && !stayFullscreenOnSwitch) lockLandscapeMode(false); });
+
+    function closeCarLauncher(fromPopstate = false) {
+      document.body.classList.remove("car-landscape-mode");
+      carLauncherBackdrop.classList.add("hidden");
+      if (!fromPopstate && carHistoryPushed) { carHistoryPushed = false; try { history.back(); } catch {} }
+    }
+
     window.addEventListener("popstate", () => {
-      if (document.body.classList.contains("car-landscape-mode")) { document.body.classList.remove("car-landscape-mode"); return; }
+      if (!carLauncherBackdrop.classList.contains("hidden")) {
+        carHistoryPushed = false;
+        closeCarLauncher(true);
+        return;
+      }
       if (multiviewEnabled) { mvHistoryPushed = false; setMultiviewMode(false, true); showHudTemp(); }
     });
+
+    function saveSharedCarConfig() {
+      try {
+        localStorage.setItem(CAR_CONFIG_KEY, JSON.stringify({
+          brandId: activeCarBrand.id,
+          driveMode,
+          engineRunning
+        }));
+      } catch {}
+    }
+
+    function loadSharedCarConfig() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(CAR_CONFIG_KEY) || "null");
+        if (!cfg) return;
+        const found = CAR_BRANDS.find(b => b.id === cfg.brandId);
+        if (found) activeCarBrand = found;
+        if (cfg.driveMode) driveMode = cfg.driveMode;
+        if (typeof cfg.engineRunning === "boolean") engineRunning = cfg.engineRunning;
+      } catch {}
+    }
 
     function renderClusterSvg(brand) {
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const modeBoost = driveMode === "SPORT" ? 1.35 : driveMode === "NORMAL" ? 1.05 : 0.85;
       const tempDeg = engineRunning ? -45 + Math.sin(ecuTick * 0.25) * 6 : -125;
       const fuelDeg = engineRunning ? 28 : 115;
-      const rpmDeg = engineRunning ? brand.rpmActive + Math.sin(ecuTick * 0.9) * 14 : -125;
-      const speedDeg = engineRunning ? brand.speedActive + Math.cos(ecuTick * 0.6) * 12 : -125;
+      const rpmDeg = engineRunning ? (brand.rpmActive * modeBoost) + Math.sin(ecuTick * 0.9) * 14 : -125;
+      const speedDeg = engineRunning ? (brand.speedActive * modeBoost) + Math.cos(ecuTick * 0.6) * 12 : -125;
       const kmVal = engineRunning ? brand.kmBase + Math.floor(ecuTick / 6) : 0;
 
       const blinkOn = engineRunning && (ecuTick % 2 === 0);
@@ -482,44 +525,54 @@
       const reverseLightColor = engineRunning ? "rgba(255,255,255,0.48)" : "rgba(255,255,255,0.12)";
       const doorOpenColor = !engineRunning ? "#ff2e4d" : "#22c55e";
 
+      const isSport = brand.layout === "sport";
+      const isMuscle = brand.layout === "muscle";
+      const isLuxury = brand.layout === "luxury";
+      const dialBg = isLuxury ? "#0d1322" : isMuscle ? "#120f0d" : "#171617";
+      const ringStroke = isSport ? brand.accent : isMuscle ? "#f97316" : isLuxury ? "#e2e8f0" : "#ffffff";
+      const dialDash = isSport ? "5 7" : isMuscle ? "10 6" : "2.5 8.5";
+
       return `
-      <svg viewBox="0 0 1040 320" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 1040 330" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="beamGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            <stop offset="100%" stop-color="${brand.accent}" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <rect width="1040" height="320" fill="#171617"/>
+        <rect width="1040" height="330" fill="${dialBg}"/>
+        ${isSport ? `<path d="M180,14 L860,14" stroke="${brand.accent}" stroke-width="3" opacity="0.55"/>` : ""}
+        ${isMuscle ? `<rect x="195" y="10" width="650" height="4" fill="#f97316" opacity="0.65"/>` : ""}
 
         <polygon points="200,32 228,14 228,25 248,25 248,39 228,39 228,50" fill="${leftSignalColor}"/>
         <polygon points="840,32 812,14 812,25 792,25 792,39 812,39 812,50" fill="${rightSignalColor}"/>
 
         <g transform="translate(95,228)">
-          <path d="M-70,25 A90,90 0 0,1 -5,-85" fill="none" stroke="#fff" stroke-width="3"/>
-          <path d="M-66,22 A86,86 0 0,1 -7,-80" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="2 12"/>
+          <path d="M-70,25 A90,90 0 0,1 -5,-85" fill="none" stroke="${ringStroke}" stroke-width="3"/>
+          <path d="M-66,22 A86,86 0 0,1 -7,-80" fill="none" stroke="${ringStroke}" stroke-width="6" stroke-dasharray="2 12"/>
           <text x="-38" y="34" fill="#fff" font-size="22" font-weight="700">C</text>
           <text x="-10" y="-92" fill="#fff" font-size="22" font-weight="700">H</text>
           <g transform="rotate(${tempDeg})"><line x1="0" y1="0" x2="0" y2="-74" stroke="${brand.needle}" stroke-width="6" stroke-linecap="round"/></g>
         </g>
 
         <g transform="translate(298,174)">
-          <path d="M-85,80 A115,115 0 1,1 85,80" fill="none" stroke="#fff" stroke-width="4"/>
-          <path d="M-80,75 A109,109 0 1,1 80,75" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="2.5 8.5"/>
+          <circle cx="0" cy="0" r="118" fill="none" stroke="${ringStroke}" stroke-width="${isLuxury ? 1.6 : 0.8}" opacity="0.22"/>
+          <path d="M-85,80 A115,115 0 1,1 85,80" fill="none" stroke="${ringStroke}" stroke-width="4"/>
+          <path d="M-80,75 A109,109 0 1,1 80,75" fill="none" stroke="${ringStroke}" stroke-width="11" stroke-dasharray="${dialDash}"/>
           <text x="-66" y="64" fill="#fff" font-size="20">0</text><text x="-78" y="20" fill="#fff" font-size="20">1</text>
           <text x="-72" y="-28" fill="#fff" font-size="20">2</text><text x="-38" y="-62" fill="#fff" font-size="20">3</text>
           <text x="6" y="-74" fill="#fff" font-size="20">4</text><text x="48" y="-62" fill="#fff" font-size="20">5</text>
           <text x="72" y="-24" fill="#fff" font-size="20">6</text><text x="74" y="24" fill="#fff" font-size="20">7</text>
           <text x="62" y="64" fill="#fff" font-size="20">8</text>
-          <rect x="-34" y="68" width="68" height="30" rx="3" fill="${brand.lcd}"/>
+          <rect x="-34" y="68" width="68" height="30" rx="${isMuscle ? 2 : 8}" fill="${brand.lcd}"/>
           <text x="0" y="90" text-anchor="middle" fill="#06121f" font-size="18" font-weight="900">${timeStr}</text>
           <g transform="rotate(${rpmDeg})"><line x1="0" y1="10" x2="0" y2="-92" stroke="${brand.needle}" stroke-width="7" stroke-linecap="round"/></g>
         </g>
 
-        <g transform="translate(520,160)">
+        <g transform="translate(520,162)">
           <ellipse cx="-30" cy="-92" rx="22" ry="14" fill="url(#beamGlow)" opacity="${engineRunning ? "0.9" : "0.1"}"/>
           <ellipse cx="30" cy="-92" rx="22" ry="14" fill="url(#beamGlow)" opacity="${engineRunning ? "0.9" : "0.1"}"/>
-          <rect x="-68" y="-98" width="136" height="214" rx="28" fill="#0d1117" stroke="#2c3545" stroke-width="2"/>
+          <rect x="-68" y="-98" width="136" height="218" rx="${isLuxury ? 36 : 20}" fill="#0d1117" stroke="${ringStroke}" stroke-width="2"/>
           <path d="M-38,-62 Q0,-98 38,-62 L49,54 Q49,84 28,90 L-28,90 Q-49,84 -49,54 Z" fill="#1b2434" stroke="#94a3b8" stroke-width="2.5"/>
           <path d="M-31,-42 L31,-42 L25,-12 L-25,-12 Z" fill="#0a1220"/>
           <path d="M-27,36 L27,36 L34,66 L-34,66 Z" fill="#0a1220"/>
@@ -533,11 +586,13 @@
           <rect x="-38" y="74" width="16" height="6" rx="2" fill="${brakeLightColor}"/>
           <rect x="22" y="74" width="16" height="6" rx="2" fill="${brakeLightColor}"/>
           <rect x="-9" y="75" width="18" height="4" rx="2" fill="${reverseLightColor}"/>
+          <text x="0" y="109" text-anchor="middle" fill="${brand.accent}" font-size="13" font-weight="900">${brand.name} • ${driveMode}</text>
         </g>
 
         <g transform="translate(742,174)">
-          <path d="M-85,80 A115,115 0 1,1 85,80" fill="none" stroke="#fff" stroke-width="4"/>
-          <path d="M-80,75 A109,109 0 1,1 80,75" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="2.5 8.5"/>
+          <circle cx="0" cy="0" r="118" fill="none" stroke="${ringStroke}" stroke-width="${isLuxury ? 1.6 : 0.8}" opacity="0.22"/>
+          <path d="M-85,80 A115,115 0 1,1 85,80" fill="none" stroke="${ringStroke}" stroke-width="4"/>
+          <path d="M-80,75 A109,109 0 1,1 80,75" fill="none" stroke="${ringStroke}" stroke-width="11" stroke-dasharray="${dialDash}"/>
           <text x="0" y="-22" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">km/h</text>
           <text x="-70" y="64" fill="#fff" font-size="14">20</text>
           <text x="-82" y="28" fill="#fff" font-size="14">40</text>
@@ -550,13 +605,13 @@
           <text x="78" y="16" fill="#fff" font-size="14">180</text>
           <text x="68" y="52" fill="#fff" font-size="14">200</text>
           <text x="44" y="76" fill="#fff" font-size="14">220</text>
-          <rect x="-38" y="68" width="76" height="30" rx="3" fill="${brand.lcd}"/>
-          <text x="0" y="90" text-anchor="middle" fill="#06121f" font-size="16" font-weight="900">km ${kmVal}</text>
+          <rect x="-38" y="84" width="76" height="28" rx="${isMuscle ? 2 : 8}" fill="${brand.lcd}"/>
+          <text x="0" y="104" text-anchor="middle" fill="#06121f" font-size="15" font-weight="900">km ${kmVal}</text>
           <g transform="rotate(${speedDeg})"><line x1="0" y1="10" x2="0" y2="-92" stroke="${brand.needle}" stroke-width="7" stroke-linecap="round"/></g>
         </g>
 
         <g transform="translate(945,228)">
-          <path d="M70,25 A90,90 0 0,0 5,-85" fill="none" stroke="#fff" stroke-width="3"/>
+          <path d="M70,25 A90,90 0 0,0 5,-85" fill="none" stroke="${ringStroke}" stroke-width="3"/>
           <line x1="58" y1="18" x2="66" y2="21" stroke="#fff" stroke-width="2.5"/><text x="42" y="25" fill="#cbd5e1" font-size="11">10</text>
           <line x1="65" y1="-4" x2="73" y2="-3" stroke="#fff" stroke-width="2.5"/><text x="48" y="0" fill="#cbd5e1" font-size="11">20</text>
           <line x1="60" y1="-28" x2="68" y2="-31" stroke="#fff" stroke-width="2.5"/><text x="44" y="-26" fill="#cbd5e1" font-size="11">30</text>
@@ -568,12 +623,23 @@
       </svg>`;
     }
 
+    function syncCarControlsUI() {
+      const ignBtn = document.getElementById("carIgnBtn");
+      ignBtn.classList.toggle("on", engineRunning);
+      ignBtn.textContent = "⚡";
+      document.querySelectorAll(".car-mode-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.drive === driveMode);
+      });
+    }
+
     function selectCarBrand(brand, enterLandscape = false) {
       activeCarBrand = brand;
       document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent);
+      syncCarControlsUI();
       document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand);
       document.querySelectorAll(".car-brand-card").forEach(el => el.classList.toggle("active", el.dataset.carId === brand.id));
       if (enterLandscape) document.body.classList.add("car-landscape-mode");
+      if (isAdminUnlocked()) saveSharedCarConfig();
     }
 
     function renderCarBrandsGrid() {
@@ -588,23 +654,41 @@
       });
     }
 
-    document.getElementById("carIgnBtn").addEventListener("click", (e) => {
-      engineRunning = !engineRunning;
-      e.target.classList.toggle("on", engineRunning);
-      e.target.textContent = "⚡ START / ECU AUTO";
-      document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
+    document.querySelectorAll(".car-mode-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        driveMode = btn.dataset.drive;
+        syncCarControlsUI();
+        document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
+        if (isAdminUnlocked()) saveSharedCarConfig();
+      });
     });
+
+    document.getElementById("carIgnBtn").addEventListener("click", () => {
+      engineRunning = !engineRunning;
+      syncCarControlsUI();
+      document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
+      if (isAdminUnlocked()) saveSharedCarConfig();
+    });
+
     document.getElementById("menuCarLauncherBtn").addEventListener("click", () => {
       menuBackdrop.classList.add("hidden");
-      renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false);
+      loadSharedCarConfig();
+      renderCarBrandsGrid();
+      selectCarBrand(activeCarBrand, false);
       document.body.classList.remove("car-landscape-mode");
       carLauncherBackdrop.classList.remove("hidden");
+      if (!carHistoryPushed) {
+        try { history.pushState({ carLauncher: 1 }, ""); carHistoryPushed = true; } catch {}
+      }
     });
+
     document.getElementById("carSwitchBtn").addEventListener("click", () => document.body.classList.remove("car-landscape-mode"));
-    document.getElementById("closeCarLauncherBtn").addEventListener("click", () => {
-      document.body.classList.remove("car-landscape-mode");
-      carLauncherBackdrop.classList.add("hidden");
+    document.getElementById("closeCarLauncherBtn").addEventListener("click", () => closeCarLauncher(false));
+
+    document.getElementById("carMxBtn").addEventListener("click", () => {
+      try { window.location.href = "intent://#Intent;package=com.mxtech.videoplayer.ad;action=android.intent.action.MAIN;end"; } catch {}
     });
+
     document.querySelectorAll(".car-app-btn[data-capp]").forEach(btn => btn.addEventListener("click", () => {
       document.querySelectorAll(".car-app-btn[data-capp]").forEach(b => b.classList.toggle("active", b === btn));
     }));
@@ -694,6 +778,7 @@
       try { const s = JSON.parse(localStorage.getItem(SHARED_SERVERS_META_KEY) || "[]"); if (Array.isArray(s)) sharedServers = s; } catch {}
       try { const vm = JSON.parse(localStorage.getItem(VIEWER_SERVERS_META_KEY) || "[]"); if (Array.isArray(vm)) viewerServers = vm; } catch {}
       try { const f = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); if (Array.isArray(f)) favorites = f; } catch {}
+      loadSharedCarConfig();
       rebuildCombinedChannels(); renderSavedServersList();
     }
 
@@ -829,7 +914,7 @@
     (function init() {
       try { if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden"); } catch {}
       updateHeaderClock(); setInterval(updateHeaderClock, 1000);
-      loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(CAR_BRANDS[0], false);
+      loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false);
     })();
   </script>
 </body>
