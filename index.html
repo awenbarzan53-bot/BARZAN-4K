@@ -192,14 +192,17 @@
     .car-cluster-wrap { width: 100%; flex: 1; background: #090c14; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #1f2a3f; min-height: 0; }
     .car-cluster-wrap svg { width: 100%; height: 100%; display: block; }
 
-    .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px; overflow-x: auto; padding-bottom: 2px; flex-shrink: 0; }
+    .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; padding-bottom: 2px; flex-shrink: 0; }
     .car-barzan-badge { display: flex; align-items: center; gap: 6px; background: #141c2c; border: 1px solid #2b3852; border-radius: 10px; padding: 4px 8px; flex-shrink: 0; }
     .car-barzan-badge img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; border: 1px solid var(--accent-2); }
     .car-barzan-brand { font-size: 0.72rem; font-weight: 900; color: var(--accent-2); white-space: nowrap; }
     .car-barzan-dt { font-size: 0.64rem; font-weight: 800; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
 
-    .car-top-actions-group { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .car-top-actions-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-right: auto; }
     .car-vol-btn { width: auto; margin: 0; padding: 5px 9px; border-radius: 8px; background: #0284c7; color: #ffffff; border: 1.5px solid #38bdf8; font-size: 0.68rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .car-nav-group { display: inline-flex; align-items: center; gap: 6px; background: #141c2c; border: 1px solid #334155; border-radius: 9px; padding: 3px 8px; flex-shrink: 0; }
+    .car-nav-btn { width: auto; margin: 0; padding: 3px 7px; border-radius: 6px; background: transparent; color: #cbd5e1; border: none; font-size: 0.78rem; font-weight: 900; cursor: pointer; line-height: 1; }
+    .car-nav-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
 
     .car-apps-row { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; flex-shrink: 0; }
     .car-app-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: #161e2e; border: 1px solid #2c3a54; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; cursor: pointer; }
@@ -354,6 +357,11 @@
           <div class="car-top-actions-group">
             <button type="button" id="carVolUpBtn" class="car-vol-btn" title="بەرزکردنەوەی دەنگ">🔊 +</button>
             <button type="button" id="carVolDownBtn" class="car-vol-btn" title="کزکردنەوەی دەنگ">🔉 -</button>
+            <div class="car-nav-group" aria-label="ناڤیگەیشن">
+              <button type="button" id="carNavSquare" class="car-nav-btn" title="ڕووکار">◻</button>
+              <button type="button" id="carNavCircle" class="car-nav-btn" title="سەرەتا">◯</button>
+              <button type="button" id="carNavBack" class="car-nav-btn" title="گەڕانەوە">▷</button>
+            </div>
           </div>
         </div>
 
@@ -641,6 +649,14 @@
         const col = v >= 7 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
         out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
         out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="16" font-weight="900">${v}</text>`;
+
+        if (v < 8) {
+          const midDeg = startDeg + (endDeg - startDeg) * ((v - 0.5) / 7);
+          const midRad = midDeg * Math.PI / 180;
+          const mx1 = cx + Math.cos(midRad) * (rInner + 3), my1 = cy + Math.sin(midRad) * (rInner + 3);
+          const mx2 = cx + Math.cos(midRad) * (rOuter - 1), my2 = cy + Math.sin(midRad) * (rOuter - 1);
+          out += `<line x1="${mx1.toFixed(1)}" y1="${my1.toFixed(1)}" x2="${mx2.toFixed(1)}" y2="${my2.toFixed(1)}" stroke="rgba(226,232,240,0.55)" stroke-width="1.8" stroke-linecap="round"/>`;
+        }
       }
       return out;
     }
@@ -660,6 +676,14 @@
         const col = val >= 200 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
         out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
         out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="13.5" font-weight="900">${val}</text>`;
+
+        if (idx < values.length - 1) {
+          const midDeg = startDeg + (endDeg - startDeg) * ((idx + 0.5) / (values.length - 1));
+          const midRad = midDeg * Math.PI / 180;
+          const mx1 = cx + Math.cos(midRad) * (rInner + 3), my1 = cy + Math.sin(midRad) * (rInner + 3);
+          const mx2 = cx + Math.cos(midRad) * (rOuter - 1), my2 = cy + Math.sin(midRad) * (rOuter - 1);
+          out += `<line x1="${mx1.toFixed(1)}" y1="${my1.toFixed(1)}" x2="${mx2.toFixed(1)}" y2="${my2.toFixed(1)}" stroke="rgba(226,232,240,0.55)" stroke-width="1.8" stroke-linecap="round"/>`;
+        }
       });
       return out;
     }
@@ -672,18 +696,8 @@
       const doorColor = s.doors ? "#ff4d6d" : "#334155";
       const trunkColor = s.trunk ? "#facc15" : "#334155";
 
-      const activeLabels = [];
-      if (s.headlight) activeLabels.push("لایت");
-      if (s.leftTurn) activeLabels.push("چەپ");
-      if (s.rightTurn) activeLabels.push("ڕاست");
-      if (s.reverse) activeLabels.push("بەک");
-      if (s.brake) activeLabels.push("ستۆپ");
-      if (s.doors) activeLabels.push("دەرگا");
-      if (s.trunk) activeLabels.push("سندوق");
-      const statusText = activeLabels.length ? activeLabels.join(" • ") : "ئاسایی";
-
       return `
-        <g transform="translate(520,165)">
+        <g transform="translate(520,174)">
           <rect x="-34" y="-66" width="68" height="132" rx="22" fill="#131c2e" stroke="#94a3b8" stroke-width="2.4"/>
           <rect x="-25" y="-44" width="50" height="32" rx="8" fill="#0b1220" stroke="#475569" stroke-width="1.4"/>
           <rect x="-24" y="14" width="48" height="26" rx="7" fill="#0b1220" stroke="${trunkColor}" stroke-width="2.2"/>
@@ -696,20 +710,17 @@
           <polygon points="58,-12 74,0 58,12" fill="${rightSig}"/>
           <line x1="-35" y1="-22" x2="-35" y2="24" stroke="${doorColor}" stroke-width="4.5" stroke-linecap="round"/>
           <line x1="35" y1="-22" x2="35" y2="24" stroke="${doorColor}" stroke-width="4.5" stroke-linecap="round"/>
-          <text x="0" y="88" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="800">${statusText}</text>
         </g>
       `;
     }
 
     function renderClusterSvg(brand) {
-      const now = new Date(), timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       const rpmVal = Math.max(1, Math.min(8, Number((2.4 + Math.sin(ecuTick * 0.8) * 1.1).toFixed(1))));
       const speedVal = Math.max(20, Math.min(220, Math.round(78 + Math.cos(ecuTick * 0.55) * 34)));
       const rpmRatio = (rpmVal - 1) / 7;
       const speedRatio = (speedVal - 20) / 200;
       const rpmDeg = -135 + rpmRatio * 270;
       const speedDeg = -135 + speedRatio * 270;
-      const kmVal = brand.kmBase + Math.floor(ecuTick / 6);
       const gearText = carSignals.reverse ? "R" : "D";
       const blinkOn = (ecuTick % 2) === 0;
 
@@ -725,10 +736,9 @@
           </radialGradient>
         </defs>
         <rect width="1040" height="330" fill="#090c14"/>
-        <rect x="12" y="10" width="1016" height="310" rx="26" fill="#0d1320" stroke="${brand.accent}" stroke-opacity="0.45" stroke-width="2"/>
 
         <!-- RPM Gauge (1 - 8) -->
-        <circle cx="220" cy="170" r="134" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+        <circle cx="220" cy="170" r="134" fill="url(#dialGlow)"/>
         ${rpmScale}
         <text x="220" y="128" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="800">زەختی مەکینە</text>
         <text x="220" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="24" font-weight="900">${rpmVal}</text>
@@ -736,17 +746,15 @@
         <circle cx="220" cy="170" r="13" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/>
 
         <!-- Center HUD + Car Silhouette -->
-        <rect x="380" y="28" width="280" height="274" rx="20" fill="#080e1a" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
-        <text x="520" y="54" text-anchor="middle" fill="${brand.accent}" font-size="15" font-weight="900">${brand.name}</text>
+        <rect x="380" y="28" width="280" height="274" rx="20" fill="#080e1a"/>
         ${renderCarCenterSilhouette(carSignals, blinkOn)}
         <text x="430" y="96" text-anchor="middle" fill="#ffffff" font-size="32" font-weight="900">${speedVal}</text>
         <text x="430" y="113" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="800">KM/H</text>
         <rect x="586" y="72" width="44" height="32" rx="7" fill="#141e33" stroke="${brand.accent}" stroke-width="1.5"/>
         <text x="608" y="95" text-anchor="middle" fill="#ffd43b" font-size="18" font-weight="900">${gearText}</text>
-        <text x="520" y="292" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="700">${timeStr} • ODO ${kmVal} km</text>
 
         <!-- Speed Gauge (20 - 220) -->
-        <circle cx="820" cy="170" r="134" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+        <circle cx="820" cy="170" r="134" fill="url(#dialGlow)"/>
         ${speedScale}
         <text x="820" y="128" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="800">KM/H</text>
         <text x="820" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="22" font-weight="900">${speedVal}</text>
@@ -761,6 +769,9 @@
     function adjustCarVolume(delta) { const slider = document.getElementById("volumeSlider"); const nextVal = Math.max(0, Math.min(100, Number(slider.value || 80) + delta)); slider.value = String(nextVal); document.getElementById("volumeVal").textContent = `${nextVal}%`; const vid = smartPlayerWrap.querySelector("video"); if (vid) { vid.volume = nextVal / 100; vid.muted = nextVal === 0; } }
     document.getElementById("carVolUpBtn").addEventListener("click", () => adjustCarVolume(10));
     document.getElementById("carVolDownBtn").addEventListener("click", () => adjustCarVolume(-10));
+    document.getElementById("carNavSquare").addEventListener("click", () => document.body.classList.toggle("car-landscape-mode"));
+    document.getElementById("carNavCircle").addEventListener("click", () => document.body.classList.remove("car-landscape-mode"));
+    document.getElementById("carNavBack").addEventListener("click", () => closeCarLauncher(false));
     document.getElementById("carSwitchBtn").addEventListener("click", () => document.body.classList.remove("car-landscape-mode"));
     document.getElementById("closeCarLauncherBtn").addEventListener("click", () => closeCarLauncher(false));
     document.getElementById("carMxBtn").addEventListener("click", () => { try { window.location.href = "intent://#Intent;package=com.mxtech.videoplayer.ad;action=android.intent.action.MAIN;end"; } catch {} });
