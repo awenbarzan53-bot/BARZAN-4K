@@ -34,7 +34,8 @@
     .brand-title { font-weight: 900; font-size: 0.92rem; color: #fff; line-height: 1.08; }
     .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 12px; padding: 3px 12px; line-height: 1.2; }
     .header-clock-main { font-size: 0.74rem; font-weight: 800; color: #e6f2ff; white-space: nowrap; }
-    .header-day-sub { font-size: 0.64rem; font-weight: 700; color: var(--accent-2); }
+    .header-day-sub { font-size: 0.66rem; font-weight: 800; color: #4ade80; }
+    .day-green { color: #4ade80; font-weight: 900; }
     .header-left { justify-self: end; display: flex; align-items: center; gap: 6px; }
     .rotate-btn { width: auto; margin: 0; padding: 6px 9px; border-radius: 9px; background: #132c57; border: 1px solid #3567b8; color: var(--accent-2); font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .hamburger-btn { width: 38px; height: 34px; margin: 0; padding: 6px; border-radius: 9px; background: #132c57; border: 1px solid #3567b8; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
@@ -137,16 +138,11 @@
     .car-cluster-wrap { width: 100%; flex: 1; background: #141416; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #292b30; }
     .car-cluster-wrap svg { width: 100%; height: 100%; max-height: 345px; display: block; }
 
-    .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
     .car-barzan-badge { display: flex; align-items: center; gap: 8px; background: #1d2026; border: 1px solid #353944; border-radius: 10px; padding: 4px 10px; }
     .car-barzan-badge img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent-2); }
     .car-barzan-brand { font-size: 0.78rem; font-weight: 900; color: var(--accent-2); white-space: nowrap; }
     .car-barzan-dt { font-size: 0.7rem; font-weight: 800; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
-    .car-quick-controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .car-mode-pill { width: auto; margin: 0; padding: 5px 8px; border-radius: 9px; background: #1d2026; border: 1px solid #3f4451; color: #cbd5e1; font-size: 0.66rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .car-mode-pill.active { background: var(--car-accent, #00b4ff); color: #06101c; border-color: transparent; }
-    .car-ign-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 5px 10px; border-radius: 10px; background: #27272a; border: 1px solid #52525b; color: #e4e4e7; font-size: 0.78rem; font-weight: 900; white-space: nowrap; cursor: pointer; }
-    .car-ign-btn.on { background: #16a34a; border-color: #4ade80; color: #052e16; }
 
     .car-apps-row { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }
     .car-app-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: #1d2026; border: 1px solid #353944; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; cursor: pointer; }
@@ -289,8 +285,8 @@
           <span>BARZAN4K</span>
         </div>
         <div class="car-date-stack">
-          <div id="carDateLine" class="car-date-top">27/12/2026 • یەکشەممە</div>
-          <div id="carClockUnder" class="car-clock-under">13:55:00</div>
+          <div id="carDateLine" class="car-date-top">27/12/2026 • <span class="day-green">یەکشەممە</span></div>
+          <div id="carClockUnder" class="car-clock-under">13:55:00 • <span class="day-green">یەکشەممە</span></div>
         </div>
       </div>
 
@@ -301,13 +297,7 @@
           <div class="car-barzan-badge">
             <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN4K" onerror="this.style.display='none'" />
             <span class="car-barzan-brand">BARZAN4K</span>
-            <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 13:55:00</div>
-          </div>
-          <div class="car-quick-controls">
-            <button type="button" class="car-mode-pill active" data-drive="ECO">ECO</button>
-            <button type="button" class="car-mode-pill" data-drive="NORMAL">NORMAL</button>
-            <button type="button" class="car-mode-pill" data-drive="SPORT">SPORT</button>
-            <button type="button" id="carIgnBtn" class="car-ign-btn">⚡</button>
+            <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 13:55:00 • <span class="day-green">یەکشەممە</span></div>
           </div>
         </div>
 
@@ -443,7 +433,7 @@
     let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, activeCarBrand = CAR_BRANDS[0];
     let mvInstances = [{ hls: null, mpegts: null }, { hls: null, mpegts: null }];
-    let engineRunning = false, ecuTick = 0, driveMode = "ECO";
+    let engineRunning = true, ecuTick = 0, driveMode = "ECO";
 
     const viewerLock = document.getElementById("viewerLock"), viewerCodeInput = document.getElementById("viewerCode");
     const viewerMsg = document.getElementById("viewerMsg"), viewerSuccessBox = document.getElementById("viewerSuccessBox");
@@ -541,8 +531,6 @@
           </radialGradient>
         </defs>
         <rect width="1040" height="330" fill="${dialBg}"/>
-        ${isSport ? `<path d="M180,14 L860,14" stroke="${brand.accent}" stroke-width="3" opacity="0.55"/>` : ""}
-        ${isMuscle ? `<rect x="195" y="10" width="650" height="4" fill="#f97316" opacity="0.65"/>` : ""}
 
         <polygon points="200,32 228,14 228,25 248,25 248,39 228,39 228,50" fill="${leftSignalColor}"/>
         <polygon points="840,32 812,14 812,25 792,25 792,39 812,39 812,50" fill="${rightSignalColor}"/>
@@ -586,7 +574,6 @@
           <rect x="-38" y="74" width="16" height="6" rx="2" fill="${brakeLightColor}"/>
           <rect x="22" y="74" width="16" height="6" rx="2" fill="${brakeLightColor}"/>
           <rect x="-9" y="75" width="18" height="4" rx="2" fill="${reverseLightColor}"/>
-          <text x="0" y="109" text-anchor="middle" fill="${brand.accent}" font-size="13" font-weight="900">${brand.name} • ${driveMode}</text>
         </g>
 
         <g transform="translate(742,174)">
@@ -623,19 +610,9 @@
       </svg>`;
     }
 
-    function syncCarControlsUI() {
-      const ignBtn = document.getElementById("carIgnBtn");
-      ignBtn.classList.toggle("on", engineRunning);
-      ignBtn.textContent = "⚡";
-      document.querySelectorAll(".car-mode-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.drive === driveMode);
-      });
-    }
-
     function selectCarBrand(brand, enterLandscape = false) {
       activeCarBrand = brand;
       document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent);
-      syncCarControlsUI();
       document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand);
       document.querySelectorAll(".car-brand-card").forEach(el => el.classList.toggle("active", el.dataset.carId === brand.id));
       if (enterLandscape) document.body.classList.add("car-landscape-mode");
@@ -653,22 +630,6 @@
         grid.appendChild(card);
       });
     }
-
-    document.querySelectorAll(".car-mode-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        driveMode = btn.dataset.drive;
-        syncCarControlsUI();
-        document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
-        if (isAdminUnlocked()) saveSharedCarConfig();
-      });
-    });
-
-    document.getElementById("carIgnBtn").addEventListener("click", () => {
-      engineRunning = !engineRunning;
-      syncCarControlsUI();
-      document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
-      if (isAdminUnlocked()) saveSharedCarConfig();
-    });
 
     document.getElementById("menuCarLauncherBtn").addEventListener("click", () => {
       menuBackdrop.classList.add("hidden");
@@ -730,11 +691,11 @@
       const dd = String(now.getDate()).padStart(2, "0"), mo = String(now.getMonth() + 1).padStart(2, "0"), yy = now.getFullYear();
       const days = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
       const dayName = days[now.getDay()];
-      document.getElementById("headerClockMain").textContent = `${hh}:${mm} • ${dd}/${mo}`;
+      document.getElementById("headerClockMain").innerHTML = `${hh}:${mm} • ${dd}/${mo} • <span class="day-green">${dayName}</span>`;
       document.getElementById("headerDaySub").textContent = dayName;
-      document.getElementById("carDateLine").textContent = `${dd}/${mo}/${yy} • ${dayName}`;
-      document.getElementById("carClockUnder").textContent = `${hh}:${mm}:${ss}`;
-      document.getElementById("carBarzanDt").textContent = `${dd}/${mo}/${yy} • ${hh}:${mm}:${ss}`;
+      document.getElementById("carDateLine").innerHTML = `${dd}/${mo}/${yy} • <span class="day-green">${dayName}</span>`;
+      document.getElementById("carClockUnder").innerHTML = `${hh}:${mm}:${ss} • <span class="day-green">${dayName}</span>`;
+      document.getElementById("carBarzanDt").innerHTML = `${dd}/${mo}/${yy} • ${hh}:${mm}:${ss} • <span class="day-green">${dayName}</span>`;
       if (!carLauncherBackdrop.classList.contains("hidden")) {
         if (engineRunning) ecuTick++;
         document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
