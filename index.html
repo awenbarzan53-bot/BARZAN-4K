@@ -70,30 +70,24 @@
     .hud-bottom { display: flex; flex-direction: column; gap: 4px; }
     .hud-badge { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.2); padding: 2px 5px; border-radius: 6px; color: var(--accent-2); font-size: 0.58rem; font-weight: 800; }
 
-    /* MultiView (دوو کەناڵ - جووت و پڕ شاشەی تەواو) */
+    /* MultiView */
     .multiview-stage {
-      position: relative;
-      width: 100%; height: 100%; min-height: 220px;
+      position: relative; width: 100%; height: 100%; min-height: 220px;
       display: none; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr;
       gap: 2px; padding: 0; background: #000;
     }
     .multiview-stage.active { display: grid; }
     .player-stage:fullscreen .multiview-stage,
-    .player-stage:-webkit-full-screen .multiview-stage {
-      width: 100vw; height: 100vh; min-height: 100vh; padding: 0; gap: 2px;
-    }
+    .player-stage:-webkit-full-screen .multiview-stage { width: 100vw; height: 100vh; min-height: 100vh; padding: 0; gap: 2px; }
     .mv-pane {
       position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0;
       overflow: hidden; background: #000; border-radius: 0;
-      border: 1px solid rgba(0, 180, 255, 0.42);
-      display: flex; align-items: stretch; justify-content: stretch;
+      border: 1px solid rgba(0, 180, 255, 0.42); display: flex; align-items: stretch; justify-content: stretch;
     }
     .mv-media { position: relative; width: 100%; height: 100%; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: #000; }
     .mv-pane video, .mv-pane iframe {
-      position: absolute; inset: 0;
-      width: 100% !important; height: 100% !important;
-      max-width: none !important; max-height: none !important;
-      object-fit: cover; border: 0; display: block; background: #000;
+      position: absolute; inset: 0; width: 100% !important; height: 100% !important;
+      max-width: none !important; max-height: none !important; object-fit: cover; border: 0; display: block; background: #000;
     }
     .mv-top-bar { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 18; display: flex; align-items: center; justify-content: space-between; gap: 5px; pointer-events: none; }
     .mv-title-wrap { display: flex; align-items: center; gap: 5px; max-width: 55%; min-width: 0; background: rgba(5,17,38,0.9); border: 1px solid rgba(255,255,255,0.24); padding: 3px 7px; border-radius: 7px; }
@@ -107,20 +101,15 @@
     }
     .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
-    /* لیستی گرووپ + کەناڵەکان: سەربەخۆ لەناو هەر شاشەیەکدا */
     .mv-drawer-overlay {
       position: absolute; top: 38px; bottom: 8px; left: 6px; right: 6px; z-index: 30;
-      display: none; flex-direction: row-reverse; gap: 7px;
-      pointer-events: auto;
+      display: none; flex-direction: row-reverse; gap: 7px; pointer-events: auto;
     }
     .mv-drawer-overlay.open { display: flex; }
-
     .mv-groups-col {
       flex: 0 0 32%; min-width: 110px; height: 100%; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 5px;
-      padding: 7px; border-radius: 10px;
-      background: rgba(5, 17, 38, 0.98); border: 1.5px solid rgba(0, 180, 255, 0.75);
-      scrollbar-width: thin;
+      display: flex; flex-direction: column; gap: 5px; padding: 7px; border-radius: 10px;
+      background: rgba(5, 17, 38, 0.98); border: 1.5px solid rgba(0, 180, 255, 0.75); scrollbar-width: thin;
     }
     .mv-group-btn {
       display: block; width: 100%; margin: 0; padding: 8px 9px; border-radius: 8px;
@@ -129,20 +118,16 @@
       direction: rtl; line-height: 1.25; cursor: pointer;
     }
     .mv-group-btn.active { background: var(--accent-2) !important; color: #051126 !important; border-color: var(--accent-2); font-weight: 900; }
-
     .mv-channels-col {
       flex: 1 1 68%; min-width: 220px; height: 100%; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 6px;
-      padding: 7px; border-radius: 10px;
-      background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.8);
-      scrollbar-width: thin;
+      display: flex; flex-direction: column; gap: 6px; padding: 7px; border-radius: 10px;
+      background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.8); scrollbar-width: thin;
     }
     .mv-ch-item {
       width: 100%; margin: 0; padding: 9px 10px; border-radius: 9px;
       background: rgba(15, 41, 84, 0.97); border: 1px solid rgba(255,255,255,0.22);
-      color: #ffffff; font-size: 0.86rem; font-weight: 800;
-      display: flex; align-items: center; gap: 9px; text-align: right;
-      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: #ffffff; font-size: 0.86rem; font-weight: 800; display: flex; align-items: center; gap: 9px;
+      text-align: right; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .mv-ch-item.active { background: var(--accent); color: #041324; font-weight: 900; }
     .mv-ch-item img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
@@ -185,10 +170,10 @@
     .menu-item-btn.car-btn { background: linear-gradient(135deg, #16376b, #0c5896); border-color: #38bdf8; color: #fff; font-weight: 900; }
     .menu-item-btn.danger-btn { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.45); color: #ff9eb0; }
 
-    .car-launcher-backdrop { position: fixed; inset: 0; background: #0b0b0c; z-index: 60; overflow-y: auto; overflow-x: hidden; padding: 10px; }
+    .car-launcher-backdrop { position: fixed; inset: 0; background: #090c14; z-index: 60; overflow-y: auto; overflow-x: hidden; padding: 10px; }
     .car-launcher-backdrop.hidden { display: none; }
-    .car-shell { width: 100%; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-    .car-topbar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; background: #141416; border: 1px solid #2c2f36; border-radius: 14px; padding: 7px 12px; }
+    .car-shell { width: 100%; max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .car-topbar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; background: #101624; border: 1px solid #263148; border-radius: 14px; padding: 7px 12px; }
     .car-brand-mini { display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 0.8rem; color: #fff; }
     .car-brand-mini img { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; border: 1px solid #00b4ff; }
     .car-date-stack { justify-self: center; text-align: center; line-height: 1.25; }
@@ -196,19 +181,19 @@
     .car-clock-under { font-size: 0.68rem; font-weight: 800; color: #38bdf8; margin-top: 1px; }
 
     .car-brands-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .car-brand-card { background: linear-gradient(145deg, #17181c, #0f1014); border: 1.4px solid #30343d; border-radius: 13px; padding: 9px 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .car-brand-card { background: linear-gradient(145deg, #141b2b, #0c111c); border: 1.4px solid #2b3852; border-radius: 13px; padding: 9px 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
     .car-brand-card.active { border-color: var(--car-accent, #00b4ff); box-shadow: 0 0 0 1px var(--car-accent, #00b4ff); }
     .car-logo-svg-wrap { width: 48px; height: 48px; border-radius: 11px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
     .car-logo-svg-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .car-brand-name { font-size: 0.84rem; font-weight: 900; color: #fff; }
     .car-brand-sub { font-size: 0.64rem; color: #a1a8b5; }
 
-    .car-dash-panel { background: #141416; border: 1.5px solid var(--car-accent, #00b4ff); border-radius: 16px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; width: 100%; flex: 1; min-height: 0; }
-    .car-cluster-wrap { width: 100%; flex: 1; background: #141416; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #292b30; min-height: 0; }
+    .car-dash-panel { background: #0d1320; border: 1.5px solid var(--car-accent, #00b4ff); border-radius: 16px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; width: 100%; flex: 1; min-height: 0; }
+    .car-cluster-wrap { width: 100%; flex: 1; background: #090c14; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #1f2a3f; min-height: 0; }
     .car-cluster-wrap svg { width: 100%; height: 100%; display: block; }
 
     .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px; overflow-x: auto; padding-bottom: 2px; flex-shrink: 0; }
-    .car-barzan-badge { display: flex; align-items: center; gap: 6px; background: #1d2026; border: 1px solid #353944; border-radius: 10px; padding: 4px 8px; flex-shrink: 0; }
+    .car-barzan-badge { display: flex; align-items: center; gap: 6px; background: #141c2c; border: 1px solid #2b3852; border-radius: 10px; padding: 4px 8px; flex-shrink: 0; }
     .car-barzan-badge img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; border: 1px solid var(--accent-2); }
     .car-barzan-brand { font-size: 0.72rem; font-weight: 900; color: var(--accent-2); white-space: nowrap; }
     .car-barzan-dt { font-size: 0.64rem; font-weight: 800; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
@@ -220,13 +205,25 @@
     .car-engine-btn { width: auto; margin: 0; padding: 5px 9px; border-radius: 8px; background: #1f2937; color: #f87171; border: 1.5px solid #ef4444; font-size: 0.64rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
     .car-engine-btn.running { background: #064e3b; color: #6ee7b7; border-color: #34d399; }
 
+    /* هێما کارلێکەرەکانی سەیارە (لایت، ئیشارەت، بەک لایت، ستۆپ، دەرگا، سندوق) */
+    .car-signals-row { display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; padding-bottom: 1px; scrollbar-width: thin; flex-shrink: 0; }
+    .car-sig-btn {
+      width: auto; flex: 0 0 auto; margin: 0; padding: 5px 9px; border-radius: 9px;
+      background: #141c2c; border: 1px solid #2e3d5a; color: #cbd5e1;
+      font-size: 0.66rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .car-sig-btn.on-green { background: rgba(34, 197, 94, 0.22); border-color: #4ade80; color: #86efac; }
+    .car-sig-btn.on-amber { background: rgba(250, 204, 21, 0.22); border-color: #facc15; color: #fde047; }
+    .car-sig-btn.on-red { background: rgba(239, 68, 68, 0.25); border-color: #f87171; color: #fca5a5; }
+    .car-sig-btn.on-blue { background: rgba(56, 189, 248, 0.24); border-color: #38bdf8; color: #bae6fd; }
+
     .car-apps-row { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; flex-shrink: 0; }
-    .car-app-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: #1d2026; border: 1px solid #353944; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; cursor: pointer; }
+    .car-app-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: #161e2e; border: 1px solid #2c3a54; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; cursor: pointer; }
     .car-app-btn.active { background: var(--car-accent, #00b4ff); color: #050a12; border-color: transparent; }
     .mx-mini-logo { width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, #1d4ed8, #38bdf8); color: #fff; font-size: 0.56rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; letter-spacing: -0.5px; }
 
     body.car-landscape-mode .car-launcher-backdrop { position: fixed; inset: 0; width: 100vw; height: 100dvh; overflow: hidden; padding: 0; }
-    body.car-landscape-mode .car-shell { position: fixed; top: 0; left: 100vw; width: 100dvh; height: 100vw; max-width: none; margin: 0; transform: rotate(90deg); transform-origin: top left; padding: 6px 8px; justify-content: space-between; gap: 6px; }
+    body.car-landscape-mode .car-shell { position: fixed; top: 0; left: 100vw; width: 100dvh; height: 100vw; max-width: none; margin: 0; transform: rotate(90deg); transform-origin: top left; padding: 6px 8px; justify-content: space-between; gap: 5px; }
     body.car-landscape-mode .car-topbar, body.car-landscape-mode .car-brands-grid { display: none; }
 
     .server-toggle-btn { margin: 0; background: linear-gradient(135deg, #1479d6, #00a8e8); color: #fff; font-weight: 800; border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; }
@@ -294,7 +291,7 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">13:55 • 27/12/2026</div>
+      <div id="headerClockMain" class="header-clock-main">21:52 • 27/12/2026</div>
       <div id="headerClockDay" class="header-clock-day day-green">یەکشەممە</div>
     </div>
     <div class="header-left">
@@ -356,7 +353,7 @@
         </div>
         <div class="car-date-stack">
           <div id="carDateLine" class="car-date-top">27/12/2026 • <span class="day-green">یەکشەممە</span></div>
-          <div id="carClockUnder" class="car-clock-under">13:55:00</div>
+          <div id="carClockUnder" class="car-clock-under">21:52:00</div>
         </div>
       </div>
 
@@ -367,7 +364,7 @@
           <div class="car-barzan-badge">
             <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN4K" onerror="this.style.display='none'" />
             <span class="car-barzan-brand">BARZAN4K</span>
-            <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 13:55:00 • <span class="day-green">یەکشەممە</span></div>
+            <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 21:52:00 • <span class="day-green">یەکشەممە</span></div>
           </div>
 
           <div class="car-top-actions-group">
@@ -381,6 +378,16 @@
         </div>
 
         <div id="carClusterWrap" class="car-cluster-wrap"></div>
+
+        <div class="car-signals-row">
+          <button type="button" class="car-sig-btn" data-sig="headlight">💡 لایت</button>
+          <button type="button" class="car-sig-btn" data-sig="leftTurn">⬅ ئیشارەتی چەپ</button>
+          <button type="button" class="car-sig-btn" data-sig="rightTurn">➡ ئیشارەتی ڕاست</button>
+          <button type="button" class="car-sig-btn" data-sig="reverse">R بەک لایت</button>
+          <button type="button" class="car-sig-btn" data-sig="brake">🛑 ستۆپ لایت</button>
+          <button type="button" class="car-sig-btn" data-sig="doors">🚪 دەرگا</button>
+          <button type="button" class="car-sig-btn" data-sig="trunk">🧳 سندوق</button>
+        </div>
 
         <div class="car-apps-row">
           <button type="button" class="car-app-btn active" data-capp="allapp">📱 All App</button>
@@ -525,6 +532,7 @@
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvSelectedGroups = ["📺 هەموو کەناڵەکان", "📺 هەموو کەناڵەکان"], activeCarBrand = CAR_BRANDS[0];
     let mvInstances = [{ hls: null, mpegts: null, audioCtx: null, gainNode: null }, { hls: null, mpegts: null, audioCtx: null, gainNode: null }];
     let engineRunning = false, ecuTick = 0, driveMode = "ECO";
+    let carSignals = { headlight: false, leftTurn: false, rightTurn: false, reverse: false, brake: false, doors: false, trunk: false };
 
     const viewerLock = document.getElementById("viewerLock"), viewerCodeInput = document.getElementById("viewerCode");
     const viewerMsg = document.getElementById("viewerMsg"), viewerSuccessBox = document.getElementById("viewerSuccessBox");
@@ -648,7 +656,21 @@
 
     function saveSharedCarConfig() { try { localStorage.setItem(CAR_CONFIG_KEY, JSON.stringify({ brandId: activeCarBrand.id, driveMode, engineRunning })); } catch {} }
     function loadSharedCarConfig() { try { const cfg = JSON.parse(localStorage.getItem(CAR_CONFIG_KEY) || "null"); if (!cfg) return; const found = CAR_BRANDS.find(b => b.id === cfg.brandId); if (found) activeCarBrand = found; if (cfg.driveMode) driveMode = cfg.driveMode; engineRunning = false; } catch {} }
-    function syncCarControlsUI() { document.querySelectorAll(".car-mode-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.dmode === driveMode)); const engBtn = document.getElementById("carEngineToggleBtn"); if (engBtn) { engBtn.classList.toggle("running", engineRunning); engBtn.textContent = engineRunning ? "⚡ ئیش دەکات" : "⏹ کوژاوە"; } }
+    function syncCarControlsUI() {
+      document.querySelectorAll(".car-mode-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.dmode === driveMode));
+      const engBtn = document.getElementById("carEngineToggleBtn");
+      if (engBtn) { engBtn.classList.toggle("running", engineRunning); engBtn.textContent = engineRunning ? "⚡ ئیش دەکات" : "⏹ کوژاوە"; }
+      document.querySelectorAll(".car-sig-btn").forEach(btn => {
+        const k = btn.dataset.sig;
+        const on = Boolean(carSignals[k]);
+        btn.classList.remove("on-green", "on-amber", "on-red", "on-blue");
+        if (!on) return;
+        if (k === "leftTurn" || k === "rightTurn") btn.classList.add("on-green");
+        else if (k === "headlight") btn.classList.add("on-blue");
+        else if (k === "reverse") btn.classList.add("on-amber");
+        else btn.classList.add("on-red");
+      });
+    }
 
     function buildGaugeTicks(cx, cy, rOuter, rInner, startDeg, endDeg, count, activeRatio, accentColor) {
       let out = "";
@@ -667,6 +689,47 @@
       return out;
     }
 
+    function renderCarCenterSilhouette(s, blinkOn) {
+      const headFill = s.headlight ? "#7dd3fc" : "#475569";
+      const tailFill = s.brake ? "#ff3b5c" : (s.reverse ? "#facc15" : "#64748b");
+      const leftSig = s.leftTurn && blinkOn ? "#4ade80" : "#1e293b";
+      const rightSig = s.rightTurn && blinkOn ? "#4ade80" : "#1e293b";
+      const doorColor = s.doors ? "#ff4d6d" : "#334155";
+      const trunkColor = s.trunk ? "#facc15" : "#334155";
+
+      const activeLabels = [];
+      if (s.headlight) activeLabels.push("لایت");
+      if (s.leftTurn) activeLabels.push("چەپ");
+      if (s.rightTurn) activeLabels.push("ڕاست");
+      if (s.reverse) activeLabels.push("بەک");
+      if (s.brake) activeLabels.push("ستۆپ");
+      if (s.doors) activeLabels.push("دەرگا");
+      if (s.trunk) activeLabels.push("سندوق");
+      const statusText = activeLabels.length ? activeLabels.join(" • ") : "ئاسایی";
+
+      return `
+        <g transform="translate(520,165)">
+          <rect x="-34" y="-66" width="68" height="132" rx="22" fill="#131c2e" stroke="#94a3b8" stroke-width="2.4"/>
+          <rect x="-25" y="-44" width="50" height="32" rx="8" fill="#0b1220" stroke="#475569" stroke-width="1.4"/>
+          <rect x="-24" y="14" width="48" height="26" rx="7" fill="#0b1220" stroke="${trunkColor}" stroke-width="2.2"/>
+          <!-- لایتەکانی پێشەوە -->
+          <ellipse cx="-22" cy="-58" rx="9" ry="5" fill="${headFill}"/>
+          <ellipse cx="22" cy="-58" rx="9" ry="5" fill="${headFill}"/>
+          ${s.headlight ? `<polygon points="-24,-63 -46,-98 -10,-98" fill="rgba(125,211,252,0.22)"/><polygon points="24,-63 10,-98 46,-98" fill="rgba(125,211,252,0.22)"/>` : ""}
+          <!-- لایتەکانی دواوە (ستۆپ / بەک) -->
+          <rect x="-28" y="54" width="18" height="8" rx="3" fill="${tailFill}"/>
+          <rect x="10" y="54" width="18" height="8" rx="3" fill="${tailFill}"/>
+          <!-- ئیشارەتی چەپ و ڕاست -->
+          <polygon points="-58,-12 -74,0 -58,12" fill="${leftSig}"/>
+          <polygon points="58,-12 74,0 58,12" fill="${rightSig}"/>
+          <!-- دەرگاکان -->
+          <line x1="-35" y1="-22" x2="-35" y2="24" stroke="${doorColor}" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="35" y1="-22" x2="35" y2="24" stroke="${doorColor}" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="0" y="88" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="800">${statusText}</text>
+        </g>
+      `;
+    }
+
     function renderClusterSvg(brand) {
       const now = new Date(), timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       const modeBoost = driveMode === "SPORT" ? 1.35 : driveMode === "NORMAL" ? 1.05 : 0.85;
@@ -677,12 +740,13 @@
       const rpmVal = engineRunning ? Math.round(rpmRatio * 8) : 0;
       const speedVal = engineRunning ? Math.round(speedRatio * 260) : 0;
       const kmVal = engineRunning ? brand.kmBase + Math.floor(ecuTick / 6) : 0;
-      const gearText = !engineRunning ? "P" : (driveMode === "SPORT" ? "S" : "D");
+      const gearText = carSignals.reverse ? "R" : (!engineRunning ? "P" : (driveMode === "SPORT" ? "S" : "D"));
       const tempAngle = engineRunning ? -35 + Math.min(70, 28 + ecuTick * 0.4) : -55;
       const fuelAngle = engineRunning ? 42 : 35;
+      const blinkOn = (ecuTick % 2) === 0;
 
-      const rpmTicks = buildGaugeTicks(235, 172, 128, 114, 135, 405, 16, rpmRatio, brand.accent);
-      const speedTicks = buildGaugeTicks(805, 172, 128, 114, 135, 405, 16, speedRatio, brand.accent);
+      const rpmTicks = buildGaugeTicks(220, 170, 122, 108, 135, 405, 16, rpmRatio, brand.accent);
+      const speedTicks = buildGaugeTicks(820, 170, 122, 108, 135, 405, 16, speedRatio, brand.accent);
 
       return `<svg viewBox="0 0 1040 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -693,52 +757,45 @@
           </radialGradient>
         </defs>
         <rect width="1040" height="330" fill="#090c14"/>
-        <rect x="14" y="10" width="1012" height="310" rx="28" fill="#0d1320" stroke="${brand.accent}" stroke-opacity="0.45" stroke-width="2"/>
+        <rect x="12" y="10" width="1016" height="310" rx="26" fill="#0d1320" stroke="${brand.accent}" stroke-opacity="0.45" stroke-width="2"/>
 
-        <!-- RPM Gauge (Left) -->
-        <circle cx="235" cy="172" r="134" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-        <circle cx="235" cy="172" r="102" fill="none" stroke="${brand.accent}" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 6"/>
+        <!-- RPM Gauge -->
+        <circle cx="220" cy="170" r="128" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
         ${rpmTicks}
-        <text x="235" y="114" text-anchor="middle" fill="#94a3b8" font-size="15" font-weight="800">RPM ×1000</text>
-        <text x="235" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="26" font-weight="900">${rpmVal}.0</text>
-        <g transform="translate(235,172) rotate(${rpmDeg})">
-          <polygon points="-4,16 0,-112 4,16" fill="${brand.needle}"/>
-        </g>
-        <circle cx="235" cy="172" r="14" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/>
+        <text x="220" y="114" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="800">RPM ×1000</text>
+        <text x="220" y="242" text-anchor="middle" fill="${brand.lcd}" font-size="25" font-weight="900">${rpmVal}.0</text>
+        <g transform="translate(220,170) rotate(${rpmDeg})"><polygon points="-4,16 0,-106 4,16" fill="${brand.needle}"/></g>
+        <circle cx="220" cy="170" r="13" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/>
 
-        <!-- Center Digital HUD -->
-        <rect x="394" y="38" width="252" height="254" rx="20" fill="#080e1a" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
-        <text x="520" y="72" text-anchor="middle" fill="${brand.accent}" font-size="17" font-weight="900">${brand.name}</text>
-        <text x="520" y="150" text-anchor="middle" fill="#ffffff" font-size="66" font-weight="900">${speedVal}</text>
-        <text x="520" y="176" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="800">KM/H</text>
-        <rect x="444" y="194" width="54" height="36" rx="8" fill="#141e33" stroke="${brand.accent}" stroke-width="1.5"/>
-        <text x="471" y="219" text-anchor="middle" fill="#ffd43b" font-size="20" font-weight="900">${gearText}</text>
-        <rect x="512" y="194" width="96" height="36" rx="8" fill="#141e33" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>
-        <text x="560" y="219" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="800">${timeStr}</text>
-        <text x="520" y="266" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="700">ODO ${kmVal} km • ${driveMode}</text>
+        <!-- Center HUD + Car Silhouette -->
+        <rect x="380" y="28" width="280" height="274" rx="20" fill="#080e1a" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+        <text x="520" y="54" text-anchor="middle" fill="${brand.accent}" font-size="15" font-weight="900">${brand.name}</text>
+        ${renderCarCenterSilhouette(carSignals, blinkOn)}
+        <text x="430" y="96" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="900">${speedVal}</text>
+        <text x="430" y="113" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="800">KM/H</text>
+        <rect x="586" y="72" width="44" height="32" rx="7" fill="#141e33" stroke="${brand.accent}" stroke-width="1.5"/>
+        <text x="608" y="95" text-anchor="middle" fill="#ffd43b" font-size="18" font-weight="900">${gearText}</text>
+        <text x="520" y="292" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="700">${timeStr} • ODO ${kmVal} km • ${driveMode}</text>
 
-        <!-- Temp & Fuel Mini Arcs -->
-        <g transform="translate(446,256)">
-          <circle cx="0" cy="0" r="18" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.5"/>
-          <line x1="0" y1="0" x2="0" y2="-13" transform="rotate(${tempAngle})" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="0" y="30" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="800">TEMP</text>
+        <!-- Temp & Fuel -->
+        <g transform="translate(418,266)">
+          <circle cx="0" cy="0" r="16" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.2"/>
+          <line x1="0" y1="0" x2="0" y2="-11" transform="rotate(${tempAngle})" stroke="#38bdf8" stroke-width="2.2"/>
+          <text x="0" y="27" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="800">TEMP</text>
         </g>
-        <g transform="translate(594,256)">
-          <circle cx="0" cy="0" r="18" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.5"/>
-          <line x1="0" y1="0" x2="0" y2="-13" transform="rotate(${fuelAngle})" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="0" y="30" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="800">FUEL</text>
+        <g transform="translate(622,266)">
+          <circle cx="0" cy="0" r="16" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.2"/>
+          <line x1="0" y1="0" x2="0" y2="-11" transform="rotate(${fuelAngle})" stroke="#4ade80" stroke-width="2.2"/>
+          <text x="0" y="27" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800">FUEL</text>
         </g>
 
-        <!-- Speed Gauge (Right) -->
-        <circle cx="805" cy="172" r="134" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-        <circle cx="805" cy="172" r="102" fill="none" stroke="${brand.accent}" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 6"/>
+        <!-- Speed Gauge -->
+        <circle cx="820" cy="170" r="128" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
         ${speedTicks}
-        <text x="805" y="114" text-anchor="middle" fill="#94a3b8" font-size="15" font-weight="800">SPEED</text>
-        <text x="805" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="24" font-weight="900">${speedVal} km/h</text>
-        <g transform="translate(805,172) rotate(${speedDeg})">
-          <polygon points="-4,16 0,-112 4,16" fill="${brand.needle}"/>
-        </g>
-        <circle cx="805" cy="172" r="14" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/>
+        <text x="820" y="114" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="800">SPEED</text>
+        <text x="820" y="242" text-anchor="middle" fill="${brand.lcd}" font-size="23" font-weight="900">${speedVal} km/h</text>
+        <g transform="translate(820,170) rotate(${speedDeg})"><polygon points="-4,16 0,-106 4,16" fill="${brand.needle}"/></g>
+        <circle cx="820" cy="170" r="13" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/>
       </svg>`;
     }
 
@@ -746,6 +803,14 @@
     function renderCarBrandsGrid() { const grid = document.getElementById("carBrandsGrid"); grid.innerHTML = ""; CAR_BRANDS.forEach(b => { const card = document.createElement("div"); card.className = "car-brand-card" + (b.id === activeCarBrand.id ? " active" : ""); card.innerHTML = `<div class="car-logo-svg-wrap">${b.logoSvg}</div><div><div class="car-brand-name">${b.name}</div><div class="car-brand-sub">${b.sub}</div></div>`; card.addEventListener("click", () => selectCarBrand(b, true)); grid.appendChild(card); }); }
     document.getElementById("menuCarLauncherBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); engineRunning = false; ecuTick = 0; loadSharedCarConfig(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false); carLauncherBackdrop.classList.remove("hidden"); if (!carHistoryPushed) { try { history.pushState({ carLauncher: 1 }, ""); carHistoryPushed = true; } catch {} } });
     document.querySelectorAll(".car-mode-btn").forEach(btn => btn.addEventListener("click", () => { driveMode = btn.dataset.dmode; syncCarControlsUI(); document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand); }));
+    document.querySelectorAll(".car-sig-btn").forEach(btn => btn.addEventListener("click", () => {
+      const k = btn.dataset.sig;
+      carSignals[k] = !carSignals[k];
+      if (k === "leftTurn" && carSignals.leftTurn) carSignals.rightTurn = false;
+      if (k === "rightTurn" && carSignals.rightTurn) carSignals.leftTurn = false;
+      syncCarControlsUI();
+      document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
+    }));
     function adjustCarVolume(delta) { const slider = document.getElementById("volumeSlider"); const nextVal = Math.max(0, Math.min(100, Number(slider.value || 80) + delta)); slider.value = String(nextVal); document.getElementById("volumeVal").textContent = `${nextVal}%`; const vid = smartPlayerWrap.querySelector("video"); if (vid) { vid.volume = nextVal / 100; vid.muted = nextVal === 0; } }
     document.getElementById("carVolUpBtn").addEventListener("click", () => adjustCarVolume(10));
     document.getElementById("carVolDownBtn").addEventListener("click", () => adjustCarVolume(-10));
@@ -791,7 +856,10 @@
       document.getElementById("carDateLine").innerHTML = `${dd}/${mo}/${yy} • <span class="day-green">${dayName}</span>`;
       document.getElementById("carClockUnder").textContent = `${hh}:${mm}:${ss}`;
       document.getElementById("carBarzanDt").innerHTML = `${dd}/${mo}/${yy} • ${hh}:${mm}:${ss} • <span class="day-green">${dayName}</span>`;
-      if (!carLauncherBackdrop.classList.contains("hidden")) { if (engineRunning) ecuTick++; document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand); }
+      if (!carLauncherBackdrop.classList.contains("hidden")) {
+        if (engineRunning || carSignals.leftTurn || carSignals.rightTurn) ecuTick++;
+        document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
+      }
     }
 
     document.getElementById("hamburgerBtn").addEventListener("click", () => menuBackdrop.classList.remove("hidden"));
