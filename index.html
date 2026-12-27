@@ -107,32 +107,36 @@
     }
     .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
-    /* لیستی گرووپ + کەناڵەکان بە گەورەتر و ڕوونتر */
+    /* لیستی گرووپ + کەناڵەکان بۆ هەردوو شاشە (چەپ و ڕاست) */
     .mv-drawer-overlay {
-      position: absolute; top: 38px; bottom: 8px; left: 8px; z-index: 28;
+      position: absolute; top: 38px; bottom: 8px; z-index: 30;
       display: none; flex-direction: row-reverse; gap: 6px;
-      max-width: 94%; pointer-events: auto;
+      width: calc(50% - 12px); max-width: 470px; pointer-events: auto;
     }
+    .mv-drawer-overlay.pane-left { left: 6px; right: auto; }
+    .mv-drawer-overlay.pane-right { right: 6px; left: auto; }
     .mv-drawer-overlay.open { display: flex; }
+
     .mv-groups-col {
-      width: 158px; height: 100%; overflow-y: auto;
+      flex: 0 0 46%; min-width: 120px; height: 100%; overflow-y: auto;
       display: flex; flex-direction: column; gap: 4px;
       padding: 6px; border-radius: 10px;
-      background: rgba(5, 17, 38, 0.96); border: 1.5px solid rgba(0, 180, 255, 0.65);
+      background: rgba(5, 17, 38, 0.97); border: 1.5px solid rgba(0, 180, 255, 0.7);
       scrollbar-width: thin;
     }
     .mv-group-btn {
-      width: 100%; margin: 0; padding: 6px 8px; border-radius: 7px;
-      background: rgba(18, 48, 98, 0.95); border: 1px solid rgba(130,190,255,0.28);
-      color: #ffffff; font-size: 0.72rem; font-weight: 800; text-align: right;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+      display: block; width: 100%; margin: 0; padding: 6px 8px; border-radius: 7px;
+      background: rgba(20, 54, 110, 0.96); border: 1px solid rgba(130,190,255,0.35);
+      color: #ffffff !important; font-size: 0.72rem; font-weight: 800; text-align: right;
+      direction: rtl; line-height: 1.25; cursor: pointer;
     }
-    .mv-group-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); font-weight: 900; }
+    .mv-group-btn.active { background: var(--accent-2) !important; color: #051126 !important; border-color: var(--accent-2); font-weight: 900; }
+
     .mv-channels-col {
-      width: 215px; height: 100%; overflow-y: auto;
+      flex: 1 1 54%; min-width: 135px; height: 100%; overflow-y: auto;
       display: flex; flex-direction: column; gap: 4px;
       padding: 6px; border-radius: 10px;
-      background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.7);
+      background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.72);
       scrollbar-width: thin;
     }
     .mv-ch-item {
@@ -454,7 +458,7 @@
               <div id="mvMedia1" class="mv-media"></div>
             </div>
 
-            <div id="mvDrawerOverlay" class="mv-drawer-overlay" onclick="event.stopPropagation()">
+            <div id="mvDrawerOverlay" class="mv-drawer-overlay pane-left" onclick="event.stopPropagation()">
               <div id="mvGroupsCol" class="mv-groups-col"></div>
               <div id="mvChannelsCol" class="mv-channels-col"></div>
             </div>
@@ -536,6 +540,11 @@
     function enterStageFullscreen() { lockLandscapeMode(true); if (!isAnyFullscreen()) { const req = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen; req?.call(playerStage)?.catch?.(() => {}); } }
     function showHudTemp() { iptvHud.classList.remove("hidden"); clearTimeout(hudTimer); hudTimer = setTimeout(() => iptvHud.classList.add("hidden"), 3000); }
 
+    function positionMvDrawer(paneIdx) {
+      mvDrawerOverlay.classList.toggle("pane-left", paneIdx === 0);
+      mvDrawerOverlay.classList.toggle("pane-right", paneIdx === 1);
+    }
+
     playerStage.addEventListener("click", (e) => {
       if (multiviewEnabled) {
         if (e.target.closest(".mv-controls, #mvDrawerOverlay")) return;
@@ -546,6 +555,7 @@
             mvDrawerOverlay.classList.remove("open");
           } else {
             mvTargetPane = idx;
+            positionMvDrawer(idx);
             const currentCh = channels[mvIndices[idx]];
             mvSelectedGroup = currentCh?.category || "📺 هەموو کەناڵەکان";
             renderMvDrawer();
@@ -567,6 +577,7 @@
         gBtn.className = "mv-group-btn" + (normalizeCat(cat) === normalizeCat(mvSelectedGroup) ? " active" : "");
         const count = getCategoryCount(cat);
         gBtn.textContent = `${cat} (${count})`;
+        gBtn.title = `${cat} (${count})`;
         gBtn.addEventListener("click", () => {
           mvSelectedGroup = cat;
           renderMvDrawer();
