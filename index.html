@@ -199,23 +199,7 @@
     .car-barzan-dt { font-size: 0.64rem; font-weight: 800; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
 
     .car-top-actions-group { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .car-mode-btn { width: auto; margin: 0; padding: 5px 8px; border-radius: 8px; background: #ffffff; color: #0b111e; border: 1.5px solid #e2e8f0; font-size: 0.64rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
-    .car-mode-btn.active { background: #f8fafc; color: #051126; box-shadow: 0 0 0 2px #00b4ff; }
-    .car-vol-btn { width: auto; margin: 0; padding: 5px 8px; border-radius: 8px; background: #0284c7; color: #ffffff; border: 1.5px solid #38bdf8; font-size: 0.66rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
-    .car-engine-btn { width: auto; margin: 0; padding: 5px 9px; border-radius: 8px; background: #1f2937; color: #f87171; border: 1.5px solid #ef4444; font-size: 0.64rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
-    .car-engine-btn.running { background: #064e3b; color: #6ee7b7; border-color: #34d399; }
-
-    /* هێما کارلێکەرەکانی سەیارە (لایت، ئیشارەت، بەک لایت، ستۆپ، دەرگا، سندوق) */
-    .car-signals-row { display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; padding-bottom: 1px; scrollbar-width: thin; flex-shrink: 0; }
-    .car-sig-btn {
-      width: auto; flex: 0 0 auto; margin: 0; padding: 5px 9px; border-radius: 9px;
-      background: #141c2c; border: 1px solid #2e3d5a; color: #cbd5e1;
-      font-size: 0.66rem; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .car-sig-btn.on-green { background: rgba(34, 197, 94, 0.22); border-color: #4ade80; color: #86efac; }
-    .car-sig-btn.on-amber { background: rgba(250, 204, 21, 0.22); border-color: #facc15; color: #fde047; }
-    .car-sig-btn.on-red { background: rgba(239, 68, 68, 0.25); border-color: #f87171; color: #fca5a5; }
-    .car-sig-btn.on-blue { background: rgba(56, 189, 248, 0.24); border-color: #38bdf8; color: #bae6fd; }
+    .car-vol-btn { width: auto; margin: 0; padding: 5px 9px; border-radius: 8px; background: #0284c7; color: #ffffff; border: 1.5px solid #38bdf8; font-size: 0.68rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
 
     .car-apps-row { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; flex-shrink: 0; }
     .car-app-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: #161e2e; border: 1px solid #2c3a54; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; cursor: pointer; }
@@ -291,7 +275,7 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">21:52 • 27/12/2026</div>
+      <div id="headerClockMain" class="header-clock-main">23:21 • 27/12/2026</div>
       <div id="headerClockDay" class="header-clock-day day-green">یەکشەممە</div>
     </div>
     <div class="header-left">
@@ -353,7 +337,7 @@
         </div>
         <div class="car-date-stack">
           <div id="carDateLine" class="car-date-top">27/12/2026 • <span class="day-green">یەکشەممە</span></div>
-          <div id="carClockUnder" class="car-clock-under">21:52:00</div>
+          <div id="carClockUnder" class="car-clock-under">23:21:00</div>
         </div>
       </div>
 
@@ -364,30 +348,16 @@
           <div class="car-barzan-badge">
             <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN4K" onerror="this.style.display='none'" />
             <span class="car-barzan-brand">BARZAN4K</span>
-            <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 21:52:00 • <span class="day-green">یەکشەممە</span></div>
+            <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 23:21:00 • <span class="day-green">یەکشەممە</span></div>
           </div>
 
           <div class="car-top-actions-group">
-            <button type="button" class="car-mode-btn active" data-dmode="ECO">ECO</button>
-            <button type="button" class="car-mode-btn" data-dmode="NORMAL">NORMAL</button>
-            <button type="button" class="car-mode-btn" data-dmode="SPORT">SPORT</button>
             <button type="button" id="carVolUpBtn" class="car-vol-btn" title="بەرزکردنەوەی دەنگ">🔊 +</button>
             <button type="button" id="carVolDownBtn" class="car-vol-btn" title="کزکردنەوەی دەنگ">🔉 -</button>
-            <button type="button" id="carEngineToggleBtn" class="car-engine-btn">⏹ کوژاوە</button>
           </div>
         </div>
 
         <div id="carClusterWrap" class="car-cluster-wrap"></div>
-
-        <div class="car-signals-row">
-          <button type="button" class="car-sig-btn" data-sig="headlight">💡 لایت</button>
-          <button type="button" class="car-sig-btn" data-sig="leftTurn">⬅ ئیشارەتی چەپ</button>
-          <button type="button" class="car-sig-btn" data-sig="rightTurn">➡ ئیشارەتی ڕاست</button>
-          <button type="button" class="car-sig-btn" data-sig="reverse">R بەک لایت</button>
-          <button type="button" class="car-sig-btn" data-sig="brake">🛑 ستۆپ لایت</button>
-          <button type="button" class="car-sig-btn" data-sig="doors">🚪 دەرگا</button>
-          <button type="button" class="car-sig-btn" data-sig="trunk">🧳 سندوق</button>
-        </div>
 
         <div class="car-apps-row">
           <button type="button" class="car-app-btn active" data-capp="allapp">📱 All App</button>
@@ -519,10 +489,10 @@
     const BASE_CATEGORIES = ["📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی", "🌐 جیهانی", "🇹🇷 Turki"];
 
     const CAR_BRANDS = [
-      { id: "barzan4k", name: "BARZAN4K", sub: "4K Cockpit", layout: "sport", accent: "#ff2e4d", needle: "#ffd43b", lcd: "#ff2e4d", rpmActive: 18, speedActive: 35, kmBase: 148, logoSvg: `<img src="${DEFAULT_LOGO}" alt="BARZAN4K" onerror="this.style.display='none'" />` },
-      { id: "bmw", name: "BMW", sub: "M-Performance", layout: "ring", accent: "#00b4ff", needle: "#ff334b", lcd: "#00d8ff", rpmActive: -38, speedActive: -22, kmBase: 95, logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="28" fill="#111" stroke="#cbd5e1" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="#fff"/><path d="M32 13 A19 19 0 0 1 51 32 L32 32 Z" fill="#009ada"/><path d="M32 51 A19 19 0 0 1 13 32 L32 32 Z" fill="#009ada"/></svg>` },
-      { id: "amg", name: "Mercedes-AMG G 63", sub: "AMG HUD", layout: "luxury", accent: "#ffd43b", needle: "#ff4d4d", lcd: "#38bdf8", rpmActive: -50, speedActive: -10, kmBase: 112, logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="26" fill="none" stroke="#e2e8f0" stroke-width="3.5"/><path d="M32 8 L32 32 L12 46 M32 32 L52 46" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></svg>` },
-      { id: "supra", name: "Toyota Supra", sub: "GR Cluster", layout: "sport", accent: "#ff7b00", needle: "#ff7b00", lcd: "#facc15", rpmActive: 5, speedActive: 16, kmBase: 128, logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><ellipse cx="32" cy="32" rx="26" ry="18" fill="none" stroke="#e5e7eb" stroke-width="3"/><ellipse cx="32" cy="32" rx="8" ry="17" fill="none" stroke="#e5e7eb" stroke-width="2.5"/></svg>` }
+      { id: "barzan4k", name: "BARZAN4K", sub: "4K Cockpit", layout: "sport", accent: "#ff2e4d", needle: "#ffd43b", lcd: "#ff2e4d", kmBase: 148, logoSvg: `<img src="${DEFAULT_LOGO}" alt="BARZAN4K" onerror="this.style.display='none'" />` },
+      { id: "bmw", name: "BMW", sub: "M-Performance", layout: "ring", accent: "#00b4ff", needle: "#ff334b", lcd: "#00d8ff", kmBase: 95, logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="28" fill="#111" stroke="#cbd5e1" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="#fff"/><path d="M32 13 A19 19 0 0 1 51 32 L32 32 Z" fill="#009ada"/><path d="M32 51 A19 19 0 0 1 13 32 L32 32 Z" fill="#009ada"/></svg>` },
+      { id: "amg", name: "Mercedes-AMG G 63", sub: "AMG HUD", layout: "luxury", accent: "#ffd43b", needle: "#ff4d4d", lcd: "#38bdf8", kmBase: 112, logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="26" fill="none" stroke="#e2e8f0" stroke-width="3.5"/><path d="M32 8 L32 32 L12 46 M32 32 L52 46" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></svg>` },
+      { id: "supra", name: "Toyota Supra", sub: "GR Cluster", layout: "sport", accent: "#ff7b00", needle: "#ff7b00", lcd: "#facc15", kmBase: 128, logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><ellipse cx="32" cy="32" rx="26" ry="18" fill="none" stroke="#e5e7eb" stroke-width="3"/><ellipse cx="32" cy="32" rx="8" ry="17" fill="none" stroke="#e5e7eb" stroke-width="2.5"/></svg>` }
     ];
 
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [];
@@ -531,7 +501,7 @@
     let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvSelectedGroups = ["📺 هەموو کەناڵەکان", "📺 هەموو کەناڵەکان"], activeCarBrand = CAR_BRANDS[0];
     let mvInstances = [{ hls: null, mpegts: null, audioCtx: null, gainNode: null }, { hls: null, mpegts: null, audioCtx: null, gainNode: null }];
-    let engineRunning = false, ecuTick = 0, driveMode = "ECO";
+    let engineRunning = true, ecuTick = 1, driveMode = "ECO";
     let carSignals = { headlight: false, leftTurn: false, rightTurn: false, reverse: false, brake: false, doors: false, trunk: false };
 
     const viewerLock = document.getElementById("viewerLock"), viewerCodeInput = document.getElementById("viewerCode");
@@ -654,38 +624,43 @@
       if (multiviewEnabled) { mvHistoryPushed = false; setMultiviewMode(false, true); showHudTemp(); }
     });
 
-    function saveSharedCarConfig() { try { localStorage.setItem(CAR_CONFIG_KEY, JSON.stringify({ brandId: activeCarBrand.id, driveMode, engineRunning })); } catch {} }
-    function loadSharedCarConfig() { try { const cfg = JSON.parse(localStorage.getItem(CAR_CONFIG_KEY) || "null"); if (!cfg) return; const found = CAR_BRANDS.find(b => b.id === cfg.brandId); if (found) activeCarBrand = found; if (cfg.driveMode) driveMode = cfg.driveMode; engineRunning = false; } catch {} }
-    function syncCarControlsUI() {
-      document.querySelectorAll(".car-mode-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.dmode === driveMode));
-      const engBtn = document.getElementById("carEngineToggleBtn");
-      if (engBtn) { engBtn.classList.toggle("running", engineRunning); engBtn.textContent = engineRunning ? "⚡ ئیش دەکات" : "⏹ کوژاوە"; }
-      document.querySelectorAll(".car-sig-btn").forEach(btn => {
-        const k = btn.dataset.sig;
-        const on = Boolean(carSignals[k]);
-        btn.classList.remove("on-green", "on-amber", "on-red", "on-blue");
-        if (!on) return;
-        if (k === "leftTurn" || k === "rightTurn") btn.classList.add("on-green");
-        else if (k === "headlight") btn.classList.add("on-blue");
-        else if (k === "reverse") btn.classList.add("on-amber");
-        else btn.classList.add("on-red");
-      });
+    function saveSharedCarConfig() { try { localStorage.setItem(CAR_CONFIG_KEY, JSON.stringify({ brandId: activeCarBrand.id, driveMode })); } catch {} }
+    function loadSharedCarConfig() { try { const cfg = JSON.parse(localStorage.getItem(CAR_CONFIG_KEY) || "null"); if (!cfg) return; const found = CAR_BRANDS.find(b => b.id === cfg.brandId); if (found) activeCarBrand = found; if (cfg.driveMode) driveMode = cfg.driveMode; } catch {} }
+
+    function buildRpmScale(cx, cy, rOuter, rInner, rText, activeVal, accentColor) {
+      const startDeg = 135, endDeg = 405;
+      let out = "";
+      for (let v = 1; v <= 8; v++) {
+        const t = (v - 1) / 7;
+        const deg = startDeg + (endDeg - startDeg) * t;
+        const rad = deg * Math.PI / 180;
+        const x1 = cx + Math.cos(rad) * rInner, y1 = cy + Math.sin(rad) * rInner;
+        const x2 = cx + Math.cos(rad) * rOuter, y2 = cy + Math.sin(rad) * rOuter;
+        const tx = cx + Math.cos(rad) * rText, ty = cy + Math.sin(rad) * rText;
+        const isLit = v <= activeVal;
+        const col = v >= 7 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
+        out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+        out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="16" font-weight="900">${v}</text>`;
+      }
+      return out;
     }
 
-    function buildGaugeTicks(cx, cy, rOuter, rInner, startDeg, endDeg, count, activeRatio, accentColor) {
+    function buildSpeedScale(cx, cy, rOuter, rInner, rText, activeSpeed, accentColor) {
+      const values = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220];
+      const startDeg = 135, endDeg = 405;
       let out = "";
-      for (let i = 0; i <= count; i++) {
-        const t = i / count;
-        const ang = (startDeg + (endDeg - startDeg) * t) * Math.PI / 180;
-        const major = i % 2 === 0;
-        const r0 = major ? rInner - 5 : rInner;
-        const x1 = cx + Math.cos(ang) * r0, y1 = cy + Math.sin(ang) * r0;
-        const x2 = cx + Math.cos(ang) * rOuter, y2 = cy + Math.sin(ang) * rOuter;
-        const isHot = t >= 0.78;
-        const isLit = activeRatio > 0 && t <= activeRatio;
-        const stroke = isHot ? "#ff3b5c" : (isLit ? accentColor : "rgba(226,232,240,0.55)");
-        out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${major ? 3.2 : 1.6}" stroke-linecap="round"/>`;
-      }
+      values.forEach((val, idx) => {
+        const t = idx / (values.length - 1);
+        const deg = startDeg + (endDeg - startDeg) * t;
+        const rad = deg * Math.PI / 180;
+        const x1 = cx + Math.cos(rad) * rInner, y1 = cy + Math.sin(rad) * rInner;
+        const x2 = cx + Math.cos(rad) * rOuter, y2 = cy + Math.sin(rad) * rOuter;
+        const tx = cx + Math.cos(rad) * rText, ty = cy + Math.sin(rad) * rText;
+        const isLit = activeSpeed >= val;
+        const col = val >= 200 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
+        out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+        out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="13.5" font-weight="900">${val}</text>`;
+      });
       return out;
     }
 
@@ -712,17 +687,13 @@
           <rect x="-34" y="-66" width="68" height="132" rx="22" fill="#131c2e" stroke="#94a3b8" stroke-width="2.4"/>
           <rect x="-25" y="-44" width="50" height="32" rx="8" fill="#0b1220" stroke="#475569" stroke-width="1.4"/>
           <rect x="-24" y="14" width="48" height="26" rx="7" fill="#0b1220" stroke="${trunkColor}" stroke-width="2.2"/>
-          <!-- لایتەکانی پێشەوە -->
           <ellipse cx="-22" cy="-58" rx="9" ry="5" fill="${headFill}"/>
           <ellipse cx="22" cy="-58" rx="9" ry="5" fill="${headFill}"/>
           ${s.headlight ? `<polygon points="-24,-63 -46,-98 -10,-98" fill="rgba(125,211,252,0.22)"/><polygon points="24,-63 10,-98 46,-98" fill="rgba(125,211,252,0.22)"/>` : ""}
-          <!-- لایتەکانی دواوە (ستۆپ / بەک) -->
           <rect x="-28" y="54" width="18" height="8" rx="3" fill="${tailFill}"/>
           <rect x="10" y="54" width="18" height="8" rx="3" fill="${tailFill}"/>
-          <!-- ئیشارەتی چەپ و ڕاست -->
           <polygon points="-58,-12 -74,0 -58,12" fill="${leftSig}"/>
           <polygon points="58,-12 74,0 58,12" fill="${rightSig}"/>
-          <!-- دەرگاکان -->
           <line x1="-35" y1="-22" x2="-35" y2="24" stroke="${doorColor}" stroke-width="4.5" stroke-linecap="round"/>
           <line x1="35" y1="-22" x2="35" y2="24" stroke="${doorColor}" stroke-width="4.5" stroke-linecap="round"/>
           <text x="0" y="88" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="800">${statusText}</text>
@@ -732,21 +703,18 @@
 
     function renderClusterSvg(brand) {
       const now = new Date(), timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-      const modeBoost = driveMode === "SPORT" ? 1.35 : driveMode === "NORMAL" ? 1.05 : 0.85;
-      const rpmRatio = engineRunning ? Math.min(1, Math.max(0.18, (0.38 * modeBoost) + Math.sin(ecuTick * 0.9) * 0.12)) : 0;
-      const speedRatio = engineRunning ? Math.min(1, Math.max(0.14, (0.44 * modeBoost) + Math.cos(ecuTick * 0.6) * 0.1)) : 0;
+      const rpmVal = Math.max(1, Math.min(8, Number((2.4 + Math.sin(ecuTick * 0.8) * 1.1).toFixed(1))));
+      const speedVal = Math.max(20, Math.min(220, Math.round(78 + Math.cos(ecuTick * 0.55) * 34)));
+      const rpmRatio = (rpmVal - 1) / 7;
+      const speedRatio = (speedVal - 20) / 200;
       const rpmDeg = -135 + rpmRatio * 270;
       const speedDeg = -135 + speedRatio * 270;
-      const rpmVal = engineRunning ? Math.round(rpmRatio * 8) : 0;
-      const speedVal = engineRunning ? Math.round(speedRatio * 260) : 0;
-      const kmVal = engineRunning ? brand.kmBase + Math.floor(ecuTick / 6) : 0;
-      const gearText = carSignals.reverse ? "R" : (!engineRunning ? "P" : (driveMode === "SPORT" ? "S" : "D"));
-      const tempAngle = engineRunning ? -35 + Math.min(70, 28 + ecuTick * 0.4) : -55;
-      const fuelAngle = engineRunning ? 42 : 35;
+      const kmVal = brand.kmBase + Math.floor(ecuTick / 6);
+      const gearText = carSignals.reverse ? "R" : "D";
       const blinkOn = (ecuTick % 2) === 0;
 
-      const rpmTicks = buildGaugeTicks(220, 170, 122, 108, 135, 405, 16, rpmRatio, brand.accent);
-      const speedTicks = buildGaugeTicks(820, 170, 122, 108, 135, 405, 16, speedRatio, brand.accent);
+      const rpmScale = buildRpmScale(220, 170, 128, 114, 94, rpmVal, brand.accent);
+      const speedScale = buildSpeedScale(820, 170, 128, 114, 92, speedVal, brand.accent);
 
       return `<svg viewBox="0 0 1040 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -759,62 +727,40 @@
         <rect width="1040" height="330" fill="#090c14"/>
         <rect x="12" y="10" width="1016" height="310" rx="26" fill="#0d1320" stroke="${brand.accent}" stroke-opacity="0.45" stroke-width="2"/>
 
-        <!-- RPM Gauge -->
-        <circle cx="220" cy="170" r="128" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-        ${rpmTicks}
-        <text x="220" y="114" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="800">RPM ×1000</text>
-        <text x="220" y="242" text-anchor="middle" fill="${brand.lcd}" font-size="25" font-weight="900">${rpmVal}.0</text>
-        <g transform="translate(220,170) rotate(${rpmDeg})"><polygon points="-4,16 0,-106 4,16" fill="${brand.needle}"/></g>
+        <!-- RPM Gauge (1 - 8) -->
+        <circle cx="220" cy="170" r="134" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+        ${rpmScale}
+        <text x="220" y="128" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="800">زەختی مەکینە</text>
+        <text x="220" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="24" font-weight="900">${rpmVal}</text>
+        <g transform="translate(220,170) rotate(${rpmDeg})"><polygon points="-4,16 0,-108 4,16" fill="${brand.needle}"/></g>
         <circle cx="220" cy="170" r="13" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/>
 
         <!-- Center HUD + Car Silhouette -->
         <rect x="380" y="28" width="280" height="274" rx="20" fill="#080e1a" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
         <text x="520" y="54" text-anchor="middle" fill="${brand.accent}" font-size="15" font-weight="900">${brand.name}</text>
         ${renderCarCenterSilhouette(carSignals, blinkOn)}
-        <text x="430" y="96" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="900">${speedVal}</text>
+        <text x="430" y="96" text-anchor="middle" fill="#ffffff" font-size="32" font-weight="900">${speedVal}</text>
         <text x="430" y="113" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="800">KM/H</text>
         <rect x="586" y="72" width="44" height="32" rx="7" fill="#141e33" stroke="${brand.accent}" stroke-width="1.5"/>
         <text x="608" y="95" text-anchor="middle" fill="#ffd43b" font-size="18" font-weight="900">${gearText}</text>
-        <text x="520" y="292" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="700">${timeStr} • ODO ${kmVal} km • ${driveMode}</text>
+        <text x="520" y="292" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="700">${timeStr} • ODO ${kmVal} km</text>
 
-        <!-- Temp & Fuel -->
-        <g transform="translate(418,266)">
-          <circle cx="0" cy="0" r="16" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.2"/>
-          <line x1="0" y1="0" x2="0" y2="-11" transform="rotate(${tempAngle})" stroke="#38bdf8" stroke-width="2.2"/>
-          <text x="0" y="27" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="800">TEMP</text>
-        </g>
-        <g transform="translate(622,266)">
-          <circle cx="0" cy="0" r="16" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.2"/>
-          <line x1="0" y1="0" x2="0" y2="-11" transform="rotate(${fuelAngle})" stroke="#4ade80" stroke-width="2.2"/>
-          <text x="0" y="27" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800">FUEL</text>
-        </g>
-
-        <!-- Speed Gauge -->
-        <circle cx="820" cy="170" r="128" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-        ${speedTicks}
-        <text x="820" y="114" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="800">SPEED</text>
-        <text x="820" y="242" text-anchor="middle" fill="${brand.lcd}" font-size="23" font-weight="900">${speedVal} km/h</text>
-        <g transform="translate(820,170) rotate(${speedDeg})"><polygon points="-4,16 0,-106 4,16" fill="${brand.needle}"/></g>
+        <!-- Speed Gauge (20 - 220) -->
+        <circle cx="820" cy="170" r="134" fill="url(#dialGlow)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+        ${speedScale}
+        <text x="820" y="128" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="800">KM/H</text>
+        <text x="820" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="22" font-weight="900">${speedVal}</text>
+        <g transform="translate(820,170) rotate(${speedDeg})"><polygon points="-4,16 0,-108 4,16" fill="${brand.needle}"/></g>
         <circle cx="820" cy="170" r="13" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/>
       </svg>`;
     }
 
-    function selectCarBrand(brand, enterLandscape = false) { activeCarBrand = brand; document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent); document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand); syncCarControlsUI(); if (enterLandscape) document.body.classList.add("car-landscape-mode"); if (isAdminUnlocked()) saveSharedCarConfig(); }
+    function selectCarBrand(brand, enterLandscape = false) { activeCarBrand = brand; document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent); document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand); if (enterLandscape) document.body.classList.add("car-landscape-mode"); if (isAdminUnlocked()) saveSharedCarConfig(); }
     function renderCarBrandsGrid() { const grid = document.getElementById("carBrandsGrid"); grid.innerHTML = ""; CAR_BRANDS.forEach(b => { const card = document.createElement("div"); card.className = "car-brand-card" + (b.id === activeCarBrand.id ? " active" : ""); card.innerHTML = `<div class="car-logo-svg-wrap">${b.logoSvg}</div><div><div class="car-brand-name">${b.name}</div><div class="car-brand-sub">${b.sub}</div></div>`; card.addEventListener("click", () => selectCarBrand(b, true)); grid.appendChild(card); }); }
-    document.getElementById("menuCarLauncherBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); engineRunning = false; ecuTick = 0; loadSharedCarConfig(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false); carLauncherBackdrop.classList.remove("hidden"); if (!carHistoryPushed) { try { history.pushState({ carLauncher: 1 }, ""); carHistoryPushed = true; } catch {} } });
-    document.querySelectorAll(".car-mode-btn").forEach(btn => btn.addEventListener("click", () => { driveMode = btn.dataset.dmode; syncCarControlsUI(); document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand); }));
-    document.querySelectorAll(".car-sig-btn").forEach(btn => btn.addEventListener("click", () => {
-      const k = btn.dataset.sig;
-      carSignals[k] = !carSignals[k];
-      if (k === "leftTurn" && carSignals.leftTurn) carSignals.rightTurn = false;
-      if (k === "rightTurn" && carSignals.rightTurn) carSignals.leftTurn = false;
-      syncCarControlsUI();
-      document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
-    }));
+    document.getElementById("menuCarLauncherBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); ecuTick = 1; loadSharedCarConfig(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false); carLauncherBackdrop.classList.remove("hidden"); if (!carHistoryPushed) { try { history.pushState({ carLauncher: 1 }, ""); carHistoryPushed = true; } catch {} } });
     function adjustCarVolume(delta) { const slider = document.getElementById("volumeSlider"); const nextVal = Math.max(0, Math.min(100, Number(slider.value || 80) + delta)); slider.value = String(nextVal); document.getElementById("volumeVal").textContent = `${nextVal}%`; const vid = smartPlayerWrap.querySelector("video"); if (vid) { vid.volume = nextVal / 100; vid.muted = nextVal === 0; } }
     document.getElementById("carVolUpBtn").addEventListener("click", () => adjustCarVolume(10));
     document.getElementById("carVolDownBtn").addEventListener("click", () => adjustCarVolume(-10));
-    document.getElementById("carEngineToggleBtn").addEventListener("click", () => { engineRunning = !engineRunning; if (engineRunning) ecuTick = 1; syncCarControlsUI(); document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand); });
     document.getElementById("carSwitchBtn").addEventListener("click", () => document.body.classList.remove("car-landscape-mode"));
     document.getElementById("closeCarLauncherBtn").addEventListener("click", () => closeCarLauncher(false));
     document.getElementById("carMxBtn").addEventListener("click", () => { try { window.location.href = "intent://#Intent;package=com.mxtech.videoplayer.ad;action=android.intent.action.MAIN;end"; } catch {} });
@@ -857,7 +803,7 @@
       document.getElementById("carClockUnder").textContent = `${hh}:${mm}:${ss}`;
       document.getElementById("carBarzanDt").innerHTML = `${dd}/${mo}/${yy} • ${hh}:${mm}:${ss} • <span class="day-green">${dayName}</span>`;
       if (!carLauncherBackdrop.classList.contains("hidden")) {
-        if (engineRunning || carSignals.leftTurn || carSignals.rightTurn) ecuTick++;
+        if (engineRunning) ecuTick++;
         document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
       }
     }
