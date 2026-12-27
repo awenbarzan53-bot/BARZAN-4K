@@ -70,22 +70,22 @@
     .hud-bottom { display: flex; flex-direction: column; gap: 4px; }
     .hud-badge { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.2); padding: 2px 5px; border-radius: 6px; color: var(--accent-2); font-size: 0.58rem; font-weight: 800; }
 
-    /* MultiView (دوو کەناڵ - جووت و دوورخراوە بۆ دەرکەوتنی تەواوی کەناڵ) */
+    /* MultiView (دوو کەناڵ - جووت و پڕ شاشەی تەواو) */
     .multiview-stage {
       position: relative;
       width: 100%; height: 100%; min-height: 220px;
       display: none; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr;
-      gap: 4px; padding: 2px; background: #000;
+      gap: 2px; padding: 0; background: #000;
     }
     .multiview-stage.active { display: grid; }
     .player-stage:fullscreen .multiview-stage,
     .player-stage:-webkit-full-screen .multiview-stage {
-      width: 100vw; height: 100vh; min-height: 100vh; padding: 2px; gap: 4px;
+      width: 100vw; height: 100vh; min-height: 100vh; padding: 0; gap: 2px;
     }
     .mv-pane {
       position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0;
-      overflow: hidden; background: #000; border-radius: 4px;
-      border: 1px solid rgba(0, 180, 255, 0.35);
+      overflow: hidden; background: #000; border-radius: 0;
+      border: 1px solid rgba(0, 180, 255, 0.42);
       display: flex; align-items: stretch; justify-content: stretch;
     }
     .mv-media { position: relative; width: 100%; height: 100%; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: #000; }
@@ -93,58 +93,57 @@
       position: absolute; inset: 0;
       width: 100% !important; height: 100% !important;
       max-width: none !important; max-height: none !important;
-      object-fit: contain; transform: scale(0.86); transform-origin: center center;
-      border: 0; display: block; background: #000;
+      object-fit: cover; border: 0; display: block; background: #000;
     }
-    .mv-top-bar { position: absolute; top: 5px; left: 5px; right: 5px; z-index: 18; display: flex; align-items: center; justify-content: space-between; gap: 5px; pointer-events: none; }
-    .mv-title-wrap { display: flex; align-items: center; gap: 5px; max-width: 56%; min-width: 0; background: rgba(5,17,38,0.88); border: 1px solid rgba(255,255,255,0.22); padding: 2px 6px; border-radius: 7px; }
+    .mv-top-bar { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 18; display: flex; align-items: center; justify-content: space-between; gap: 5px; pointer-events: none; }
+    .mv-title-wrap { display: flex; align-items: center; gap: 5px; max-width: 55%; min-width: 0; background: rgba(5,17,38,0.9); border: 1px solid rgba(255,255,255,0.24); padding: 3px 7px; border-radius: 7px; }
     .mv-logo-mini { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
-    .mv-title-pill { color: #fff; font-size: 0.6rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mv-title-pill { color: #fff; font-size: 0.64rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mv-controls { display: flex; align-items: center; gap: 3px; pointer-events: auto; flex-shrink: 0; }
     .mv-icon-btn {
-      width: auto; margin: 0; padding: 3px 6px; border-radius: 6px;
+      width: auto; margin: 0; padding: 4px 6px; border-radius: 6px;
       background: rgba(5,17,38,0.92); border: 1px solid rgba(130,190,255,0.45);
-      color: var(--accent-2); font-size: 0.62rem; font-weight: 900; cursor: pointer; line-height: 1;
+      color: var(--accent-2); font-size: 0.64rem; font-weight: 900; cursor: pointer; line-height: 1;
     }
     .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
-    /* لیستی گرووپ + کەناڵەکان بە عەموودی لە لای چەپ لە کاتی کلیک */
+    /* لیستی گرووپ + کەناڵەکان بە گەورەتر و ڕوونتر */
     .mv-drawer-overlay {
-      position: absolute; top: 34px; bottom: 6px; left: 6px; z-index: 24;
-      display: none; flex-direction: row-reverse; gap: 4px;
-      max-width: 78%; pointer-events: auto;
+      position: absolute; top: 38px; bottom: 8px; left: 8px; z-index: 28;
+      display: none; flex-direction: row-reverse; gap: 6px;
+      max-width: 94%; pointer-events: auto;
     }
     .mv-drawer-overlay.open { display: flex; }
     .mv-groups-col {
-      width: 112px; height: 100%; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 3px;
-      padding: 4px; border-radius: 8px;
-      background: rgba(5, 17, 38, 0.94); border: 1px solid rgba(0, 180, 255, 0.5);
+      width: 158px; height: 100%; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 6px; border-radius: 10px;
+      background: rgba(5, 17, 38, 0.96); border: 1.5px solid rgba(0, 180, 255, 0.65);
       scrollbar-width: thin;
     }
     .mv-group-btn {
-      width: 100%; margin: 0; padding: 4px 6px; border-radius: 6px;
-      background: rgba(16, 42, 86, 0.9); border: 1px solid rgba(255,255,255,0.16);
-      color: #fff; font-size: 0.58rem; font-weight: 800; text-align: right;
+      width: 100%; margin: 0; padding: 6px 8px; border-radius: 7px;
+      background: rgba(18, 48, 98, 0.95); border: 1px solid rgba(130,190,255,0.28);
+      color: #ffffff; font-size: 0.72rem; font-weight: 800; text-align: right;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
     }
-    .mv-group-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
+    .mv-group-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); font-weight: 900; }
     .mv-channels-col {
-      width: 136px; height: 100%; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 2px;
-      padding: 4px; border-radius: 8px;
-      background: rgba(8, 22, 48, 0.96); border: 1px solid rgba(255, 212, 59, 0.55);
+      width: 215px; height: 100%; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 6px; border-radius: 10px;
+      background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.7);
       scrollbar-width: thin;
     }
     .mv-ch-item {
-      width: 100%; margin: 0; padding: 3px 6px; border-radius: 5px;
-      background: rgba(15, 41, 84, 0.9); border: 1px solid rgba(255,255,255,0.14);
-      color: #f4f8ff; font-size: 0.56rem; font-weight: 800;
-      display: flex; align-items: center; gap: 4px; text-align: right;
+      width: 100%; margin: 0; padding: 5px 8px; border-radius: 7px;
+      background: rgba(15, 41, 84, 0.95); border: 1px solid rgba(255,255,255,0.18);
+      color: #ffffff; font-size: 0.7rem; font-weight: 800;
+      display: flex; align-items: center; gap: 6px; text-align: right;
       cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .mv-ch-item.active { background: var(--accent); color: #041324; }
-    .mv-ch-item img { width: 14px; height: 14px; border-radius: 3px; object-fit: cover; flex-shrink: 0; }
+    .mv-ch-item.active { background: var(--accent); color: #041324; font-weight: 900; }
+    .mv-ch-item img { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
 
     .stage-card { text-align: center; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; }
     .stage-card.hidden { display: none; }
@@ -566,7 +565,8 @@
         const gBtn = document.createElement("button");
         gBtn.type = "button";
         gBtn.className = "mv-group-btn" + (normalizeCat(cat) === normalizeCat(mvSelectedGroup) ? " active" : "");
-        gBtn.textContent = cat;
+        const count = getCategoryCount(cat);
+        gBtn.textContent = `${cat} (${count})`;
         gBtn.addEventListener("click", () => {
           mvSelectedGroup = cat;
           renderMvDrawer();
@@ -582,12 +582,27 @@
           ? channels.filter(c => favorites.includes(c.name))
           : channels.filter(c => normalizeCat(c.category) === norm);
 
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "msg";
+        empty.style.margin = "6px";
+        empty.textContent = "هیچ کەناڵێک نییە";
+        mvChannelsCol.appendChild(empty);
+        return;
+      }
+
       list.forEach(ch => {
         const chIdx = channels.findIndex(x => x.number === ch.number);
         const item = document.createElement("button");
         item.type = "button";
         item.className = "mv-ch-item" + (mvIndices[mvTargetPane] === chIdx ? " active" : "");
-        item.innerHTML = `<img src="${ch.logo || DEFAULT_LOGO}" alt="" onerror="this.style.display='none'" /><span>${String(ch.number).padStart(2, "0")} ${ch.name}</span>`;
+        const img = document.createElement("img");
+        img.src = ch.logo || DEFAULT_LOGO;
+        img.onerror = () => { img.style.display = "none"; };
+        const span = document.createElement("span");
+        span.textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`;
+        item.appendChild(img);
+        item.appendChild(span);
         item.addEventListener("click", () => {
           if (chIdx >= 0) {
             mvIndices[mvTargetPane] = chIdx;
