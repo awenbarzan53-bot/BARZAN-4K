@@ -1,0 +1,23 @@
+{
+  "name": "BARZAN 4K",
+  "short_name": "BARZAN 4K",
+  "description": "BARZAN 4K Live TV and IPTV Player",
+  "start_url": "/BARZAN-4K/",
+  "scope": "/BARZAN-4K/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
