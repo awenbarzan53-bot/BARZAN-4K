@@ -34,9 +34,9 @@
     .brand { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; justify-self: start; min-width: 0; }
     .brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent); flex-shrink: 0; }
     .brand-title { font-weight: 900; font-size: 0.88rem; color: #fff; line-height: 1.08; white-space: nowrap; }
-    .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 10px; padding: 5px 12px; line-height: 1.25; min-width: 0; }
-    .header-clock-main { font-size: 0.94rem; font-weight: 900; color: #e6f2ff; white-space: nowrap; }
-    .header-clock-day { font-size: 0.92rem; font-weight: 900; margin-top: 1px; white-space: nowrap; }
+    .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 9px; padding: 3px 9px; line-height: 1.15; min-width: 0; }
+    .header-clock-main { font-size: 0.72rem; font-weight: 800; color: #e6f2ff; white-space: nowrap; }
+    .header-clock-day { font-size: 0.7rem; font-weight: 800; margin-top: 1px; white-space: nowrap; }
     .day-green { color: #4ade80; font-weight: 900; }
     .header-left { justify-self: end; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .rotate-btn { width: auto; margin: 0; padding: 5px 7px; border-radius: 8px; background: #132c57; border: 1px solid #3567b8; color: var(--accent-2); font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
@@ -316,15 +316,16 @@
         <button type="button" id="closeMenuBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px;">✕</button>
       </div>
 
-      <!-- 1. Downloader Codes (Admin only add/edit/delete; hidden for viewer by default) -->
+      <!-- 1. Downloader Codes (Visible to viewers & admin; add/edit/delete admin only) -->
       <div id="downloaderMenuSection">
-        <div class="menu-section-title">1. کۆدەکانی Downloader (تەنها ئەدمین)</div>
+        <div class="menu-section-title">1. کۆدەکانی Downloader</div>
         <button type="button" id="toggleDownloaderBtn" class="menu-item-btn" style="background:linear-gradient(135deg,#ea580c,#c2410c);border-color:#fb923c;color:#fff;font-weight:900;display:flex;align-items:center;gap:8px;">
           <img src="41Dpnwkv9AL.png" alt="Downloader" style="width:24px;height:24px;border-radius:6px;object-fit:cover;" onerror="this.style.display='none'" />
           <span>کۆدەکانی Downloader</span>
         </button>
         <div id="downloaderBox" class="downloader-box hidden">
           <div id="downloaderGrid" class="downloader-grid"></div>
+          <div id="dlMsg" class="msg"></div>
           <div id="downloaderAdminForm" class="hidden" style="border-top:1px solid #2b4e87;padding-top:8px;margin-top:4px;">
             <div class="msg" style="margin:0 0 6px;">زیادکردنی کۆدی Downloader (تەنها ئەدمین)</div>
             <input id="dlAppName" type="text" placeholder="ناوی بەرنامە..." />
@@ -335,7 +336,6 @@
             </label>
             <input id="dlLogoFile" type="file" accept="image/*" style="display:none;" />
             <button type="button" id="saveDownloaderBtn">Save</button>
-            <div id="dlMsg" class="msg"></div>
           </div>
         </div>
       </div>
@@ -731,6 +731,16 @@
         const col = v >= 7 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
         out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
         out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="16" font-weight="900">${v}</text>`;
+
+        if (v < 8) {
+          const midDeg = deg + ((endDeg - startDeg) / 7) * 0.5;
+          const midRad = midDeg * Math.PI / 180;
+          const mx1 = cx + Math.cos(midRad) * (rInner + 4), my1 = cy + Math.sin(midRad) * (rInner + 4);
+          const mx2 = cx + Math.cos(midRad) * rOuter, my2 = cy + Math.sin(midRad) * rOuter;
+          const midLit = (v + 0.5) <= activeVal;
+          const midCol = (v + 0.5) >= 7 ? "#ff3b5c" : (midLit ? accentColor : "rgba(203,213,225,0.65)");
+          out += `<line x1="${mx1.toFixed(1)}" y1="${my1.toFixed(1)}" x2="${mx2.toFixed(1)}" y2="${my2.toFixed(1)}" stroke="${midCol}" stroke-width="2" stroke-linecap="round"/>`;
+        }
       }
       return out;
     }
@@ -750,6 +760,17 @@
         const col = val >= 200 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
         out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
         out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="13.5" font-weight="900">${val}</text>`;
+
+        if (idx < values.length - 1) {
+          const midDeg = deg + ((endDeg - startDeg) / (values.length - 1)) * 0.5;
+          const midRad = midDeg * Math.PI / 180;
+          const mx1 = cx + Math.cos(midRad) * (rInner + 4), my1 = cy + Math.sin(midRad) * (rInner + 4);
+          const mx2 = cx + Math.cos(midRad) * rOuter, my2 = cy + Math.sin(midRad) * rOuter;
+          const midVal = val + 10;
+          const midLit = activeSpeed >= midVal;
+          const midCol = midVal >= 200 ? "#ff3b5c" : (midLit ? accentColor : "rgba(203,213,225,0.65)");
+          out += `<line x1="${mx1.toFixed(1)}" y1="${my1.toFixed(1)}" x2="${mx2.toFixed(1)}" y2="${my2.toFixed(1)}" stroke="${midCol}" stroke-width="2" stroke-linecap="round"/>`;
+        }
       });
       return out;
     }
@@ -761,11 +782,11 @@
         const y = 74 + i * 28;
         const active = fuelPct >= val;
         const col = val <= 10 ? "#ff3b5c" : (active ? "#ffd43b" : "#cbd5e1");
-        ticks += `<text x="34" y="${y + 5}" text-anchor="middle" fill="${col}" font-size="16" font-weight="900">${val}</text>`;
-        ticks += `<line x1="60" y1="${y}" x2="86" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
+        ticks += `<text x="34" y="${y + 5}" text-anchor="middle" fill="${col}" font-size="15.5" font-weight="900">${val}</text>`;
+        ticks += `<line x1="64" y1="${y}" x2="77" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
         if (i < steps.length - 1) {
           const divY = y + 14;
-          ticks += `<line x1="8" y1="${divY}" x2="96" y2="${divY}" stroke="rgba(226,232,240,0.48)" stroke-width="1.6"/>`;
+          ticks += `<line x1="66" y1="${divY}" x2="75" y2="${divY}" stroke="rgba(226,232,240,0.45)" stroke-width="1.3"/>`;
         }
       });
       const needleY = 214 - ((Math.max(0, Math.min(60, fuelPct)) / 60) * 140);
@@ -786,11 +807,11 @@
         const y = 74 + i * 28;
         const col = val >= 90 ? "#ff3b5c" : (val <= 20 ? "#38bdf8" : "#e2e8f0");
         const label = val === 100 ? "H" : (val === 0 ? "C" : String(val));
-        ticks += `<line x1="18" y1="${y}" x2="44" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
-        ticks += `<text x="72" y="${y + 5}" text-anchor="middle" fill="${col}" font-size="16" font-weight="900">${label}</text>`;
+        ticks += `<line x1="27" y1="${y}" x2="40" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
+        ticks += `<text x="72" y="${y + 5}" text-anchor="middle" fill="${col}" font-size="15.5" font-weight="900">${label}</text>`;
         if (i < marks.length - 1) {
           const divY = y + 14;
-          ticks += `<line x1="8" y1="${divY}" x2="96" y2="${divY}" stroke="rgba(226,232,240,0.48)" stroke-width="1.6"/>`;
+          ticks += `<line x1="29" y1="${divY}" x2="38" y2="${divY}" stroke="rgba(226,232,240,0.45)" stroke-width="1.3"/>`;
         }
       });
       const needleY = 214 - ((Math.max(0, Math.min(100, tempPct)) / 100) * 140);
@@ -895,7 +916,7 @@
     document.getElementById("closeCarLauncherBtn").addEventListener("click", () => closeCarLauncher(false));
     document.getElementById("carMxBtn").addEventListener("click", () => { try { window.location.href = "intent://#Intent;package=com.mxtech.videoplayer.ad;action=android.intent.action.MAIN;end"; } catch {} });
 
-    /* Downloader Codes Logic (Admin Only) */
+    /* Downloader Codes Logic (Visible to all viewers; add/edit/delete admin only) */
     function saveDownloaderCodes() { try { localStorage.setItem(DOWNLOADER_KEY, JSON.stringify(downloaderCodes)); } catch {} }
     function loadDownloaderCodes() {
       try {
@@ -917,16 +938,8 @@
 
     function renderDownloaderSection() {
       const isAdmin = isAdminUnlocked();
-      const section = document.getElementById("downloaderMenuSection");
       const adminForm = document.getElementById("downloaderAdminForm");
-      const box = document.getElementById("downloaderBox");
-
-      section.classList.toggle("hidden", !isAdmin);
       adminForm.classList.toggle("hidden", !isAdmin);
-      if (!isAdmin) {
-        box.classList.add("hidden");
-        return;
-      }
 
       const grid = document.getElementById("downloaderGrid");
       grid.innerHTML = "";
@@ -943,6 +956,7 @@
         let pressTimer = null;
         let longPressed = false;
         const startPress = () => {
+          if (!isAdmin) return;
           longPressed = false;
           pressTimer = setTimeout(() => {
             longPressed = true;
@@ -957,6 +971,7 @@
         card.addEventListener("pointercancel", cancelPress);
 
         card.querySelector("img").addEventListener("click", (e) => {
+          if (!isAdmin) return;
           e.stopPropagation();
           if (longPressed) return;
           openDownloaderLightbox(item);
@@ -982,7 +997,6 @@
     }
 
     document.getElementById("toggleDownloaderBtn").addEventListener("click", () => {
-      if (!isAdminUnlocked()) return;
       document.getElementById("downloaderBox").classList.toggle("hidden");
       renderDownloaderSection();
     });
