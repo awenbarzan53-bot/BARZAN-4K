@@ -55,6 +55,45 @@
     #smartPlayerWrap.active { display: block; }
     #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: contain; }
 
+    /* Satellite Info Banner (shown on channel click in landscape) */
+    .sat-banner {
+      position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 22;
+      background: linear-gradient(90deg, rgba(11, 56, 148, 0.96) 0%, rgba(18, 92, 214, 0.96) 55%, rgba(9, 44, 122, 0.97) 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.65); border-radius: 16px;
+      padding: 8px 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .sat-banner.hidden { opacity: 0; transform: translateY(18px); pointer-events: none; }
+    .sat-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .sat-ch-num {
+      background: #facc15; color: #091326; font-weight: 900; font-size: 1rem;
+      padding: 4px 10px; border-radius: 10px; flex-shrink: 0; line-height: 1.1;
+    }
+    .sat-info-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+    .sat-title-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .sat-ch-name { font-size: 0.96rem; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
+    .sat-live-pill { background: #ef4444; color: #fff; font-size: 0.62rem; font-weight: 900; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
+    .sat-pills-row { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .sat-pill {
+      background: rgba(6, 23, 64, 0.72); border: 1px solid rgba(191, 219, 254, 0.35);
+      color: #e2e8f0; font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap;
+    }
+    .sat-pill.hi { background: #facc15; color: #091326; border-color: #facc15; font-weight: 900; }
+    .sat-sub-row { display: flex; align-items: center; gap: 8px; font-size: 0.68rem; color: #dbeafe; font-weight: 700; white-space: nowrap; }
+    .sat-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .sat-signal-bars { display: flex; flex-direction: column; gap: 3px; font-size: 0.64rem; font-weight: 900; min-width: 96px; }
+    .sat-sig-line { display: flex; align-items: center; gap: 5px; }
+    .sat-sig-track { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.22); overflow: hidden; }
+    .sat-sig-fill-s { height: 100%; width: 75%; background: #facc15; }
+    .sat-sig-fill-q { height: 100%; width: 90%; background: #ff4d6d; }
+    .sat-dt-box { text-align: left; line-height: 1.15; }
+    .sat-time { font-size: 0.96rem; font-weight: 900; color: #fff; }
+    .sat-date { font-size: 0.68rem; color: #bfdbfe; font-weight: 800; }
+    .sat-day { font-size: 0.66rem; color: #4ade80; font-weight: 900; }
+    .sat-logo-box { width: 42px; height: 42px; border-radius: 11px; background: rgba(6, 23, 64, 0.85); border: 1px solid rgba(255,255,255,0.3); overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sat-logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
     .iptv-hud { position: absolute; inset: 0; z-index: 14; background: linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.72) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 6px 8px; transition: opacity 0.16s ease; }
     .iptv-hud.hidden { opacity: 0; pointer-events: none; }
     .hud-top, .hud-mid, .hud-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
@@ -300,7 +339,7 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">23:21 • 27/12/2026</div>
+      <div id="headerClockMain" class="header-clock-main">04:51 • 28/12/2026</div>
       <div id="headerClockDay" class="header-clock-day day-green">دووشەممە</div>
     </div>
     <div class="header-left">
@@ -316,7 +355,7 @@
         <button type="button" id="closeMenuBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px;">✕</button>
       </div>
 
-      <!-- 1. Downloader Codes (Visible to viewers & admin; add/edit/delete admin only) -->
+      <!-- 1. Downloader Codes (Visible to viewers; add/edit/delete form strictly hidden for viewers) -->
       <div id="downloaderMenuSection">
         <div class="menu-section-title">1. کۆدەکانی Downloader</div>
         <button type="button" id="toggleDownloaderBtn" class="menu-item-btn" style="background:linear-gradient(135deg,#ea580c,#c2410c);border-color:#fb923c;color:#fff;font-weight:900;display:flex;align-items:center;gap:8px;">
@@ -326,7 +365,7 @@
         <div id="downloaderBox" class="downloader-box hidden">
           <div id="downloaderGrid" class="downloader-grid"></div>
           <div id="dlMsg" class="msg"></div>
-          <div id="downloaderAdminForm" class="hidden" style="border-top:1px solid #2b4e87;padding-top:8px;margin-top:4px;">
+          <div id="downloaderAdminForm" class="hidden" style="display:none;border-top:1px solid #2b4e87;padding-top:8px;margin-top:4px;">
             <div class="msg" style="margin:0 0 6px;">زیادکردنی کۆدی Downloader (تەنها ئەدمین)</div>
             <input id="dlAppName" type="text" placeholder="ناوی بەرنامە..." />
             <input id="dlCodeInput" type="text" placeholder="کۆدی Downloader..." />
@@ -344,7 +383,7 @@
       <div class="menu-section-title">2. Car Launcher</div>
       <button type="button" id="menuCarLauncherBtn" class="menu-item-btn car-btn">🚗 Car Launcher</button>
 
-      <!-- 3. Servers (mixmedia completely removed) -->
+      <!-- 3. Servers -->
       <div class="menu-section-title">3. زیادکردنی سێرڤەرەکان</div>
       <button type="button" id="toggleServersBtn" class="server-toggle-btn"><span>📡 زیادکردنی سێرڤەرەکان</span><span id="serverToggleArrow">▲</span></button>
       <div id="serverDrawer" class="server-drawer">
@@ -419,8 +458,8 @@
           <span>BARZAN4K</span>
         </div>
         <div class="car-date-stack">
-          <div id="carDateLine" class="car-date-top">27/12/2026 • <span class="day-green">دووشەممە</span></div>
-          <div id="carClockUnder" class="car-clock-under">23:21:00</div>
+          <div id="carDateLine" class="car-date-top">28/12/2026 • <span class="day-green">دووشەممە</span></div>
+          <div id="carClockUnder" class="car-clock-under">04:51:00</div>
         </div>
       </div>
 
@@ -431,7 +470,7 @@
           <div class="car-barzan-badge">
             <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN4K" onerror="this.style.display='none'" />
             <span class="car-barzan-brand">BARZAN4K</span>
-            <div id="carBarzanDt" class="car-barzan-dt">27/12/2026 • 23:21:00 • <span class="day-green">دووشەممە</span></div>
+            <div id="carBarzanDt" class="car-barzan-dt">28/12/2026 • 04:51:00 • <span class="day-green">دووشەممە</span></div>
           </div>
 
           <div class="car-top-actions-group">
@@ -467,8 +506,51 @@
     <main class="dashboard">
       <div id="playerShell" class="player-shell">
         <div class="player-stage" id="playerStage">
-          <div id="stageCard" class="stage-card"><div class="stage-badge">BARZAN Pro IPTV Player</div><div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە ڕووکاری پێشکەوتوو (SD / HD / 4K / MultiView) بکرێتەوە.</div></div>
+          <div id="stageCard" class="stage-card"><div class="stage-badge">BARZAN Pro IPTV Player</div><div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە ڕووکاری پێشکەوتوو و داشبۆردی سەتەلایت بکرێتەوە.</div></div>
           <div id="smartPlayerWrap"></div>
+
+          <!-- Satellite Dashboard Banner -->
+          <div id="satBanner" class="sat-banner hidden">
+            <div class="sat-left">
+              <div id="satChNum" class="sat-ch-num">05</div>
+              <div class="sat-info-stack">
+                <div class="sat-title-row">
+                  <span id="satChName" class="sat-ch-name">AVA MEDIA</span>
+                  <span class="sat-live-pill">LIVE</span>
+                </div>
+                <div class="sat-pills-row">
+                  <span class="sat-pill">SD</span>
+                  <span class="sat-pill">HD</span>
+                  <span class="sat-pill hi">FHD 1080p</span>
+                  <span class="sat-pill hi">H.264</span>
+                  <span class="sat-pill">H.265</span>
+                  <span class="sat-pill">HDR</span>
+                  <span class="sat-pill">4K</span>
+                  <span class="sat-pill">50 FPS</span>
+                  <span class="sat-pill">Dolby</span>
+                </div>
+                <div class="sat-sub-row">
+                  <span>کەشوهەوای سلێمانی 🌤 6°C</span>
+                  <span id="satWeatherRange">هەور (6° / 14°)</span>
+                </div>
+              </div>
+            </div>
+            <div class="sat-right">
+              <div class="sat-signal-bars">
+                <div class="sat-sig-line"><span style="color:#facc15;">S</span><div class="sat-sig-track"><div class="sat-sig-fill-s"></div></div><span>75%</span></div>
+                <div class="sat-sig-line"><span style="color:#ff4d6d;">Q</span><div class="sat-sig-track"><div class="sat-sig-fill-q"></div></div><span>90%</span></div>
+              </div>
+              <div class="sat-dt-box">
+                <div id="satTime" class="sat-time">04:51</div>
+                <div id="satDate" class="sat-date">28/12/2026</div>
+                <div id="satDay" class="sat-day">دووشەممە</div>
+              </div>
+              <div class="sat-logo-box">
+                <img id="satLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
+              </div>
+            </div>
+          </div>
+
           <div id="iptvHud" class="iptv-hud hidden">
             <div class="hud-top">
               <div class="hud-ch-info"><span class="hud-ch-name" id="hudTitle">BARZAN 4K</span><span class="hud-ch-cat" id="hudCat">LIVE</span></div>
@@ -588,7 +670,7 @@
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "m3u", isGroupView = true;
     let currentLogoData = DEFAULT_LOGO, dlNewLogoData = DOWNLOADER_LOGO, dlEditLogoData = DOWNLOADER_LOGO, editingDlId = null;
     let currentSource = "", hlsInstance = null, mpegtsPlayer = null;
-    let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
+    let hudTimer = null, satTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvSelectedGroups = ["📺 هەموو کەناڵەکان", "📺 هەموو کەناڵەکان"], activeCarBrand = CAR_BRANDS[0];
     let mvInstances = [{ hls: null, mpegts: null, audioCtx: null, gainNode: null }, { hls: null, mpegts: null, audioCtx: null, gainNode: null }];
     let engineRunning = true, ecuTick = 1, driveMode = "ECO";
@@ -603,6 +685,18 @@
     const smartPlayerWrap = document.getElementById("smartPlayerWrap"), multiviewStage = document.getElementById("multiviewStage");
     const toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn"), stageCard = document.getElementById("stageCard");
     const stageStatus = document.getElementById("stageStatus"), iptvHud = document.getElementById("iptvHud"), playerStage = document.getElementById("playerStage");
+    const satBanner = document.getElementById("satBanner");
+
+    function showSatBanner(ch) {
+      if (!ch) return;
+      document.getElementById("satChNum").textContent = String(ch.number).padStart(2, "0");
+      document.getElementById("satChName").textContent = ch.name || "BARZAN 4K";
+      const logo = document.getElementById("satLogo");
+      if (logo) { logo.src = ch.logo || DEFAULT_LOGO; logo.style.display = "block"; }
+      satBanner.classList.remove("hidden");
+      clearTimeout(satTimer);
+      satTimer = setTimeout(() => satBanner.classList.add("hidden"), 5500);
+    }
 
     function isAnyFullscreen() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
     function enterStageFullscreen() { lockLandscapeMode(true); if (!isAnyFullscreen()) { const req = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen; req?.call(playerStage)?.catch?.(() => {}); } }
@@ -731,7 +825,6 @@
         const col = v >= 7 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
         out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
         out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="16" font-weight="900">${v}</text>`;
-
         if (v < 8) {
           const midDeg = deg + ((endDeg - startDeg) / 7) * 0.5;
           const midRad = midDeg * Math.PI / 180;
@@ -760,7 +853,6 @@
         const col = val >= 200 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
         out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
         out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="13.5" font-weight="900">${val}</text>`;
-
         if (idx < values.length - 1) {
           const midDeg = deg + ((endDeg - startDeg) / (values.length - 1)) * 0.5;
           const midRad = midDeg * Math.PI / 180;
@@ -790,14 +882,7 @@
         }
       });
       const needleY = 214 - ((Math.max(0, Math.min(60, fuelPct)) / 60) * 140);
-      return `
-        <g transform="translate(580,50)">
-          <rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-          <text x="52" y="25" text-anchor="middle" fill="#ffd43b" font-size="13.5" font-weight="900">⛽ بەنزین</text>
-          ${ticks}
-          <polygon points="88,${needleY} 100,${needleY - 6} 100,${needleY + 6}" fill="${accentColor}"/>
-        </g>
-      `;
+      return `<g transform="translate(580,50)"><rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><text x="52" y="25" text-anchor="middle" fill="#ffd43b" font-size="13.5" font-weight="900">⛽ بەنزین</text>${ticks}<polygon points="88,${needleY} 100,${needleY - 6} 100,${needleY + 6}" fill="${accentColor}"/></g>`;
     }
 
     function renderTempGaugeSvg(tempPct) {
@@ -815,14 +900,7 @@
         }
       });
       const needleY = 214 - ((Math.max(0, Math.min(100, tempPct)) / 100) * 140);
-      return `
-        <g transform="translate(356,50)">
-          <rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-          <text x="52" y="25" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="900">🌡️ حەماوە</text>
-          ${ticks}
-          <polygon points="16,${needleY} 4,${needleY - 6} 4,${needleY + 6}" fill="#38bdf8"/>
-        </g>
-      `;
+      return `<g transform="translate(356,50)"><rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><text x="52" y="25" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="900">🌡️ حەماوە</text>${ticks}<polygon points="16,${needleY} 4,${needleY - 6} 4,${needleY + 6}" fill="#38bdf8"/></g>`;
     }
 
     function renderCarCenterSilhouette(s, blinkOn) {
@@ -832,22 +910,7 @@
       const rightSig = s.rightTurn && blinkOn ? "#4ade80" : "#1e293b";
       const doorColor = s.doors ? "#ff4d6d" : "#334155";
       const trunkColor = s.trunk ? "#facc15" : "#334155";
-
-      return `
-        <g transform="translate(520,188)">
-          <rect x="-24" y="-52" width="48" height="104" rx="16" fill="#131c2e" stroke="#94a3b8" stroke-width="2"/>
-          <rect x="-17" y="-34" width="34" height="24" rx="5" fill="#0b1220" stroke="#475569" stroke-width="1.2"/>
-          <rect x="-16" y="12" width="32" height="20" rx="5" fill="#0b1220" stroke="${trunkColor}" stroke-width="2"/>
-          <ellipse cx="-14" cy="-45" rx="6" ry="3.5" fill="${headFill}"/>
-          <ellipse cx="14" cy="-45" rx="6" ry="3.5" fill="${headFill}"/>
-          <rect x="-19" y="42" width="13" height="6" rx="2" fill="${tailFill}"/>
-          <rect x="6" y="42" width="13" height="6" rx="2" fill="${tailFill}"/>
-          <polygon points="-38,-9 -48,0 -38,9" fill="${leftSig}"/>
-          <polygon points="38,-9 48,0 38,9" fill="${rightSig}"/>
-          <line x1="-25" y1="-16" x2="-25" y2="18" stroke="${doorColor}" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="25" y1="-16" x2="25" y2="18" stroke="${doorColor}" stroke-width="3.5" stroke-linecap="round"/>
-        </g>
-      `;
+      return `<g transform="translate(520,188)"><rect x="-24" y="-52" width="48" height="104" rx="16" fill="#131c2e" stroke="#94a3b8" stroke-width="2"/><rect x="-17" y="-34" width="34" height="24" rx="5" fill="#0b1220" stroke="#475569" stroke-width="1.2"/><rect x="-16" y="12" width="32" height="20" rx="5" fill="#0b1220" stroke="${trunkColor}" stroke-width="2"/><ellipse cx="-14" cy="-45" rx="6" ry="3.5" fill="${headFill}"/><ellipse cx="14" cy="-45" rx="6" ry="3.5" fill="${headFill}"/><rect x="-19" y="42" width="13" height="6" rx="2" fill="${tailFill}"/><rect x="6" y="42" width="13" height="6" rx="2" fill="${tailFill}"/><polygon points="-38,-9 -48,0 -38,9" fill="${leftSig}"/><polygon points="38,-9 48,0 38,9" fill="${rightSig}"/><line x1="-25" y1="-16" x2="-25" y2="18" stroke="${doorColor}" stroke-width="3.5" stroke-linecap="round"/><line x1="25" y1="-16" x2="25" y2="18" stroke="${doorColor}" stroke-width="3.5" stroke-linecap="round"/></g>`;
     }
 
     function renderClusterSvg(brand) {
@@ -855,52 +918,11 @@
       const speedVal = Math.max(20, Math.min(220, Math.round(78 + Math.cos(ecuTick * 0.55) * 34)));
       const fuelPct = Math.round(48 + Math.sin(ecuTick * 0.15) * 8);
       const tempPct = Math.round(54 + Math.cos(ecuTick * 0.2) * 6);
-      const rpmRatio = (rpmVal - 1) / 7;
-      const speedRatio = (speedVal - 20) / 200;
-      const rpmDeg = -135 + rpmRatio * 270;
-      const speedDeg = -135 + speedRatio * 270;
+      const rpmDeg = -135 + ((rpmVal - 1) / 7) * 270;
+      const speedDeg = -135 + ((speedVal - 20) / 200) * 270;
       const gearText = carSignals.reverse ? "R" : "D";
       const blinkOn = (ecuTick % 2) === 0;
-
-      const rpmScale = buildRpmScale(200, 170, 124, 110, 91, rpmVal, brand.accent);
-      const speedScale = buildSpeedScale(840, 170, 124, 110, 89, speedVal, brand.accent);
-
-      return `<svg viewBox="0 0 1040 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="dialGlow" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stop-color="${brand.accent}" stop-opacity="0.22"/>
-            <stop offset="70%" stop-color="#0b1220" stop-opacity="0.92"/>
-            <stop offset="100%" stop-color="#060911" stop-opacity="1"/>
-          </radialGradient>
-        </defs>
-        <rect width="1040" height="330" fill="#090c14"/>
-
-        <!-- RPM Gauge (1 - 8) -->
-        <circle cx="200" cy="170" r="130" fill="url(#dialGlow)"/>
-        ${rpmScale}
-        <text x="200" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">زەختی مەکینە</text>
-        <text x="200" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="23" font-weight="900">${rpmVal}</text>
-        <g transform="translate(200,170) rotate(${rpmDeg})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g>
-        <circle cx="200" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/>
-
-        <!-- Center HUD + Temp (Left) + Car + Fuel (Right) -->
-        <rect x="342" y="26" width="356" height="278" rx="20" fill="#080e1a"/>
-        ${renderTempGaugeSvg(tempPct)}
-        ${renderCarCenterSilhouette(carSignals, blinkOn)}
-        ${renderFuelGaugeSvg(fuelPct, brand.accent)}
-        <text x="488" y="64" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">${speedVal}</text>
-        <text x="488" y="78" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="800">KM/H</text>
-        <rect x="526" y="46" width="40" height="26" rx="6" fill="#141e33" stroke="${brand.accent}" stroke-width="1.4"/>
-        <text x="546" y="65" text-anchor="middle" fill="#ffd43b" font-size="15" font-weight="900">${gearText}</text>
-
-        <!-- Speed Gauge (20 - 220) -->
-        <circle cx="840" cy="170" r="130" fill="url(#dialGlow)"/>
-        ${speedScale}
-        <text x="840" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">KM/H</text>
-        <text x="840" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="22" font-weight="900">${speedVal}</text>
-        <g transform="translate(840,170) rotate(${speedDeg})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g>
-        <circle cx="840" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/>
-      </svg>`;
+      return `<svg viewBox="0 0 1040 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="dialGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="${brand.accent}" stop-opacity="0.22"/><stop offset="70%" stop-color="#0b1220" stop-opacity="0.92"/><stop offset="100%" stop-color="#060911" stop-opacity="1"/></radialGradient></defs><rect width="1040" height="330" fill="#090c14"/><circle cx="200" cy="170" r="130" fill="url(#dialGlow)"/>${buildRpmScale(200, 170, 124, 110, 91, rpmVal, brand.accent)}<text x="200" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">زەختی مەکینە</text><text x="200" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="23" font-weight="900">${rpmVal}</text><g transform="translate(200,170) rotate(${rpmDeg})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g><circle cx="200" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/><rect x="342" y="26" width="356" height="278" rx="20" fill="#080e1a"/>${renderTempGaugeSvg(tempPct)}${renderCarCenterSilhouette(carSignals, blinkOn)}${renderFuelGaugeSvg(fuelPct, brand.accent)}<text x="488" y="64" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">${speedVal}</text><text x="488" y="78" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="800">KM/H</text><rect x="526" y="46" width="40" height="26" rx="6" fill="#141e33" stroke="${brand.accent}" stroke-width="1.4"/><text x="546" y="65" text-anchor="middle" fill="#ffd43b" font-size="15" font-weight="900">${gearText}</text><circle cx="840" cy="170" r="130" fill="url(#dialGlow)"/>${buildSpeedScale(840, 170, 124, 110, 89, speedVal, brand.accent)}<text x="840" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">KM/H</text><text x="840" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="22" font-weight="900">${speedVal}</text><g transform="translate(840,170) rotate(${speedDeg})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g><circle cx="840" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/></svg>`;
     }
 
     function selectCarBrand(brand, enterLandscape = false) { activeCarBrand = brand; document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent); document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand); if (enterLandscape) document.body.classList.add("car-landscape-mode"); if (isAdminUnlocked()) saveSharedCarConfig(); }
@@ -916,7 +938,7 @@
     document.getElementById("closeCarLauncherBtn").addEventListener("click", () => closeCarLauncher(false));
     document.getElementById("carMxBtn").addEventListener("click", () => { try { window.location.href = "intent://#Intent;package=com.mxtech.videoplayer.ad;action=android.intent.action.MAIN;end"; } catch {} });
 
-    /* Downloader Codes Logic (Visible to all viewers; add/edit/delete admin only) */
+    /* Downloader Codes Logic */
     function saveDownloaderCodes() { try { localStorage.setItem(DOWNLOADER_KEY, JSON.stringify(downloaderCodes)); } catch {} }
     function loadDownloaderCodes() {
       try {
@@ -940,6 +962,7 @@
       const isAdmin = isAdminUnlocked();
       const adminForm = document.getElementById("downloaderAdminForm");
       adminForm.classList.toggle("hidden", !isAdmin);
+      adminForm.style.display = isAdmin ? "block" : "none";
 
       const grid = document.getElementById("downloaderGrid");
       grid.innerHTML = "";
@@ -953,28 +976,20 @@
         const imgSrc = item.logo || DOWNLOADER_LOGO;
         card.innerHTML = `<img src="${imgSrc}" alt="${item.name}" onerror="this.src='${DOWNLOADER_LOGO}'" /><div class="dl-meta"><div class="dl-name">${item.name}</div><div class="dl-code">${item.code}</div></div>`;
 
-        let pressTimer = null;
-        let longPressed = false;
-        const startPress = () => {
+        let pressTimer = null, longPressed = false;
+        card.addEventListener("pointerdown", () => {
           if (!isAdmin) return;
           longPressed = false;
-          pressTimer = setTimeout(() => {
-            longPressed = true;
-            openDlEditModal(item);
-          }, 2000);
-        };
-        const cancelPress = () => { clearTimeout(pressTimer); };
-
-        card.addEventListener("pointerdown", startPress);
-        card.addEventListener("pointerup", cancelPress);
-        card.addEventListener("pointerleave", cancelPress);
-        card.addEventListener("pointercancel", cancelPress);
+          pressTimer = setTimeout(() => { longPressed = true; openDlEditModal(item); }, 2000);
+        });
+        card.addEventListener("pointerup", () => clearTimeout(pressTimer));
+        card.addEventListener("pointerleave", () => clearTimeout(pressTimer));
+        card.addEventListener("pointercancel", () => clearTimeout(pressTimer));
 
         card.querySelector("img").addEventListener("click", (e) => {
           if (!isAdmin) return;
           e.stopPropagation();
-          if (longPressed) return;
-          openDownloaderLightbox(item);
+          if (!longPressed) openDownloaderLightbox(item);
         });
 
         card.addEventListener("click", () => {
@@ -1007,15 +1022,12 @@
     });
     document.getElementById("saveDownloaderBtn").addEventListener("click", () => {
       if (!isAdminUnlocked()) return;
-      const name = document.getElementById("dlAppName").value.trim();
-      const code = document.getElementById("dlCodeInput").value.trim();
+      const name = document.getElementById("dlAppName").value.trim(), code = document.getElementById("dlCodeInput").value.trim();
       if (!name || !code) { document.getElementById("dlMsg").textContent = "ناوی بەرنامە و کۆد بنووسە."; return; }
       downloaderCodes.push({ id: "dl_" + Date.now(), name, code, logo: dlNewLogoData || DOWNLOADER_LOGO });
       saveDownloaderCodes();
-      document.getElementById("dlAppName").value = "";
-      document.getElementById("dlCodeInput").value = "";
-      dlNewLogoData = DOWNLOADER_LOGO;
-      document.getElementById("dlLogoPreview").src = DOWNLOADER_LOGO;
+      document.getElementById("dlAppName").value = ""; document.getElementById("dlCodeInput").value = "";
+      dlNewLogoData = DOWNLOADER_LOGO; document.getElementById("dlLogoPreview").src = DOWNLOADER_LOGO;
       document.getElementById("dlMsg").textContent = "پاشەکەوت کرا ✅";
       renderDownloaderSection();
     });
@@ -1031,16 +1043,14 @@
         downloaderCodes[idx].name = document.getElementById("editDlName").value.trim() || downloaderCodes[idx].name;
         downloaderCodes[idx].code = document.getElementById("editDlCode").value.trim() || downloaderCodes[idx].code;
         downloaderCodes[idx].logo = dlEditLogoData || DOWNLOADER_LOGO;
-        saveDownloaderCodes();
-        renderDownloaderSection();
+        saveDownloaderCodes(); renderDownloaderSection();
       }
       document.getElementById("dlEditModal").classList.add("hidden");
     });
     document.getElementById("deleteDlBtn").addEventListener("click", () => {
       if (!isAdminUnlocked()) return;
       downloaderCodes = downloaderCodes.filter(x => x.id !== editingDlId);
-      saveDownloaderCodes();
-      renderDownloaderSection();
+      saveDownloaderCodes(); renderDownloaderSection();
       document.getElementById("dlEditModal").classList.add("hidden");
     });
     document.getElementById("cancelDlEditBtn").addEventListener("click", () => document.getElementById("dlEditModal").classList.add("hidden"));
@@ -1079,6 +1089,9 @@
       const days = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"], dayName = days[now.getDay()];
       document.getElementById("headerClockMain").textContent = `${hh}:${mm} • ${dd}/${mo}/${yy}`;
       document.getElementById("headerClockDay").textContent = dayName;
+      document.getElementById("satTime").textContent = `${hh}:${mm}`;
+      document.getElementById("satDate").textContent = `${dd}/${mo}/${yy}`;
+      document.getElementById("satDay").textContent = dayName;
       document.getElementById("carDateLine").innerHTML = `${dd}/${mo}/${yy} • <span class="day-green">${dayName}</span>`;
       document.getElementById("carClockUnder").textContent = `${hh}:${mm}:${ss}`;
       document.getElementById("carBarzanDt").innerHTML = `${dd}/${mo}/${yy} • ${hh}:${mm}:${ss} • <span class="day-green">${dayName}</span>`;
@@ -1125,8 +1138,7 @@
       try { const s = JSON.parse(localStorage.getItem(SHARED_SERVERS_META_KEY) || "[]"); if (Array.isArray(s)) sharedServers = s; } catch {}
       try { const vm = JSON.parse(localStorage.getItem(VIEWER_SERVERS_META_KEY) || "[]"); if (Array.isArray(vm)) viewerServers = vm; } catch {}
       try { const f = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); if (Array.isArray(f)) favorites = f; } catch {}
-      loadDownloaderCodes();
-      loadSharedCarConfig(); rebuildCombinedChannels(); renderSavedServersList(); renderDownloaderSection();
+      loadDownloaderCodes(); loadSharedCarConfig(); rebuildCombinedChannels(); renderSavedServersList(); renderDownloaderSection();
     }
 
     function getAllCategories() { const dynamicCats = []; channels.forEach(c => { const nc = normalizeCat(c.category); if (!BASE_CATEGORIES.some(b => normalizeCat(b) === nc) && !dynamicCats.includes(nc)) dynamicCats.push(nc); }); return [...BASE_CATEGORIES, ...dynamicCats]; }
@@ -1151,21 +1163,12 @@
 
     function applyMvGain(idx, video) {
       if (!video) return;
-      const isSelected = mvSoundIndex === idx;
-      const vol = mvVolumes[idx];
-      video.muted = !isSelected || vol === 0;
-      video.volume = vol;
+      const isSelected = mvSoundIndex === idx, vol = mvVolumes[idx];
+      video.muted = !isSelected || vol === 0; video.volume = vol;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
         const inst = mvInstances[idx];
-        if (!inst.audioCtx) {
-          inst.audioCtx = new AudioCtx();
-          const src = inst.audioCtx.createMediaElementSource(video);
-          inst.gainNode = inst.audioCtx.createGain();
-          src.connect(inst.gainNode);
-          inst.gainNode.connect(inst.audioCtx.destination);
-        }
+        if (!inst.audioCtx) { inst.audioCtx = new AudioCtx(); const src = inst.audioCtx.createMediaElementSource(video); inst.gainNode = inst.audioCtx.createGain(); src.connect(inst.gainNode); inst.gainNode.connect(inst.audioCtx.destination); }
         if (inst.audioCtx.state === "suspended") inst.audioCtx.resume().catch(() => {});
         if (inst.gainNode) inst.gainNode.gain.value = isSelected ? vol : 0;
       } catch {}
@@ -1173,36 +1176,22 @@
 
     function updateMultiviewSoundUI() {
       [0, 1].forEach(i => {
-        const btn = document.getElementById(`mvSound${i}`);
-        const media = document.getElementById(`mvMedia${i}`)?.querySelector("video");
-        const isOn = mvSoundIndex === i && mvVolumes[i] > 0;
+        const btn = document.getElementById(`mvSound${i}`), media = document.getElementById(`mvMedia${i}`)?.querySelector("video"), isOn = mvSoundIndex === i && mvVolumes[i] > 0;
         if (media) applyMvGain(i, media);
-        if (btn) {
-          const pct = Math.round(mvVolumes[i] * 100);
-          btn.textContent = isOn ? `🔊 ${pct}%` : "🔇";
-          btn.classList.toggle("sound-on", isOn);
-          btn.title = `دەنگ ${pct}%`;
-        }
+        if (btn) { const pct = Math.round(mvVolumes[i] * 100); btn.textContent = isOn ? `🔊 ${pct}%` : "🔇"; btn.classList.toggle("sound-on", isOn); btn.title = `دەنگ ${pct}%`; }
       });
     }
 
-    function adjustMvVolume(idx, delta) {
-      mvSoundIndex = idx;
-      mvVolumes[idx] = Math.max(0, Math.min(1, Number((mvVolumes[idx] + delta).toFixed(2))));
-      updateMultiviewSoundUI();
-    }
+    function adjustMvVolume(idx, delta) { mvSoundIndex = idx; mvVolumes[idx] = Math.max(0, Math.min(1, Number((mvVolumes[idx] + delta).toFixed(2)))); updateMultiviewSoundUI(); }
 
     function loadMultiviewPane(idx) {
       if (!channels.length) return;
       destroyMultiviewPane(idx);
-      const chIdx = ((mvIndices[idx] % channels.length) + channels.length) % channels.length;
-      mvIndices[idx] = chIdx;
+      const chIdx = ((mvIndices[idx] % channels.length) + channels.length) % channels.length; mvIndices[idx] = chIdx;
       const ch = channels[chIdx], src = sanitizeSource(ch.url);
-      const logoEl = document.getElementById(`mvLogo${idx}`);
-      if (logoEl) { logoEl.src = ch.logo || DEFAULT_LOGO; logoEl.style.display = "block"; }
+      const logoEl = document.getElementById(`mvLogo${idx}`); if (logoEl) { logoEl.src = ch.logo || DEFAULT_LOGO; logoEl.style.display = "block"; }
       document.getElementById(`mvTitle${idx}`).textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`;
-      const video = document.createElement("video");
-      video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto";
+      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto";
       video.volume = mvVolumes[idx]; video.muted = mvSoundIndex !== idx || mvVolumes[idx] === 0;
       document.getElementById(`mvMedia${idx}`).appendChild(video);
       if (src) attachStreamToVideo(video, src, mvInstances[idx], qualitySelect.value);
@@ -1210,8 +1199,7 @@
     }
 
     function setMultiviewMode(enable, fromPopstate = false) {
-      multiviewEnabled = enable; toggleMultiviewBtn.classList.toggle("active", enable);
-      closeAllMvDrawers();
+      multiviewEnabled = enable; toggleMultiviewBtn.classList.toggle("active", enable); closeAllMvDrawers();
       if (enable) {
         if (!mvHistoryPushed) { try { history.pushState({ mv: 1 }, ""); mvHistoryPushed = true; } catch {} }
         destroySmartPlayer(); stageCard.classList.add("hidden"); clearTimeout(hudTimer); iptvHud.classList.add("hidden"); multiviewStage.classList.add("active");
@@ -1253,7 +1241,15 @@
       document.getElementById("hudCat").textContent = ch.category || "LIVE";
       document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name));
       setActiveCardHighlight(ch.number);
-      if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMultiviewPane(mvSoundIndex); enterStageFullscreen(); } else runPlayerMode(src, modeSelect.value);
+      if (multiviewEnabled) {
+        mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1);
+        loadMultiviewPane(mvSoundIndex);
+        enterStageFullscreen();
+      } else {
+        runPlayerMode(src, modeSelect.value);
+        enterStageFullscreen();
+        showSatBanner(ch);
+      }
     }
 
     function toggleFav(name, e) { e?.stopPropagation?.(); if (favorites.includes(name)) favorites = favorites.filter(x => x !== name); else favorites.push(name); saveFavorites(); renderCategoryList(); renderChannels(); }
