@@ -178,7 +178,7 @@
       background: #091730; border: 1px solid #2f548f; border-radius: 11px; padding: 8px;
       display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none;
     }
-    .dl-card img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+    .dl-card img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; cursor: zoom-in; }
     .dl-meta { min-width: 0; flex: 1; }
     .dl-name { font-size: 0.78rem; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dl-code { font-size: 0.74rem; font-weight: 800; color: var(--accent-2); margin-top: 2px; }
@@ -186,7 +186,11 @@
       display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px;
       background: #08152b; border: 1px dashed #4370b5; cursor: pointer; margin-top: 8px;
     }
-    .dl-logo-pick img { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); }
+    .dl-logo-pick img { width: 46px; height: 46px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); }
+
+    .dl-lightbox { position: fixed; inset: 0; background: rgba(2, 6, 14, 0.92); z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
+    .dl-lightbox.hidden { display: none; }
+    .dl-lightbox img { max-width: 92vw; max-height: 70vh; border-radius: 14px; border: 2px solid var(--accent); object-fit: contain; }
 
     .car-launcher-backdrop { position: fixed; inset: 0; background: #090c14; z-index: 60; overflow-y: auto; overflow-x: hidden; padding: 10px; }
     .car-launcher-backdrop.hidden { display: none; }
@@ -312,16 +316,20 @@
         <button type="button" id="closeMenuBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px;">✕</button>
       </div>
 
-      <div class="menu-section-title">کۆدەکانی Downloader</div>
-      <button type="button" id="toggleDownloaderBtn" class="menu-item-btn" style="background:linear-gradient(135deg,#1d4ed8,#0284c7);border-color:#38bdf8;color:#fff;font-weight:900;">📥 کۆدەکانی Downloader</button>
+      <!-- 1. Downloader Codes -->
+      <div class="menu-section-title">1. کۆدەکانی Downloader</div>
+      <button type="button" id="toggleDownloaderBtn" class="menu-item-btn" style="background:linear-gradient(135deg,#ea580c,#c2410c);border-color:#fb923c;color:#fff;font-weight:900;display:flex;align-items:center;gap:8px;">
+        <img src="41Dpnwkv9AL.png" alt="Downloader" style="width:24px;height:24px;border-radius:6px;object-fit:cover;" onerror="this.style.display='none'" />
+        <span>کۆدەکانی Downloader</span>
+      </button>
       <div id="downloaderBox" class="downloader-box">
         <div id="downloaderGrid" class="downloader-grid"></div>
         <div id="downloaderAdminForm" class="hidden" style="border-top:1px solid #2b4e87;padding-top:8px;margin-top:4px;">
-          <div class="msg" style="margin:0 0 6px;">زیادکردنی کۆدی Downloader (بۆ ئەدمین)</div>
+          <div class="msg" style="margin:0 0 6px;">زیادکردنی کۆدی Downloader (تەنها ئەدمین)</div>
           <input id="dlAppName" type="text" placeholder="ناوی بەرنامە..." />
           <input id="dlCodeInput" type="text" placeholder="کۆدی Downloader..." />
           <label id="dlLogoPick" class="dl-logo-pick">
-            <img id="dlLogoPreview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆی بەرنامە" onerror="this.style.display='none'" />
+            <img id="dlLogoPreview" src="41Dpnwkv9AL.png" alt="لۆگۆی بەرنامە" onerror="this.style.display='none'" />
             <span style="font-size:0.8rem;font-weight:800;color:#e6f2ff;">لۆگۆی بەرنامە (کلیک بکە بۆ وێنە)</span>
           </label>
           <input id="dlLogoFile" type="file" accept="image/*" style="display:none;" />
@@ -330,7 +338,12 @@
         </div>
       </div>
 
-      <div class="menu-section-title">سێرڤەرەکان (بۆ ئەدمین و بینەر)</div>
+      <!-- 2. Car Launcher -->
+      <div class="menu-section-title">2. Car Launcher</div>
+      <button type="button" id="menuCarLauncherBtn" class="menu-item-btn car-btn">🚗 Car Launcher</button>
+
+      <!-- 3. Servers -->
+      <div class="menu-section-title">3. زیادکردنی سێرڤەرەکان</div>
       <button type="button" id="toggleServersBtn" class="server-toggle-btn"><span>📡 زیادکردنی سێرڤەرەکان</span><span id="serverToggleArrow">▲</span></button>
       <div id="serverDrawer" class="server-drawer">
         <input id="srvName" type="text" placeholder="ناوی سێرڤەر..." />
@@ -348,8 +361,8 @@
         <div id="savedServersList" class="saved-servers-list"></div>
       </div>
 
-      <div class="menu-section-title">بەشە پێویستەکان</div>
-      <button type="button" id="menuCarLauncherBtn" class="menu-item-btn car-btn">🚗 Car Launcher</button>
+      <!-- 4. Others -->
+      <div class="menu-section-title">4. بەشەکانی تر</div>
       <button type="button" id="menuSettingsBtn" class="menu-item-btn">⚙️ Setting (ڕێکخستن و کوالێتی)</button>
       <button type="button" id="menuAllChannelsBtn" class="menu-item-btn">📺 هەموو کەناڵەکان</button>
       <button type="button" id="menuLogoutBtn" class="menu-item-btn danger-btn">🚪 دەرچوون</button>
@@ -367,14 +380,21 @@
     </aside>
   </div>
 
-  <!-- Downloader Edit Modal (2s Long Press for Admin) -->
+  <!-- Downloader Image Lightbox (for Viewer & Admin) -->
+  <div id="dlLightbox" class="dl-lightbox hidden" onclick="this.classList.add('hidden')">
+    <img id="dlLightboxImg" src="41Dpnwkv9AL.png" alt="لۆگۆی بەرنامە" />
+    <div id="dlLightboxCaption" class="msg" style="margin:0;font-size:1rem;"></div>
+    <button type="button" class="secondary" style="width:auto;padding:8px 18px;">داخستن</button>
+  </div>
+
+  <!-- Downloader Edit Modal (2s Long Press for Admin Only) -->
   <div id="dlEditModal" class="lock-screen hidden">
     <div class="modal-card">
       <h3>✏️ تعدیل کردنی کۆدی Downloader</h3>
       <input id="editDlName" type="text" placeholder="ناوی بەرنامە..." />
       <input id="editDlCode" type="text" placeholder="کۆدی Downloader..." />
       <label id="editDlLogoPick" class="dl-logo-pick">
-        <img id="editDlLogoPreview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" onerror="this.style.display='none'" />
+        <img id="editDlLogoPreview" src="41Dpnwkv9AL.png" alt="لۆگۆ" onerror="this.style.display='none'" />
         <span style="font-size:0.8rem;font-weight:800;color:#e6f2ff;">گۆڕینی لۆگۆی بەرنامە</span>
       </label>
       <input id="editDlLogoFile" type="file" accept="image/*" style="display:none;" />
@@ -549,7 +569,8 @@
     const VIEWER_PASS = "barzantv4k", ADMIN_PASS = "Barzan tv4K";
     const STORAGE_KEY = "barzan_4k_channels_shared_v1", VIEWER_SERVER_KEY = "barzan_4k_viewer_servers_v1";
     const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1", VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
-    const FAV_KEY = "barzan_4k_favs_v1", CAR_CONFIG_KEY = "barzan_4k_shared_car_config_v1", DOWNLOADER_KEY = "barzan_4k_downloader_codes_v1", DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
+    const FAV_KEY = "barzan_4k_favs_v1", CAR_CONFIG_KEY = "barzan_4k_shared_car_config_v1", DOWNLOADER_KEY = "barzan_4k_downloader_codes_v1";
+    const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg", DOWNLOADER_LOGO = "41Dpnwkv9AL.png";
     const BASE_CATEGORIES = ["📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی", "🌐 جیهانی", "🇹🇷 Turki"];
 
     const CAR_BRANDS = [
@@ -561,7 +582,7 @@
 
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [], downloaderCodes = [];
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia", isGroupView = true;
-    let currentLogoData = DEFAULT_LOGO, dlNewLogoData = DEFAULT_LOGO, dlEditLogoData = DEFAULT_LOGO, editingDlId = null;
+    let currentLogoData = DEFAULT_LOGO, dlNewLogoData = DOWNLOADER_LOGO, dlEditLogoData = DOWNLOADER_LOGO, editingDlId = null;
     let currentSource = "", hlsInstance = null, mpegtsPlayer = null;
     let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvSelectedGroups = ["📺 هەموو کەناڵەکان", "📺 هەموو کەناڵەکان"], activeCarBrand = CAR_BRANDS[0];
@@ -886,15 +907,22 @@
         const saved = JSON.parse(localStorage.getItem(DOWNLOADER_KEY) || "null");
         if (Array.isArray(saved)) downloaderCodes = saved;
         else downloaderCodes = [
-          { id: "dl_1", name: "Downloader", code: "28907", logo: DEFAULT_LOGO },
-          { id: "dl_2", name: "MX Player", code: "73921", logo: DEFAULT_LOGO }
+          { id: "dl_1", name: "Downloader", code: "28907", logo: DOWNLOADER_LOGO },
+          { id: "dl_2", name: "MX Player", code: "73921", logo: DOWNLOADER_LOGO }
         ];
       } catch { downloaderCodes = []; }
     }
 
+    function openDownloaderLightbox(item) {
+      document.getElementById("dlLightboxImg").src = item.logo || DOWNLOADER_LOGO;
+      document.getElementById("dlLightboxCaption").textContent = `${item.name} • ${item.code}`;
+      document.getElementById("dlLightbox").classList.remove("hidden");
+    }
+
     function renderDownloaderSection() {
+      const isAdmin = isAdminUnlocked();
       const adminForm = document.getElementById("downloaderAdminForm");
-      adminForm.classList.toggle("hidden", !isAdminUnlocked());
+      adminForm.classList.toggle("hidden", !isAdmin);
       const grid = document.getElementById("downloaderGrid");
       grid.innerHTML = "";
       if (!downloaderCodes.length) {
@@ -904,12 +932,13 @@
       downloaderCodes.forEach(item => {
         const card = document.createElement("div");
         card.className = "dl-card";
-        card.innerHTML = `<img src="${item.logo || DEFAULT_LOGO}" alt="${item.name}" onerror="this.src='${DEFAULT_LOGO}'" /><div class="dl-meta"><div class="dl-name">${item.name}</div><div class="dl-code">${item.code}</div></div>`;
+        const imgSrc = item.logo || DOWNLOADER_LOGO;
+        card.innerHTML = `<img src="${imgSrc}" alt="${item.name}" onerror="this.src='${DOWNLOADER_LOGO}'" /><div class="dl-meta"><div class="dl-name">${item.name}</div><div class="dl-code">${item.code}</div></div>`;
 
         let pressTimer = null;
         let longPressed = false;
         const startPress = () => {
-          if (!isAdminUnlocked()) return;
+          if (!isAdmin) return;
           longPressed = false;
           pressTimer = setTimeout(() => {
             longPressed = true;
@@ -922,6 +951,13 @@
         card.addEventListener("pointerup", cancelPress);
         card.addEventListener("pointerleave", cancelPress);
         card.addEventListener("pointercancel", cancelPress);
+
+        card.querySelector("img").addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (longPressed) return;
+          openDownloaderLightbox(item);
+        });
+
         card.addEventListener("click", () => {
           if (longPressed) return;
           navigator.clipboard?.writeText?.(item.code)?.catch?.(() => {});
@@ -932,10 +968,11 @@
     }
 
     function openDlEditModal(item) {
+      if (!isAdminUnlocked()) return;
       editingDlId = item.id;
       document.getElementById("editDlName").value = item.name;
       document.getElementById("editDlCode").value = item.code;
-      dlEditLogoData = item.logo || DEFAULT_LOGO;
+      dlEditLogoData = item.logo || DOWNLOADER_LOGO;
       document.getElementById("editDlLogoPreview").src = dlEditLogoData;
       document.getElementById("dlEditModal").classList.remove("hidden");
     }
@@ -944,41 +981,44 @@
       document.getElementById("downloaderBox").classList.toggle("hidden");
       renderDownloaderSection();
     });
-    document.getElementById("dlLogoPick").addEventListener("click", () => document.getElementById("dlLogoFile").click());
+    document.getElementById("dlLogoPick").addEventListener("click", () => { if (isAdminUnlocked()) document.getElementById("dlLogoFile").click(); });
     document.getElementById("dlLogoFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader(); r.onload = () => { dlNewLogoData = r.result; document.getElementById("dlLogoPreview").src = dlNewLogoData; }; r.readAsDataURL(f);
     });
     document.getElementById("saveDownloaderBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
       const name = document.getElementById("dlAppName").value.trim();
       const code = document.getElementById("dlCodeInput").value.trim();
       if (!name || !code) { document.getElementById("dlMsg").textContent = "ناوی بەرنامە و کۆد بنووسە."; return; }
-      downloaderCodes.push({ id: "dl_" + Date.now(), name, code, logo: dlNewLogoData || DEFAULT_LOGO });
+      downloaderCodes.push({ id: "dl_" + Date.now(), name, code, logo: dlNewLogoData || DOWNLOADER_LOGO });
       saveDownloaderCodes();
       document.getElementById("dlAppName").value = "";
       document.getElementById("dlCodeInput").value = "";
-      dlNewLogoData = DEFAULT_LOGO;
-      document.getElementById("dlLogoPreview").src = DEFAULT_LOGO;
+      dlNewLogoData = DOWNLOADER_LOGO;
+      document.getElementById("dlLogoPreview").src = DOWNLOADER_LOGO;
       document.getElementById("dlMsg").textContent = "پاشەکەوت کرا ✅";
       renderDownloaderSection();
     });
-    document.getElementById("editDlLogoPick").addEventListener("click", () => document.getElementById("editDlLogoFile").click());
+    document.getElementById("editDlLogoPick").addEventListener("click", () => { if (isAdminUnlocked()) document.getElementById("editDlLogoFile").click(); });
     document.getElementById("editDlLogoFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader(); r.onload = () => { dlEditLogoData = r.result; document.getElementById("editDlLogoPreview").src = dlEditLogoData; }; r.readAsDataURL(f);
     });
     document.getElementById("updateDlBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
       const idx = downloaderCodes.findIndex(x => x.id === editingDlId);
       if (idx >= 0) {
         downloaderCodes[idx].name = document.getElementById("editDlName").value.trim() || downloaderCodes[idx].name;
         downloaderCodes[idx].code = document.getElementById("editDlCode").value.trim() || downloaderCodes[idx].code;
-        downloaderCodes[idx].logo = dlEditLogoData || DEFAULT_LOGO;
+        downloaderCodes[idx].logo = dlEditLogoData || DOWNLOADER_LOGO;
         saveDownloaderCodes();
         renderDownloaderSection();
       }
       document.getElementById("dlEditModal").classList.add("hidden");
     });
     document.getElementById("deleteDlBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
       downloaderCodes = downloaderCodes.filter(x => x.id !== editingDlId);
       saveDownloaderCodes();
       renderDownloaderSection();
