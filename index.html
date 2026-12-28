@@ -8,171 +8,252 @@
   <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
   <style>
     :root {
-      --bg: #051126; --panel: #0b1d3d; --accent: #00b4ff; --accent-2: #ffd43b;
-      --text: #f4f8ff; --muted: #98b4dc; --danger: #ff4d6d;
+      --bg: #051126;
+      --panel: #0b1d3d;
+      --card: #0f2954;
+      --accent: #00b4ff;
+      --accent-2: #ffd43b;
+      --text: #f4f8ff;
+      --muted: #98b4dc;
+      --danger: #ff4d6d;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { max-width: 100vw; overflow-x: clip; }
     body {
       margin: 0; font-family: system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top right, #0d2b5c 0%, var(--bg) 62%);
-      color: var(--text); min-height: 100vh; user-select: none; -webkit-user-select: none;
+      color: var(--text); min-height: 100vh;
+      user-select: none; -webkit-user-select: none;
     }
 
     header {
       display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px;
       padding: 6px 8px; background: rgba(6, 17, 38, 0.96);
       border-bottom: 1px solid rgba(110, 175, 255, 0.28); position: sticky; top: 0; z-index: 25; backdrop-filter: blur(8px);
+      width: 100%;
     }
-    .brand { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    .brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent); }
-    .brand-title { font-weight: 900; font-size: 0.88rem; color: #fff; white-space: nowrap; }
-    .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 9px; padding: 3px 9px; line-height: 1.15; }
+    .brand { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; justify-self: start; min-width: 0; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent); flex-shrink: 0; }
+    .brand-title { font-weight: 900; font-size: 0.88rem; color: #fff; line-height: 1.08; white-space: nowrap; }
+    .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 9px; padding: 3px 9px; line-height: 1.15; min-width: 0; }
     .header-clock-main { font-size: 0.72rem; font-weight: 800; color: #e6f2ff; white-space: nowrap; }
-    .header-clock-day { font-size: 0.7rem; font-weight: 800; color: #4ade80; margin-top: 1px; white-space: nowrap; }
-    .header-left { display: flex; align-items: center; gap: 5px; }
-    .rotate-btn { width: auto; margin: 0; padding: 5px 7px; border-radius: 8px; background: #132c57; border: 1px solid #3567b8; color: var(--accent-2); font-size: 0.7rem; font-weight: 800; cursor: pointer; }
-    .hamburger-btn { width: 34px; height: 30px; margin: 0; padding: 5px 6px; border-radius: 8px; background: #132c57; border: 1px solid #3567b8; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
-    .hamburger-btn span { display: block; height: 2.5px; border-radius: 999px; background: #fff; }
+    .header-clock-day { font-size: 0.7rem; font-weight: 800; margin-top: 1px; white-space: nowrap; }
+    .day-green { color: #4ade80; font-weight: 900; }
+    .header-left { justify-self: end; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .rotate-btn { width: auto; margin: 0; padding: 5px 7px; border-radius: 8px; background: #132c57; border: 1px solid #3567b8; color: var(--accent-2); font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .hamburger-btn { width: 34px; height: 30px; margin: 0; padding: 5px 6px; border-radius: 8px; background: #132c57; border: 1px solid #3567b8; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; flex-shrink: 0; }
+    .hamburger-btn span { display: block; height: 2.5px; border-radius: 999px; background: #fff; width: 100%; }
 
     .dashboard-wrap { width: 100%; max-width: 100vw; overflow-x: clip; }
-    .dashboard { width: 100%; padding: 10px 10px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .dashboard { width: 100%; max-width: 100%; margin: 0; padding: 10px 10px 28px; display: flex; flex-direction: column; gap: 12px; }
     body.force-landscape .dashboard-wrap { position: relative; width: 100vw; height: 100dvh; overflow: hidden; }
     body.force-landscape .dashboard { position: absolute; top: 0; left: 100vw; width: 100dvh; height: 100vw; transform: rotate(90deg); transform-origin: top left; overflow-y: auto; }
 
     .player-shell { width: 100%; background: var(--panel); border-radius: 14px; overflow: visible; border: 1px solid rgba(116, 178, 255, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
-    .player-stage { position: relative; background: #000; width: 100%; aspect-ratio: 16 / 9; min-height: 220px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 14px 14px 0 0; cursor: pointer; }
+    .player-stage { position: relative; background: #000; width: 100%; aspect-ratio: 16 / 9; min-height: 205px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 14px 14px 0 0; cursor: pointer; }
     .player-stage:fullscreen, .player-stage:-webkit-full-screen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
-    #smartPlayerWrap { width: 100%; height: 100%; display: none; background: #000; }
+    #smartPlayerWrap { width: 100%; height: 100%; display: none; background: #000; overflow: hidden; }
     #smartPlayerWrap.active { display: block; }
     #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: contain; }
 
-    /* ================= IBO PLAYER OVERLAY (SECTION 1) ================= */
-    .ibo-hud {
-      position: absolute; inset: 0; z-index: 20;
-      background: linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.82) 100%);
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 12px 16px 10px; transition: opacity 0.2s ease;
+    .sat-banner {
+      position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 22;
+      background: linear-gradient(90deg, rgba(11, 56, 148, 0.96) 0%, rgba(18, 92, 214, 0.96) 55%, rgba(9, 44, 122, 0.97) 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.65); border-radius: 16px;
+      padding: 8px 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .ibo-hud.hidden { opacity: 0; pointer-events: none; }
-    .ibo-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .ibo-back-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .ibo-icon-btn {
-      width: auto; margin: 0; padding: 5px 8px; border-radius: 7px;
-      background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255,255,255,0.28);
-      color: #fff; font-size: 0.92rem; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .ibo-icon-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
-    .ibo-top-title { font-size: 0.96rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 6px rgba(0,0,0,0.85); }
-    .ibo-top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .sat-banner.hidden { opacity: 0; transform: translateY(18px); pointer-events: none; }
+    .sat-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .sat-ch-num { background: #facc15; color: #091326; font-weight: 900; font-size: 1rem; padding: 4px 10px; border-radius: 10px; flex-shrink: 0; line-height: 1.1; }
+    .sat-info-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+    .sat-title-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .sat-ch-name { font-size: 0.96rem; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
+    .sat-live-pill { background: #ef4444; color: #fff; font-size: 0.62rem; font-weight: 900; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
+    .sat-pills-row { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .sat-pill { background: rgba(6, 23, 64, 0.72); border: 1px solid rgba(191, 219, 254, 0.35); color: #e2e8f0; font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+    .sat-pill.hi { background: #facc15; color: #091326; border-color: #facc15; font-weight: 900; }
+    .sat-sub-row { display: flex; align-items: center; gap: 8px; font-size: 0.68rem; color: #dbeafe; font-weight: 700; white-space: nowrap; }
+    .sat-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .sat-signal-bars { display: flex; flex-direction: column; gap: 3px; font-size: 0.64rem; font-weight: 900; min-width: 96px; }
+    .sat-sig-line { display: flex; align-items: center; gap: 5px; }
+    .sat-sig-track { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.22); overflow: hidden; }
+    .sat-sig-fill-s { height: 100%; width: 75%; background: #facc15; }
+    .sat-sig-fill-q { height: 100%; width: 90%; background: #ff4d6d; }
+    .sat-dt-box { text-align: left; line-height: 1.15; }
+    .sat-time { font-size: 0.96rem; font-weight: 900; color: #fff; }
+    .sat-date { font-size: 0.68rem; color: #bfdbfe; font-weight: 800; }
+    .sat-day { font-size: 0.66rem; color: #4ade80; font-weight: 900; }
+    .sat-logo-box { width: 42px; height: 42px; border-radius: 11px; background: rgba(6, 23, 64, 0.85); border: 1px solid rgba(255,255,255,0.3); overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sat-logo-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    .ibo-mid { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: 1; padding: 6px 0; }
-    .ibo-vslider-col { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: center; }
-    .ibo-vslider-icon { font-size: 1.05rem; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.9); }
-    .ibo-vslider-track-wrap { position: relative; width: 28px; height: 62%; min-height: 95px; display: flex; align-items: center; justify-content: center; }
-    .ibo-vslider {
-      writing-mode: vertical-lr; direction: rtl; appearance: none; -webkit-appearance: slider-vertical;
-      width: 6px; height: 100%; background: rgba(255,255,255,0.35); border-radius: 999px; cursor: pointer; margin: 0; padding: 0;
-    }
-    .ibo-vslider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,0.7); }
-    .ibo-transport { display: flex; align-items: center; gap: 36px; }
-    .ibo-tp-btn {
-      width: auto; margin: 0; padding: 8px 12px; background: transparent; border: none;
-      color: #fff; font-size: 1.65rem; font-weight: 900; cursor: pointer;
-      text-shadow: 0 3px 10px rgba(0,0,0,0.9); transition: transform 0.12s ease;
-    }
-    .ibo-tp-btn:active { transform: scale(0.9); }
-    .ibo-tp-btn.play { font-size: 2.1rem; }
+    .iptv-hud { position: absolute; inset: 0; z-index: 14; background: linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.72) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 6px 8px; transition: opacity 0.16s ease; }
+    .iptv-hud.hidden { opacity: 0; pointer-events: none; }
+    .hud-top, .hud-mid, .hud-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .hud-ch-info { display: flex; flex-direction: column; gap: 1px; background: rgba(5,17,38,0.68); padding: 3px 7px; border-radius: 8px; max-width: 42%; }
+    .hud-ch-name { font-size: 0.72rem; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-ch-cat { font-size: 0.58rem; color: var(--accent-2); font-weight: 700; }
+    .hud-q-pills, .hud-top-actions, .hud-badges, .hud-bar-pills, .hud-transport { display: flex; gap: 4px; align-items: center; }
+    .hud-q-btn, .hud-icon-btn, .hud-step-btn, .hud-pill-btn { width: auto; margin: 0; padding: 3px 7px; border-radius: 7px; font-size: 0.62rem; font-weight: 800; background: rgba(15,29,64,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; }
+    .hud-q-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
+    .hud-play-btn { width: 38px; height: 38px; border-radius: 50%; margin: 0; padding: 0; font-size: 0.92rem; background: rgba(255,255,255,0.92); color: #051126; display: flex; align-items: center; justify-content: center; }
+    .hud-side-slider { display: flex; flex-direction: column; align-items: center; gap: 2px; background: rgba(5,17,38,0.62); padding: 4px 5px; border-radius: 8px; font-size: 0.56rem; font-weight: 800; }
+    .hud-side-slider input[type="range"] { width: 50px; height: 12px; margin: 0; accent-color: var(--accent-2); cursor: pointer; }
+    .hud-bottom { display: flex; flex-direction: column; gap: 4px; }
+    .hud-badge { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.2); padding: 2px 5px; border-radius: 6px; color: var(--accent-2); font-size: 0.58rem; font-weight: 800; }
 
-    .ibo-bottom { display: flex; flex-direction: column; gap: 6px; }
-    .ibo-info-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
-    .ibo-ch-block { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .ibo-ch-logo { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: #fff; border: 1.5px solid rgba(255,255,255,0.5); flex-shrink: 0; }
-    .ibo-ch-texts { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .ibo-ch-name { font-size: 1.02rem; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 8px rgba(0,0,0,0.95); }
-    .ibo-epg-sub { font-size: 0.78rem; color: #d1d5db; font-weight: 600; }
-    .ibo-right-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
-    .ibo-epg-right { font-size: 0.78rem; color: #d1d5db; font-weight: 600; }
-    .ibo-live-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 6px; padding: 3px 9px; font-size: 0.74rem; font-weight: 900; color: #fff;
-    }
-    .ibo-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px #ef4444; }
-    .ibo-progress-wrap { width: 100%; height: 4px; background: rgba(255,255,255,0.3); border-radius: 999px; overflow: hidden; cursor: pointer; }
-    .ibo-progress-fill { height: 100%; width: 100%; background: #fff; transition: width 0.25s linear; }
-
-    .ibo-lock-pill {
-      position: absolute; top: 14px; right: 14px; z-index: 30;
-      width: auto; margin: 0; padding: 7px 12px; border-radius: 999px;
-      background: rgba(239, 68, 68, 0.9); color: #fff; font-weight: 900; font-size: 0.8rem; border: none; cursor: pointer;
-    }
-    .ibo-lock-pill.hidden { display: none; }
-
-    .ibo-drawer {
-      position: absolute; top: 52px; bottom: 54px; width: 270px; max-width: 78%; z-index: 26;
-      background: rgba(7, 18, 38, 0.96); border: 1px solid rgba(0, 180, 255, 0.55); border-radius: 12px;
-      padding: 8px; overflow-y: auto; display: none; flex-direction: column; gap: 5px;
-    }
-    .ibo-drawer.open { display: flex; }
-    .ibo-drawer.right { right: 14px; }
-    .ibo-drawer.left { left: 14px; }
-    .ibo-drawer-item {
-      width: 100%; margin: 0; padding: 8px 10px; border-radius: 8px;
-      background: rgba(16, 42, 86, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.14);
-      text-align: right; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .ibo-drawer-item.active { background: var(--accent-2); color: #051126; }
-    .ibo-drawer-item img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; }
-
-    /* ================= MULTIVIEW ================= */
-    .multiview-stage { position: relative; width: 100%; height: 100%; min-height: 220px; display: none; grid-template-columns: 1fr 1fr; gap: 2px; background: #000; }
+    .multiview-stage { position: relative; width: 100%; height: 100%; min-height: 220px; display: none; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 2px; padding: 0; background: #000; }
     .multiview-stage.active { display: grid; }
-    .mv-pane { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; border: 1px solid rgba(0, 180, 255, 0.42); }
-    .mv-media { position: relative; width: 100%; height: 100%; }
-    .mv-pane video, .mv-pane iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
-    .mv-top-bar { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 18; display: flex; align-items: center; justify-content: space-between; gap: 5px; }
-    .mv-title-wrap { display: flex; align-items: center; gap: 5px; background: rgba(5,17,38,0.9); padding: 3px 7px; border-radius: 7px; }
-    .mv-logo-mini { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; }
-    .mv-title-pill { color: #fff; font-size: 0.64rem; font-weight: 800; }
-    .mv-controls { display: flex; gap: 3px; }
-    .mv-icon-btn { width: auto; margin: 0; padding: 4px 6px; border-radius: 6px; background: rgba(5,17,38,0.92); border: 1px solid rgba(130,190,255,0.45); color: var(--accent-2); font-size: 0.64rem; font-weight: 900; cursor: pointer; }
-    .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; }
+    .player-stage:fullscreen .multiview-stage, .player-stage:-webkit-full-screen .multiview-stage { width: 100vw; height: 100vh; min-height: 100vh; padding: 0; gap: 2px; }
+    .mv-pane { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; background: #000; border-radius: 0; border: 1px solid rgba(0, 180, 255, 0.42); display: flex; align-items: stretch; justify-content: stretch; }
+    .mv-media { position: relative; width: 100%; height: 100%; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: #000; }
+    .mv-pane video, .mv-pane iframe { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover; border: 0; display: block; background: #000; }
+    .mv-top-bar { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 18; display: flex; align-items: center; justify-content: space-between; gap: 5px; pointer-events: none; }
+    .mv-title-wrap { display: flex; align-items: center; gap: 5px; max-width: 55%; min-width: 0; background: rgba(5,17,38,0.9); border: 1px solid rgba(255,255,255,0.24); padding: 3px 7px; border-radius: 7px; }
+    .mv-logo-mini { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+    .mv-title-pill { color: #fff; font-size: 0.64rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mv-controls { display: flex; align-items: center; gap: 3px; pointer-events: auto; flex-shrink: 0; }
+    .mv-icon-btn { width: auto; margin: 0; padding: 4px 6px; border-radius: 6px; background: rgba(5,17,38,0.92); border: 1px solid rgba(130,190,255,0.45); color: var(--accent-2); font-size: 0.64rem; font-weight: 900; cursor: pointer; line-height: 1; }
+    .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
+
+    .mv-drawer-overlay { position: absolute; top: 38px; bottom: 8px; left: 6px; right: 6px; z-index: 30; display: none; flex-direction: row-reverse; gap: 7px; pointer-events: auto; }
+    .mv-drawer-overlay.open { display: flex; }
+    .mv-groups-col { flex: 0 0 32%; min-width: 110px; height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding: 7px; border-radius: 10px; background: rgba(5, 17, 38, 0.98); border: 1.5px solid rgba(0, 180, 255, 0.75); scrollbar-width: thin; }
+    .mv-group-btn { display: block; width: 100%; margin: 0; padding: 8px 9px; border-radius: 8px; background: rgba(20, 54, 110, 0.96); border: 1px solid rgba(130,190,255,0.35); color: #ffffff !important; font-size: 0.78rem; font-weight: 800; text-align: right; direction: rtl; line-height: 1.25; cursor: pointer; }
+    .mv-group-btn.active { background: var(--accent-2) !important; color: #051126 !important; border-color: var(--accent-2); font-weight: 900; }
+    .mv-channels-col { flex: 1 1 68%; min-width: 220px; height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 7px; border-radius: 10px; background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.8); scrollbar-width: thin; }
+    .mv-ch-item { width: 100%; margin: 0; padding: 9px 10px; border-radius: 9px; background: rgba(15, 41, 84, 0.97); border: 1px solid rgba(255,255,255,0.22); color: #ffffff; font-size: 0.86rem; font-weight: 800; display: flex; align-items: center; gap: 9px; text-align: right; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mv-ch-item.active { background: var(--accent); color: #041324; font-weight: 900; }
+    .mv-ch-item img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
 
     .stage-card { text-align: center; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; }
     .stage-card.hidden { display: none; }
     .stage-badge { background: linear-gradient(135deg, #0088ff, #00c6ff); color: #041324; font-weight: 900; font-size: 0.88rem; padding: 6px 14px; border-radius: 10px; }
-    .stage-sub { font-size: 0.78rem; color: var(--muted); }
+    .stage-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
     .player-controls { padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; background: #0a1b38; border-radius: 0 0 14px 14px; }
     .player-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.82rem; }
     .player-num { background: #143263; color: var(--accent-2); font-weight: 900; padding: 2px 8px; border-radius: 7px; }
     .player-actions { display: grid; grid-template-columns: 1.15fr 0.85fr auto auto; gap: 6px; align-items: center; }
-    .mv-toggle-btn, .mv-fs-btn { width: auto; margin: 0; padding: 7px 9px; border-radius: 9px; background: #143263; color: #fff; border: 1px solid #3567b8; font-weight: 800; font-size: 0.74rem; cursor: pointer; }
-    .mv-toggle-btn.active { background: var(--accent-2); color: #051126; }
+    .mv-toggle-btn, .mv-fs-btn { width: auto; margin: 0; padding: 7px 9px; border-radius: 9px; background: #143263; color: #fff; border: 1px solid #3567b8; font-weight: 800; font-size: 0.74rem; cursor: pointer; white-space: nowrap; }
+    .mv-toggle-btn.active { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
     .sidebar { width: 100%; background: rgba(9, 25, 54, 0.92); border: 1px solid rgba(116, 178, 255, 0.3); border-radius: 12px; padding: 6px; }
-    .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; }
+    .cat-list-horizontal { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }
     .cat-row-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: rgba(16, 42, 86, 0.85); border: 1px solid rgba(120, 180, 255, 0.25); color: var(--text); font-size: 0.76rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
-    .cat-row-btn.active { background: linear-gradient(90deg, #0088ff, #00b8ff); color: #fff; }
-    .cat-count { background: rgba(4, 15, 36, 0.65); padding: 1px 6px; border-radius: 999px; font-size: 0.66rem; }
+    .cat-row-btn.active { background: linear-gradient(90deg, #0088ff, #00b8ff); color: #fff; border-color: #79d8ff; }
+    .cat-count { background: rgba(4, 15, 36, 0.65); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.66rem; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
 
     .channels-section { width: 100%; display: flex; flex-direction: column; gap: 10px; }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-    .ch-card { background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96)); border: 1.2px solid rgba(124, 184, 255, 0.34); border-radius: 11px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; }
+    .ch-card, .ch-card * { user-select: none !important; -webkit-user-select: none !important; -webkit-touch-callout: none !important; -webkit-user-drag: none !important; }
+    .ch-card { background: linear-gradient(180deg, rgba(18, 52, 108, 0.92), rgba(10, 29, 64, 0.96)); border: 1.2px solid rgba(124, 184, 255, 0.34); border-radius: 11px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; min-width: 0; touch-action: manipulation; }
     .ch-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
     .ch-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; font-weight: 900; color: var(--accent-2); }
     .fav-btn { width: auto; margin: 0; padding: 0 2px; background: transparent; color: #cfe2ff; font-size: 0.84rem; }
     .fav-btn.active { color: var(--accent-2); }
-    .ch-logo-wrap { display: flex; justify-content: center; margin: 3px 0; }
-    .ch-logo { width: 42px; height: 42px; border-radius: 9px; object-fit: cover; background: #08152b; }
-    .ch-name { text-align: center; font-size: 0.72rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-logo-wrap { display: flex; justify-content: center; margin: 3px 0; pointer-events: none; }
+    .ch-logo { width: 42px; height: 42px; border-radius: 9px; object-fit: cover; background: #08152b; border: 1px solid rgba(255,255,255,0.2); pointer-events: none; }
+    .ch-name { text-align: center; font-size: 0.72rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 
-    .menu-backdrop, .lock-screen { position: fixed; inset: 0; background: rgba(4, 8, 15, 0.85); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .menu-backdrop.hidden, .lock-screen.hidden { display: none; }
-    .side-menu { position: fixed; top: 0; bottom: 0; left: 0; width: 100%; max-width: 380px; background: #0b1933; border-left: 1px solid #2d4e85; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .menu-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 15, 0.72); z-index: 40; display: flex; justify-content: flex-start; }
+    .menu-backdrop.hidden { display: none; }
+    .side-menu { width: 100%; max-width: 380px; height: 100%; background: #0b1933; border-left: 1px solid #2d4e85; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .menu-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #223c69; }
+    .menu-section-title { font-size: 0.78rem; color: var(--muted); margin-top: 6px; font-weight: 700; }
+    .menu-item-btn { width: 100%; margin: 0; text-align: right; background: #13294f; color: var(--text); border: 1px solid #2b4e87; padding: 11px 12px; border-radius: 11px; font-weight: 700; text-decoration: none; display: block; }
+    .menu-item-btn.car-btn { background: linear-gradient(135deg, #16376b, #0c5896); border-color: #38bdf8; color: #fff; font-weight: 900; }
+    .menu-item-btn.danger-btn { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.45); color: #ff9eb0; }
+
+    .downloader-box { background: #0f2345; border: 1px solid #2c4e87; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .downloader-box.hidden { display: none; }
+    .downloader-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .dl-card { background: #091730; border: 1px solid #2f548f; border-radius: 11px; padding: 8px; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    .dl-card img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; cursor: zoom-in; }
+    .dl-meta { min-width: 0; flex: 1; }
+    .dl-name { font-size: 0.78rem; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dl-code { font-size: 0.74rem; font-weight: 800; color: var(--accent-2); margin-top: 2px; }
+    .dl-logo-pick { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; background: #08152b; border: 1px dashed #4370b5; cursor: pointer; margin-top: 8px; }
+    .dl-logo-pick img { width: 46px; height: 46px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); }
+
+    .dl-lightbox { position: fixed; inset: 0; background: rgba(2, 6, 14, 0.92); z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
+    .dl-lightbox.hidden { display: none; }
+    .dl-lightbox img { max-width: 92vw; max-height: 70vh; border-radius: 14px; border: 2px solid var(--accent); object-fit: contain; }
+
+    .car-launcher-backdrop { position: fixed; inset: 0; background: #090c14; z-index: 60; overflow-y: auto; overflow-x: hidden; padding: 10px; }
+    .car-launcher-backdrop.hidden { display: none; }
+    .car-shell { width: 100%; max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .car-topbar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; background: #101624; border: 1px solid #263148; border-radius: 14px; padding: 8px 12px; }
+    .car-brand-mini { display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 0.92rem; color: #fff; }
+    .car-brand-mini img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid #00b4ff; }
+    .car-date-stack { justify-self: center; text-align: center; line-height: 1.3; }
+    .car-date-top { font-size: 1.02rem; font-weight: 900; color: var(--accent-2); }
+    .car-clock-under { font-size: 0.96rem; font-weight: 900; color: #38bdf8; margin-top: 1px; }
+
+    .car-brands-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .car-brand-card { background: linear-gradient(145deg, #141b2b, #0c111c); border: 1.4px solid #2b3852; border-radius: 13px; padding: 9px 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .car-brand-card.active { border-color: var(--car-accent, #00b4ff); box-shadow: 0 0 0 1px var(--car-accent, #00b4ff); }
+    .car-logo-svg-wrap { width: 48px; height: 48px; border-radius: 11px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .car-logo-svg-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .car-brand-name { font-size: 0.84rem; font-weight: 900; color: #fff; }
+    .car-brand-sub { font-size: 0.64rem; color: #a1a8b5; }
+
+    .car-dash-panel { background: #0d1320; border: 1.5px solid var(--car-accent, #00b4ff); border-radius: 16px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; width: 100%; flex: 1; min-height: 0; }
+    .car-cluster-wrap { width: 100%; flex: 1; background: #090c14; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #1f2a3f; min-height: 0; }
+    .car-cluster-wrap svg { width: 100%; height: 100%; display: block; }
+
+    .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; padding-bottom: 2px; flex-shrink: 0; }
+    .car-barzan-badge { display: flex; align-items: center; gap: 6px; background: #141c2c; border: 1px solid #2b3852; border-radius: 10px; padding: 4px 9px; flex-shrink: 0; }
+    .car-barzan-badge img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; border: 1px solid var(--accent-2); }
+    .car-barzan-brand { font-size: 0.82rem; font-weight: 900; color: var(--accent-2); white-space: nowrap; }
+    .car-barzan-dt { font-size: 0.9rem; font-weight: 900; color: #f8fafc; line-height: 1.25; white-space: nowrap; }
+
+    .car-top-actions-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-right: auto; }
+    .car-vol-btn { width: auto; margin: 0; padding: 5px 9px; border-radius: 8px; background: #0284c7; color: #ffffff; border: 1.5px solid #38bdf8; font-size: 0.68rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .car-nav-group { display: inline-flex; align-items: center; gap: 6px; background: #141c2c; border: 1px solid #334155; border-radius: 9px; padding: 3px 8px; flex-shrink: 0; }
+    .car-nav-btn { width: auto; margin: 0; padding: 3px 7px; border-radius: 6px; background: transparent; color: #cbd5e1; border: none; font-size: 0.78rem; font-weight: 900; cursor: pointer; line-height: 1; }
+    .car-nav-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+    .car-apps-row { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; flex-shrink: 0; }
+    .car-app-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 6px 10px; border-radius: 10px; background: #161e2e; border: 1px solid #2c3a54; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; cursor: pointer; }
+    .car-app-btn.active { background: var(--car-accent, #00b4ff); color: #050a12; border-color: transparent; }
+    .mx-mini-logo { width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, #1d4ed8, #38bdf8); color: #fff; font-size: 0.56rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; letter-spacing: -0.5px; }
+
+    body.car-landscape-mode .car-launcher-backdrop { position: fixed; inset: 0; width: 100vw; height: 100dvh; overflow: hidden; padding: 0; }
+    body.car-landscape-mode .car-shell { position: fixed; top: 0; left: 100vw; width: 100dvh; height: 100vw; max-width: none; margin: 0; transform: rotate(90deg); transform-origin: top left; padding: 6px 8px; justify-content: space-between; gap: 5px; }
+    body.car-landscape-mode .car-topbar, body.car-landscape-mode .car-brands-grid { display: none; }
+
+    .server-toggle-btn { margin: 0; background: linear-gradient(135deg, #1479d6, #00a8e8); color: #fff; font-weight: 800; border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; }
+    .server-drawer { background: #0f2345; border: 1px solid #2c4e87; border-radius: 14px; padding: 12px; }
+    .server-drawer.hidden { display: none; }
+    .server-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .server-tab { width: auto; margin: 0; padding: 6px 10px; font-size: 0.78rem; border-radius: 999px; background: #19325e; color: var(--text); border: 1px solid #355d9e; }
+    .server-tab.active { background: var(--accent-2); color: #0b1324; border-color: var(--accent-2); font-weight: 900; }
+    .server-fields.hidden { display: none; }
+    .saved-servers-list { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+    .srv-item { background: #091730; border: 1px solid #29497d; border-radius: 12px; padding: 10px; }
+    .srv-item-top { display: flex; justify-content: space-between; gap: 6px; }
+    .srv-name { font-weight: 800; font-size: 0.86rem; color: var(--accent-2); }
+    .srv-meta { font-size: 0.73rem; color: var(--muted); margin-top: 4px; }
+    .srv-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .srv-actions button { margin: 0; padding: 5px 8px; font-size: 0.74rem; }
+
+    .social-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #12264a; border: 1px solid #2c4e87; border-radius: 12px; padding: 10px; text-decoration: none; color: var(--text); }
+    .social-card-stacked { display: flex; flex-direction: column; gap: 8px; background: #12264a; border: 1px solid #2c4e87; border-radius: 12px; padding: 10px; text-decoration: none; color: var(--text); }
+    .social-banner-img { width: 100%; height: 112px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.22); }
+    .social-row-inline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .social-label { font-weight: 800; font-size: 0.86rem; line-height: 1.3; }
+    .fb-icon { width: 40px; height: 40px; border-radius: 10px; background: #1877f2; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 900; flex-shrink: 0; }
+    .tt-icon { width: 40px; height: 40px; border-radius: 10px; background: #010101; color: #fff; border: 1px solid rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .lock-screen { position: fixed; inset: 0; background: rgba(5, 13, 28, 0.97); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+    .lock-screen.hidden { display: none; }
     .modal-card { width: 100%; max-width: 420px; background: #0d2244; border: 1px solid #2e548f; border-radius: 16px; padding: 22px; }
+    .success-banner { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.55); text-align: center; line-height: 1.65; }
+    .success-banner.hidden { display: none; }
+    .success-banner .s-top { font-size: 0.98rem; font-weight: 900; color: #6ee7b7; }
+    .success-banner .s-sub { font-size: 0.88rem; font-weight: 700; color: #f4f8ff; margin-top: 2px; }
+
     input, select, button { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid #2f548f; background: #08152b; color: var(--text); font-size: 0.88rem; margin-top: 8px; }
     button { background: var(--accent); color: #041324; font-weight: 800; border: none; cursor: pointer; }
     button.secondary { background: #1b3663; color: var(--text); }
@@ -181,11 +262,9 @@
     .row > * { flex: 1 1 140px; }
     .admin-panel { background: #0d2244; border: 1px solid #3c6ab3; border-radius: 14px; padding: 14px; }
     .admin-panel.hidden { display: none; }
+    .logo-picker { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px; border-radius: 10px; border: 1px dashed #4370b5; background: #08152b; }
+    .logo-preview { width: 46px; height: 46px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); }
     .msg { margin-top: 8px; font-size: 0.84rem; color: var(--accent-2); }
-    .menu-item-btn { width: 100%; margin: 0; text-align: right; background: #13294f; color: var(--text); border: 1px solid #2b4e87; padding: 11px 12px; border-radius: 11px; font-weight: 700; }
-    .menu-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #223c69; }
-    .success-banner { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.55); text-align: center; }
-    .success-banner.hidden { display: none; }
   </style>
 </head>
 <body>
@@ -199,7 +278,7 @@
       <input id="viewerCode" type="text" placeholder="barzantv4k" autocomplete="off" />
       <button type="button" id="unlockViewerBtn">کردنەوە</button>
       <div id="viewerMsg" class="msg"></div>
-      <div id="viewerSuccessBox" class="success-banner hidden"><div style="font-weight:900;color:#6ee7b7;">داخڵ بون سه رکە وتو بو ✅</div><div style="font-size:0.86rem;margin-top:2px;">چێژله سه یرکردنی کە ناڵه کان ببینە 📺</div></div>
+      <div id="viewerSuccessBox" class="success-banner hidden"><div class="s-top">داخڵ بون سه رکە وتو بو ✅</div><div class="s-sub">چێژله سه یرکردنی کە ناڵه کان ببینە 📺</div></div>
     </div>
   </div>
 
@@ -209,8 +288,8 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">05:23 • 28/12/2026</div>
-      <div id="headerClockDay" class="header-clock-day">دووشەممە</div>
+      <div id="headerClockMain" class="header-clock-main">05:09 • 28/12/2026</div>
+      <div id="headerClockDay" class="header-clock-day day-green">دووشەممە</div>
     </div>
     <div class="header-left">
       <button type="button" id="rotateDashBtn" class="rotate-btn">↔ پانی</button>
@@ -218,125 +297,237 @@
     </div>
   </header>
 
-  <div id="menuBackdrop" class="menu-backdrop hidden" onclick="this.classList.add('hidden')">
+  <div id="menuBackdrop" class="menu-backdrop hidden">
     <aside class="side-menu" onclick="event.stopPropagation()">
       <div class="menu-head">
         <strong>BARZAN 4K • مینیو</strong>
-        <button type="button" id="closeMenuBtn" class="secondary" style="width:auto;margin:0;padding:5px 10px;">✕</button>
+        <button type="button" id="closeMenuBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px;">✕</button>
       </div>
+
+      <div id="downloaderMenuSection">
+        <div class="menu-section-title">1. کۆدەکانی Downloader</div>
+        <button type="button" id="toggleDownloaderBtn" class="menu-item-btn" style="background:linear-gradient(135deg,#ea580c,#c2410c);border-color:#fb923c;color:#fff;font-weight:900;display:flex;align-items:center;gap:8px;">
+          <img src="41Dpnwkv9AL.png" alt="Downloader" style="width:24px;height:24px;border-radius:6px;object-fit:cover;" onerror="this.style.display='none'" />
+          <span>کۆدەکانی Downloader</span>
+        </button>
+        <div id="downloaderBox" class="downloader-box hidden">
+          <div id="downloaderGrid" class="downloader-grid"></div>
+          <div id="dlMsg" class="msg"></div>
+          <div id="downloaderAdminForm" class="hidden" style="display:none;border-top:1px solid #2b4e87;padding-top:8px;margin-top:4px;">
+            <div class="msg" style="margin:0 0 6px;">زیادکردنی کۆدی Downloader (تەنها ئەدمین)</div>
+            <input id="dlAppName" type="text" placeholder="ناوی بەرنامە..." />
+            <input id="dlCodeInput" type="text" placeholder="کۆدی Downloader..." />
+            <label id="dlLogoPick" class="dl-logo-pick">
+              <img id="dlLogoPreview" src="41Dpnwkv9AL.png" alt="لۆگۆی بەرنامە" onerror="this.style.display='none'" />
+              <span style="font-size:0.8rem;font-weight:800;color:#e6f2ff;">لۆگۆی بەرنامە (کلیک بکە بۆ وێنە)</span>
+            </label>
+            <input id="dlLogoFile" type="file" accept="image/*" style="display:none;" />
+            <button type="button" id="saveDownloaderBtn">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-section-title">2. Car Launcher</div>
+      <button type="button" id="menuCarLauncherBtn" class="menu-item-btn car-btn">🚗 Car Launcher</button>
+
+      <div class="menu-section-title">3. زیادکردنی سێرڤەرەکان</div>
+      <button type="button" id="toggleServersBtn" class="server-toggle-btn"><span>📡 زیادکردنی سێرڤەرەکان</span><span id="serverToggleArrow">▲</span></button>
+      <div id="serverDrawer" class="server-drawer">
+        <input id="srvName" type="text" placeholder="ناوی سێرڤەر..." />
+        <div class="row"><input id="srvGlobalUser" type="text" placeholder="username" autocomplete="off" /><input id="srvGlobalPass" type="password" placeholder="password" autocomplete="off" /></div>
+        <div class="server-tabs" style="margin-top:10px;">
+          <button type="button" class="server-tab active" data-srv="m3u">m3u . m3u8</button>
+          <button type="button" class="server-tab" data-srv="xtream">Exream</button>
+          <button type="button" class="server-tab" data-srv="stalker">Stalker</button>
+          <button type="button" class="server-tab" data-srv="file">فایلی m3u</button>
+        </div>
+        <div id="srvFields_m3u" class="server-fields"><input id="srvM3uUrl" type="text" placeholder="لینکی m3u یان m3u8..." /></div>
+        <div id="srvFields_xtream" class="server-fields hidden"><input id="srvXtHost" type="text" placeholder="Host / Server" /><div class="row"><input id="srvXtUser" type="text" placeholder="username" /><input id="srvXtPass" type="password" placeholder="password" /></div></div>
+        <div id="srvFields_stalker" class="server-fields hidden"><input id="srvStPortal" type="text" placeholder="Portal URL" /><input id="srvStMac" type="text" placeholder="MAC Address" /></div>
+        <div id="srvFields_file" class="server-fields hidden"><input id="srvM3uFile" type="file" accept=".m3u,.m3u8,text/plain" /></div>
+        <div class="row"><button type="button" id="importServerBtn">زیادکردنی سێرڤەر</button><button type="button" id="clearViewerServersBtn" class="secondary">سڕینەوەی سێرڤەرەکانی خۆم</button></div>
+        <div id="serverMsg" class="msg"></div>
+        <div id="savedServersList" class="saved-servers-list"></div>
+      </div>
+
+      <div class="menu-section-title">4. بەشەکانی تر</div>
+      <button type="button" id="menuSettingsBtn" class="menu-item-btn">⚙️ Setting (ڕێکخستن و کوالێتی)</button>
       <button type="button" id="menuAllChannelsBtn" class="menu-item-btn">📺 هەموو کەناڵەکان</button>
-      <button type="button" id="menuLogoutBtn" class="menu-item-btn danger">🚪 دەرچوون</button>
-      <div class="msg">زیادکردنی سێرڤەری M3U / M3U8:</div>
-      <input id="srvName" type="text" placeholder="ناوی سێرڤەر..." />
-      <input id="srvM3uUrl" type="text" placeholder="لینکی m3u یان m3u8..." />
-      <button type="button" id="importServerBtn">زیادکردنی سێرڤەر</button>
-      <div id="serverMsg" class="msg"></div>
+      <button type="button" id="menuLogoutBtn" class="menu-item-btn danger-btn">🚪 دەرچوون</button>
+
+      <div class="menu-section-title">تۆڕە کۆمەڵایەتییەکان</div>
+      <a class="social-card" href="https://www.facebook.com/share/1DFyEHVNbJ/" target="_blank" rel="noopener noreferrer"><span class="social-label">فیسبوک خاوەن ئەپ</span><span class="fb-icon">f</span></a>
+      <a class="social-card-stacked" href="https://www.facebook.com/share/g/1554xMJ5X9f/" target="_blank" rel="noopener noreferrer">
+        <img class="social-banner-img" src="Screenshot_20261220_083946_com.facebook.katana_edit_50971748180243_4.jpg" alt="گرووپ فیسبوک تەکنەلۆژیا و زانیاری" onerror="this.style.display='none'" />
+        <div class="social-row-inline"><span class="social-label">گرووپ فیسبوک تەکنەلۆژیا و زانیاری</span><span class="fb-icon">f</span></div>
+      </a>
+      <a class="social-card" href="https://www.tiktok.com/@barzanshamerane0" target="_blank" rel="noopener noreferrer">
+        <span class="social-label">Tiktok</span>
+        <span class="tt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span>
+      </a>
     </aside>
+  </div>
+
+  <div id="dlLightbox" class="dl-lightbox hidden" onclick="this.classList.add('hidden')">
+    <img id="dlLightboxImg" src="41Dpnwkv9AL.png" alt="لۆگۆی بەرنامە" />
+    <div id="dlLightboxCaption" class="msg" style="margin:0;font-size:1rem;"></div>
+    <button type="button" class="secondary" style="width:auto;padding:8px 18px;">داخستن</button>
+  </div>
+
+  <div id="dlEditModal" class="lock-screen hidden">
+    <div class="modal-card">
+      <h3>✏️ تعدیل کردنی کۆدی Downloader</h3>
+      <input id="editDlName" type="text" placeholder="ناوی بەرنامە..." />
+      <input id="editDlCode" type="text" placeholder="کۆدی Downloader..." />
+      <label id="editDlLogoPick" class="dl-logo-pick">
+        <img id="editDlLogoPreview" src="41Dpnwkv9AL.png" alt="لۆگۆ" onerror="this.style.display='none'" />
+        <span style="font-size:0.8rem;font-weight:800;color:#e6f2ff;">گۆڕینی لۆگۆی بەرنامە</span>
+      </label>
+      <input id="editDlLogoFile" type="file" accept="image/*" style="display:none;" />
+      <div class="row">
+        <button type="button" id="updateDlBtn">پاشەکەوت</button>
+        <button type="button" id="deleteDlBtn" class="danger">سڕینەوە</button>
+        <button type="button" id="cancelDlEditBtn" class="secondary">داخستن</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="carLauncherBackdrop" class="car-launcher-backdrop hidden">
+    <div class="car-shell">
+      <div class="car-topbar">
+        <div class="car-brand-mini">
+          <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN4K" onerror="this.style.display='none'" />
+          <span>BARZAN4K</span>
+        </div>
+        <div class="car-date-stack">
+          <div id="carDateLine" class="car-date-top">28/12/2026 • <span class="day-green">دووشەممە</span></div>
+          <div id="carClockUnder" class="car-clock-under">05:09:00</div>
+        </div>
+      </div>
+
+      <div id="carBrandsGrid" class="car-brands-grid"></div>
+
+      <div id="carDashPanel" class="car-dash-panel">
+        <div class="car-controls-bar">
+          <div class="car-barzan-badge">
+            <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN4K" onerror="this.style.display='none'" />
+            <span class="car-barzan-brand">BARZAN4K</span>
+            <div id="carBarzanDt" class="car-barzan-dt">28/12/2026 • 05:09:00 • <span class="day-green">دووشەممە</span></div>
+          </div>
+
+          <div class="car-top-actions-group">
+            <button type="button" id="carVolUpBtn" class="car-vol-btn" title="بەرزکردنەوەی دەنگ">🔊 +</button>
+            <button type="button" id="carVolDownBtn" class="car-vol-btn" title="کزکردنەوەی دەنگ">🔉 -</button>
+            <div class="car-nav-group" aria-label="ناڤیگەیشن">
+              <button type="button" id="carNavSquare" class="car-nav-btn" title="ڕووکار">◻</button>
+              <button type="button" id="carNavCircle" class="car-nav-btn" title="سەرەتا">◯</button>
+              <button type="button" id="carNavBack" class="car-nav-btn" title="گەڕانەوە">▷</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="carClusterWrap" class="car-cluster-wrap"></div>
+
+        <div class="car-apps-row">
+          <button type="button" class="car-app-btn active" data-capp="allapp">📱 All App</button>
+          <button type="button" id="carSwitchBtn" class="car-app-btn" style="background:#0ea5e9;color:#051126;">🔄 گۆڕینی سەیارە</button>
+          <button type="button" class="car-app-btn" data-capp="music">🎵 Music</button>
+          <button type="button" id="carMxBtn" class="car-app-btn" data-capp="mxplayer"><span class="mx-mini-logo">MX</span> MX Player</button>
+          <button type="button" class="car-app-btn" data-capp="radio">📻 Radio</button>
+          <button type="button" class="car-app-btn" data-capp="call">📞 Call</button>
+          <a class="car-app-btn" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">🗺️ Map</a>
+          <a class="car-app-btn" href="https://waze.com/ul" target="_blank" rel="noopener noreferrer">🧭 Waze</a>
+          <button type="button" class="car-app-btn" data-capp="settings">⚙️ Settings</button>
+          <button type="button" id="closeCarLauncherBtn" class="car-app-btn" style="background:#3f1d24;border-color:#ff4d6d;color:#ffb3c1;">✕ گەڕانەوە</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="dashboard-wrap">
     <main class="dashboard">
       <div id="playerShell" class="player-shell">
         <div class="player-stage" id="playerStage">
-          <div id="stageCard" class="stage-card">
-            <div class="stage-badge">BARZAN IBO Player</div>
-            <div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە ڕووکاری IBO Player و مەعلومات پڵەیەر بکرێتەوە.</div>
-          </div>
+          <div id="stageCard" class="stage-card"><div class="stage-badge">BARZAN Pro IPTV Player</div><div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە ڕووکاری پێشکەوتوو و داشبۆردی سەتەلایت بکرێتەوە.</div></div>
           <div id="smartPlayerWrap"></div>
 
-          <button type="button" id="iboUnlockBtn" class="ibo-lock-pill hidden">🔒 شاشە قفڵە — کلیک بکە بۆ کردنەوە</button>
-
-          <!-- ================= IBO PLAYER HUD ================= -->
-          <div id="iboHud" class="ibo-hud hidden">
-            <div class="ibo-top">
-              <div class="ibo-back-group">
-                <button type="button" id="iboBackBtn" class="ibo-icon-btn" title="گەڕانەوە">↩</button>
-                <span id="iboTopTitle" class="ibo-top-title">BARZAN 4K</span>
-              </div>
-              <div class="ibo-top-actions">
-                <button type="button" id="iboSubBtn" class="ibo-icon-btn" title="ژێرنووس">▭</button>
-                <button type="button" id="iboAudioBtn" class="ibo-icon-btn" title="دەنگ / کوالێتی">♪</button>
-                <button type="button" id="iboListBtn" class="ibo-icon-btn" title="لیستی کەناڵەکان">☰</button>
-                <button type="button" id="iboFavBtn" class="ibo-icon-btn" title="دڵخواز">♡</button>
-                <button type="button" id="iboLockBtn" class="ibo-icon-btn" title="قفڵی شاشە">🔓</button>
-                <button type="button" id="iboSearchBtn" class="ibo-icon-btn" title="گەڕان">🔍</button>
-                <button type="button" id="iboFsBtn" class="ibo-icon-btn" title="فوول سکرین">⛶</button>
-              </div>
-            </div>
-
-            <div class="ibo-mid">
-              <div class="ibo-vslider-col">
-                <span class="ibo-vslider-icon">☀</span>
-                <div class="ibo-vslider-track-wrap">
-                  <input id="iboBrightness" class="ibo-vslider" type="range" min="40" max="135" value="100" />
+          <div id="satBanner" class="sat-banner hidden">
+            <div class="sat-left">
+              <div id="satChNum" class="sat-ch-num">05</div>
+              <div class="sat-info-stack">
+                <div class="sat-title-row">
+                  <span id="satChName" class="sat-ch-name">AVA MEDIA</span>
+                  <span class="sat-live-pill">LIVE</span>
                 </div>
-              </div>
-
-              <div class="ibo-transport">
-                <button type="button" id="iboPrevBtn" class="ibo-tp-btn" title="کەناڵی پێشوو">⏮</button>
-                <button type="button" id="iboPlayBtn" class="ibo-tp-btn play" title="وەستان / پەخش">❚❚</button>
-                <button type="button" id="iboNextBtn" class="ibo-tp-btn" title="کەناڵی دواتر">⏭</button>
-              </div>
-
-              <div class="ibo-vslider-col">
-                <span id="iboVolIcon" class="ibo-vslider-icon">🔊</span>
-                <div class="ibo-vslider-track-wrap">
-                  <input id="iboVolume" class="ibo-vslider" type="range" min="0" max="100" value="85" />
+                <div class="sat-pills-row">
+                  <span class="sat-pill">SD</span><span class="sat-pill">HD</span><span class="sat-pill hi">FHD 1080p</span>
+                  <span class="sat-pill hi">H.264</span><span class="sat-pill">H.265</span><span class="sat-pill">HDR</span>
+                  <span class="sat-pill">4K</span><span class="sat-pill">50 FPS</span><span class="sat-pill">Dolby</span>
+                </div>
+                <div class="sat-sub-row">
+                  <span>کەشوهەوای سلێمانی 🌤 6°C</span>
+                  <span id="satWeatherRange">هەور (6° / 14°)</span>
                 </div>
               </div>
             </div>
-
-            <div class="ibo-bottom">
-              <div class="ibo-info-row">
-                <div class="ibo-ch-block">
-                  <img id="iboChLogo" class="ibo-ch-logo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
-                  <div class="ibo-ch-texts">
-                    <div id="iboChName" class="ibo-ch-name">BARZAN 4K</div>
-                    <div id="iboEpgLeft" class="ibo-epg-sub">No Information</div>
-                  </div>
-                </div>
-                <div class="ibo-right-meta">
-                  <div id="iboEpgRight" class="ibo-epg-right">No Information</div>
-                  <div class="ibo-live-badge"><span class="ibo-live-dot"></span><span>LIVE</span><span id="iboResTag">| 720x576</span></div>
-                </div>
+            <div class="sat-right">
+              <div class="sat-signal-bars">
+                <div class="sat-sig-line"><span style="color:#facc15;">S</span><div class="sat-sig-track"><div class="sat-sig-fill-s"></div></div><span>75%</span></div>
+                <div class="sat-sig-line"><span style="color:#ff4d6d;">Q</span><div class="sat-sig-track"><div class="sat-sig-fill-q"></div></div><span>90%</span></div>
               </div>
-              <div id="iboProgressWrap" class="ibo-progress-wrap"><div id="iboProgressFill" class="ibo-progress-fill"></div></div>
+              <div class="sat-dt-box">
+                <div id="satTime" class="sat-time">05:09</div>
+                <div id="satDate" class="sat-date">28/12/2026</div>
+                <div id="satDay" class="sat-day">دووشەممە</div>
+              </div>
+              <div class="sat-logo-box">
+                <img id="satLogo" src="1797005465988_edit_770941057343297.jpg" alt="logo" onerror="this.style.display='none'" />
+              </div>
             </div>
           </div>
 
-          <div id="iboChannelDrawer" class="ibo-drawer right" onclick="event.stopPropagation()"></div>
-          <div id="iboSearchDrawer" class="ibo-drawer left" onclick="event.stopPropagation()">
-            <input id="iboSearchInput" type="text" placeholder="گەڕان بۆ کەناڵ..." style="margin:0 0 6px;" />
-            <div id="iboSearchResults"></div>
+          <div id="iptvHud" class="iptv-hud hidden">
+            <div class="hud-top">
+              <div class="hud-ch-info"><span class="hud-ch-name" id="hudTitle">BARZAN 4K</span><span class="hud-ch-cat" id="hudCat">LIVE</span></div>
+              <div class="hud-q-pills"><button type="button" class="hud-q-btn" data-q="SD">SD</button><button type="button" class="hud-q-btn" data-q="HD">HD</button><button type="button" class="hud-q-btn active" data-q="4K">4K</button></div>
+              <div class="hud-top-actions"><button type="button" class="hud-icon-btn" id="hudFavBtn">♥</button><button type="button" class="hud-icon-btn" id="hudFsBtn">⛶</button></div>
+            </div>
+            <div class="hud-mid">
+              <div class="hud-side-slider"><span>☀ رووناکی</span><input type="range" id="brightnessSlider" min="45" max="135" value="100" /><span id="brightnessVal">100%</span></div>
+              <div class="hud-transport"><button type="button" class="hud-step-btn" id="hudPrevCh">⏮</button><button type="button" class="hud-play-btn" id="hudPlayPause">❚❚</button><button type="button" class="hud-step-btn" id="hudNextCh">⏭</button></div>
+              <div class="hud-side-slider"><span>🔊 دەنگ</span><input type="range" id="volumeSlider" min="0" max="100" value="80" /><span id="volumeVal">80%</span></div>
+            </div>
+            <div class="hud-bottom">
+              <div class="hud-meta-row"><div class="hud-badges"><span class="hud-badge" id="hudRes">1920 × 1080</span><span class="hud-badge" id="hudFps">AUTO ABR</span></div><span class="hud-badge" id="hudModeLabel">LIVE</span></div>
+              <div class="hud-bar-pills"><button type="button" class="hud-pill-btn" id="hudSettingsPill">⚙️ سێتینگ</button><button type="button" class="hud-pill-btn" id="hudMvPill">⊞ MultiView</button><button type="button" class="hud-pill-btn" id="hudMorePill">☰ More Channels</button></div>
+            </div>
           </div>
 
           <div id="multiviewStage" class="multiview-stage">
             <div class="mv-pane" data-pane="0">
               <div class="mv-top-bar">
-                <div class="mv-title-wrap"><img id="mvLogo0" class="mv-logo-mini" src="1797005465988_edit_770941057343297.jpg" alt="" /><span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span></div>
-                <div class="mv-controls"><button type="button" class="mv-icon-btn" id="mvPrev0">▲</button><button type="button" class="mv-icon-btn" id="mvNext0">▼</button><button type="button" class="mv-icon-btn sound-on" id="mvSound0">🔊</button></div>
+                <div class="mv-title-wrap"><img id="mvLogo0" class="mv-logo-mini" src="1797005465988_edit_770941057343297.jpg" alt="" onerror="this.style.display='none'" /><span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span></div>
+                <div class="mv-controls"><button type="button" class="mv-icon-btn" id="mvPrev0">▲</button><button type="button" class="mv-icon-btn" id="mvNext0">▼</button><button type="button" class="mv-icon-btn" id="mvVolDown0">◀</button><button type="button" class="mv-icon-btn sound-on" id="mvSound0">🔊</button><button type="button" class="mv-icon-btn" id="mvVolUp0">▶</button></div>
               </div>
               <div id="mvMedia0" class="mv-media"></div>
+              <div id="mvDrawer0" class="mv-drawer-overlay" onclick="event.stopPropagation()"><div id="mvGroups0" class="mv-groups-col"></div><div id="mvChannels0" class="mv-channels-col"></div></div>
             </div>
             <div class="mv-pane" data-pane="1">
               <div class="mv-top-bar">
-                <div class="mv-title-wrap"><img id="mvLogo1" class="mv-logo-mini" src="1797005465988_edit_770941057343297.jpg" alt="" /><span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span></div>
-                <div class="mv-controls"><button type="button" class="mv-icon-btn" id="mvPrev1">▲</button><button type="button" class="mv-icon-btn" id="mvNext1">▼</button><button type="button" class="mv-icon-btn sound-on" id="mvSound1">🔇</button></div>
+                <div class="mv-title-wrap"><img id="mvLogo1" class="mv-logo-mini" src="1797005465988_edit_770941057343297.jpg" alt="" onerror="this.style.display='none'" /><span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span></div>
+                <div class="mv-controls"><button type="button" class="mv-icon-btn" id="mvPrev1">▲</button><button type="button" class="mv-icon-btn" id="mvNext1">▼</button><button type="button" class="mv-icon-btn" id="mvVolDown1">◀</button><button type="button" class="mv-icon-btn" id="mvSound1">🔇</button><button type="button" class="mv-icon-btn" id="mvVolUp1">▶</button></div>
               </div>
               <div id="mvMedia1" class="mv-media"></div>
+              <div id="mvDrawer1" class="mv-drawer-overlay" onclick="event.stopPropagation()"><div id="mvGroups1" class="mv-groups-col"></div><div id="mvChannels1" class="mv-channels-col"></div></div>
             </div>
           </div>
         </div>
 
         <div id="playerControls" class="player-controls">
-          <div class="player-meta">
-            <span id="currentChannelNum" class="player-num">-</span>
-            <strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong>
-            <span id="currentChannelMeta" class="msg" style="margin:0;font-size:0.76rem;">IBO Player Ready</span>
-          </div>
+          <div class="player-meta"><span id="currentChannelNum" class="player-num">-</span><strong id="currentChannelTitle">کەناڵ هەڵبژێرە</strong><span id="currentChannelMeta" class="msg" style="margin:0; font-size:0.76rem;"></span></div>
           <div class="player-actions">
-            <select id="modeSelect" style="margin:0;padding:7px 8px;"><option value="smart" selected>IBO Player</option><option value="vlc">VLC for Android</option></select>
-            <select id="qualitySelect" style="margin:0;padding:7px 8px;"><option value="AUTO" selected>Auto</option><option value="4K">4K</option><option value="HD">HD</option><option value="SD">SD</option></select>
+            <select id="modeSelect" style="margin:0; padding:7px 8px;"><option value="smart" selected>BARZAN Pro Player</option><option value="vlc">VLC for Android</option></select>
+            <select id="qualitySelect" style="margin:0; padding:7px 8px;"><option value="AUTO" selected>Auto (خۆکار)</option><option value="4K">4K</option><option value="HD">HD</option><option value="SD">SD</option></select>
             <button type="button" id="toggleMultiviewBtn" class="mv-toggle-btn">⊞ MultiView</button>
             <button type="button" id="multiviewFsBtn" class="mv-fs-btn">⛶ فول</button>
           </div>
@@ -346,14 +537,14 @@
       <aside class="sidebar"><div id="categoryList" class="cat-list-horizontal"></div></aside>
       <section class="channels-section">
         <section id="adminPanel" class="admin-panel hidden">
-          <h3>⚙️ زیادکردنی کەناڵ (BARZAN 4K)</h3>
+          <h3>⚙️ زیادکردنی کەناڵ بە دەست (BARZAN 4K)</h3>
           <input id="chName" type="text" placeholder="ناوی کەناڵ..." />
-          <input id="chCat" type="text" value="⚽ وەرزش" placeholder="بەش..." />
-          <input id="chUrl" type="text" placeholder="لینکی .m3u8 / .ts / mp4 / embed" />
-          <div class="row">
-            <button id="addChBtn">پاشەکەوت</button>
-            <button id="lockAdminBtn" class="secondary">داخستنی ئەدمین</button>
-          </div>
+          <div class="logo-picker"><img id="logoPreview" class="logo-preview" src="1797005465988_edit_770941057343297.jpg" alt="لۆگۆ" /><div style="flex:1;"><button type="button" id="pickLogoBtn" class="secondary" style="margin:0;">🖼️ هەڵبژاردنی لۆگۆی کەناڵ</button><input id="chLogoFile" type="file" accept="image/*" style="display:none;" /></div></div>
+          <select id="chCat">
+            <option value="📺 هەموو کەناڵەکان">📺 هەموو کەناڵەکان</option><option value="⭐ دڵخوازەکان">⭐ دڵخوازەکان</option><option value="📰 هەواڵ">📰 هەواڵ</option><option value="⚽ وەرزش" selected>⚽ وەرزش</option><option value="🕌 ئاینی">🕌 ئاینی</option><option value="🧸 منداڵان">🧸 منداڵان</option><option value="🎬 فلیم">🎬 فلیم</option><option value="✨ 4K">✨ 4K</option><option value="🏛️ کلتوری">🏛️ کلتوری</option><option value="🎞️ دێکۆمنتاری">🎞️ دێکۆمنتاری</option><option value="🎭 دراما">🎭 دراما</option><option value="🎵 میوزیک">🎵 میوزیک</option><option value="📡 گشتی">📡 گشتی</option><option value="🌐 جیهانی">🌐 جیهانی</option><option value="🇹🇷 Turki">🇹🇷 Turki</option>
+          </select>
+          <input id="chUrl" type="text" placeholder="لینک یان کۆد (http / https / .m3u8 / .ts / mp4 / eja.tv)" />
+          <div class="row"><button id="addChBtn">پاشەکەوت / نوێکردنەوەی کەناڵ</button><button id="clearFormBtn" class="secondary">پاککردنەوە</button><button id="lockAdminBtn" class="secondary">داخستنی ئەدمین</button></div>
           <div id="adminMsg" class="msg"></div>
         </section>
         <div id="channelsGrid" class="grid"></div>
@@ -365,331 +556,481 @@
     <div class="modal-card">
       <h3>🔐 قفڵی ئەدمین</h3>
       <input id="adminCode" type="password" placeholder="کۆدی ئەدمین..." autocomplete="off" />
-      <div class="row">
-        <button id="unlockAdminBtn">چوونەژوورەوە</button>
-        <button id="cancelAdminBtn" class="secondary">پاشگەزبوونەوە</button>
-      </div>
+      <div class="row"><button id="unlockAdminBtn">چوونەژوورەوە</button><button id="cancelAdminBtn" class="secondary">پاشگەزبوونەوە</button></div>
       <div id="adminLockMsg" class="msg"></div>
     </div>
   </div>
 
   <script>
     const VIEWER_PASS = "barzantv4k", ADMIN_PASS = "BARZAN2091984";
-    const STORAGE_KEY = "barzan_4k_channels_shared_v1", FAV_KEY = "barzan_4k_favs_v1";
-    const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg";
-    const BASE_CATEGORIES = ["📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "⚽ وەرزش", "📰 هەواڵ", "🎬 فلیم", "✨ 4K", "📡 گشتی"];
+    const STORAGE_KEY = "barzan_4k_channels_shared_v1", VIEWER_SERVER_KEY = "barzan_4k_viewer_servers_v1";
+    const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1", VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
+    const FAV_KEY = "barzan_4k_favs_v1", CAR_CONFIG_KEY = "barzan_4k_shared_car_config_v1", DOWNLOADER_KEY = "barzan_4k_downloader_codes_v1";
+    const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg", DOWNLOADER_LOGO = "41Dpnwkv9AL.png";
+    const BASE_CATEGORIES = ["📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی", "🌐 جیهانی", "🇹🇷 Turki"];
 
+    /* Basic anti-inspect guard (client-side only) */
     document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === "U")) {
+        e.preventDefault();
+      }
+    });
+
     const streamVault = new Map();
-    const storeStream = (url) => { const id = "st_" + Math.random().toString(36).slice(2, 10); streamVault.set(id, url); return id; };
-    const readStream = (id) => streamVault.get(id) || "";
+    function storeStream(url) {
+      const id = "st_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      streamVault.set(id, url);
+      return id;
+    }
+    function readStream(id) { return streamVault.get(id) || ""; }
 
-    let channels = [], favorites = [], activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null;
+    const CAR_BRANDS = [
+      { id: "barzan4k", name: "BARZAN4K", sub: "4K Cockpit", layout: "sport", accent: "#ff2e4d", needle: "#ffd43b", lcd: "#ff2e4d", kmBase: 148, logoSvg: `<img src="${DEFAULT_LOGO}" alt="BARZAN4K" onerror="this.style.display='none'" />` },
+      { id: "bmw", name: "BMW", sub: "M-Performance", layout: "ring", accent: "#00b4ff", needle: "#ff334b", lcd: "#00d8ff", kmBase: 95, logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="28" fill="#111" stroke="#cbd5e1" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="#fff"/><path d="M32 13 A19 19 0 0 1 51 32 L32 32 Z" fill="#009ada"/><path d="M32 51 A19 19 0 0 1 13 32 L32 32 Z" fill="#009ada"/></svg>` },
+      { id: "amg", name: "Mercedes-AMG G 63", sub: "AMG HUD", layout: "luxury", accent: "#ffd43b", needle: "#ff4d4d", lcd: "#38bdf8", kmBase: 112, logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="26" fill="none" stroke="#e2e8f0" stroke-width="3.5"/><path d="M32 8 L32 32 L12 46 M32 32 L52 46" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></svg>` },
+      { id: "supra", name: "Toyota Supra", sub: "GR Cluster", layout: "sport", accent: "#ff7b00", needle: "#ff7b00", lcd: "#facc15", kmBase: 128, logoSvg: `<svg viewBox="0 0 64 64" width="38" height="38"><ellipse cx="32" cy="32" rx="26" ry="18" fill="none" stroke="#e5e7eb" stroke-width="3"/><ellipse cx="32" cy="32" rx="8" ry="17" fill="none" stroke="#e5e7eb" stroke-width="2.5"/></svg>` }
+    ];
+
+    let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [], downloaderCodes = [];
+    let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "m3u", isGroupView = true;
+    let currentLogoData = DEFAULT_LOGO, dlNewLogoData = DOWNLOADER_LOGO, dlEditLogoData = DOWNLOADER_LOGO, editingDlId = null;
     let currentStreamId = "", hlsInstance = null, mpegtsPlayer = null;
-    let hudTimer = null, adminClicks = 0, adminTimer = null, screenLocked = false, subEnabled = false;
-    let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvInstances = [{ hls: null, mpegts: null }, { hls: null, mpegts: null }];
+    let hudTimer = null, satTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
+    let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvSelectedGroups = ["📺 هەموو کەناڵەکان", "📺 هەموو کەناڵەکان"], activeCarBrand = CAR_BRANDS[0];
+    let mvInstances = [{ hls: null, mpegts: null, audioCtx: null, gainNode: null }, { hls: null, mpegts: null, audioCtx: null, gainNode: null }];
+    let engineRunning = true, ecuTick = 1, driveMode = "ECO";
+    let carSignals = { headlight: false, leftTurn: false, rightTurn: false, reverse: false, brake: false, doors: false, trunk: false };
 
-    const playerStage = document.getElementById("playerStage"), smartPlayerWrap = document.getElementById("smartPlayerWrap");
-    const stageCard = document.getElementById("stageCard"), iboHud = document.getElementById("iboHud");
-    const iboUnlockBtn = document.getElementById("iboUnlockBtn"), multiviewStage = document.getElementById("multiviewStage");
+    const viewerLock = document.getElementById("viewerLock"), viewerCodeInput = document.getElementById("viewerCode");
+    const viewerMsg = document.getElementById("viewerMsg"), viewerSuccessBox = document.getElementById("viewerSuccessBox");
+    const adminLock = document.getElementById("adminLock"), adminPanel = document.getElementById("adminPanel");
     const channelsGrid = document.getElementById("channelsGrid"), categoryList = document.getElementById("categoryList");
+    const menuBackdrop = document.getElementById("menuBackdrop"), carLauncherBackdrop = document.getElementById("carLauncherBackdrop");
+    const modeSelect = document.getElementById("modeSelect"), qualitySelect = document.getElementById("qualitySelect");
+    const smartPlayerWrap = document.getElementById("smartPlayerWrap"), multiviewStage = document.getElementById("multiviewStage");
+    const toggleMultiviewBtn = document.getElementById("toggleMultiviewBtn"), stageCard = document.getElementById("stageCard");
+    const stageStatus = document.getElementById("stageStatus"), iptvHud = document.getElementById("iptvHud"), playerStage = document.getElementById("playerStage");
+    const satBanner = document.getElementById("satBanner");
 
-    function closeIboDrawers() {
-      document.getElementById("iboChannelDrawer").classList.remove("open");
-      document.getElementById("iboSearchDrawer").classList.remove("open");
+    function showSatBanner(ch) {
+      if (!ch) return;
+      document.getElementById("satChNum").textContent = String(ch.number).padStart(2, "0");
+      document.getElementById("satChName").textContent = ch.name || "BARZAN 4K";
+      const logo = document.getElementById("satLogo");
+      if (logo) { logo.src = ch.logo || DEFAULT_LOGO; logo.style.display = "block"; }
+      satBanner.classList.remove("hidden");
+      clearTimeout(satTimer);
+      satTimer = setTimeout(() => satBanner.classList.add("hidden"), 5500);
     }
-    function showIboHud(autoHide = true) {
-      if (screenLocked || multiviewEnabled) return;
-      iboHud.classList.remove("hidden");
-      clearTimeout(hudTimer);
-      if (autoHide) hudTimer = setTimeout(() => { closeIboDrawers(); iboHud.classList.add("hidden"); }, 4500);
-    }
+
+    function isAnyFullscreen() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
+    function enterStageFullscreen() { lockLandscapeMode(true); if (!isAnyFullscreen()) { const req = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen; req?.call(playerStage)?.catch?.(() => {}); } }
+    function showHudTemp() { iptvHud.classList.remove("hidden"); clearTimeout(hudTimer); hudTimer = setTimeout(() => iptvHud.classList.add("hidden"), 3000); }
+    function closeAllMvDrawers() { document.getElementById("mvDrawer0")?.classList.remove("open"); document.getElementById("mvDrawer1")?.classList.remove("open"); }
 
     playerStage.addEventListener("click", (e) => {
-      if (multiviewEnabled) return;
-      if (screenLocked) { iboUnlockBtn.classList.remove("hidden"); return; }
-      if (e.target.closest("#iboHud, .ibo-drawer, #iboUnlockBtn")) return;
-      if (iboHud.classList.contains("hidden")) showIboHud(true);
-      else { closeIboDrawers(); iboHud.classList.add("hidden"); }
-    });
-
-    function syncIboInfo(ch) {
-      if (!ch) return;
-      const label = `${String(ch.number).padStart(2, "0")} ${ch.name}`;
-      document.getElementById("iboTopTitle").textContent = ch.name;
-      document.getElementById("iboChName").textContent = label;
-      const logo = document.getElementById("iboChLogo");
-      logo.src = ch.logo || DEFAULT_LOGO; logo.style.display = "block";
-      const favBtn = document.getElementById("iboFavBtn");
-      const isFav = favorites.includes(ch.name);
-      favBtn.textContent = isFav ? "♥" : "♡";
-      favBtn.classList.toggle("active", isFav);
-    }
-
-    function updateResolutionTag(video) {
-      const w = video?.videoWidth || 720, h = video?.videoHeight || 576;
-      document.getElementById("iboResTag").textContent = `| ${w}x${h}`;
-    }
-
-    function setScreenLock(locked) {
-      screenLocked = locked;
-      closeIboDrawers();
-      iboHud.classList.toggle("hidden", locked);
-      iboUnlockBtn.classList.toggle("hidden", !locked);
-      document.getElementById("iboLockBtn").textContent = locked ? "🔒" : "🔓";
-    }
-    document.getElementById("iboLockBtn").addEventListener("click", () => setScreenLock(true));
-    iboUnlockBtn.addEventListener("click", () => { setScreenLock(false); showIboHud(true); });
-    document.getElementById("iboBackBtn").addEventListener("click", () => {
-      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-      else { closeIboDrawers(); iboHud.classList.add("hidden"); }
-    });
-    document.getElementById("iboFsBtn").addEventListener("click", () => {
-      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-      else playerStage.requestFullscreen?.().catch(() => {});
-    });
-    document.getElementById("iboPlayBtn").addEventListener("click", () => {
-      const vid = smartPlayerWrap.querySelector("video");
-      if (!vid) return;
-      if (vid.paused) { vid.play().catch(() => {}); document.getElementById("iboPlayBtn").textContent = "❚❚"; }
-      else { vid.pause(); document.getElementById("iboPlayBtn").textContent = "▶"; }
-      showIboHud(true);
-    });
-    document.getElementById("iboPrevBtn").addEventListener("click", () => stepChannel(-1));
-    document.getElementById("iboNextBtn").addEventListener("click", () => stepChannel(1));
-    document.getElementById("iboSubBtn").addEventListener("click", (e) => {
-      subEnabled = !subEnabled;
-      e.currentTarget.classList.toggle("active", subEnabled);
-      document.getElementById("iboEpgLeft").textContent = subEnabled ? "CC / Subtitles: ON" : "No Information";
-    });
-    document.getElementById("iboAudioBtn").addEventListener("click", () => {
-      const sel = document.getElementById("qualitySelect");
-      const order = ["AUTO", "4K", "HD", "SD"];
-      sel.value = order[(order.indexOf(sel.value) + 1) % order.length];
-      if (currentStreamId) runPlayerMode(currentStreamId, document.getElementById("modeSelect").value);
-      showIboHud(true);
-    });
-    document.getElementById("iboFavBtn").addEventListener("click", () => {
-      const ch = channels.find(c => c.number === activeChannelNum);
-      if (!ch) return;
-      if (favorites.includes(ch.name)) favorites = favorites.filter(x => x !== ch.name);
-      else favorites.push(ch.name);
-      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-      syncIboInfo(ch); renderCategoryList(); renderChannels();
-    });
-    document.getElementById("iboListBtn").addEventListener("click", () => {
-      const drawer = document.getElementById("iboChannelDrawer");
-      const open = !drawer.classList.contains("open");
-      closeIboDrawers();
-      if (!open) return;
-      drawer.innerHTML = channels.map(c => `<button type="button" class="ibo-drawer-item ${c.number === activeChannelNum ? "active" : ""}" data-num="${c.number}"><img src="${c.logo || DEFAULT_LOGO}" onerror="this.style.display='none'"/><span>${String(c.number).padStart(2,"0")} • ${c.name}</span></button>`).join("");
-      drawer.querySelectorAll(".ibo-drawer-item").forEach(btn => btn.addEventListener("click", () => {
-        const ch = channels.find(x => x.number === Number(btn.dataset.num));
-        if (ch) playChannel(ch);
-        closeIboDrawers();
-      }));
-      drawer.classList.add("open");
-      showIboHud(false);
-    });
-    document.getElementById("iboSearchBtn").addEventListener("click", () => {
-      const drawer = document.getElementById("iboSearchDrawer");
-      const open = !drawer.classList.contains("open");
-      closeIboDrawers();
-      if (open) { drawer.classList.add("open"); document.getElementById("iboSearchInput").focus(); showIboHud(false); }
-    });
-    document.getElementById("iboSearchInput").addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      const box = document.getElementById("iboSearchResults");
-      const hits = channels.filter(c => c.name.toLowerCase().includes(q)).slice(0, 20);
-      box.innerHTML = hits.map(c => `<button type="button" class="ibo-drawer-item" data-num="${c.number}"><span>${String(c.number).padStart(2,"0")} • ${c.name}</span></button>`).join("");
-      box.querySelectorAll(".ibo-drawer-item").forEach(btn => btn.addEventListener("click", () => {
-        const ch = channels.find(x => x.number === Number(btn.dataset.num));
-        if (ch) playChannel(ch);
-        closeIboDrawers();
-      }));
-    });
-    document.getElementById("iboBrightness").addEventListener("input", (e) => {
-      smartPlayerWrap.style.filter = `brightness(${e.target.value}%)`;
-      showIboHud(true);
-    });
-    document.getElementById("iboVolume").addEventListener("input", (e) => {
-      const v = Number(e.target.value);
-      const vid = smartPlayerWrap.querySelector("video");
-      if (vid) { vid.volume = v / 100; vid.muted = v === 0; }
-      document.getElementById("iboVolIcon").textContent = v === 0 ? "🔇" : "🔊";
-      showIboHud(true);
-    });
-
-    function destroySmartPlayer() {
-      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
-      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
-      smartPlayerWrap.innerHTML = ""; smartPlayerWrap.classList.remove("active");
-    }
-    function attachStream(video, src, instRef) {
-      const lower = (src || "").toLowerCase();
-      if (!src) return;
-      if (lower.includes("youtube.com") || lower.includes("youtu.be") || lower.includes("/embed")) {
-        const iframe = document.createElement("iframe");
-        iframe.src = src; iframe.allow = "autoplay; fullscreen; encrypted-media"; iframe.allowFullscreen = true;
-        video.parentElement.innerHTML = ""; video.parentElement.appendChild(iframe);
+      if (multiviewEnabled) {
+        if (e.target.closest(".mv-controls, .mv-drawer-overlay")) return;
+        const pane = e.target.closest(".mv-pane");
+        if (pane) {
+          const idx = Number(pane.dataset.pane || 0);
+          const drawer = document.getElementById(`mvDrawer${idx}`);
+          if (drawer?.classList.contains("open")) drawer.classList.remove("open");
+          else { closeAllMvDrawers(); mvSelectedGroups[idx] = channels[mvIndices[idx]]?.category || "📺 هەموو کەناڵەکان"; renderMvDrawer(idx); drawer?.classList.add("open"); }
+        }
         return;
       }
-      if (window.Hls && Hls.isSupported() && lower.includes(".m3u8")) {
-        const hls = new Hls({ enableWorker: true, lowLatencyMode: true });
+      if (e.target.closest("button, input, select")) { showHudTemp(); return; }
+      if (iptvHud.classList.contains("hidden")) showHudTemp(); else { clearTimeout(hudTimer); iptvHud.classList.add("hidden"); }
+    });
+
+    function renderMvDrawer(paneIdx) {
+      const groupsCol = document.getElementById(`mvGroups${paneIdx}`), channelsCol = document.getElementById(`mvChannels${paneIdx}`);
+      if (!groupsCol || !channelsCol) return;
+      groupsCol.innerHTML = "";
+      getAllCategories().forEach(cat => {
+        const gBtn = document.createElement("button"); gBtn.type = "button";
+        gBtn.className = "mv-group-btn" + (normalizeCat(cat) === normalizeCat(mvSelectedGroups[paneIdx]) ? " active" : "");
+        gBtn.textContent = `${cat} (${getCategoryCount(cat)})`;
+        gBtn.addEventListener("click", () => { mvSelectedGroups[paneIdx] = cat; renderMvDrawer(paneIdx); });
+        groupsCol.appendChild(gBtn);
+      });
+      channelsCol.innerHTML = "";
+      const norm = normalizeCat(mvSelectedGroups[paneIdx]);
+      const list = norm === "📺 هەموو کەناڵەکان" ? channels : norm === "⭐ دڵخوازەکان" ? channels.filter(c => favorites.includes(c.name)) : channels.filter(c => normalizeCat(c.category) === norm);
+      list.forEach(ch => {
+        const chIdx = channels.findIndex(x => x.number === ch.number);
+        const item = document.createElement("button"); item.type = "button"; item.className = "mv-ch-item" + (mvIndices[paneIdx] === chIdx ? " active" : "");
+        item.innerHTML = `<img src="${ch.logo || DEFAULT_LOGO}" onerror="this.style.display='none'" /><span>${String(ch.number).padStart(2, "0")} • ${ch.name}</span>`;
+        item.addEventListener("click", () => { if (chIdx >= 0) { mvIndices[paneIdx] = chIdx; loadMultiviewPane(paneIdx); } document.getElementById(`mvDrawer${paneIdx}`)?.classList.remove("open"); });
+        channelsCol.appendChild(item);
+      });
+    }
+
+    function lockLandscapeMode(enable) {
+      document.body.classList.toggle("force-landscape", enable);
+      try { if (enable && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); else if (!enable && screen.orientation && screen.orientation.unlock && !isAnyFullscreen()) screen.orientation.unlock(); } catch {}
+    }
+    document.addEventListener("fullscreenchange", () => { if (isAnyFullscreen()) lockLandscapeMode(true); else if (!multiviewEnabled && !stayFullscreenOnSwitch) lockLandscapeMode(false); });
+
+    function closeCarLauncher(fromPopstate = false) { document.body.classList.remove("car-landscape-mode"); carLauncherBackdrop.classList.add("hidden"); if (!fromPopstate && carHistoryPushed) { carHistoryPushed = false; try { history.back(); } catch {} } }
+    window.addEventListener("popstate", () => {
+      if (!carLauncherBackdrop.classList.contains("hidden")) { carHistoryPushed = false; closeCarLauncher(true); return; }
+      if (multiviewEnabled) { mvHistoryPushed = false; setMultiviewMode(false, true); showHudTemp(); }
+    });
+
+    function saveSharedCarConfig() { try { localStorage.setItem(CAR_CONFIG_KEY, JSON.stringify({ brandId: activeCarBrand.id, driveMode })); } catch {} }
+    function loadSharedCarConfig() { try { const cfg = JSON.parse(localStorage.getItem(CAR_CONFIG_KEY) || "null"); if (!cfg) return; const found = CAR_BRANDS.find(b => b.id === cfg.brandId); if (found) activeCarBrand = found; if (cfg.driveMode) driveMode = cfg.driveMode; } catch {} }
+
+    function buildRpmScale(cx, cy, rOuter, rInner, rText, activeVal, accentColor) {
+      const startDeg = 135, endDeg = 405; let out = "";
+      for (let v = 1; v <= 8; v++) {
+        const deg = startDeg + (endDeg - startDeg) * ((v - 1) / 7), rad = deg * Math.PI / 180;
+        const isLit = v <= activeVal, col = v >= 7 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
+        out += `<line x1="${(cx + Math.cos(rad)*rInner).toFixed(1)}" y1="${(cy + Math.sin(rad)*rInner).toFixed(1)}" x2="${(cx + Math.cos(rad)*rOuter).toFixed(1)}" y2="${(cy + Math.sin(rad)*rOuter).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+        out += `<text x="${(cx + Math.cos(rad)*rText).toFixed(1)}" y="${(cy + Math.sin(rad)*rText + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="16" font-weight="900">${v}</text>`;
+        if (v < 8) {
+          const midRad = (deg + ((endDeg - startDeg) / 7) * 0.5) * Math.PI / 180, midLit = (v + 0.5) <= activeVal;
+          const midCol = (v + 0.5) >= 7 ? "#ff3b5c" : (midLit ? accentColor : "rgba(203,213,225,0.65)");
+          out += `<line x1="${(cx + Math.cos(midRad)*(rInner+4)).toFixed(1)}" y1="${(cy + Math.sin(midRad)*(rInner+4)).toFixed(1)}" x2="${(cx + Math.cos(midRad)*rOuter).toFixed(1)}" y2="${(cy + Math.sin(midRad)*rOuter).toFixed(1)}" stroke="${midCol}" stroke-width="2" stroke-linecap="round"/>`;
+        }
+      }
+      return out;
+    }
+    function buildSpeedScale(cx, cy, rOuter, rInner, rText, activeSpeed, accentColor) {
+      const values = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220], startDeg = 135, endDeg = 405; let out = "";
+      values.forEach((val, idx) => {
+        const deg = startDeg + (endDeg - startDeg) * (idx / (values.length - 1)), rad = deg * Math.PI / 180;
+        const col = val >= 200 ? "#ff3b5c" : (activeSpeed >= val ? accentColor : "#cbd5e1");
+        out += `<line x1="${(cx + Math.cos(rad)*rInner).toFixed(1)}" y1="${(cy + Math.sin(rad)*rInner).toFixed(1)}" x2="${(cx + Math.cos(rad)*rOuter).toFixed(1)}" y2="${(cy + Math.sin(rad)*rOuter).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+        out += `<text x="${(cx + Math.cos(rad)*rText).toFixed(1)}" y="${(cy + Math.sin(rad)*rText + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="13.5" font-weight="900">${val}</text>`;
+        if (idx < values.length - 1) {
+          const midRad = (deg + ((endDeg - startDeg) / (values.length - 1)) * 0.5) * Math.PI / 180, midVal = val + 10;
+          const midCol = midVal >= 200 ? "#ff3b5c" : (activeSpeed >= midVal ? accentColor : "rgba(203,213,225,0.65)");
+          out += `<line x1="${(cx + Math.cos(midRad)*(rInner+4)).toFixed(1)}" y1="${(cy + Math.sin(midRad)*(rInner+4)).toFixed(1)}" x2="${(cx + Math.cos(midRad)*rOuter).toFixed(1)}" y2="${(cy + Math.sin(midRad)*rOuter).toFixed(1)}" stroke="${midCol}" stroke-width="2" stroke-linecap="round"/>`;
+        }
+      });
+      return out;
+    }
+    function renderFuelGaugeSvg(fuelPct, accentColor) {
+      const steps = [60, 50, 40, 30, 20, 10]; let ticks = "";
+      steps.forEach((val, i) => {
+        const y = 74 + i * 28, col = val <= 10 ? "#ff3b5c" : (fuelPct >= val ? "#ffd43b" : "#cbd5e1");
+        ticks += `<text x="34" y="${y+5}" text-anchor="middle" fill="${col}" font-size="15.5" font-weight="900">${val}</text><line x1="64" y1="${y}" x2="77" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
+        if (i < steps.length - 1) ticks += `<line x1="66" y1="${y+14}" x2="75" y2="${y+14}" stroke="rgba(226,232,240,0.45)" stroke-width="1.3"/>`;
+      });
+      const needleY = 214 - ((Math.max(0, Math.min(60, fuelPct)) / 60) * 140);
+      return `<g transform="translate(580,50)"><rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><text x="52" y="25" text-anchor="middle" fill="#ffd43b" font-size="13.5" font-weight="900">⛽ بەنزین</text>${ticks}<polygon points="88,${needleY} 100,${needleY-6} 100,${needleY+6}" fill="${accentColor}"/></g>`;
+    }
+    function renderTempGaugeSvg(tempPct) {
+      const marks = [100, 80, 60, 40, 20, 0]; let ticks = "";
+      marks.forEach((val, i) => {
+        const y = 74 + i * 28, col = val >= 90 ? "#ff3b5c" : (val <= 20 ? "#38bdf8" : "#e2e8f0"), label = val === 100 ? "H" : (val === 0 ? "C" : String(val));
+        ticks += `<line x1="27" y1="${y}" x2="40" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/><text x="72" y="${y+5}" text-anchor="middle" fill="${col}" font-size="15.5" font-weight="900">${label}</text>`;
+        if (i < marks.length - 1) ticks += `<line x1="29" y1="${y+14}" x2="38" y2="${y+14}" stroke="rgba(226,232,240,0.45)" stroke-width="1.3"/>`;
+      });
+      const needleY = 214 - ((Math.max(0, Math.min(100, tempPct)) / 100) * 140);
+      return `<g transform="translate(356,50)"><rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><text x="52" y="25" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="900">🌡️ حەماوە</text>${ticks}<polygon points="16,${needleY} 4,${needleY-6} 4,${needleY+6}" fill="#38bdf8"/></g>`;
+    }
+    function renderCarCenterSilhouette(s, blinkOn) {
+      return `<g transform="translate(520,188)"><rect x="-24" y="-52" width="48" height="104" rx="16" fill="#131c2e" stroke="#94a3b8" stroke-width="2"/><rect x="-17" y="-34" width="34" height="24" rx="5" fill="#0b1220" stroke="#475569" stroke-width="1.2"/><rect x="-16" y="12" width="32" height="20" rx="5" fill="#0b1220" stroke="${s.trunk ? "#facc15" : "#334155"}" stroke-width="2"/><ellipse cx="-14" cy="-45" rx="6" ry="3.5" fill="${s.headlight ? "#7dd3fc" : "#475569"}"/><ellipse cx="14" cy="-45" rx="6" ry="3.5" fill="${s.headlight ? "#7dd3fc" : "#475569"}"/><rect x="-19" y="42" width="13" height="6" rx="2" fill="${s.brake ? "#ff3b5c" : (s.reverse ? "#facc15" : "#64748b")}"/><rect x="6" y="42" width="13" height="6" rx="2" fill="${s.brake ? "#ff3b5c" : (s.reverse ? "#facc15" : "#64748b")}"/><polygon points="-38,-9 -48,0 -38,9" fill="${s.leftTurn && blinkOn ? "#4ade80" : "#1e293b"}"/><polygon points="38,-9 48,0 38,9" fill="${s.rightTurn && blinkOn ? "#4ade80" : "#1e293b"}"/><line x1="-25" y1="-16" x2="-25" y2="18" stroke="${s.doors ? "#ff4d6d" : "#334155"}" stroke-width="3.5" stroke-linecap="round"/><line x1="25" y1="-16" x2="25" y2="18" stroke="${s.doors ? "#ff4d6d" : "#334155"}" stroke-width="3.5" stroke-linecap="round"/></g>`;
+    }
+    function renderClusterSvg(brand) {
+      const rpmVal = Math.max(1, Math.min(8, Number((2.4 + Math.sin(ecuTick * 0.8) * 1.1).toFixed(1)))), speedVal = Math.max(20, Math.min(220, Math.round(78 + Math.cos(ecuTick * 0.55) * 34)));
+      const fuelPct = Math.round(48 + Math.sin(ecuTick * 0.15) * 8), tempPct = Math.round(54 + Math.cos(ecuTick * 0.2) * 6);
+      return `<svg viewBox="0 0 1040 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="dialGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="${brand.accent}" stop-opacity="0.22"/><stop offset="70%" stop-color="#0b1220" stop-opacity="0.92"/><stop offset="100%" stop-color="#060911" stop-opacity="1"/></radialGradient></defs><rect width="1040" height="330" fill="#090c14"/><circle cx="200" cy="170" r="130" fill="url(#dialGlow)"/>${buildRpmScale(200,170,124,110,91,rpmVal,brand.accent)}<text x="200" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">زەختی مەکینە</text><text x="200" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="23" font-weight="900">${rpmVal}</text><g transform="translate(200,170) rotate(${-135+((rpmVal-1)/7)*270})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g><circle cx="200" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/><rect x="342" y="26" width="356" height="278" rx="20" fill="#080e1a"/>${renderTempGaugeSvg(tempPct)}${renderCarCenterSilhouette(carSignals,(ecuTick%2)===0)}${renderFuelGaugeSvg(fuelPct,brand.accent)}<text x="488" y="64" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">${speedVal}</text><text x="488" y="78" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="800">KM/H</text><rect x="526" y="46" width="40" height="26" rx="6" fill="#141e33" stroke="${brand.accent}" stroke-width="1.4"/><text x="546" y="65" text-anchor="middle" fill="#ffd43b" font-size="15" font-weight="900">${carSignals.reverse?"R":"D"}</text><circle cx="840" cy="170" r="130" fill="url(#dialGlow)"/>${buildSpeedScale(840,170,124,110,89,speedVal,brand.accent)}<text x="840" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">KM/H</text><text x="840" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="22" font-weight="900">${speedVal}</text><g transform="translate(840,170) rotate(${-135+((speedVal-20)/200)*270})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g><circle cx="840" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/></svg>`;
+    }
+
+    function selectCarBrand(brand, enterLandscape = false) { activeCarBrand = brand; document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent); document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand); if (enterLandscape) document.body.classList.add("car-landscape-mode"); if (isAdminUnlocked()) saveSharedCarConfig(); }
+    function renderCarBrandsGrid() { const grid = document.getElementById("carBrandsGrid"); grid.innerHTML = ""; CAR_BRANDS.forEach(b => { const card = document.createElement("div"); card.className = "car-brand-card" + (b.id === activeCarBrand.id ? " active" : ""); card.innerHTML = `<div class="car-logo-svg-wrap">${b.logoSvg}</div><div><div class="car-brand-name">${b.name}</div><div class="car-brand-sub">${b.sub}</div></div>`; card.addEventListener("click", () => selectCarBrand(b, true)); grid.appendChild(card); }); }
+    document.getElementById("menuCarLauncherBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); ecuTick = 1; loadSharedCarConfig(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false); carLauncherBackdrop.classList.remove("hidden"); if (!carHistoryPushed) { try { history.pushState({ carLauncher: 1 }, ""); carHistoryPushed = true; } catch {} } });
+    function adjustCarVolume(delta) { const slider = document.getElementById("volumeSlider"); const nextVal = Math.max(0, Math.min(100, Number(slider.value || 80) + delta)); slider.value = String(nextVal); document.getElementById("volumeVal").textContent = `${nextVal}%`; const vid = smartPlayerWrap.querySelector("video"); if (vid) { vid.volume = nextVal / 100; vid.muted = nextVal === 0; } }
+    document.getElementById("carVolUpBtn").addEventListener("click", () => adjustCarVolume(10));
+    document.getElementById("carVolDownBtn").addEventListener("click", () => adjustCarVolume(-10));
+    document.getElementById("carNavSquare").addEventListener("click", () => document.body.classList.toggle("car-landscape-mode"));
+    document.getElementById("carNavCircle").addEventListener("click", () => document.body.classList.remove("car-landscape-mode"));
+    document.getElementById("carNavBack").addEventListener("click", () => closeCarLauncher(false));
+    document.getElementById("carSwitchBtn").addEventListener("click", () => document.body.classList.remove("car-landscape-mode"));
+    document.getElementById("closeCarLauncherBtn").addEventListener("click", () => closeCarLauncher(false));
+    document.getElementById("carMxBtn").addEventListener("click", () => { try { window.location.href = "intent://#Intent;package=com.mxtech.videoplayer.ad;action=android.intent.action.MAIN;end"; } catch {} });
+
+    function saveDownloaderCodes() { try { localStorage.setItem(DOWNLOADER_KEY, JSON.stringify(downloaderCodes)); } catch {} }
+    function loadDownloaderCodes() {
+      try { const saved = JSON.parse(localStorage.getItem(DOWNLOADER_KEY) || "null"); downloaderCodes = Array.isArray(saved) ? saved : [{ id: "dl_1", name: "Downloader", code: "28907", logo: DOWNLOADER_LOGO }, { id: "dl_2", name: "MX Player", code: "73921", logo: DOWNLOADER_LOGO }]; }
+      catch { downloaderCodes = []; }
+    }
+    function openDownloaderLightbox(item) { if (!isAdminUnlocked()) return; document.getElementById("dlLightboxImg").src = item.logo || DOWNLOADER_LOGO; document.getElementById("dlLightboxCaption").textContent = `${item.name} • ${item.code}`; document.getElementById("dlLightbox").classList.remove("hidden"); }
+    function renderDownloaderSection() {
+      const isAdmin = isAdminUnlocked(), adminForm = document.getElementById("downloaderAdminForm");
+      adminForm.classList.toggle("hidden", !isAdmin); adminForm.style.display = isAdmin ? "block" : "none";
+      const grid = document.getElementById("downloaderGrid"); grid.innerHTML = "";
+      if (!downloaderCodes.length) { grid.innerHTML = `<div class="msg" style="grid-column:1/-1;margin:0;">هیچ کۆدێک زیاد نەکراوە.</div>`; return; }
+      downloaderCodes.forEach(item => {
+        const card = document.createElement("div"); card.className = "dl-card";
+        card.innerHTML = `<img src="${item.logo || DOWNLOADER_LOGO}" alt="${item.name}" onerror="this.src='${DOWNLOADER_LOGO}'" /><div class="dl-meta"><div class="dl-name">${item.name}</div><div class="dl-code">${item.code}</div></div>`;
+        let pressTimer = null, longPressed = false;
+        card.addEventListener("pointerdown", () => { if (!isAdmin) return; longPressed = false; pressTimer = setTimeout(() => { longPressed = true; openDlEditModal(item); }, 2000); });
+        card.addEventListener("pointerup", () => clearTimeout(pressTimer)); card.addEventListener("pointerleave", () => clearTimeout(pressTimer)); card.addEventListener("pointercancel", () => clearTimeout(pressTimer));
+        card.querySelector("img").addEventListener("click", (e) => { if (!isAdmin) return; e.stopPropagation(); if (!longPressed) openDownloaderLightbox(item); });
+        card.addEventListener("click", () => { if (longPressed) return; navigator.clipboard?.writeText?.(item.code)?.catch?.(() => {}); document.getElementById("dlMsg").textContent = `کۆدی (${item.code}) کۆپی کرا ✅`; });
+        grid.appendChild(card);
+      });
+    }
+    function openDlEditModal(item) { if (!isAdminUnlocked()) return; editingDlId = item.id; document.getElementById("editDlName").value = item.name; document.getElementById("editDlCode").value = item.code; dlEditLogoData = item.logo || DOWNLOADER_LOGO; document.getElementById("editDlLogoPreview").src = dlEditLogoData; document.getElementById("dlEditModal").classList.remove("hidden"); }
+    document.getElementById("toggleDownloaderBtn").addEventListener("click", () => { document.getElementById("downloaderBox").classList.toggle("hidden"); renderDownloaderSection(); });
+    document.getElementById("dlLogoPick").addEventListener("click", () => { if (isAdminUnlocked()) document.getElementById("dlLogoFile").click(); });
+    document.getElementById("dlLogoFile").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { dlNewLogoData = r.result; document.getElementById("dlLogoPreview").src = dlNewLogoData; }; r.readAsDataURL(f); });
+    document.getElementById("saveDownloaderBtn").addEventListener("click", () => { if (!isAdminUnlocked()) return; const name = document.getElementById("dlAppName").value.trim(), code = document.getElementById("dlCodeInput").value.trim(); if (!name || !code) { document.getElementById("dlMsg").textContent = "ناوی بەرنامە و کۆد بنووسە."; return; } downloaderCodes.push({ id: "dl_" + Date.now(), name, code, logo: dlNewLogoData || DOWNLOADER_LOGO }); saveDownloaderCodes(); document.getElementById("dlAppName").value = ""; document.getElementById("dlCodeInput").value = ""; dlNewLogoData = DOWNLOADER_LOGO; document.getElementById("dlLogoPreview").src = DOWNLOADER_LOGO; document.getElementById("dlMsg").textContent = "پاشەکەوت کرا ✅"; renderDownloaderSection(); });
+    document.getElementById("editDlLogoPick").addEventListener("click", () => { if (isAdminUnlocked()) document.getElementById("editDlLogoFile").click(); });
+    document.getElementById("editDlLogoFile").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { dlEditLogoData = r.result; document.getElementById("editDlLogoPreview").src = dlEditLogoData; }; r.readAsDataURL(f); });
+    document.getElementById("updateDlBtn").addEventListener("click", () => { if (!isAdminUnlocked()) return; const idx = downloaderCodes.findIndex(x => x.id === editingDlId); if (idx >= 0) { downloaderCodes[idx].name = document.getElementById("editDlName").value.trim() || downloaderCodes[idx].name; downloaderCodes[idx].code = document.getElementById("editDlCode").value.trim() || downloaderCodes[idx].code; downloaderCodes[idx].logo = dlEditLogoData || DOWNLOADER_LOGO; saveDownloaderCodes(); renderDownloaderSection(); } document.getElementById("dlEditModal").classList.add("hidden"); });
+    document.getElementById("deleteDlBtn").addEventListener("click", () => { if (!isAdminUnlocked()) return; downloaderCodes = downloaderCodes.filter(x => x.id !== editingDlId); saveDownloaderCodes(); renderDownloaderSection(); document.getElementById("dlEditModal").classList.add("hidden"); });
+    document.getElementById("cancelDlEditBtn").addEventListener("click", () => document.getElementById("dlEditModal").classList.add("hidden"));
+
+    function unlockViewer() {
+      const val = (viewerCodeInput.value || "").replace(/\s+/g, "").toLowerCase();
+      if (val === VIEWER_PASS.toLowerCase()) { try { sessionStorage.setItem("barzan_viewer_ok", "1"); } catch {} viewerMsg.textContent = ""; viewerSuccessBox.classList.remove("hidden"); setTimeout(() => { viewerLock.classList.add("hidden"); viewerSuccessBox.classList.add("hidden"); }, 1600); }
+      else { viewerSuccessBox.classList.add("hidden"); viewerMsg.textContent = "کۆدی بینەر هەڵەیە (barzantv4k)."; }
+    }
+    document.getElementById("unlockViewerBtn").addEventListener("click", unlockViewer);
+    viewerCodeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); unlockViewer(); } });
+    document.getElementById("rotateDashBtn").addEventListener("click", () => lockLandscapeMode(!document.body.classList.contains("force-landscape")));
+    modeSelect.addEventListener("change", () => { if (!multiviewEnabled && currentStreamId) runPlayerMode(currentStreamId, modeSelect.value); });
+
+    function setQuality(q) { qualitySelect.value = q; document.querySelectorAll(".hud-q-btn").forEach(b => b.classList.toggle("active", b.dataset.q === q)); if (multiviewEnabled) { loadMultiviewPane(0); loadMultiviewPane(1); } else if (currentStreamId) runPlayerMode(currentStreamId, modeSelect.value); showHudTemp(); }
+    qualitySelect.addEventListener("change", () => setQuality(qualitySelect.value));
+    document.querySelectorAll(".hud-q-btn").forEach(b => b.addEventListener("click", () => setQuality(b.dataset.q)));
+
+    document.getElementById("brightnessSlider").addEventListener("input", (e) => { const v = e.target.value; document.getElementById("brightnessVal").textContent = `${v}%`; smartPlayerWrap.style.filter = `brightness(${v}%)`; showHudTemp(); });
+    document.getElementById("volumeSlider").addEventListener("input", (e) => { const v = e.target.value; document.getElementById("volumeVal").textContent = `${v}%`; const vid = smartPlayerWrap.querySelector("video"); if (vid) { vid.volume = v / 100; vid.muted = v == 0; } showHudTemp(); });
+    document.getElementById("hudPlayPause").addEventListener("click", () => { const vid = smartPlayerWrap.querySelector("video"); if (!vid) return; if (vid.paused) { vid.play().catch(() => {}); document.getElementById("hudPlayPause").textContent = "❚❚"; } else { vid.pause(); document.getElementById("hudPlayPause").textContent = "▶"; } showHudTemp(); });
+    document.getElementById("hudPrevCh").addEventListener("click", () => stepChannel(-1));
+    document.getElementById("hudNextCh").addEventListener("click", () => stepChannel(1));
+    document.getElementById("hudFsBtn").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); else enterStageFullscreen(); });
+    document.getElementById("hudSettingsPill").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); document.getElementById("playerControls").scrollIntoView({ behavior: "smooth" }); });
+    document.getElementById("hudMvPill").addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
+    document.getElementById("hudMorePill").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); isGroupView = true; renderChannels(); channelsGrid.scrollIntoView({ behavior: "smooth" }); });
+
+    function stepChannel(dir) { if (!channels.length) return; stayFullscreenOnSwitch = isAnyFullscreen(); const curIdx = activeChannelNum ? activeChannelNum - 1 : 0; const nextIdx = ((curIdx + dir) % channels.length + channels.length) % channels.length; playChannel(channels[nextIdx]); if (stayFullscreenOnSwitch) enterStageFullscreen(); setTimeout(() => { stayFullscreenOnSwitch = false; }, 500); }
+    function isAdminUnlocked() { try { return sessionStorage.getItem("barzan_admin_ok") === "1"; } catch { return false; } }
+    function normalizeCat(cat) { return (cat || "📡 گشتی").replace(/\s+/g, " ").trim(); }
+
+    function updateHeaderClock() {
+      const now = new Date(), hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0"), ss = String(now.getSeconds()).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0"), mo = String(now.getMonth() + 1).padStart(2, "0"), yy = now.getFullYear();
+      const days = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"], dayName = days[now.getDay()];
+      document.getElementById("headerClockMain").textContent = `${hh}:${mm} • ${dd}/${mo}/${yy}`;
+      document.getElementById("headerClockDay").textContent = dayName;
+      document.getElementById("satTime").textContent = `${hh}:${mm}`; document.getElementById("satDate").textContent = `${dd}/${mo}/${yy}`; document.getElementById("satDay").textContent = dayName;
+      document.getElementById("carDateLine").innerHTML = `${dd}/${mo}/${yy} • <span class="day-green">${dayName}</span>`;
+      document.getElementById("carClockUnder").textContent = `${hh}:${mm}:${ss}`;
+      document.getElementById("carBarzanDt").innerHTML = `${dd}/${mo}/${yy} • ${hh}:${mm}:${ss} • <span class="day-green">${dayName}</span>`;
+      if (!carLauncherBackdrop.classList.contains("hidden")) { if (engineRunning) ecuTick++; document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand); }
+    }
+
+    document.getElementById("hamburgerBtn").addEventListener("click", () => { renderDownloaderSection(); menuBackdrop.classList.remove("hidden"); });
+    document.getElementById("closeMenuBtn").addEventListener("click", () => menuBackdrop.classList.add("hidden"));
+    menuBackdrop.addEventListener("click", () => menuBackdrop.classList.add("hidden"));
+    document.getElementById("menuSettingsBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); document.getElementById("playerControls").scrollIntoView({ behavior: "smooth" }); });
+    document.getElementById("menuAllChannelsBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); isGroupView = false; activeCategory = "📺 هەموو کەناڵەکان"; renderCategoryList(); renderChannels(); });
+    document.getElementById("menuLogoutBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); try { sessionStorage.removeItem("barzan_viewer_ok"); sessionStorage.removeItem("barzan_admin_ok"); } catch {} adminPanel.classList.add("hidden"); renderDownloaderSection(); viewerCodeInput.value = ""; viewerSuccessBox.classList.add("hidden"); viewerLock.classList.remove("hidden"); });
+
+    function sanitizeSource(raw) { const v = (raw || "").trim(); if (!v) return ""; const iframeMatch = v.match(/src=["']([^"']+)["']/i), urlMatch = v.match(/(https?:\/\/[^\s"'<>]+)/i); const clean = iframeMatch ? iframeMatch[1].trim() : (urlMatch ? urlMatch[1].trim() : v); if (/^(https?:\/\/|rtmp:\/\/)/i.test(clean)) return clean; if (/eja\.tv/i.test(clean)) return clean.startsWith("http") ? clean : "https://" + clean; if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(clean)) return "https://" + clean; return clean; }
+    function parseM3uText(text, sourceType = "M3U") { const lines = (text || "").split(/\r?\n/), parsed = []; let pendingName = "", pendingLogo = DEFAULT_LOGO, pendingCat = "📡 گشتی"; for (const rawLine of lines) { const line = rawLine.trim(); if (!line) continue; if (line.startsWith("#EXTINF")) { const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i), groupMatch = line.match(/group-title=["']([^"']+)["']/i), commaIdx = line.lastIndexOf(","); pendingName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : "کەناڵ"; if (logoMatch) pendingLogo = logoMatch[1].trim(); if (groupMatch) pendingCat = normalizeCat(groupMatch[1]); } else if (!line.startsWith("#")) { parsed.push({ name: pendingName || `${sourceType} Channel`, category: pendingCat, logo: pendingLogo || DEFAULT_LOGO, streamId: storeStream(sanitizeSource(line)), sourceType }); pendingName = ""; pendingLogo = DEFAULT_LOGO; pendingCat = "📡 گشتی"; } } return parsed; }
+    function rebuildCombinedChannels() {
+      const activeShared = sharedChannels.filter(c => { if (!c.serverId) return true; const srv = sharedServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; });
+      const activeViewer = viewerChannels.filter(c => { if (!c.serverId) return true; const srv = viewerServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; });
+      channels = [...activeShared, ...activeViewer].map((c, idx) => ({ ...c, number: idx + 1 }));
+    }
+    function saveSharedChannels() { localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedChannels.map(({ url, ...rest }) => rest))); localStorage.setItem(SHARED_SERVERS_META_KEY, JSON.stringify(sharedServers)); rebuildCombinedChannels(); }
+    function saveViewerChannels() { localStorage.setItem(VIEWER_SERVER_KEY, JSON.stringify(viewerChannels.map(({ url, ...rest }) => rest))); localStorage.setItem(VIEWER_SERVERS_META_KEY, JSON.stringify(viewerServers)); rebuildCombinedChannels(); }
+    function saveFavorites() { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); }
+
+    function renderSavedServersList() {
+      const box = document.getElementById("savedServersList"); box.innerHTML = ""; const adminMode = isAdminUnlocked();
+      const renderGroup = (list, isShared) => {
+        list.forEach(srv => {
+          const card = document.createElement("div"); card.className = "srv-item";
+          card.innerHTML = `<div class="srv-item-top"><span class="srv-name">${srv.name}</span><span>${srv.type}</span></div><div class="srv-meta">${srv.count} کەناڵ • ${srv.enabled !== false ? "چالاک" : "ناچالاک"}</div>`;
+          const actions = document.createElement("div"); actions.className = "srv-actions";
+          const toggleBtn = document.createElement("button"); toggleBtn.type = "button"; toggleBtn.className = "secondary"; toggleBtn.textContent = srv.enabled !== false ? "ناچالاک" : "چالاک";
+          toggleBtn.onclick = () => { srv.enabled = srv.enabled === false ? true : false; if (isShared) saveSharedChannels(); else saveViewerChannels(); renderSavedServersList(); renderCategoryList(); renderChannels(); };
+          actions.appendChild(toggleBtn);
+          if (!isShared || adminMode) { const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "danger"; delBtn.textContent = "سڕینەوە"; delBtn.onclick = () => { if (isShared) { sharedServers = sharedServers.filter(s => s.id !== srv.id); sharedChannels = sharedChannels.filter(c => c.serverId !== srv.id); saveSharedChannels(); } else { viewerServers = viewerServers.filter(s => s.id !== srv.id); viewerChannels = viewerChannels.filter(c => c.serverId !== srv.id); saveViewerChannels(); } renderSavedServersList(); renderCategoryList(); renderChannels(); }; actions.appendChild(delBtn); }
+          card.appendChild(actions); box.appendChild(card);
+        });
+      };
+      renderGroup(sharedServers, true); renderGroup(viewerServers, false);
+    }
+
+    function hydrateStreams(list) { return list.map(c => ({ ...c, streamId: c.streamId || storeStream(sanitizeSource(c.url || "")) })); }
+    function loadStorage() {
+      try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (Array.isArray(p)) sharedChannels = hydrateStreams(p); } catch {}
+      try { const v = JSON.parse(localStorage.getItem(VIEWER_SERVER_KEY) || "[]"); if (Array.isArray(v)) viewerChannels = hydrateStreams(v); } catch {}
+      try { const s = JSON.parse(localStorage.getItem(SHARED_SERVERS_META_KEY) || "[]"); if (Array.isArray(s)) sharedServers = s; } catch {}
+      try { const vm = JSON.parse(localStorage.getItem(VIEWER_SERVERS_META_KEY) || "[]"); if (Array.isArray(vm)) viewerServers = vm; } catch {}
+      try { const f = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); if (Array.isArray(f)) favorites = f; } catch {}
+      loadDownloaderCodes(); loadSharedCarConfig(); rebuildCombinedChannels(); renderSavedServersList(); renderDownloaderSection();
+    }
+
+    function getAllCategories() { const dynamicCats = []; channels.forEach(c => { const nc = normalizeCat(c.category); if (!BASE_CATEGORIES.some(b => normalizeCat(b) === nc) && !dynamicCats.includes(nc)) dynamicCats.push(nc); }); return [...BASE_CATEGORIES, ...dynamicCats]; }
+    function getCategoryCount(cat) { const norm = normalizeCat(cat); if (norm === "📺 هەموو کەناڵەکان") return channels.length; if (norm === "⭐ دڵخوازەکان") return channels.filter(c => favorites.includes(c.name)).length; return channels.filter(c => normalizeCat(c.category) === norm).length; }
+    function renderCategoryList() { categoryList.innerHTML = ""; getAllCategories().forEach(cat => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "cat-row-btn" + (normalizeCat(cat) === normalizeCat(activeCategory) ? " active" : ""); btn.innerHTML = `<span class="cat-label">${cat}</span><span class="cat-count">${getCategoryCount(cat)}</span>`; btn.addEventListener("click", (e) => { e.preventDefault(); activeCategory = cat; isGroupView = false; renderCategoryList(); renderChannels(); }); categoryList.appendChild(btn); }); }
+
+    function destroySmartPlayer() { if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; } if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; } smartPlayerWrap.innerHTML = ""; smartPlayerWrap.classList.remove("active"); }
+    function destroyMultiviewPane(idx) { const inst = mvInstances[idx]; if (inst.hls) { inst.hls.destroy(); inst.hls = null; } if (inst.mpegts) { inst.mpegts.destroy(); inst.mpegts = null; } inst.gainNode = null; const container = document.getElementById(`mvMedia${idx}`); if (container) container.innerHTML = ""; }
+    function getAbrCapLevel(q) { return q === "SD" ? 1 : q === "HD" ? 2 : -1; }
+
+    function attachStreamToVideo(video, src, instRef, qualityVal) {
+      const lower = src.toLowerCase();
+      if (lower.includes("eja.tv") || lower.includes("/embed") || lower.includes("youtube.com") || lower.includes("youtu.be")) { const iframe = document.createElement("iframe"); iframe.src = src; iframe.allow = "autoplay; fullscreen; encrypted-media"; iframe.allowFullscreen = true; video.parentElement.innerHTML = ""; video.parentElement.appendChild(iframe); return; }
+      if (window.Hls && window.Hls.isSupported() && (lower.includes(".m3u8") || lower.includes("m3u8"))) {
+        const hls = new Hls({ enableWorker: true, lowLatencyMode: true, capLevelToPlayerSize: qualityVal === "AUTO", maxBufferLength: qualityVal === "SD" ? 10 : 24, startLevel: -1 });
         instRef.hls = hls; hls.loadSource(src); hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-      } else if (window.mpegts && mpegts.isSupported() && lower.includes(".ts")) {
-        const p = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src });
-        instRef.mpegts = p; p.attachMediaElement(video); p.load(); p.play().catch(() => {});
-      } else { video.src = src; video.play().catch(() => {}); }
+        hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => { const cap = getAbrCapLevel(qualityVal); hls.autoLevelCapping = (cap >= 0 && data.levels && data.levels.length > cap) ? cap : -1; const lvl = data.levels?.[hls.currentLevel] || data.levels?.[data.levels.length - 1]; if (lvl?.width && lvl?.height) document.getElementById("hudRes").textContent = `${lvl.width} × ${lvl.height}`; video.play().catch(() => {}); });
+        hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) { if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad(); else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError(); } });
+      } else if (window.mpegts && window.mpegts.isSupported() && (lower.includes(".ts") || lower.includes("output=ts"))) { const player = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src }); instRef.mpegts = player; player.attachMediaElement(video); player.load(); player.play().catch(() => {}); }
+      else { video.src = src; video.play().catch(() => {}); }
     }
-    function runPlayerMode(streamId, mode) {
-      const src = readStream(streamId);
-      if (!src) return;
-      if (mode === "vlc") {
-        const clean = src.replace(/^https?:\/\//i, "");
-        window.location.href = `intent://${clean}#Intent;scheme=https;package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
-        return;
+
+    function applyMvGain(idx, video) {
+      if (!video) return;
+      const isSelected = mvSoundIndex === idx, vol = mvVolumes[idx];
+      video.muted = !isSelected || vol === 0; video.volume = vol;
+      try { const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return; const inst = mvInstances[idx]; if (!inst.audioCtx) { inst.audioCtx = new AudioCtx(); const src = inst.audioCtx.createMediaElementSource(video); inst.gainNode = inst.audioCtx.createGain(); src.connect(inst.gainNode); inst.gainNode.connect(inst.audioCtx.destination); } if (inst.audioCtx.state === "suspended") inst.audioCtx.resume().catch(() => {}); if (inst.gainNode) inst.gainNode.gain.value = isSelected ? vol : 0; } catch {}
+    }
+    function updateMultiviewSoundUI() { [0, 1].forEach(i => { const btn = document.getElementById(`mvSound${i}`), media = document.getElementById(`mvMedia${i}`)?.querySelector("video"), isOn = mvSoundIndex === i && mvVolumes[i] > 0; if (media) applyMvGain(i, media); if (btn) { const pct = Math.round(mvVolumes[i] * 100); btn.textContent = isOn ? `🔊 ${pct}%` : "🔇"; btn.classList.toggle("sound-on", isOn); } }); }
+    function adjustMvVolume(idx, delta) { mvSoundIndex = idx; mvVolumes[idx] = Math.max(0, Math.min(1, Number((mvVolumes[idx] + delta).toFixed(2)))); updateMultiviewSoundUI(); }
+
+    function loadMultiviewPane(idx) {
+      if (!channels.length) return;
+      destroyMultiviewPane(idx);
+      const chIdx = ((mvIndices[idx] % channels.length) + channels.length) % channels.length; mvIndices[idx] = chIdx;
+      const ch = channels[chIdx], src = readStream(ch.streamId);
+      const logoEl = document.getElementById(`mvLogo${idx}`); if (logoEl) { logoEl.src = ch.logo || DEFAULT_LOGO; logoEl.style.display = "block"; }
+      document.getElementById(`mvTitle${idx}`).textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`;
+      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto";
+      video.volume = mvVolumes[idx]; video.muted = mvSoundIndex !== idx || mvVolumes[idx] === 0;
+      document.getElementById(`mvMedia${idx}`).appendChild(video);
+      if (src) attachStreamToVideo(video, src, mvInstances[idx], qualitySelect.value);
+      updateMultiviewSoundUI();
+    }
+
+    function setMultiviewMode(enable, fromPopstate = false) {
+      multiviewEnabled = enable; toggleMultiviewBtn.classList.toggle("active", enable); closeAllMvDrawers();
+      if (enable) {
+        if (!mvHistoryPushed) { try { history.pushState({ mv: 1 }, ""); mvHistoryPushed = true; } catch {} }
+        destroySmartPlayer(); stageCard.classList.add("hidden"); clearTimeout(hudTimer); iptvHud.classList.add("hidden"); multiviewStage.classList.add("active");
+        const baseIdx = activeChannelNum ? Math.max(0, activeChannelNum - 1) : 0;
+        mvIndices = [baseIdx, channels.length > 1 ? (baseIdx + 1) % channels.length : baseIdx];
+        mvSoundIndex = 0; loadMultiviewPane(0); loadMultiviewPane(1);
+        document.getElementById("currentChannelMeta").textContent = "(MultiView • فوول سکرین)"; enterStageFullscreen();
+      } else {
+        destroyMultiviewPane(0); destroyMultiviewPane(1); multiviewStage.classList.remove("active");
+        if (!fromPopstate && mvHistoryPushed) { mvHistoryPushed = false; try { history.back(); } catch {} }
+        if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); lockLandscapeMode(false);
+        if (currentStreamId) runPlayerMode(currentStreamId, modeSelect.value); else stageCard.classList.remove("hidden");
       }
-      destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active");
-      const video = document.createElement("video");
-      video.playsInline = true; video.autoplay = true; video.controls = false;
-      video.volume = Number(document.getElementById("iboVolume").value) / 100;
-      video.addEventListener("loadedmetadata", () => updateResolutionTag(video));
-      smartPlayerWrap.appendChild(video);
-      attachStream(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } });
-      showIboHud(true);
     }
+    toggleMultiviewBtn.addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
+    document.getElementById("multiviewFsBtn").addEventListener("click", () => { if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); else enterStageFullscreen(); });
+
+    document.getElementById("mvPrev0").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[0] -= 1; loadMultiviewPane(0); enterStageFullscreen(); });
+    document.getElementById("mvNext0").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[0] += 1; loadMultiviewPane(0); enterStageFullscreen(); });
+    document.getElementById("mvVolDown0").addEventListener("click", () => adjustMvVolume(0, -0.15));
+    document.getElementById("mvSound0").addEventListener("click", () => { mvSoundIndex = 0; if (mvVolumes[0] === 0) mvVolumes[0] = 0.85; updateMultiviewSoundUI(); });
+    document.getElementById("mvVolUp0").addEventListener("click", () => adjustMvVolume(0, 0.15));
+    document.getElementById("mvPrev1").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[1] -= 1; loadMultiviewPane(1); enterStageFullscreen(); });
+    document.getElementById("mvNext1").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[1] += 1; loadMultiviewPane(1); enterStageFullscreen(); });
+    document.getElementById("mvVolDown1").addEventListener("click", () => adjustMvVolume(1, -0.15));
+    document.getElementById("mvSound1").addEventListener("click", () => { mvSoundIndex = 1; if (mvVolumes[1] === 0) mvVolumes[1] = 0.85; updateMultiviewSoundUI(); });
+    document.getElementById("mvVolUp1").addEventListener("click", () => adjustMvVolume(1, 0.15));
+
+    function openInVlc(streamId) { const src = readStream(streamId); if (!src) return; destroySmartPlayer(); stageCard.classList.remove("hidden"); const cleanUrl = src.replace(/^https?:\/\//i, ""), scheme = /^https:\/\//i.test(src) ? "https" : "http"; stageStatus.textContent = "کردنەوە لە VLC for Android..."; window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`; }
+    function runPlayerMode(streamId, mode) { const src = readStream(streamId); if (!src) return; if (mode === "vlc") { openInVlc(streamId); return; } destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active"); const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto"; video.volume = document.getElementById("volumeSlider").value / 100; smartPlayerWrap.appendChild(video); attachStreamToVideo(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } }, qualitySelect.value); showHudTemp(); }
+    function setActiveCardHighlight(num) { channelsGrid.querySelectorAll(".ch-card.active").forEach(el => el.classList.remove("active")); const target = channelsGrid.querySelector(`.ch-card[data-ch-num="${num}"]`); if (target) target.classList.add("active"); }
+
     function playChannel(ch) {
       currentStreamId = ch.streamId; activeChannelNum = ch.number;
       document.getElementById("currentChannelNum").textContent = String(ch.number).padStart(2, "0");
       document.getElementById("currentChannelTitle").textContent = ch.name;
-      syncIboInfo(ch);
-      if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMvPane(mvSoundIndex); }
-      else runPlayerMode(ch.streamId, document.getElementById("modeSelect").value);
-      renderChannels();
-    }
-    function stepChannel(dir) {
-      if (!channels.length) return;
-      const idx = activeChannelNum ? activeChannelNum - 1 : 0;
-      const next = ((idx + dir) % channels.length + channels.length) % channels.length;
-      playChannel(channels[next]);
+      document.getElementById("hudTitle").textContent = ch.name;
+      document.getElementById("hudCat").textContent = ch.category || "LIVE";
+      document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name));
+      setActiveCardHighlight(ch.number);
+      if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMultiviewPane(mvSoundIndex); enterStageFullscreen(); }
+      else { runPlayerMode(ch.streamId, modeSelect.value); enterStageFullscreen(); showSatBanner(ch); }
     }
 
-    function loadMvPane(idx) {
-      if (!channels.length) return;
-      const ch = channels[((mvIndices[idx] % channels.length) + channels.length) % channels.length];
-      document.getElementById(`mvTitle${idx}`).textContent = `${String(ch.number).padStart(2,"0")} • ${ch.name}`;
-      const media = document.getElementById(`mvMedia${idx}`); media.innerHTML = "";
-      const v = document.createElement("video"); v.playsInline = true; v.autoplay = true; v.muted = mvSoundIndex !== idx;
-      media.appendChild(v); attachStream(v, readStream(ch.streamId), mvInstances[idx]);
-    }
-    document.getElementById("toggleMultiviewBtn").addEventListener("click", () => {
-      multiviewEnabled = !multiviewEnabled;
-      document.getElementById("toggleMultiviewBtn").classList.toggle("active", multiviewEnabled);
-      multiviewStage.classList.toggle("active", multiviewEnabled);
-      iboHud.classList.add("hidden");
-      if (multiviewEnabled) { destroySmartPlayer(); stageCard.classList.add("hidden"); loadMvPane(0); loadMvPane(1); }
-      else if (currentStreamId) runPlayerMode(currentStreamId, document.getElementById("modeSelect").value);
-    });
-    document.getElementById("multiviewFsBtn").addEventListener("click", () => playerStage.requestFullscreen?.().catch(() => {}));
-    [0, 1].forEach(i => {
-      document.getElementById(`mvPrev${i}`).addEventListener("click", () => { mvIndices[i]--; loadMvPane(i); });
-      document.getElementById(`mvNext${i}`).addEventListener("click", () => { mvIndices[i]++; loadMvPane(i); });
-      document.getElementById(`mvSound${i}`).addEventListener("click", () => { mvSoundIndex = i; loadMvPane(0); loadMvPane(1); });
-    });
+    function toggleFav(name, e) { e?.stopPropagation?.(); if (favorites.includes(name)) favorites = favorites.filter(x => x !== name); else favorites.push(name); saveFavorites(); renderCategoryList(); renderChannels(); }
+    document.getElementById("hudFavBtn").addEventListener("click", () => { const ch = channels.find(c => c.number === activeChannelNum); if (!ch) return; toggleFav(ch.name); document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name)); });
 
-    function renderCategoryList() {
-      categoryList.innerHTML = "";
-      BASE_CATEGORIES.forEach(cat => {
-        const count = cat === "📺 هەموو کەناڵەکان" ? channels.length : cat === "⭐ دڵخوازەکان" ? channels.filter(c => favorites.includes(c.name)).length : channels.filter(c => c.category === cat).length;
-        const btn = document.createElement("button"); btn.type = "button";
-        btn.className = "cat-row-btn" + (cat === activeCategory ? " active" : "");
-        btn.innerHTML = `<span>${cat}</span><span class="cat-count">${count}</span>`;
-        btn.onclick = () => { activeCategory = cat; renderCategoryList(); renderChannels(); };
-        categoryList.appendChild(btn);
-      });
-    }
     function renderChannels() {
-      channelsGrid.innerHTML = "";
-      const list = activeCategory === "📺 هەموو کەناڵەکان" ? channels : activeCategory === "⭐ دڵخوازەکان" ? channels.filter(c => favorites.includes(c.name)) : channels.filter(c => c.category === activeCategory);
-      if (!list.length) { channelsGrid.innerHTML = `<div class="msg" style="grid-column:1/-1;">هیچ کەناڵێک نییە. لە مینیو سێرڤەر زیاد بکە یان 5 جار کلیک لە BARZAN 4K بکە بۆ ئەدمین.</div>`; return; }
+      const frag = document.createDocumentFragment(); channelsGrid.innerHTML = "";
+      if (isGroupView && normalizeCat(activeCategory) === "📺 هەموو کەناڵەکان" && channels.length > 0) {
+        const cats = getAllCategories().filter(c => normalizeCat(c) !== "📺 هەموو کەناڵەکان" && getCategoryCount(c) > 0);
+        if (cats.length) {
+          cats.forEach((cat, idx) => {
+            const firstCh = channels.find(c => normalizeCat(c.category) === normalizeCat(cat));
+            const card = document.createElement("div"); card.className = "ch-card";
+            card.innerHTML = `<div class="ch-card-top"><span>${String(idx + 1).padStart(2, "0")}</span><span>${getCategoryCount(cat)}</span></div><div class="ch-logo-wrap"><img class="ch-logo" src="${firstCh?.logo || DEFAULT_LOGO}" alt="${cat}" loading="lazy" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${cat}</div>`;
+            card.addEventListener("click", () => { activeCategory = cat; isGroupView = false; renderCategoryList(); renderChannels(); });
+            frag.appendChild(card);
+          });
+          channelsGrid.appendChild(frag); return;
+        }
+      }
+      const norm = normalizeCat(activeCategory);
+      const list = norm === "📺 هەموو کەناڵەکان" ? channels : norm === "⭐ دڵخوازەکان" ? channels.filter(c => favorites.includes(c.name)) : channels.filter(c => normalizeCat(c.category) === norm);
+      if (!list.length) { channelsGrid.innerHTML = `<div class="msg" style="grid-column:1/-1; padding:12px;">هیچ کەناڵێک لە بەشی (${activeCategory}) نییە.</div>`; return; }
       list.forEach(ch => {
         const isFav = favorites.includes(ch.name);
-        const card = document.createElement("div"); card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : "");
-        card.innerHTML = `<div class="ch-card-top"><span>${String(ch.number).padStart(2,"0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" onerror="this.src='${DEFAULT_LOGO}'"/></div><div class="ch-name">${ch.name}</div>`;
-        card.querySelector(".fav-btn").onclick = (e) => { e.stopPropagation(); if (isFav) favorites = favorites.filter(x => x !== ch.name); else favorites.push(ch.name); localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); renderCategoryList(); renderChannels(); };
-        card.onclick = () => playChannel(ch);
-        channelsGrid.appendChild(card);
+        const card = document.createElement("div"); card.className = "ch-card" + (ch.number === activeChannelNum ? " active" : ""); card.dataset.chNum = String(ch.number);
+        card.innerHTML = `<div class="ch-card-top"><span>${String(ch.number).padStart(2, "0")}</span><button type="button" class="fav-btn ${isFav ? "active" : ""}">♥</button></div><div class="ch-logo-wrap"><img class="ch-logo" src="${ch.logo || DEFAULT_LOGO}" alt="${ch.name}" loading="lazy" onerror="this.src='${DEFAULT_LOGO}'" /></div><div class="ch-name">${ch.name}</div>`;
+        card.querySelector(".fav-btn").addEventListener("click", (e) => toggleFav(ch.name, e));
+        card.addEventListener("click", () => playChannel(ch));
+        frag.appendChild(card);
       });
+      channelsGrid.appendChild(frag);
     }
 
-    document.getElementById("unlockViewerBtn").onclick = () => {
-      if ((document.getElementById("viewerCode").value || "").trim().toLowerCase() === VIEWER_PASS) {
-        sessionStorage.setItem("barzan_viewer_ok", "1");
-        document.getElementById("viewerSuccessBox").classList.remove("hidden");
-        setTimeout(() => document.getElementById("viewerLock").classList.add("hidden"), 1100);
-      } else document.getElementById("viewerMsg").textContent = "کۆدی بینەر هەڵەیە (barzantv4k).";
-    };
-    document.getElementById("hamburgerBtn").onclick = () => document.getElementById("menuBackdrop").classList.remove("hidden");
-    document.getElementById("closeMenuBtn").onclick = () => document.getElementById("menuBackdrop").classList.add("hidden");
-    document.getElementById("menuAllChannelsBtn").onclick = () => { activeCategory = "📺 هەموو کەناڵەکان"; document.getElementById("menuBackdrop").classList.add("hidden"); renderCategoryList(); renderChannels(); };
-    document.getElementById("menuLogoutBtn").onclick = () => { sessionStorage.clear(); location.reload(); };
-    document.getElementById("rotateDashBtn").onclick = () => document.body.classList.toggle("force-landscape");
-    document.getElementById("brandTrigger").onclick = () => {
-      adminClicks++; clearTimeout(adminTimer); adminTimer = setTimeout(() => adminClicks = 0, 2200);
-      if (adminClicks >= 5) { adminClicks = 0; if (sessionStorage.getItem("barzan_admin_ok") === "1") document.getElementById("adminPanel").classList.toggle("hidden"); else document.getElementById("adminLock").classList.remove("hidden"); }
-    };
-    document.getElementById("cancelAdminBtn").onclick = () => document.getElementById("adminLock").classList.add("hidden");
-    document.getElementById("unlockAdminBtn").onclick = () => {
-      if (document.getElementById("adminCode").value === ADMIN_PASS) {
-        sessionStorage.setItem("barzan_admin_ok", "1");
-        document.getElementById("adminLock").classList.add("hidden");
-        document.getElementById("adminPanel").classList.remove("hidden");
-      } else document.getElementById("adminLockMsg").textContent = "کۆدی ئەدمین هەڵەیە.";
-    };
-    document.getElementById("lockAdminBtn").onclick = () => { sessionStorage.removeItem("barzan_admin_ok"); document.getElementById("adminPanel").classList.add("hidden"); };
-    document.getElementById("addChBtn").onclick = () => {
-      const name = document.getElementById("chName").value.trim(), url = document.getElementById("chUrl").value.trim(), cat = document.getElementById("chCat").value.trim() || "⚽ وەرزش";
-      if (!name || !url) return;
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      saved.push({ name, category: cat, logo: DEFAULT_LOGO, url });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-      loadChannels(); renderCategoryList(); renderChannels();
-      document.getElementById("adminMsg").textContent = "پاشەکەوت کرا ✅";
-    };
-    document.getElementById("importServerBtn").onclick = async () => {
-      const url = document.getElementById("srvM3uUrl").value.trim(), srvName = document.getElementById("srvName").value.trim() || "M3U";
-      if (!url) return;
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      try {
-        const txt = await (await fetch(url)).text();
-        const lines = txt.split(/\r?\n/); let title = srvName, logo = DEFAULT_LOGO;
-        for (const l of lines) {
-          if (l.startsWith("#EXTINF")) { const m = l.match(/tvg-logo=["']([^"']+)["']/i); if (m) logo = m[1]; const c = l.lastIndexOf(","); title = c >= 0 ? l.slice(c + 1).trim() : srvName; }
-          else if (l.trim() && !l.startsWith("#")) saved.push({ name: title || srvName, category: "📡 گشتی", logo, url: l.trim() });
-        }
-      } catch { saved.push({ name: srvName, category: "📡 گشتی", logo: DEFAULT_LOGO, url }); }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-      loadChannels(); renderCategoryList(); renderChannels();
-      document.getElementById("serverMsg").textContent = "سێرڤەر زیاد کرا ✅";
-    };
+    const serverDrawer = document.getElementById("serverDrawer"), serverToggleArrow = document.getElementById("serverToggleArrow");
+    document.getElementById("toggleServersBtn").addEventListener("click", () => { const h = serverDrawer.classList.toggle("hidden"); serverToggleArrow.textContent = h ? "▼" : "▲"; });
+    document.querySelectorAll(".server-tab").forEach(tab => tab.addEventListener("click", () => { activeServerTab = tab.dataset.srv; document.querySelectorAll(".server-tab").forEach(t => t.classList.toggle("active", t === tab)); document.querySelectorAll(".server-fields").forEach(f => f.classList.add("hidden")); document.getElementById(`srvFields_${activeServerTab}`).classList.remove("hidden"); }));
+    function appendCredsToUrl(url, u, p) { if (!url || (!u && !p)) return url; return `${url}${url.includes("?") ? "&" : "?"}username=${encodeURIComponent(u || "")}&password=${encodeURIComponent(p || "")}`; }
 
-    function loadChannels() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        channels = raw.map((c, i) => ({ ...c, number: i + 1, streamId: storeStream(c.url || "") }));
-        favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-      } catch { channels = []; }
+    async function addServerChannels(parsedList, typeLabel, srvName) {
+      const msg = document.getElementById("serverMsg"); if (!parsedList.length) { msg.textContent = "هیچ کەناڵێک لەم سێرڤەرە نەدۆزرایەوە."; return; }
+      const serverId = "srv_" + Date.now(), tagged = parsedList.map(c => ({ ...c, serverId }));
+      const meta = { id: serverId, name: srvName || typeLabel, type: typeLabel, count: tagged.length, enabled: true };
+      if (isAdminUnlocked()) { sharedServers.push(meta); sharedChannels.push(...tagged); saveSharedChannels(); } else { viewerServers.push(meta); viewerChannels.push(...tagged); saveViewerChannels(); }
+      msg.textContent = `سێرڤەری (${meta.name}) بە ${tagged.length} کەناڵ زیاد کرا.`; isGroupView = true; renderSavedServersList(); renderCategoryList(); renderChannels();
     }
-    setInterval(() => {
-      const now = new Date(), hh = String(now.getHours()).padStart(2,"0"), mm = String(now.getMinutes()).padStart(2,"0");
-      const days = ["یەکشەممە","دووشەممە","سێشەممە","چوارشەممە","پێنجشەممە","هەینی","شەممە"];
-      document.getElementById("headerClockMain").textContent = `${hh}:${mm} • ${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")}/${now.getFullYear()}`;
-      document.getElementById("headerClockDay").textContent = days[now.getDay()];
-    }, 1000);
-    if (sessionStorage.getItem("barzan_viewer_ok") === "1") document.getElementById("viewerLock").classList.add("hidden");
-    loadChannels(); renderCategoryList(); renderChannels();
+
+    document.getElementById("importServerBtn").addEventListener("click", async () => {
+      const srvName = document.getElementById("srvName").value.trim() || "M3U8", gUser = document.getElementById("srvGlobalUser").value.trim(), gPass = document.getElementById("srvGlobalPass").value.trim(), msg = document.getElementById("serverMsg");
+      if (activeServerTab === "m3u") { const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass); if (!url) { msg.textContent = "لینک بنووسە."; return; } try { const r = await fetch(url); const list = parseM3uText(await r.text(), "M3U"); if (list.length) { await addServerChannels(list, "M3U", srvName); return; } } catch {} await addServerChannels([{ name: srvName || "M3U8", category: "📡 گشتی", logo: DEFAULT_LOGO, streamId: storeStream(url) }], "M3U8", srvName); }
+      else if (activeServerTab === "xtream") { const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, ""), u = document.getElementById("srvXtUser").value.trim() || gUser, p = document.getElementById("srvXtPass").value.trim() || gPass; if (!host || !u || !p) { msg.textContent = "خانەکان پڕ بکەوە."; return; } await addServerChannels([{ name: srvName || "Exream", category: "📡 گشتی", logo: DEFAULT_LOGO, streamId: storeStream(`${host}/get.php?username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}&type=m3u_plus&output=ts`) }], "Exream", srvName); }
+      else if (activeServerTab === "stalker") { const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, ""), mac = document.getElementById("srvStMac").value.trim(); if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; } await addServerChannels([{ name: srvName || "Stalker", category: "📡 گشتی", logo: DEFAULT_LOGO, streamId: storeStream(`${portal}?mac=${encodeURIComponent(mac)}`) }], "Stalker", srvName); }
+      else if (activeServerTab === "file") { const file = document.getElementById("srvM3uFile").files?.[0]; if (!file) { msg.textContent = "فایل هەڵبژێرە."; return; } await addServerChannels(parseM3uText(await file.text(), "File"), "فایلی m3u", srvName || file.name); }
+    });
+
+    document.getElementById("clearViewerServersBtn").addEventListener("click", () => { viewerServers = []; viewerChannels = []; saveViewerChannels(); renderSavedServersList(); renderCategoryList(); renderChannels(); document.getElementById("serverMsg").textContent = "سێرڤەرەکانی خۆت سڕانەوە."; });
+    document.getElementById("pickLogoBtn").addEventListener("click", () => chLogoFile.click());
+    chLogoFile.addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { currentLogoData = r.result; logoPreview.src = currentLogoData; }; r.readAsDataURL(f); });
+    document.getElementById("addChBtn").addEventListener("click", () => { const name = document.getElementById("chName").value.trim(), cat = normalizeCat(document.getElementById("chCat").value), url = sanitizeSource(document.getElementById("chUrl").value); if (!name) { document.getElementById("adminMsg").textContent = "ناوی کەناڵ بنووسە."; return; } sharedChannels.push({ name, category: cat, logo: currentLogoData || DEFAULT_LOGO, streamId: storeStream(url) }); saveSharedChannels(); renderCategoryList(); renderChannels(); document.getElementById("adminMsg").textContent = `کەناڵی (${name}) زیاد کرا.`; });
+    document.getElementById("clearFormBtn").addEventListener("click", () => { currentLogoData = DEFAULT_LOGO; logoPreview.src = DEFAULT_LOGO; document.getElementById("chName").value = ""; document.getElementById("chUrl").value = ""; });
+    document.getElementById("brandTrigger").addEventListener("click", () => { adminClicks++; clearTimeout(adminTimer); adminTimer = setTimeout(() => { adminClicks = 0; }, 2200); if (adminClicks >= 5) { adminClicks = 0; if (isAdminUnlocked()) { adminPanel.classList.toggle("hidden"); renderChannels(); renderDownloaderSection(); } else adminLock.classList.remove("hidden"); } });
+    document.getElementById("cancelAdminBtn").addEventListener("click", () => adminLock.classList.add("hidden"));
+    document.getElementById("unlockAdminBtn").addEventListener("click", () => { if (document.getElementById("adminCode").value === ADMIN_PASS) { try { sessionStorage.setItem("barzan_admin_ok", "1"); } catch {} adminLock.classList.add("hidden"); adminPanel.classList.remove("hidden"); renderSavedServersList(); renderChannels(); renderDownloaderSection(); } else document.getElementById("adminLockMsg").textContent = "کۆدی ئەدمین هەڵەیە."; });
+    document.getElementById("lockAdminBtn").addEventListener("click", () => { try { sessionStorage.removeItem("barzan_admin_ok"); } catch {} adminPanel.classList.add("hidden"); renderChannels(); renderDownloaderSection(); });
+
+    (function init() {
+      try { if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden"); } catch {}
+      updateHeaderClock(); setInterval(updateHeaderClock, 1000);
+      loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false);
+    })();
   </script>
 </body>
 </html>
