@@ -33,13 +33,13 @@
     }
     .brand { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; justify-self: start; min-width: 0; }
     .brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent); flex-shrink: 0; }
-    .brand-title { font-weight: 900; font-size: 0.78rem; color: #fff; line-height: 1.08; white-space: nowrap; }
-    .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 10px; padding: 3px 8px; line-height: 1.15; min-width: 0; }
-    .header-clock-main { font-size: 0.66rem; font-weight: 800; color: #e6f2ff; white-space: nowrap; }
-    .header-clock-day { font-size: 0.62rem; font-weight: 900; margin-top: 1px; white-space: nowrap; }
+    .brand-title { font-weight: 900; font-size: 0.84rem; color: #fff; line-height: 1.08; white-space: nowrap; }
+    .header-clock-box { justify-self: center; text-align: center; background: rgba(17, 45, 92, 0.88); border: 1px solid rgba(130, 190, 255, 0.35); border-radius: 10px; padding: 4px 10px; line-height: 1.2; min-width: 0; }
+    .header-clock-main { font-size: 0.78rem; font-weight: 900; color: #e6f2ff; white-space: nowrap; }
+    .header-clock-day { font-size: 0.76rem; font-weight: 900; margin-top: 1px; white-space: nowrap; }
     .day-green { color: #4ade80; font-weight: 900; }
     .header-left { justify-self: end; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .rotate-btn { width: auto; margin: 0; padding: 5px 7px; border-radius: 8px; background: #132c57; border: 1px solid #3567b8; color: var(--accent-2); font-size: 0.66rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .rotate-btn { width: auto; margin: 0; padding: 5px 7px; border-radius: 8px; background: #132c57; border: 1px solid #3567b8; color: var(--accent-2); font-size: 0.68rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .hamburger-btn { width: 34px; height: 30px; margin: 0; padding: 5px 6px; border-radius: 8px; background: #132c57; border: 1px solid #3567b8; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; flex-shrink: 0; }
     .hamburger-btn span { display: block; height: 2.5px; border-radius: 999px; background: #fff; width: 100%; }
 
@@ -176,7 +176,7 @@
     .downloader-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .dl-card {
       background: #091730; border: 1px solid #2f548f; border-radius: 11px; padding: 8px;
-      display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none;
+      display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
     }
     .dl-card img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; cursor: zoom-in; }
     .dl-meta { min-width: 0; flex: 1; }
@@ -195,12 +195,12 @@
     .car-launcher-backdrop { position: fixed; inset: 0; background: #090c14; z-index: 60; overflow-y: auto; overflow-x: hidden; padding: 10px; }
     .car-launcher-backdrop.hidden { display: none; }
     .car-shell { width: 100%; max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
-    .car-topbar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; background: #101624; border: 1px solid #263148; border-radius: 14px; padding: 7px 12px; }
-    .car-brand-mini { display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 0.8rem; color: #fff; }
-    .car-brand-mini img { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; border: 1px solid #00b4ff; }
+    .car-topbar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; background: #101624; border: 1px solid #263148; border-radius: 14px; padding: 8px 12px; }
+    .car-brand-mini { display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 0.88rem; color: #fff; }
+    .car-brand-mini img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid #00b4ff; }
     .car-date-stack { justify-self: center; text-align: center; line-height: 1.25; }
-    .car-date-top { font-size: 0.72rem; font-weight: 800; color: var(--accent-2); }
-    .car-clock-under { font-size: 0.68rem; font-weight: 800; color: #38bdf8; margin-top: 1px; }
+    .car-date-top { font-size: 0.86rem; font-weight: 900; color: var(--accent-2); }
+    .car-clock-under { font-size: 0.82rem; font-weight: 900; color: #38bdf8; margin-top: 1px; }
 
     .car-brands-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .car-brand-card { background: linear-gradient(145deg, #141b2b, #0c111c); border: 1.4px solid #2b3852; border-radius: 13px; padding: 9px 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
@@ -215,10 +215,10 @@
     .car-cluster-wrap svg { width: 100%; height: 100%; display: block; }
 
     .car-controls-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; padding-bottom: 2px; flex-shrink: 0; }
-    .car-barzan-badge { display: flex; align-items: center; gap: 6px; background: #141c2c; border: 1px solid #2b3852; border-radius: 10px; padding: 4px 8px; flex-shrink: 0; }
+    .car-barzan-badge { display: flex; align-items: center; gap: 6px; background: #141c2c; border: 1px solid #2b3852; border-radius: 10px; padding: 4px 9px; flex-shrink: 0; }
     .car-barzan-badge img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; border: 1px solid var(--accent-2); }
-    .car-barzan-brand { font-size: 0.72rem; font-weight: 900; color: var(--accent-2); white-space: nowrap; }
-    .car-barzan-dt { font-size: 0.64rem; font-weight: 800; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
+    .car-barzan-brand { font-size: 0.78rem; font-weight: 900; color: var(--accent-2); white-space: nowrap; }
+    .car-barzan-dt { font-size: 0.76rem; font-weight: 900; color: #f8fafc; line-height: 1.2; white-space: nowrap; }
 
     .car-top-actions-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-right: auto; }
     .car-vol-btn { width: auto; margin: 0; padding: 5px 9px; border-radius: 8px; background: #0284c7; color: #ffffff; border: 1.5px solid #38bdf8; font-size: 0.68rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
@@ -342,17 +342,19 @@
       <div class="menu-section-title">2. Car Launcher</div>
       <button type="button" id="menuCarLauncherBtn" class="menu-item-btn car-btn">🚗 Car Launcher</button>
 
-      <!-- 3. Servers -->
+      <!-- 3. Servers (mixmedia removed) -->
       <div class="menu-section-title">3. زیادکردنی سێرڤەرەکان</div>
       <button type="button" id="toggleServersBtn" class="server-toggle-btn"><span>📡 زیادکردنی سێرڤەرەکان</span><span id="serverToggleArrow">▲</span></button>
       <div id="serverDrawer" class="server-drawer">
         <input id="srvName" type="text" placeholder="ناوی سێرڤەر..." />
         <div class="row"><input id="srvGlobalUser" type="text" placeholder="username" autocomplete="off" /><input id="srvGlobalPass" type="password" placeholder="password" autocomplete="off" /></div>
         <div class="server-tabs" style="margin-top:10px;">
-          <button type="button" class="server-tab active" data-srv="mixmedia">mixmedia</button><button type="button" class="server-tab" data-srv="m3u">m3u . m3u8</button><button type="button" class="server-tab" data-srv="xtream">Exream</button><button type="button" class="server-tab" data-srv="stalker">Stalker</button><button type="button" class="server-tab" data-srv="file">فایلی m3u</button>
+          <button type="button" class="server-tab active" data-srv="m3u">m3u . m3u8</button>
+          <button type="button" class="server-tab" data-srv="xtream">Exream</button>
+          <button type="button" class="server-tab" data-srv="stalker">Stalker</button>
+          <button type="button" class="server-tab" data-srv="file">فایلی m3u</button>
         </div>
-        <div id="srvFields_mixmedia" class="server-fields"><input id="srvMixCode" type="text" placeholder="کۆد یان لینکی mixmedia..." /></div>
-        <div id="srvFields_m3u" class="server-fields hidden"><input id="srvM3uUrl" type="text" placeholder="لینکی m3u یان m3u8..." /></div>
+        <div id="srvFields_m3u" class="server-fields"><input id="srvM3uUrl" type="text" placeholder="لینکی m3u یان m3u8..." /></div>
         <div id="srvFields_xtream" class="server-fields hidden"><input id="srvXtHost" type="text" placeholder="Host / Server" /><div class="row"><input id="srvXtUser" type="text" placeholder="username" /><input id="srvXtPass" type="password" placeholder="password" /></div></div>
         <div id="srvFields_stalker" class="server-fields hidden"><input id="srvStPortal" type="text" placeholder="Portal URL" /><input id="srvStMac" type="text" placeholder="MAC Address" /></div>
         <div id="srvFields_file" class="server-fields hidden"><input id="srvM3uFile" type="file" accept=".m3u,.m3u8,text/plain" /></div>
@@ -494,7 +496,7 @@
                   <button type="button" class="mv-icon-btn" id="mvNext0" title="کەناڵی دواتر">▼</button>
                   <button type="button" class="mv-icon-btn" id="mvVolDown0" title="کزکردنی دەنگ">◀</button>
                   <button type="button" class="mv-icon-btn sound-on" id="mvSound0" title="دەنگ">🔊</button>
-                  <button type="button" class="mv-icon-btn" id="mvVolUp0" title="بەرزکردنی دەنگ">▶</button>
+                  <button type="button" class="mv-icon-btn" id="mvVolUp0" title="بەرزکردنەوەی دەنگ">▶</button>
                 </div>
               </div>
               <div id="mvMedia0" class="mv-media"></div>
@@ -515,7 +517,7 @@
                   <button type="button" class="mv-icon-btn" id="mvNext1" title="کەناڵی دواتر">▼</button>
                   <button type="button" class="mv-icon-btn" id="mvVolDown1" title="کزکردنی دەنگ">◀</button>
                   <button type="button" class="mv-icon-btn" id="mvSound1" title="دەنگ">🔇</button>
-                  <button type="button" class="mv-icon-btn" id="mvVolUp1" title="بەرزکردنی دەنگ">▶</button>
+                  <button type="button" class="mv-icon-btn" id="mvVolUp1" title="بەرزکردنەوەی دەنگ">▶</button>
                 </div>
               </div>
               <div id="mvMedia1" class="mv-media"></div>
@@ -581,7 +583,7 @@
     ];
 
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [], downloaderCodes = [];
-    let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "mixmedia", isGroupView = true;
+    let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "m3u", isGroupView = true;
     let currentLogoData = DEFAULT_LOGO, dlNewLogoData = DOWNLOADER_LOGO, dlEditLogoData = DOWNLOADER_LOGO, editingDlId = null;
     let currentSource = "", hlsInstance = null, mpegtsPlayer = null;
     let hudTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
@@ -772,18 +774,22 @@
       steps.forEach((val, i) => {
         const y = 78 + i * 26;
         const active = fuelPct >= val;
-        const col = val <= 10 ? "#ff3b5c" : (active ? "#ffd43b" : "#64748b");
-        ticks += `<line x1="66" y1="${y}" x2="80" y2="${y}" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>`;
-        ticks += `<text x="58" y="${y + 4}" text-anchor="end" fill="${col}" font-size="10.5" font-weight="900">${val}</text>`;
+        const col = val <= 10 ? "#ff3b5c" : (active ? "#ffd43b" : "#cbd5e1");
+        ticks += `<line x1="66" y1="${y}" x2="82" y2="${y}" stroke="${col}" stroke-width="2.8" stroke-linecap="round"/>`;
+        ticks += `<text x="58" y="${y + 5}" text-anchor="end" fill="${col}" font-size="14.5" font-weight="900">${val}</text>`;
+        if (i < steps.length - 1) {
+          const divY = y + 13;
+          ticks += `<line x1="12" y1="${divY}" x2="84" y2="${divY}" stroke="rgba(148,163,184,0.32)" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+        }
       });
       const needleY = 208 - ((Math.max(0, Math.min(60, fuelPct)) / 60) * 130);
       return `
         <g transform="translate(585,54)">
-          <rect x="0" y="0" width="96" height="226" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
-          <text x="48" y="24" text-anchor="middle" fill="#ffd43b" font-size="11.5" font-weight="900">⛽ بەنزین</text>
-          <line x1="80" y1="78" x2="80" y2="208" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="0" y="0" width="96" height="226" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+          <text x="48" y="25" text-anchor="middle" fill="#ffd43b" font-size="13" font-weight="900">⛽ بەنزین</text>
+          <line x1="82" y1="78" x2="82" y2="208" stroke="#475569" stroke-width="2.8" stroke-linecap="round"/>
           ${ticks}
-          <polygon points="84,${needleY} 93,${needleY - 5} 93,${needleY + 5}" fill="${accentColor}"/>
+          <polygon points="86,${needleY} 95,${needleY - 6} 95,${needleY + 6}" fill="${accentColor}"/>
         </g>
       `;
     }
@@ -793,18 +799,22 @@
       let ticks = "";
       marks.forEach((val, i) => {
         const y = 78 + i * 26;
-        const col = val >= 90 ? "#ff3b5c" : (val <= 20 ? "#38bdf8" : "#cbd5e1");
-        ticks += `<line x1="16" y1="${y}" x2="30" y2="${y}" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>`;
-        ticks += `<text x="38" y="${y + 4}" text-anchor="start" fill="${col}" font-size="10.5" font-weight="800">${val === 100 ? "H" : (val === 0 ? "C" : val)}</text>`;
+        const col = val >= 90 ? "#ff3b5c" : (val <= 20 ? "#38bdf8" : "#e2e8f0");
+        ticks += `<line x1="14" y1="${y}" x2="30" y2="${y}" stroke="${col}" stroke-width="2.8" stroke-linecap="round"/>`;
+        ticks += `<text x="38" y="${y + 5}" text-anchor="start" fill="${col}" font-size="14.5" font-weight="900">${val === 100 ? "H" : (val === 0 ? "C" : val)}</text>`;
+        if (i < marks.length - 1) {
+          const divY = y + 13;
+          ticks += `<line x1="12" y1="${divY}" x2="84" y2="${divY}" stroke="rgba(148,163,184,0.32)" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+        }
       });
       const needleY = 208 - ((Math.max(0, Math.min(100, tempPct)) / 100) * 130);
       return `
         <g transform="translate(359,54)">
-          <rect x="0" y="0" width="96" height="226" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
-          <text x="48" y="24" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="900">🌡️ حەماوە</text>
-          <line x1="16" y1="78" x2="16" y2="208" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="0" y="0" width="96" height="226" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+          <text x="48" y="25" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="900">🌡️ حەماوە</text>
+          <line x1="14" y1="78" x2="14" y2="208" stroke="#475569" stroke-width="2.8" stroke-linecap="round"/>
           ${ticks}
-          <polygon points="12,${needleY} 3,${needleY - 5} 3,${needleY + 5}" fill="#38bdf8"/>
+          <polygon points="10,${needleY} 1,${needleY - 6} 1,${needleY + 6}" fill="#38bdf8"/>
         </g>
       `;
     }
@@ -926,7 +936,7 @@
       const grid = document.getElementById("downloaderGrid");
       grid.innerHTML = "";
       if (!downloaderCodes.length) {
-        grid.innerHTML = `<div class="msg" style="grid-column:1/-1;margin:0;">هیچ کۆدێک زیاد نەکراوە.</div>`;
+        if (isAdmin) grid.innerHTML = `<div class="msg" style="grid-column:1/-1;margin:0;">هیچ کۆدێک زیاد نەکراوە.</div>`;
         return;
       }
       downloaderCodes.forEach(item => {
@@ -961,7 +971,7 @@
         card.addEventListener("click", () => {
           if (longPressed) return;
           navigator.clipboard?.writeText?.(item.code)?.catch?.(() => {});
-          document.getElementById("dlMsg").textContent = `کۆدی (${item.code}) کۆپی کرا ✅`;
+          if (isAdmin) document.getElementById("dlMsg").textContent = `کۆدی (${item.code}) کۆپی کرا ✅`;
         });
         grid.appendChild(card);
       });
@@ -1282,12 +1292,9 @@
       msg.textContent = `سێرڤەری (${meta.name}) بە ${tagged.length} کەناڵ زیاد کرا.`; isGroupView = true; renderSavedServersList(); renderCategoryList(); renderChannels();
     }
 
-    function parseMixmediaCode(rawCode, u, p) { const clean = (rawCode || "").trim(); if (!clean) return []; if (clean.includes("#EXTINF")) return parseM3uText(clean, "mixmedia"); const parts = clean.split(/[\s,;]+/).filter(Boolean); const cats = ["📰 هەواڵ", "⚽ وەرزش", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🌐 جیهانی", "🇹🇷 Turki"]; return parts.map((item, i) => ({ name: `mixmedia ${i + 1}`, category: cats[i % cats.length], logo: DEFAULT_LOGO, url: appendCredsToUrl(sanitizeSource(item), u, p), sourceType: "mixmedia" })); }
-
     document.getElementById("importServerBtn").addEventListener("click", async () => {
-      const srvName = document.getElementById("srvName").value.trim() || "mixmedia", gUser = document.getElementById("srvGlobalUser").value.trim(), gPass = document.getElementById("srvGlobalPass").value.trim(), msg = document.getElementById("serverMsg");
-      if (activeServerTab === "mixmedia") { const code = document.getElementById("srvMixCode").value.trim(); if (!code) { msg.textContent = "کۆد یان لینک داخڵ بکە."; return; } if (/^https?:\/\//i.test(code) && !code.includes("#EXTINF")) { try { const r = await fetch(code); const parsed = parseM3uText(await r.text(), "mixmedia"); if (parsed.length) { await addServerChannels(parsed, "mixmedia", srvName); return; } } catch {} } await addServerChannels(parseMixmediaCode(code, gUser, gPass), "mixmedia", srvName); }
-      else if (activeServerTab === "m3u") { const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass); if (!url) { msg.textContent = "لینک بنووسە."; return; } try { const r = await fetch(url); const list = parseM3uText(await r.text(), "M3U"); if (list.length) { await addServerChannels(list, "M3U", srvName); return; } } catch {} await addServerChannels([{ name: srvName || "M3U8", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8", srvName); }
+      const srvName = document.getElementById("srvName").value.trim() || "M3U8", gUser = document.getElementById("srvGlobalUser").value.trim(), gPass = document.getElementById("srvGlobalPass").value.trim(), msg = document.getElementById("serverMsg");
+      if (activeServerTab === "m3u") { const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass); if (!url) { msg.textContent = "لینک بنووسە."; return; } try { const r = await fetch(url); const list = parseM3uText(await r.text(), "M3U"); if (list.length) { await addServerChannels(list, "M3U", srvName); return; } } catch {} await addServerChannels([{ name: srvName || "M3U8", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8", srvName); }
       else if (activeServerTab === "xtream") { const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, ""), u = document.getElementById("srvXtUser").value.trim() || gUser, p = document.getElementById("srvXtPass").value.trim() || gPass; if (!host || !u || !p) { msg.textContent = "خانەکان پڕ بکەوە."; return; } await addServerChannels([{ name: srvName || "Exream", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${host}/get.php?username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}&type=m3u_plus&output=ts` }], "Exream", srvName); }
       else if (activeServerTab === "stalker") { const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, ""), mac = document.getElementById("srvStMac").value.trim(); if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; } await addServerChannels([{ name: srvName || "Stalker", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${portal}?mac=${encodeURIComponent(mac)}` }], "Stalker", srvName); }
       else if (activeServerTab === "file") { const file = document.getElementById("srvM3uFile").files?.[0]; if (!file) { msg.textContent = "فایل هەڵبژێرە."; return; } await addServerChannels(parseM3uText(await file.text(), "File"), "فایلی m3u", srvName || file.name); }
