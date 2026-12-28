@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.awenbarzan53_bot.twa",
+        "sha256_cert_fingerprints": ["E7:36:65:F5:85:FF:B1:9A:69:C7:30:A3:B7:DD:D0:79:BE:12:DB:FF:7D:2F:BC:98:4F:28:DA:A2:09:81:0C:4A"]
+      }
+    }]
