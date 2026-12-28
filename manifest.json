@@ -5,7 +5,7 @@
   "start_url": "/BARZAN-4K/",
   "scope": "/BARZAN-4K/",
   "display": "standalone",
-  "orientation": "landscape",
+  "orientation": "any",
   "background_color": "#0b0f17",
   "theme_color": "#0b0f17",
   "icons": [
@@ -19,5 +19,6 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "lang": "en"
 }
