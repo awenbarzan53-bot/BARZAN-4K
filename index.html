@@ -23,6 +23,7 @@
       margin: 0; font-family: system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top right, #0d2b5c 0%, var(--bg) 62%);
       color: var(--text); min-height: 100vh;
+      user-select: none; -webkit-user-select: none;
     }
 
     header {
@@ -55,7 +56,6 @@
     #smartPlayerWrap.active { display: block; }
     #smartPlayerWrap video, #smartPlayerWrap iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: contain; }
 
-    /* Satellite Info Banner (shown on channel click in landscape) */
     .sat-banner {
       position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 22;
       background: linear-gradient(90deg, rgba(11, 56, 148, 0.96) 0%, rgba(18, 92, 214, 0.96) 55%, rgba(9, 44, 122, 0.97) 100%);
@@ -66,19 +66,13 @@
     }
     .sat-banner.hidden { opacity: 0; transform: translateY(18px); pointer-events: none; }
     .sat-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .sat-ch-num {
-      background: #facc15; color: #091326; font-weight: 900; font-size: 1rem;
-      padding: 4px 10px; border-radius: 10px; flex-shrink: 0; line-height: 1.1;
-    }
+    .sat-ch-num { background: #facc15; color: #091326; font-weight: 900; font-size: 1rem; padding: 4px 10px; border-radius: 10px; flex-shrink: 0; line-height: 1.1; }
     .sat-info-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
     .sat-title-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .sat-ch-name { font-size: 0.96rem; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
     .sat-live-pill { background: #ef4444; color: #fff; font-size: 0.62rem; font-weight: 900; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
     .sat-pills-row { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .sat-pill {
-      background: rgba(6, 23, 64, 0.72); border: 1px solid rgba(191, 219, 254, 0.35);
-      color: #e2e8f0; font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap;
-    }
+    .sat-pill { background: rgba(6, 23, 64, 0.72); border: 1px solid rgba(191, 219, 254, 0.35); color: #e2e8f0; font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
     .sat-pill.hi { background: #facc15; color: #091326; border-color: #facc15; font-weight: 900; }
     .sat-sub-row { display: flex; align-items: center; gap: 8px; font-size: 0.68rem; color: #dbeafe; font-weight: 700; white-space: nowrap; }
     .sat-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -109,65 +103,27 @@
     .hud-bottom { display: flex; flex-direction: column; gap: 4px; }
     .hud-badge { background: rgba(5,17,38,0.82); border: 1px solid rgba(255,255,255,0.2); padding: 2px 5px; border-radius: 6px; color: var(--accent-2); font-size: 0.58rem; font-weight: 800; }
 
-    /* MultiView */
-    .multiview-stage {
-      position: relative; width: 100%; height: 100%; min-height: 220px;
-      display: none; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr;
-      gap: 2px; padding: 0; background: #000;
-    }
+    .multiview-stage { position: relative; width: 100%; height: 100%; min-height: 220px; display: none; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 2px; padding: 0; background: #000; }
     .multiview-stage.active { display: grid; }
-    .player-stage:fullscreen .multiview-stage,
-    .player-stage:-webkit-full-screen .multiview-stage { width: 100vw; height: 100vh; min-height: 100vh; padding: 0; gap: 2px; }
-    .mv-pane {
-      position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0;
-      overflow: hidden; background: #000; border-radius: 0;
-      border: 1px solid rgba(0, 180, 255, 0.42); display: flex; align-items: stretch; justify-content: stretch;
-    }
+    .player-stage:fullscreen .multiview-stage, .player-stage:-webkit-full-screen .multiview-stage { width: 100vw; height: 100vh; min-height: 100vh; padding: 0; gap: 2px; }
+    .mv-pane { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; background: #000; border-radius: 0; border: 1px solid rgba(0, 180, 255, 0.42); display: flex; align-items: stretch; justify-content: stretch; }
     .mv-media { position: relative; width: 100%; height: 100%; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: #000; }
-    .mv-pane video, .mv-pane iframe {
-      position: absolute; inset: 0; width: 100% !important; height: 100% !important;
-      max-width: none !important; max-height: none !important; object-fit: cover; border: 0; display: block; background: #000;
-    }
+    .mv-pane video, .mv-pane iframe { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover; border: 0; display: block; background: #000; }
     .mv-top-bar { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 18; display: flex; align-items: center; justify-content: space-between; gap: 5px; pointer-events: none; }
     .mv-title-wrap { display: flex; align-items: center; gap: 5px; max-width: 55%; min-width: 0; background: rgba(5,17,38,0.9); border: 1px solid rgba(255,255,255,0.24); padding: 3px 7px; border-radius: 7px; }
     .mv-logo-mini { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
     .mv-title-pill { color: #fff; font-size: 0.64rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mv-controls { display: flex; align-items: center; gap: 3px; pointer-events: auto; flex-shrink: 0; }
-    .mv-icon-btn {
-      width: auto; margin: 0; padding: 4px 6px; border-radius: 6px;
-      background: rgba(5,17,38,0.92); border: 1px solid rgba(130,190,255,0.45);
-      color: var(--accent-2); font-size: 0.64rem; font-weight: 900; cursor: pointer; line-height: 1;
-    }
+    .mv-icon-btn { width: auto; margin: 0; padding: 4px 6px; border-radius: 6px; background: rgba(5,17,38,0.92); border: 1px solid rgba(130,190,255,0.45); color: var(--accent-2); font-size: 0.64rem; font-weight: 900; cursor: pointer; line-height: 1; }
     .mv-icon-btn.sound-on { background: var(--accent-2); color: #051126; border-color: var(--accent-2); }
 
-    .mv-drawer-overlay {
-      position: absolute; top: 38px; bottom: 8px; left: 6px; right: 6px; z-index: 30;
-      display: none; flex-direction: row-reverse; gap: 7px; pointer-events: auto;
-    }
+    .mv-drawer-overlay { position: absolute; top: 38px; bottom: 8px; left: 6px; right: 6px; z-index: 30; display: none; flex-direction: row-reverse; gap: 7px; pointer-events: auto; }
     .mv-drawer-overlay.open { display: flex; }
-    .mv-groups-col {
-      flex: 0 0 32%; min-width: 110px; height: 100%; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 5px; padding: 7px; border-radius: 10px;
-      background: rgba(5, 17, 38, 0.98); border: 1.5px solid rgba(0, 180, 255, 0.75); scrollbar-width: thin;
-    }
-    .mv-group-btn {
-      display: block; width: 100%; margin: 0; padding: 8px 9px; border-radius: 8px;
-      background: rgba(20, 54, 110, 0.96); border: 1px solid rgba(130,190,255,0.35);
-      color: #ffffff !important; font-size: 0.78rem; font-weight: 800; text-align: right;
-      direction: rtl; line-height: 1.25; cursor: pointer;
-    }
+    .mv-groups-col { flex: 0 0 32%; min-width: 110px; height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding: 7px; border-radius: 10px; background: rgba(5, 17, 38, 0.98); border: 1.5px solid rgba(0, 180, 255, 0.75); scrollbar-width: thin; }
+    .mv-group-btn { display: block; width: 100%; margin: 0; padding: 8px 9px; border-radius: 8px; background: rgba(20, 54, 110, 0.96); border: 1px solid rgba(130,190,255,0.35); color: #ffffff !important; font-size: 0.78rem; font-weight: 800; text-align: right; direction: rtl; line-height: 1.25; cursor: pointer; }
     .mv-group-btn.active { background: var(--accent-2) !important; color: #051126 !important; border-color: var(--accent-2); font-weight: 900; }
-    .mv-channels-col {
-      flex: 1 1 68%; min-width: 220px; height: 100%; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 6px; padding: 7px; border-radius: 10px;
-      background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.8); scrollbar-width: thin;
-    }
-    .mv-ch-item {
-      width: 100%; margin: 0; padding: 9px 10px; border-radius: 9px;
-      background: rgba(15, 41, 84, 0.97); border: 1px solid rgba(255,255,255,0.22);
-      color: #ffffff; font-size: 0.86rem; font-weight: 800; display: flex; align-items: center; gap: 9px;
-      text-align: right; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .mv-channels-col { flex: 1 1 68%; min-width: 220px; height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 7px; border-radius: 10px; background: rgba(8, 22, 48, 0.98); border: 1.5px solid rgba(255, 212, 59, 0.8); scrollbar-width: thin; }
+    .mv-ch-item { width: 100%; margin: 0; padding: 9px 10px; border-radius: 9px; background: rgba(15, 41, 84, 0.97); border: 1px solid rgba(255,255,255,0.22); color: #ffffff; font-size: 0.86rem; font-weight: 800; display: flex; align-items: center; gap: 9px; text-align: right; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mv-ch-item.active { background: var(--accent); color: #041324; font-weight: 900; }
     .mv-ch-item img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
 
@@ -209,22 +165,15 @@
     .menu-item-btn.car-btn { background: linear-gradient(135deg, #16376b, #0c5896); border-color: #38bdf8; color: #fff; font-weight: 900; }
     .menu-item-btn.danger-btn { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.45); color: #ff9eb0; }
 
-    /* Downloader Codes Section */
     .downloader-box { background: #0f2345; border: 1px solid #2c4e87; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .downloader-box.hidden { display: none; }
     .downloader-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .dl-card {
-      background: #091730; border: 1px solid #2f548f; border-radius: 11px; padding: 8px;
-      display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
-    }
+    .dl-card { background: #091730; border: 1px solid #2f548f; border-radius: 11px; padding: 8px; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
     .dl-card img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; cursor: zoom-in; }
     .dl-meta { min-width: 0; flex: 1; }
     .dl-name { font-size: 0.78rem; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dl-code { font-size: 0.74rem; font-weight: 800; color: var(--accent-2); margin-top: 2px; }
-    .dl-logo-pick {
-      display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px;
-      background: #08152b; border: 1px dashed #4370b5; cursor: pointer; margin-top: 8px;
-    }
+    .dl-logo-pick { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; background: #08152b; border: 1px dashed #4370b5; cursor: pointer; margin-top: 8px; }
     .dl-logo-pick img { width: 46px; height: 46px; border-radius: 9px; object-fit: cover; border: 1px solid var(--accent); }
 
     .dl-lightbox { position: fixed; inset: 0; background: rgba(2, 6, 14, 0.92); z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
@@ -339,7 +288,7 @@
       <span class="brand-title">BARZAN 4K</span>
     </div>
     <div class="header-clock-box">
-      <div id="headerClockMain" class="header-clock-main">04:51 • 28/12/2026</div>
+      <div id="headerClockMain" class="header-clock-main">05:09 • 28/12/2026</div>
       <div id="headerClockDay" class="header-clock-day day-green">دووشەممە</div>
     </div>
     <div class="header-left">
@@ -355,7 +304,6 @@
         <button type="button" id="closeMenuBtn" class="secondary" style="width:auto; margin:0; padding:5px 10px;">✕</button>
       </div>
 
-      <!-- 1. Downloader Codes (Visible to viewers; add/edit/delete form strictly hidden for viewers) -->
       <div id="downloaderMenuSection">
         <div class="menu-section-title">1. کۆدەکانی Downloader</div>
         <button type="button" id="toggleDownloaderBtn" class="menu-item-btn" style="background:linear-gradient(135deg,#ea580c,#c2410c);border-color:#fb923c;color:#fff;font-weight:900;display:flex;align-items:center;gap:8px;">
@@ -379,11 +327,9 @@
         </div>
       </div>
 
-      <!-- 2. Car Launcher -->
       <div class="menu-section-title">2. Car Launcher</div>
       <button type="button" id="menuCarLauncherBtn" class="menu-item-btn car-btn">🚗 Car Launcher</button>
 
-      <!-- 3. Servers -->
       <div class="menu-section-title">3. زیادکردنی سێرڤەرەکان</div>
       <button type="button" id="toggleServersBtn" class="server-toggle-btn"><span>📡 زیادکردنی سێرڤەرەکان</span><span id="serverToggleArrow">▲</span></button>
       <div id="serverDrawer" class="server-drawer">
@@ -404,7 +350,6 @@
         <div id="savedServersList" class="saved-servers-list"></div>
       </div>
 
-      <!-- 4. Others -->
       <div class="menu-section-title">4. بەشەکانی تر</div>
       <button type="button" id="menuSettingsBtn" class="menu-item-btn">⚙️ Setting (ڕێکخستن و کوالێتی)</button>
       <button type="button" id="menuAllChannelsBtn" class="menu-item-btn">📺 هەموو کەناڵەکان</button>
@@ -423,14 +368,12 @@
     </aside>
   </div>
 
-  <!-- Downloader Image Lightbox (Admin only) -->
   <div id="dlLightbox" class="dl-lightbox hidden" onclick="this.classList.add('hidden')">
     <img id="dlLightboxImg" src="41Dpnwkv9AL.png" alt="لۆگۆی بەرنامە" />
     <div id="dlLightboxCaption" class="msg" style="margin:0;font-size:1rem;"></div>
     <button type="button" class="secondary" style="width:auto;padding:8px 18px;">داخستن</button>
   </div>
 
-  <!-- Downloader Edit Modal (2s Long Press for Admin Only) -->
   <div id="dlEditModal" class="lock-screen hidden">
     <div class="modal-card">
       <h3>✏️ تعدیل کردنی کۆدی Downloader</h3>
@@ -449,7 +392,6 @@
     </div>
   </div>
 
-  <!-- Car Launcher Screen -->
   <div id="carLauncherBackdrop" class="car-launcher-backdrop hidden">
     <div class="car-shell">
       <div class="car-topbar">
@@ -459,7 +401,7 @@
         </div>
         <div class="car-date-stack">
           <div id="carDateLine" class="car-date-top">28/12/2026 • <span class="day-green">دووشەممە</span></div>
-          <div id="carClockUnder" class="car-clock-under">04:51:00</div>
+          <div id="carClockUnder" class="car-clock-under">05:09:00</div>
         </div>
       </div>
 
@@ -470,7 +412,7 @@
           <div class="car-barzan-badge">
             <img src="1797005465988_edit_770941057343297.jpg" alt="BARZAN4K" onerror="this.style.display='none'" />
             <span class="car-barzan-brand">BARZAN4K</span>
-            <div id="carBarzanDt" class="car-barzan-dt">28/12/2026 • 04:51:00 • <span class="day-green">دووشەممە</span></div>
+            <div id="carBarzanDt" class="car-barzan-dt">28/12/2026 • 05:09:00 • <span class="day-green">دووشەممە</span></div>
           </div>
 
           <div class="car-top-actions-group">
@@ -509,7 +451,6 @@
           <div id="stageCard" class="stage-card"><div class="stage-badge">BARZAN Pro IPTV Player</div><div id="stageStatus" class="stage-sub">کەناڵێک هەڵبژێرە تا بە ڕووکاری پێشکەوتوو و داشبۆردی سەتەلایت بکرێتەوە.</div></div>
           <div id="smartPlayerWrap"></div>
 
-          <!-- Satellite Dashboard Banner -->
           <div id="satBanner" class="sat-banner hidden">
             <div class="sat-left">
               <div id="satChNum" class="sat-ch-num">05</div>
@@ -519,15 +460,9 @@
                   <span class="sat-live-pill">LIVE</span>
                 </div>
                 <div class="sat-pills-row">
-                  <span class="sat-pill">SD</span>
-                  <span class="sat-pill">HD</span>
-                  <span class="sat-pill hi">FHD 1080p</span>
-                  <span class="sat-pill hi">H.264</span>
-                  <span class="sat-pill">H.265</span>
-                  <span class="sat-pill">HDR</span>
-                  <span class="sat-pill">4K</span>
-                  <span class="sat-pill">50 FPS</span>
-                  <span class="sat-pill">Dolby</span>
+                  <span class="sat-pill">SD</span><span class="sat-pill">HD</span><span class="sat-pill hi">FHD 1080p</span>
+                  <span class="sat-pill hi">H.264</span><span class="sat-pill">H.265</span><span class="sat-pill">HDR</span>
+                  <span class="sat-pill">4K</span><span class="sat-pill">50 FPS</span><span class="sat-pill">Dolby</span>
                 </div>
                 <div class="sat-sub-row">
                   <span>کەشوهەوای سلێمانی 🌤 6°C</span>
@@ -541,7 +476,7 @@
                 <div class="sat-sig-line"><span style="color:#ff4d6d;">Q</span><div class="sat-sig-track"><div class="sat-sig-fill-q"></div></div><span>90%</span></div>
               </div>
               <div class="sat-dt-box">
-                <div id="satTime" class="sat-time">04:51</div>
+                <div id="satTime" class="sat-time">05:09</div>
                 <div id="satDate" class="sat-date">28/12/2026</div>
                 <div id="satDay" class="sat-day">دووشەممە</div>
               </div>
@@ -571,44 +506,19 @@
           <div id="multiviewStage" class="multiview-stage">
             <div class="mv-pane" data-pane="0">
               <div class="mv-top-bar">
-                <div class="mv-title-wrap">
-                  <img id="mvLogo0" class="mv-logo-mini" src="1797005465988_edit_770941057343297.jpg" alt="" onerror="this.style.display='none'" />
-                  <span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span>
-                </div>
-                <div class="mv-controls">
-                  <button type="button" class="mv-icon-btn" id="mvPrev0" title="کەناڵی پێشوو">▲</button>
-                  <button type="button" class="mv-icon-btn" id="mvNext0" title="کەناڵی دواتر">▼</button>
-                  <button type="button" class="mv-icon-btn" id="mvVolDown0" title="کزکردنی دەنگ">◀</button>
-                  <button type="button" class="mv-icon-btn sound-on" id="mvSound0" title="دەنگ">🔊</button>
-                  <button type="button" class="mv-icon-btn" id="mvVolUp0" title="بەرزکردنەوەی دەنگ">▶</button>
-                </div>
+                <div class="mv-title-wrap"><img id="mvLogo0" class="mv-logo-mini" src="1797005465988_edit_770941057343297.jpg" alt="" onerror="this.style.display='none'" /><span class="mv-title-pill" id="mvTitle0">کەناڵ 1</span></div>
+                <div class="mv-controls"><button type="button" class="mv-icon-btn" id="mvPrev0">▲</button><button type="button" class="mv-icon-btn" id="mvNext0">▼</button><button type="button" class="mv-icon-btn" id="mvVolDown0">◀</button><button type="button" class="mv-icon-btn sound-on" id="mvSound0">🔊</button><button type="button" class="mv-icon-btn" id="mvVolUp0">▶</button></div>
               </div>
               <div id="mvMedia0" class="mv-media"></div>
-              <div id="mvDrawer0" class="mv-drawer-overlay" onclick="event.stopPropagation()">
-                <div id="mvGroups0" class="mv-groups-col"></div>
-                <div id="mvChannels0" class="mv-channels-col"></div>
-              </div>
+              <div id="mvDrawer0" class="mv-drawer-overlay" onclick="event.stopPropagation()"><div id="mvGroups0" class="mv-groups-col"></div><div id="mvChannels0" class="mv-channels-col"></div></div>
             </div>
-
             <div class="mv-pane" data-pane="1">
               <div class="mv-top-bar">
-                <div class="mv-title-wrap">
-                  <img id="mvLogo1" class="mv-logo-mini" src="1797005465988_edit_770941057343297.jpg" alt="" onerror="this.style.display='none'" />
-                  <span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span>
-                </div>
-                <div class="mv-controls">
-                  <button type="button" class="mv-icon-btn" id="mvPrev1" title="کەناڵی پێشوو">▲</button>
-                  <button type="button" class="mv-icon-btn" id="mvNext1" title="کەناڵی دواتر">▼</button>
-                  <button type="button" class="mv-icon-btn" id="mvVolDown1" title="کزکردنی دەنگ">◀</button>
-                  <button type="button" class="mv-icon-btn" id="mvSound1" title="دەنگ">🔇</button>
-                  <button type="button" class="mv-icon-btn" id="mvVolUp1" title="بەرزکردنەوەی دەنگ">▶</button>
-                </div>
+                <div class="mv-title-wrap"><img id="mvLogo1" class="mv-logo-mini" src="1797005465988_edit_770941057343297.jpg" alt="" onerror="this.style.display='none'" /><span class="mv-title-pill" id="mvTitle1">کەناڵ 2</span></div>
+                <div class="mv-controls"><button type="button" class="mv-icon-btn" id="mvPrev1">▲</button><button type="button" class="mv-icon-btn" id="mvNext1">▼</button><button type="button" class="mv-icon-btn" id="mvVolDown1">◀</button><button type="button" class="mv-icon-btn" id="mvSound1">🔇</button><button type="button" class="mv-icon-btn" id="mvVolUp1">▶</button></div>
               </div>
               <div id="mvMedia1" class="mv-media"></div>
-              <div id="mvDrawer1" class="mv-drawer-overlay" onclick="event.stopPropagation()">
-                <div id="mvGroups1" class="mv-groups-col"></div>
-                <div id="mvChannels1" class="mv-channels-col"></div>
-              </div>
+              <div id="mvDrawer1" class="mv-drawer-overlay" onclick="event.stopPropagation()"><div id="mvGroups1" class="mv-groups-col"></div><div id="mvChannels1" class="mv-channels-col"></div></div>
             </div>
           </div>
         </div>
@@ -652,12 +562,28 @@
   </div>
 
   <script>
-    const VIEWER_PASS = "barzantv4k", ADMIN_PASS = "Barzan tv4K";
+    const VIEWER_PASS = "barzantv4k", ADMIN_PASS = "BARZAN2091984";
     const STORAGE_KEY = "barzan_4k_channels_shared_v1", VIEWER_SERVER_KEY = "barzan_4k_viewer_servers_v1";
     const SHARED_SERVERS_META_KEY = "barzan_4k_shared_servers_meta_v1", VIEWER_SERVERS_META_KEY = "barzan_4k_viewer_servers_meta_v1";
     const FAV_KEY = "barzan_4k_favs_v1", CAR_CONFIG_KEY = "barzan_4k_shared_car_config_v1", DOWNLOADER_KEY = "barzan_4k_downloader_codes_v1";
     const DEFAULT_LOGO = "1797005465988_edit_770941057343297.jpg", DOWNLOADER_LOGO = "41Dpnwkv9AL.png";
     const BASE_CATEGORIES = ["📺 هەموو کەناڵەکان", "⭐ دڵخوازەکان", "📰 هەواڵ", "⚽ وەرزش", "🕌 ئاینی", "🧸 منداڵان", "🎬 فلیم", "✨ 4K", "🏛️ کلتوری", "🎞️ دێکۆمنتاری", "🎭 دراما", "🎵 میوزیک", "📡 گشتی", "🌐 جیهانی", "🇹🇷 Turki"];
+
+    /* Basic anti-inspect guard (client-side only) */
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === "U")) {
+        e.preventDefault();
+      }
+    });
+
+    const streamVault = new Map();
+    function storeStream(url) {
+      const id = "st_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      streamVault.set(id, url);
+      return id;
+    }
+    function readStream(id) { return streamVault.get(id) || ""; }
 
     const CAR_BRANDS = [
       { id: "barzan4k", name: "BARZAN4K", sub: "4K Cockpit", layout: "sport", accent: "#ff2e4d", needle: "#ffd43b", lcd: "#ff2e4d", kmBase: 148, logoSvg: `<img src="${DEFAULT_LOGO}" alt="BARZAN4K" onerror="this.style.display='none'" />` },
@@ -669,7 +595,7 @@
     let sharedChannels = [], viewerChannels = [], sharedServers = [], viewerServers = [], favorites = [], channels = [], downloaderCodes = [];
     let activeCategory = "📺 هەموو کەناڵەکان", activeChannelNum = null, activeServerTab = "m3u", isGroupView = true;
     let currentLogoData = DEFAULT_LOGO, dlNewLogoData = DOWNLOADER_LOGO, dlEditLogoData = DOWNLOADER_LOGO, editingDlId = null;
-    let currentSource = "", hlsInstance = null, mpegtsPlayer = null;
+    let currentStreamId = "", hlsInstance = null, mpegtsPlayer = null;
     let hudTimer = null, satTimer = null, adminClicks = 0, adminTimer = null, stayFullscreenOnSwitch = false, mvHistoryPushed = false, carHistoryPushed = false;
     let multiviewEnabled = false, mvIndices = [0, 1], mvSoundIndex = 0, mvVolumes = [0.85, 0.85], mvSelectedGroups = ["📺 هەموو کەناڵەکان", "📺 هەموو کەناڵەکان"], activeCarBrand = CAR_BRANDS[0];
     let mvInstances = [{ hls: null, mpegts: null, audioCtx: null, gainNode: null }, { hls: null, mpegts: null, audioCtx: null, gainNode: null }];
@@ -701,11 +627,7 @@
     function isAnyFullscreen() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
     function enterStageFullscreen() { lockLandscapeMode(true); if (!isAnyFullscreen()) { const req = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen; req?.call(playerStage)?.catch?.(() => {}); } }
     function showHudTemp() { iptvHud.classList.remove("hidden"); clearTimeout(hudTimer); hudTimer = setTimeout(() => iptvHud.classList.add("hidden"), 3000); }
-
-    function closeAllMvDrawers() {
-      document.getElementById("mvDrawer0")?.classList.remove("open");
-      document.getElementById("mvDrawer1")?.classList.remove("open");
-    }
+    function closeAllMvDrawers() { document.getElementById("mvDrawer0")?.classList.remove("open"); document.getElementById("mvDrawer1")?.classList.remove("open"); }
 
     playerStage.addEventListener("click", (e) => {
       if (multiviewEnabled) {
@@ -714,15 +636,8 @@
         if (pane) {
           const idx = Number(pane.dataset.pane || 0);
           const drawer = document.getElementById(`mvDrawer${idx}`);
-          if (drawer?.classList.contains("open")) {
-            drawer.classList.remove("open");
-          } else {
-            closeAllMvDrawers();
-            const currentCh = channels[mvIndices[idx]];
-            mvSelectedGroups[idx] = currentCh?.category || "📺 هەموو کەناڵەکان";
-            renderMvDrawer(idx);
-            drawer?.classList.add("open");
-          }
+          if (drawer?.classList.contains("open")) drawer.classList.remove("open");
+          else { closeAllMvDrawers(); mvSelectedGroups[idx] = channels[mvIndices[idx]]?.category || "📺 هەموو کەناڵەکان"; renderMvDrawer(idx); drawer?.classList.add("open"); }
         }
         return;
       }
@@ -731,62 +646,24 @@
     });
 
     function renderMvDrawer(paneIdx) {
-      const groupsCol = document.getElementById(`mvGroups${paneIdx}`);
-      const channelsCol = document.getElementById(`mvChannels${paneIdx}`);
+      const groupsCol = document.getElementById(`mvGroups${paneIdx}`), channelsCol = document.getElementById(`mvChannels${paneIdx}`);
       if (!groupsCol || !channelsCol) return;
-
       groupsCol.innerHTML = "";
-      const cats = getAllCategories();
-      cats.forEach(cat => {
-        const gBtn = document.createElement("button");
-        gBtn.type = "button";
+      getAllCategories().forEach(cat => {
+        const gBtn = document.createElement("button"); gBtn.type = "button";
         gBtn.className = "mv-group-btn" + (normalizeCat(cat) === normalizeCat(mvSelectedGroups[paneIdx]) ? " active" : "");
-        const count = getCategoryCount(cat);
-        gBtn.textContent = `${cat} (${count})`;
-        gBtn.title = `${cat} (${count})`;
-        gBtn.addEventListener("click", () => {
-          mvSelectedGroups[paneIdx] = cat;
-          renderMvDrawer(paneIdx);
-        });
+        gBtn.textContent = `${cat} (${getCategoryCount(cat)})`;
+        gBtn.addEventListener("click", () => { mvSelectedGroups[paneIdx] = cat; renderMvDrawer(paneIdx); });
         groupsCol.appendChild(gBtn);
       });
-
       channelsCol.innerHTML = "";
       const norm = normalizeCat(mvSelectedGroups[paneIdx]);
-      const list = norm === "📺 هەموو کەناڵەکان"
-        ? channels
-        : norm === "⭐ دڵخوازەکان"
-          ? channels.filter(c => favorites.includes(c.name))
-          : channels.filter(c => normalizeCat(c.category) === norm);
-
-      if (!list.length) {
-        const empty = document.createElement("div");
-        empty.className = "msg";
-        empty.style.margin = "6px";
-        empty.textContent = "هیچ کەناڵێک نییە";
-        channelsCol.appendChild(empty);
-        return;
-      }
-
+      const list = norm === "📺 هەموو کەناڵەکان" ? channels : norm === "⭐ دڵخوازەکان" ? channels.filter(c => favorites.includes(c.name)) : channels.filter(c => normalizeCat(c.category) === norm);
       list.forEach(ch => {
         const chIdx = channels.findIndex(x => x.number === ch.number);
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = "mv-ch-item" + (mvIndices[paneIdx] === chIdx ? " active" : "");
-        const img = document.createElement("img");
-        img.src = ch.logo || DEFAULT_LOGO;
-        img.onerror = () => { img.style.display = "none"; };
-        const span = document.createElement("span");
-        span.textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`;
-        item.appendChild(img);
-        item.appendChild(span);
-        item.addEventListener("click", () => {
-          if (chIdx >= 0) {
-            mvIndices[paneIdx] = chIdx;
-            loadMultiviewPane(paneIdx);
-          }
-          document.getElementById(`mvDrawer${paneIdx}`)?.classList.remove("open");
-        });
+        const item = document.createElement("button"); item.type = "button"; item.className = "mv-ch-item" + (mvIndices[paneIdx] === chIdx ? " active" : "");
+        item.innerHTML = `<img src="${ch.logo || DEFAULT_LOGO}" onerror="this.style.display='none'" /><span>${String(ch.number).padStart(2, "0")} • ${ch.name}</span>`;
+        item.addEventListener("click", () => { if (chIdx >= 0) { mvIndices[paneIdx] = chIdx; loadMultiviewPane(paneIdx); } document.getElementById(`mvDrawer${paneIdx}`)?.classList.remove("open"); });
         channelsCol.appendChild(item);
       });
     }
@@ -797,12 +674,7 @@
     }
     document.addEventListener("fullscreenchange", () => { if (isAnyFullscreen()) lockLandscapeMode(true); else if (!multiviewEnabled && !stayFullscreenOnSwitch) lockLandscapeMode(false); });
 
-    function closeCarLauncher(fromPopstate = false) {
-      document.body.classList.remove("car-landscape-mode");
-      carLauncherBackdrop.classList.add("hidden");
-      if (!fromPopstate && carHistoryPushed) { carHistoryPushed = false; try { history.back(); } catch {} }
-    }
-
+    function closeCarLauncher(fromPopstate = false) { document.body.classList.remove("car-landscape-mode"); carLauncherBackdrop.classList.add("hidden"); if (!fromPopstate && carHistoryPushed) { carHistoryPushed = false; try { history.back(); } catch {} } }
     window.addEventListener("popstate", () => {
       if (!carLauncherBackdrop.classList.contains("hidden")) { carHistoryPushed = false; closeCarLauncher(true); return; }
       if (multiviewEnabled) { mvHistoryPushed = false; setMultiviewMode(false, true); showHudTemp(); }
@@ -812,117 +684,62 @@
     function loadSharedCarConfig() { try { const cfg = JSON.parse(localStorage.getItem(CAR_CONFIG_KEY) || "null"); if (!cfg) return; const found = CAR_BRANDS.find(b => b.id === cfg.brandId); if (found) activeCarBrand = found; if (cfg.driveMode) driveMode = cfg.driveMode; } catch {} }
 
     function buildRpmScale(cx, cy, rOuter, rInner, rText, activeVal, accentColor) {
-      const startDeg = 135, endDeg = 405;
-      let out = "";
+      const startDeg = 135, endDeg = 405; let out = "";
       for (let v = 1; v <= 8; v++) {
-        const t = (v - 1) / 7;
-        const deg = startDeg + (endDeg - startDeg) * t;
-        const rad = deg * Math.PI / 180;
-        const x1 = cx + Math.cos(rad) * rInner, y1 = cy + Math.sin(rad) * rInner;
-        const x2 = cx + Math.cos(rad) * rOuter, y2 = cy + Math.sin(rad) * rOuter;
-        const tx = cx + Math.cos(rad) * rText, ty = cy + Math.sin(rad) * rText;
-        const isLit = v <= activeVal;
-        const col = v >= 7 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
-        out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
-        out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="16" font-weight="900">${v}</text>`;
+        const deg = startDeg + (endDeg - startDeg) * ((v - 1) / 7), rad = deg * Math.PI / 180;
+        const isLit = v <= activeVal, col = v >= 7 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
+        out += `<line x1="${(cx + Math.cos(rad)*rInner).toFixed(1)}" y1="${(cy + Math.sin(rad)*rInner).toFixed(1)}" x2="${(cx + Math.cos(rad)*rOuter).toFixed(1)}" y2="${(cy + Math.sin(rad)*rOuter).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+        out += `<text x="${(cx + Math.cos(rad)*rText).toFixed(1)}" y="${(cy + Math.sin(rad)*rText + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="16" font-weight="900">${v}</text>`;
         if (v < 8) {
-          const midDeg = deg + ((endDeg - startDeg) / 7) * 0.5;
-          const midRad = midDeg * Math.PI / 180;
-          const mx1 = cx + Math.cos(midRad) * (rInner + 4), my1 = cy + Math.sin(midRad) * (rInner + 4);
-          const mx2 = cx + Math.cos(midRad) * rOuter, my2 = cy + Math.sin(midRad) * rOuter;
-          const midLit = (v + 0.5) <= activeVal;
+          const midRad = (deg + ((endDeg - startDeg) / 7) * 0.5) * Math.PI / 180, midLit = (v + 0.5) <= activeVal;
           const midCol = (v + 0.5) >= 7 ? "#ff3b5c" : (midLit ? accentColor : "rgba(203,213,225,0.65)");
-          out += `<line x1="${mx1.toFixed(1)}" y1="${my1.toFixed(1)}" x2="${mx2.toFixed(1)}" y2="${my2.toFixed(1)}" stroke="${midCol}" stroke-width="2" stroke-linecap="round"/>`;
+          out += `<line x1="${(cx + Math.cos(midRad)*(rInner+4)).toFixed(1)}" y1="${(cy + Math.sin(midRad)*(rInner+4)).toFixed(1)}" x2="${(cx + Math.cos(midRad)*rOuter).toFixed(1)}" y2="${(cy + Math.sin(midRad)*rOuter).toFixed(1)}" stroke="${midCol}" stroke-width="2" stroke-linecap="round"/>`;
         }
       }
       return out;
     }
-
     function buildSpeedScale(cx, cy, rOuter, rInner, rText, activeSpeed, accentColor) {
-      const values = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220];
-      const startDeg = 135, endDeg = 405;
-      let out = "";
+      const values = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220], startDeg = 135, endDeg = 405; let out = "";
       values.forEach((val, idx) => {
-        const t = idx / (values.length - 1);
-        const deg = startDeg + (endDeg - startDeg) * t;
-        const rad = deg * Math.PI / 180;
-        const x1 = cx + Math.cos(rad) * rInner, y1 = cy + Math.sin(rad) * rInner;
-        const x2 = cx + Math.cos(rad) * rOuter, y2 = cy + Math.sin(rad) * rOuter;
-        const tx = cx + Math.cos(rad) * rText, ty = cy + Math.sin(rad) * rText;
-        const isLit = activeSpeed >= val;
-        const col = val >= 200 ? "#ff3b5c" : (isLit ? accentColor : "#cbd5e1");
-        out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
-        out += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="13.5" font-weight="900">${val}</text>`;
+        const deg = startDeg + (endDeg - startDeg) * (idx / (values.length - 1)), rad = deg * Math.PI / 180;
+        const col = val >= 200 ? "#ff3b5c" : (activeSpeed >= val ? accentColor : "#cbd5e1");
+        out += `<line x1="${(cx + Math.cos(rad)*rInner).toFixed(1)}" y1="${(cy + Math.sin(rad)*rInner).toFixed(1)}" x2="${(cx + Math.cos(rad)*rOuter).toFixed(1)}" y2="${(cy + Math.sin(rad)*rOuter).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+        out += `<text x="${(cx + Math.cos(rad)*rText).toFixed(1)}" y="${(cy + Math.sin(rad)*rText + 5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="13.5" font-weight="900">${val}</text>`;
         if (idx < values.length - 1) {
-          const midDeg = deg + ((endDeg - startDeg) / (values.length - 1)) * 0.5;
-          const midRad = midDeg * Math.PI / 180;
-          const mx1 = cx + Math.cos(midRad) * (rInner + 4), my1 = cy + Math.sin(midRad) * (rInner + 4);
-          const mx2 = cx + Math.cos(midRad) * rOuter, my2 = cy + Math.sin(midRad) * rOuter;
-          const midVal = val + 10;
-          const midLit = activeSpeed >= midVal;
-          const midCol = midVal >= 200 ? "#ff3b5c" : (midLit ? accentColor : "rgba(203,213,225,0.65)");
-          out += `<line x1="${mx1.toFixed(1)}" y1="${my1.toFixed(1)}" x2="${mx2.toFixed(1)}" y2="${my2.toFixed(1)}" stroke="${midCol}" stroke-width="2" stroke-linecap="round"/>`;
+          const midRad = (deg + ((endDeg - startDeg) / (values.length - 1)) * 0.5) * Math.PI / 180, midVal = val + 10;
+          const midCol = midVal >= 200 ? "#ff3b5c" : (activeSpeed >= midVal ? accentColor : "rgba(203,213,225,0.65)");
+          out += `<line x1="${(cx + Math.cos(midRad)*(rInner+4)).toFixed(1)}" y1="${(cy + Math.sin(midRad)*(rInner+4)).toFixed(1)}" x2="${(cx + Math.cos(midRad)*rOuter).toFixed(1)}" y2="${(cy + Math.sin(midRad)*rOuter).toFixed(1)}" stroke="${midCol}" stroke-width="2" stroke-linecap="round"/>`;
         }
       });
       return out;
     }
-
     function renderFuelGaugeSvg(fuelPct, accentColor) {
-      const steps = [60, 50, 40, 30, 20, 10];
-      let ticks = "";
+      const steps = [60, 50, 40, 30, 20, 10]; let ticks = "";
       steps.forEach((val, i) => {
-        const y = 74 + i * 28;
-        const active = fuelPct >= val;
-        const col = val <= 10 ? "#ff3b5c" : (active ? "#ffd43b" : "#cbd5e1");
-        ticks += `<text x="34" y="${y + 5}" text-anchor="middle" fill="${col}" font-size="15.5" font-weight="900">${val}</text>`;
-        ticks += `<line x1="64" y1="${y}" x2="77" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
-        if (i < steps.length - 1) {
-          const divY = y + 14;
-          ticks += `<line x1="66" y1="${divY}" x2="75" y2="${divY}" stroke="rgba(226,232,240,0.45)" stroke-width="1.3"/>`;
-        }
+        const y = 74 + i * 28, col = val <= 10 ? "#ff3b5c" : (fuelPct >= val ? "#ffd43b" : "#cbd5e1");
+        ticks += `<text x="34" y="${y+5}" text-anchor="middle" fill="${col}" font-size="15.5" font-weight="900">${val}</text><line x1="64" y1="${y}" x2="77" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
+        if (i < steps.length - 1) ticks += `<line x1="66" y1="${y+14}" x2="75" y2="${y+14}" stroke="rgba(226,232,240,0.45)" stroke-width="1.3"/>`;
       });
       const needleY = 214 - ((Math.max(0, Math.min(60, fuelPct)) / 60) * 140);
-      return `<g transform="translate(580,50)"><rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><text x="52" y="25" text-anchor="middle" fill="#ffd43b" font-size="13.5" font-weight="900">⛽ بەنزین</text>${ticks}<polygon points="88,${needleY} 100,${needleY - 6} 100,${needleY + 6}" fill="${accentColor}"/></g>`;
+      return `<g transform="translate(580,50)"><rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><text x="52" y="25" text-anchor="middle" fill="#ffd43b" font-size="13.5" font-weight="900">⛽ بەنزین</text>${ticks}<polygon points="88,${needleY} 100,${needleY-6} 100,${needleY+6}" fill="${accentColor}"/></g>`;
     }
-
     function renderTempGaugeSvg(tempPct) {
-      const marks = [100, 80, 60, 40, 20, 0];
-      let ticks = "";
+      const marks = [100, 80, 60, 40, 20, 0]; let ticks = "";
       marks.forEach((val, i) => {
-        const y = 74 + i * 28;
-        const col = val >= 90 ? "#ff3b5c" : (val <= 20 ? "#38bdf8" : "#e2e8f0");
-        const label = val === 100 ? "H" : (val === 0 ? "C" : String(val));
-        ticks += `<line x1="27" y1="${y}" x2="40" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
-        ticks += `<text x="72" y="${y + 5}" text-anchor="middle" fill="${col}" font-size="15.5" font-weight="900">${label}</text>`;
-        if (i < marks.length - 1) {
-          const divY = y + 14;
-          ticks += `<line x1="29" y1="${divY}" x2="38" y2="${divY}" stroke="rgba(226,232,240,0.45)" stroke-width="1.3"/>`;
-        }
+        const y = 74 + i * 28, col = val >= 90 ? "#ff3b5c" : (val <= 20 ? "#38bdf8" : "#e2e8f0"), label = val === 100 ? "H" : (val === 0 ? "C" : String(val));
+        ticks += `<line x1="27" y1="${y}" x2="40" y2="${y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/><text x="72" y="${y+5}" text-anchor="middle" fill="${col}" font-size="15.5" font-weight="900">${label}</text>`;
+        if (i < marks.length - 1) ticks += `<line x1="29" y1="${y+14}" x2="38" y2="${y+14}" stroke="rgba(226,232,240,0.45)" stroke-width="1.3"/>`;
       });
       const needleY = 214 - ((Math.max(0, Math.min(100, tempPct)) / 100) * 140);
-      return `<g transform="translate(356,50)"><rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><text x="52" y="25" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="900">🌡️ حەماوە</text>${ticks}<polygon points="16,${needleY} 4,${needleY - 6} 4,${needleY + 6}" fill="#38bdf8"/></g>`;
+      return `<g transform="translate(356,50)"><rect x="0" y="0" width="104" height="234" rx="14" fill="#0d1526" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><text x="52" y="25" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="900">🌡️ حەماوە</text>${ticks}<polygon points="16,${needleY} 4,${needleY-6} 4,${needleY+6}" fill="#38bdf8"/></g>`;
     }
-
     function renderCarCenterSilhouette(s, blinkOn) {
-      const headFill = s.headlight ? "#7dd3fc" : "#475569";
-      const tailFill = s.brake ? "#ff3b5c" : (s.reverse ? "#facc15" : "#64748b");
-      const leftSig = s.leftTurn && blinkOn ? "#4ade80" : "#1e293b";
-      const rightSig = s.rightTurn && blinkOn ? "#4ade80" : "#1e293b";
-      const doorColor = s.doors ? "#ff4d6d" : "#334155";
-      const trunkColor = s.trunk ? "#facc15" : "#334155";
-      return `<g transform="translate(520,188)"><rect x="-24" y="-52" width="48" height="104" rx="16" fill="#131c2e" stroke="#94a3b8" stroke-width="2"/><rect x="-17" y="-34" width="34" height="24" rx="5" fill="#0b1220" stroke="#475569" stroke-width="1.2"/><rect x="-16" y="12" width="32" height="20" rx="5" fill="#0b1220" stroke="${trunkColor}" stroke-width="2"/><ellipse cx="-14" cy="-45" rx="6" ry="3.5" fill="${headFill}"/><ellipse cx="14" cy="-45" rx="6" ry="3.5" fill="${headFill}"/><rect x="-19" y="42" width="13" height="6" rx="2" fill="${tailFill}"/><rect x="6" y="42" width="13" height="6" rx="2" fill="${tailFill}"/><polygon points="-38,-9 -48,0 -38,9" fill="${leftSig}"/><polygon points="38,-9 48,0 38,9" fill="${rightSig}"/><line x1="-25" y1="-16" x2="-25" y2="18" stroke="${doorColor}" stroke-width="3.5" stroke-linecap="round"/><line x1="25" y1="-16" x2="25" y2="18" stroke="${doorColor}" stroke-width="3.5" stroke-linecap="round"/></g>`;
+      return `<g transform="translate(520,188)"><rect x="-24" y="-52" width="48" height="104" rx="16" fill="#131c2e" stroke="#94a3b8" stroke-width="2"/><rect x="-17" y="-34" width="34" height="24" rx="5" fill="#0b1220" stroke="#475569" stroke-width="1.2"/><rect x="-16" y="12" width="32" height="20" rx="5" fill="#0b1220" stroke="${s.trunk ? "#facc15" : "#334155"}" stroke-width="2"/><ellipse cx="-14" cy="-45" rx="6" ry="3.5" fill="${s.headlight ? "#7dd3fc" : "#475569"}"/><ellipse cx="14" cy="-45" rx="6" ry="3.5" fill="${s.headlight ? "#7dd3fc" : "#475569"}"/><rect x="-19" y="42" width="13" height="6" rx="2" fill="${s.brake ? "#ff3b5c" : (s.reverse ? "#facc15" : "#64748b")}"/><rect x="6" y="42" width="13" height="6" rx="2" fill="${s.brake ? "#ff3b5c" : (s.reverse ? "#facc15" : "#64748b")}"/><polygon points="-38,-9 -48,0 -38,9" fill="${s.leftTurn && blinkOn ? "#4ade80" : "#1e293b"}"/><polygon points="38,-9 48,0 38,9" fill="${s.rightTurn && blinkOn ? "#4ade80" : "#1e293b"}"/><line x1="-25" y1="-16" x2="-25" y2="18" stroke="${s.doors ? "#ff4d6d" : "#334155"}" stroke-width="3.5" stroke-linecap="round"/><line x1="25" y1="-16" x2="25" y2="18" stroke="${s.doors ? "#ff4d6d" : "#334155"}" stroke-width="3.5" stroke-linecap="round"/></g>`;
     }
-
     function renderClusterSvg(brand) {
-      const rpmVal = Math.max(1, Math.min(8, Number((2.4 + Math.sin(ecuTick * 0.8) * 1.1).toFixed(1))));
-      const speedVal = Math.max(20, Math.min(220, Math.round(78 + Math.cos(ecuTick * 0.55) * 34)));
-      const fuelPct = Math.round(48 + Math.sin(ecuTick * 0.15) * 8);
-      const tempPct = Math.round(54 + Math.cos(ecuTick * 0.2) * 6);
-      const rpmDeg = -135 + ((rpmVal - 1) / 7) * 270;
-      const speedDeg = -135 + ((speedVal - 20) / 200) * 270;
-      const gearText = carSignals.reverse ? "R" : "D";
-      const blinkOn = (ecuTick % 2) === 0;
-      return `<svg viewBox="0 0 1040 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="dialGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="${brand.accent}" stop-opacity="0.22"/><stop offset="70%" stop-color="#0b1220" stop-opacity="0.92"/><stop offset="100%" stop-color="#060911" stop-opacity="1"/></radialGradient></defs><rect width="1040" height="330" fill="#090c14"/><circle cx="200" cy="170" r="130" fill="url(#dialGlow)"/>${buildRpmScale(200, 170, 124, 110, 91, rpmVal, brand.accent)}<text x="200" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">زەختی مەکینە</text><text x="200" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="23" font-weight="900">${rpmVal}</text><g transform="translate(200,170) rotate(${rpmDeg})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g><circle cx="200" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/><rect x="342" y="26" width="356" height="278" rx="20" fill="#080e1a"/>${renderTempGaugeSvg(tempPct)}${renderCarCenterSilhouette(carSignals, blinkOn)}${renderFuelGaugeSvg(fuelPct, brand.accent)}<text x="488" y="64" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">${speedVal}</text><text x="488" y="78" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="800">KM/H</text><rect x="526" y="46" width="40" height="26" rx="6" fill="#141e33" stroke="${brand.accent}" stroke-width="1.4"/><text x="546" y="65" text-anchor="middle" fill="#ffd43b" font-size="15" font-weight="900">${gearText}</text><circle cx="840" cy="170" r="130" fill="url(#dialGlow)"/>${buildSpeedScale(840, 170, 124, 110, 89, speedVal, brand.accent)}<text x="840" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">KM/H</text><text x="840" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="22" font-weight="900">${speedVal}</text><g transform="translate(840,170) rotate(${speedDeg})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g><circle cx="840" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/></svg>`;
+      const rpmVal = Math.max(1, Math.min(8, Number((2.4 + Math.sin(ecuTick * 0.8) * 1.1).toFixed(1)))), speedVal = Math.max(20, Math.min(220, Math.round(78 + Math.cos(ecuTick * 0.55) * 34)));
+      const fuelPct = Math.round(48 + Math.sin(ecuTick * 0.15) * 8), tempPct = Math.round(54 + Math.cos(ecuTick * 0.2) * 6);
+      return `<svg viewBox="0 0 1040 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="dialGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="${brand.accent}" stop-opacity="0.22"/><stop offset="70%" stop-color="#0b1220" stop-opacity="0.92"/><stop offset="100%" stop-color="#060911" stop-opacity="1"/></radialGradient></defs><rect width="1040" height="330" fill="#090c14"/><circle cx="200" cy="170" r="130" fill="url(#dialGlow)"/>${buildRpmScale(200,170,124,110,91,rpmVal,brand.accent)}<text x="200" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">زەختی مەکینە</text><text x="200" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="23" font-weight="900">${rpmVal}</text><g transform="translate(200,170) rotate(${-135+((rpmVal-1)/7)*270})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g><circle cx="200" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/><rect x="342" y="26" width="356" height="278" rx="20" fill="#080e1a"/>${renderTempGaugeSvg(tempPct)}${renderCarCenterSilhouette(carSignals,(ecuTick%2)===0)}${renderFuelGaugeSvg(fuelPct,brand.accent)}<text x="488" y="64" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">${speedVal}</text><text x="488" y="78" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="800">KM/H</text><rect x="526" y="46" width="40" height="26" rx="6" fill="#141e33" stroke="${brand.accent}" stroke-width="1.4"/><text x="546" y="65" text-anchor="middle" fill="#ffd43b" font-size="15" font-weight="900">${carSignals.reverse?"R":"D"}</text><circle cx="840" cy="170" r="130" fill="url(#dialGlow)"/>${buildSpeedScale(840,170,124,110,89,speedVal,brand.accent)}<text x="840" y="128" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="800">KM/H</text><text x="840" y="246" text-anchor="middle" fill="${brand.lcd}" font-size="22" font-weight="900">${speedVal}</text><g transform="translate(840,170) rotate(${-135+((speedVal-20)/200)*270})"><polygon points="-4,16 0,-104 4,16" fill="${brand.needle}"/></g><circle cx="840" cy="170" r="12" fill="#1e293b" stroke="${brand.needle}" stroke-width="3"/></svg>`;
     }
 
     function selectCarBrand(brand, enterLandscape = false) { activeCarBrand = brand; document.getElementById("carDashPanel").style.setProperty("--car-accent", brand.accent); document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(brand); if (enterLandscape) document.body.classList.add("car-landscape-mode"); if (isAdminUnlocked()) saveSharedCarConfig(); }
@@ -938,121 +755,37 @@
     document.getElementById("closeCarLauncherBtn").addEventListener("click", () => closeCarLauncher(false));
     document.getElementById("carMxBtn").addEventListener("click", () => { try { window.location.href = "intent://#Intent;package=com.mxtech.videoplayer.ad;action=android.intent.action.MAIN;end"; } catch {} });
 
-    /* Downloader Codes Logic */
     function saveDownloaderCodes() { try { localStorage.setItem(DOWNLOADER_KEY, JSON.stringify(downloaderCodes)); } catch {} }
     function loadDownloaderCodes() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(DOWNLOADER_KEY) || "null");
-        if (Array.isArray(saved)) downloaderCodes = saved;
-        else downloaderCodes = [
-          { id: "dl_1", name: "Downloader", code: "28907", logo: DOWNLOADER_LOGO },
-          { id: "dl_2", name: "MX Player", code: "73921", logo: DOWNLOADER_LOGO }
-        ];
-      } catch { downloaderCodes = []; }
+      try { const saved = JSON.parse(localStorage.getItem(DOWNLOADER_KEY) || "null"); downloaderCodes = Array.isArray(saved) ? saved : [{ id: "dl_1", name: "Downloader", code: "28907", logo: DOWNLOADER_LOGO }, { id: "dl_2", name: "MX Player", code: "73921", logo: DOWNLOADER_LOGO }]; }
+      catch { downloaderCodes = []; }
     }
-
-    function openDownloaderLightbox(item) {
-      if (!isAdminUnlocked()) return;
-      document.getElementById("dlLightboxImg").src = item.logo || DOWNLOADER_LOGO;
-      document.getElementById("dlLightboxCaption").textContent = `${item.name} • ${item.code}`;
-      document.getElementById("dlLightbox").classList.remove("hidden");
-    }
-
+    function openDownloaderLightbox(item) { if (!isAdminUnlocked()) return; document.getElementById("dlLightboxImg").src = item.logo || DOWNLOADER_LOGO; document.getElementById("dlLightboxCaption").textContent = `${item.name} • ${item.code}`; document.getElementById("dlLightbox").classList.remove("hidden"); }
     function renderDownloaderSection() {
-      const isAdmin = isAdminUnlocked();
-      const adminForm = document.getElementById("downloaderAdminForm");
-      adminForm.classList.toggle("hidden", !isAdmin);
-      adminForm.style.display = isAdmin ? "block" : "none";
-
-      const grid = document.getElementById("downloaderGrid");
-      grid.innerHTML = "";
-      if (!downloaderCodes.length) {
-        grid.innerHTML = `<div class="msg" style="grid-column:1/-1;margin:0;">هیچ کۆدێک زیاد نەکراوە.</div>`;
-        return;
-      }
+      const isAdmin = isAdminUnlocked(), adminForm = document.getElementById("downloaderAdminForm");
+      adminForm.classList.toggle("hidden", !isAdmin); adminForm.style.display = isAdmin ? "block" : "none";
+      const grid = document.getElementById("downloaderGrid"); grid.innerHTML = "";
+      if (!downloaderCodes.length) { grid.innerHTML = `<div class="msg" style="grid-column:1/-1;margin:0;">هیچ کۆدێک زیاد نەکراوە.</div>`; return; }
       downloaderCodes.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "dl-card";
-        const imgSrc = item.logo || DOWNLOADER_LOGO;
-        card.innerHTML = `<img src="${imgSrc}" alt="${item.name}" onerror="this.src='${DOWNLOADER_LOGO}'" /><div class="dl-meta"><div class="dl-name">${item.name}</div><div class="dl-code">${item.code}</div></div>`;
-
+        const card = document.createElement("div"); card.className = "dl-card";
+        card.innerHTML = `<img src="${item.logo || DOWNLOADER_LOGO}" alt="${item.name}" onerror="this.src='${DOWNLOADER_LOGO}'" /><div class="dl-meta"><div class="dl-name">${item.name}</div><div class="dl-code">${item.code}</div></div>`;
         let pressTimer = null, longPressed = false;
-        card.addEventListener("pointerdown", () => {
-          if (!isAdmin) return;
-          longPressed = false;
-          pressTimer = setTimeout(() => { longPressed = true; openDlEditModal(item); }, 2000);
-        });
-        card.addEventListener("pointerup", () => clearTimeout(pressTimer));
-        card.addEventListener("pointerleave", () => clearTimeout(pressTimer));
-        card.addEventListener("pointercancel", () => clearTimeout(pressTimer));
-
-        card.querySelector("img").addEventListener("click", (e) => {
-          if (!isAdmin) return;
-          e.stopPropagation();
-          if (!longPressed) openDownloaderLightbox(item);
-        });
-
-        card.addEventListener("click", () => {
-          if (longPressed) return;
-          navigator.clipboard?.writeText?.(item.code)?.catch?.(() => {});
-          document.getElementById("dlMsg").textContent = `کۆدی (${item.code}) کۆپی کرا ✅`;
-        });
+        card.addEventListener("pointerdown", () => { if (!isAdmin) return; longPressed = false; pressTimer = setTimeout(() => { longPressed = true; openDlEditModal(item); }, 2000); });
+        card.addEventListener("pointerup", () => clearTimeout(pressTimer)); card.addEventListener("pointerleave", () => clearTimeout(pressTimer)); card.addEventListener("pointercancel", () => clearTimeout(pressTimer));
+        card.querySelector("img").addEventListener("click", (e) => { if (!isAdmin) return; e.stopPropagation(); if (!longPressed) openDownloaderLightbox(item); });
+        card.addEventListener("click", () => { if (longPressed) return; navigator.clipboard?.writeText?.(item.code)?.catch?.(() => {}); document.getElementById("dlMsg").textContent = `کۆدی (${item.code}) کۆپی کرا ✅`; });
         grid.appendChild(card);
       });
     }
-
-    function openDlEditModal(item) {
-      if (!isAdminUnlocked()) return;
-      editingDlId = item.id;
-      document.getElementById("editDlName").value = item.name;
-      document.getElementById("editDlCode").value = item.code;
-      dlEditLogoData = item.logo || DOWNLOADER_LOGO;
-      document.getElementById("editDlLogoPreview").src = dlEditLogoData;
-      document.getElementById("dlEditModal").classList.remove("hidden");
-    }
-
-    document.getElementById("toggleDownloaderBtn").addEventListener("click", () => {
-      document.getElementById("downloaderBox").classList.toggle("hidden");
-      renderDownloaderSection();
-    });
+    function openDlEditModal(item) { if (!isAdminUnlocked()) return; editingDlId = item.id; document.getElementById("editDlName").value = item.name; document.getElementById("editDlCode").value = item.code; dlEditLogoData = item.logo || DOWNLOADER_LOGO; document.getElementById("editDlLogoPreview").src = dlEditLogoData; document.getElementById("dlEditModal").classList.remove("hidden"); }
+    document.getElementById("toggleDownloaderBtn").addEventListener("click", () => { document.getElementById("downloaderBox").classList.toggle("hidden"); renderDownloaderSection(); });
     document.getElementById("dlLogoPick").addEventListener("click", () => { if (isAdminUnlocked()) document.getElementById("dlLogoFile").click(); });
-    document.getElementById("dlLogoFile").addEventListener("change", (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => { dlNewLogoData = r.result; document.getElementById("dlLogoPreview").src = dlNewLogoData; }; r.readAsDataURL(f);
-    });
-    document.getElementById("saveDownloaderBtn").addEventListener("click", () => {
-      if (!isAdminUnlocked()) return;
-      const name = document.getElementById("dlAppName").value.trim(), code = document.getElementById("dlCodeInput").value.trim();
-      if (!name || !code) { document.getElementById("dlMsg").textContent = "ناوی بەرنامە و کۆد بنووسە."; return; }
-      downloaderCodes.push({ id: "dl_" + Date.now(), name, code, logo: dlNewLogoData || DOWNLOADER_LOGO });
-      saveDownloaderCodes();
-      document.getElementById("dlAppName").value = ""; document.getElementById("dlCodeInput").value = "";
-      dlNewLogoData = DOWNLOADER_LOGO; document.getElementById("dlLogoPreview").src = DOWNLOADER_LOGO;
-      document.getElementById("dlMsg").textContent = "پاشەکەوت کرا ✅";
-      renderDownloaderSection();
-    });
+    document.getElementById("dlLogoFile").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { dlNewLogoData = r.result; document.getElementById("dlLogoPreview").src = dlNewLogoData; }; r.readAsDataURL(f); });
+    document.getElementById("saveDownloaderBtn").addEventListener("click", () => { if (!isAdminUnlocked()) return; const name = document.getElementById("dlAppName").value.trim(), code = document.getElementById("dlCodeInput").value.trim(); if (!name || !code) { document.getElementById("dlMsg").textContent = "ناوی بەرنامە و کۆد بنووسە."; return; } downloaderCodes.push({ id: "dl_" + Date.now(), name, code, logo: dlNewLogoData || DOWNLOADER_LOGO }); saveDownloaderCodes(); document.getElementById("dlAppName").value = ""; document.getElementById("dlCodeInput").value = ""; dlNewLogoData = DOWNLOADER_LOGO; document.getElementById("dlLogoPreview").src = DOWNLOADER_LOGO; document.getElementById("dlMsg").textContent = "پاشەکەوت کرا ✅"; renderDownloaderSection(); });
     document.getElementById("editDlLogoPick").addEventListener("click", () => { if (isAdminUnlocked()) document.getElementById("editDlLogoFile").click(); });
-    document.getElementById("editDlLogoFile").addEventListener("change", (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => { dlEditLogoData = r.result; document.getElementById("editDlLogoPreview").src = dlEditLogoData; }; r.readAsDataURL(f);
-    });
-    document.getElementById("updateDlBtn").addEventListener("click", () => {
-      if (!isAdminUnlocked()) return;
-      const idx = downloaderCodes.findIndex(x => x.id === editingDlId);
-      if (idx >= 0) {
-        downloaderCodes[idx].name = document.getElementById("editDlName").value.trim() || downloaderCodes[idx].name;
-        downloaderCodes[idx].code = document.getElementById("editDlCode").value.trim() || downloaderCodes[idx].code;
-        downloaderCodes[idx].logo = dlEditLogoData || DOWNLOADER_LOGO;
-        saveDownloaderCodes(); renderDownloaderSection();
-      }
-      document.getElementById("dlEditModal").classList.add("hidden");
-    });
-    document.getElementById("deleteDlBtn").addEventListener("click", () => {
-      if (!isAdminUnlocked()) return;
-      downloaderCodes = downloaderCodes.filter(x => x.id !== editingDlId);
-      saveDownloaderCodes(); renderDownloaderSection();
-      document.getElementById("dlEditModal").classList.add("hidden");
-    });
+    document.getElementById("editDlLogoFile").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { dlEditLogoData = r.result; document.getElementById("editDlLogoPreview").src = dlEditLogoData; }; r.readAsDataURL(f); });
+    document.getElementById("updateDlBtn").addEventListener("click", () => { if (!isAdminUnlocked()) return; const idx = downloaderCodes.findIndex(x => x.id === editingDlId); if (idx >= 0) { downloaderCodes[idx].name = document.getElementById("editDlName").value.trim() || downloaderCodes[idx].name; downloaderCodes[idx].code = document.getElementById("editDlCode").value.trim() || downloaderCodes[idx].code; downloaderCodes[idx].logo = dlEditLogoData || DOWNLOADER_LOGO; saveDownloaderCodes(); renderDownloaderSection(); } document.getElementById("dlEditModal").classList.add("hidden"); });
+    document.getElementById("deleteDlBtn").addEventListener("click", () => { if (!isAdminUnlocked()) return; downloaderCodes = downloaderCodes.filter(x => x.id !== editingDlId); saveDownloaderCodes(); renderDownloaderSection(); document.getElementById("dlEditModal").classList.add("hidden"); });
     document.getElementById("cancelDlEditBtn").addEventListener("click", () => document.getElementById("dlEditModal").classList.add("hidden"));
 
     function unlockViewer() {
@@ -1063,9 +796,9 @@
     document.getElementById("unlockViewerBtn").addEventListener("click", unlockViewer);
     viewerCodeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); unlockViewer(); } });
     document.getElementById("rotateDashBtn").addEventListener("click", () => lockLandscapeMode(!document.body.classList.contains("force-landscape")));
-    modeSelect.addEventListener("change", () => { if (!multiviewEnabled && currentSource) runPlayerMode(currentSource, modeSelect.value); });
+    modeSelect.addEventListener("change", () => { if (!multiviewEnabled && currentStreamId) runPlayerMode(currentStreamId, modeSelect.value); });
 
-    function setQuality(q) { qualitySelect.value = q; document.querySelectorAll(".hud-q-btn").forEach(b => b.classList.toggle("active", b.dataset.q === q)); if (multiviewEnabled) { loadMultiviewPane(0); loadMultiviewPane(1); } else if (currentSource) runPlayerMode(currentSource, modeSelect.value); showHudTemp(); }
+    function setQuality(q) { qualitySelect.value = q; document.querySelectorAll(".hud-q-btn").forEach(b => b.classList.toggle("active", b.dataset.q === q)); if (multiviewEnabled) { loadMultiviewPane(0); loadMultiviewPane(1); } else if (currentStreamId) runPlayerMode(currentStreamId, modeSelect.value); showHudTemp(); }
     qualitySelect.addEventListener("change", () => setQuality(qualitySelect.value));
     document.querySelectorAll(".hud-q-btn").forEach(b => b.addEventListener("click", () => setQuality(b.dataset.q)));
 
@@ -1089,16 +822,11 @@
       const days = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"], dayName = days[now.getDay()];
       document.getElementById("headerClockMain").textContent = `${hh}:${mm} • ${dd}/${mo}/${yy}`;
       document.getElementById("headerClockDay").textContent = dayName;
-      document.getElementById("satTime").textContent = `${hh}:${mm}`;
-      document.getElementById("satDate").textContent = `${dd}/${mo}/${yy}`;
-      document.getElementById("satDay").textContent = dayName;
+      document.getElementById("satTime").textContent = `${hh}:${mm}`; document.getElementById("satDate").textContent = `${dd}/${mo}/${yy}`; document.getElementById("satDay").textContent = dayName;
       document.getElementById("carDateLine").innerHTML = `${dd}/${mo}/${yy} • <span class="day-green">${dayName}</span>`;
       document.getElementById("carClockUnder").textContent = `${hh}:${mm}:${ss}`;
       document.getElementById("carBarzanDt").innerHTML = `${dd}/${mo}/${yy} • ${hh}:${mm}:${ss} • <span class="day-green">${dayName}</span>`;
-      if (!carLauncherBackdrop.classList.contains("hidden")) {
-        if (engineRunning) ecuTick++;
-        document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand);
-      }
+      if (!carLauncherBackdrop.classList.contains("hidden")) { if (engineRunning) ecuTick++; document.getElementById("carClusterWrap").innerHTML = renderClusterSvg(activeCarBrand); }
     }
 
     document.getElementById("hamburgerBtn").addEventListener("click", () => { renderDownloaderSection(); menuBackdrop.classList.remove("hidden"); });
@@ -1109,10 +837,14 @@
     document.getElementById("menuLogoutBtn").addEventListener("click", () => { menuBackdrop.classList.add("hidden"); try { sessionStorage.removeItem("barzan_viewer_ok"); sessionStorage.removeItem("barzan_admin_ok"); } catch {} adminPanel.classList.add("hidden"); renderDownloaderSection(); viewerCodeInput.value = ""; viewerSuccessBox.classList.add("hidden"); viewerLock.classList.remove("hidden"); });
 
     function sanitizeSource(raw) { const v = (raw || "").trim(); if (!v) return ""; const iframeMatch = v.match(/src=["']([^"']+)["']/i), urlMatch = v.match(/(https?:\/\/[^\s"'<>]+)/i); const clean = iframeMatch ? iframeMatch[1].trim() : (urlMatch ? urlMatch[1].trim() : v); if (/^(https?:\/\/|rtmp:\/\/)/i.test(clean)) return clean; if (/eja\.tv/i.test(clean)) return clean.startsWith("http") ? clean : "https://" + clean; if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(clean)) return "https://" + clean; return clean; }
-    function parseM3uText(text, sourceType = "M3U") { const lines = (text || "").split(/\r?\n/), parsed = []; let pendingName = "", pendingLogo = DEFAULT_LOGO, pendingCat = "📡 گشتی"; for (const rawLine of lines) { const line = rawLine.trim(); if (!line) continue; if (line.startsWith("#EXTINF")) { const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i), groupMatch = line.match(/group-title=["']([^"']+)["']/i), commaIdx = line.lastIndexOf(","); pendingName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : "کەناڵ"; if (logoMatch) pendingLogo = logoMatch[1].trim(); if (groupMatch) pendingCat = normalizeCat(groupMatch[1]); } else if (!line.startsWith("#")) { parsed.push({ name: pendingName || `${sourceType} Channel`, category: pendingCat, logo: pendingLogo || DEFAULT_LOGO, url: sanitizeSource(line), sourceType }); pendingName = ""; pendingLogo = DEFAULT_LOGO; pendingCat = "📡 گشتی"; } } return parsed; }
-    function rebuildCombinedChannels() { const activeShared = sharedChannels.filter(c => { if (!c.serverId) return true; const srv = sharedServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; }); const activeViewer = viewerChannels.filter(c => { if (!c.serverId) return true; const srv = viewerServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; }); channels = [...activeShared, ...activeViewer].map((c, idx) => ({ ...c, number: idx + 1 })); }
-    function saveSharedChannels() { localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedChannels)); localStorage.setItem(SHARED_SERVERS_META_KEY, JSON.stringify(sharedServers)); rebuildCombinedChannels(); }
-    function saveViewerChannels() { localStorage.setItem(VIEWER_SERVER_KEY, JSON.stringify(viewerChannels)); localStorage.setItem(VIEWER_SERVERS_META_KEY, JSON.stringify(viewerServers)); rebuildCombinedChannels(); }
+    function parseM3uText(text, sourceType = "M3U") { const lines = (text || "").split(/\r?\n/), parsed = []; let pendingName = "", pendingLogo = DEFAULT_LOGO, pendingCat = "📡 گشتی"; for (const rawLine of lines) { const line = rawLine.trim(); if (!line) continue; if (line.startsWith("#EXTINF")) { const logoMatch = line.match(/tvg-logo=["']([^"']+)["']/i), groupMatch = line.match(/group-title=["']([^"']+)["']/i), commaIdx = line.lastIndexOf(","); pendingName = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : "کەناڵ"; if (logoMatch) pendingLogo = logoMatch[1].trim(); if (groupMatch) pendingCat = normalizeCat(groupMatch[1]); } else if (!line.startsWith("#")) { parsed.push({ name: pendingName || `${sourceType} Channel`, category: pendingCat, logo: pendingLogo || DEFAULT_LOGO, streamId: storeStream(sanitizeSource(line)), sourceType }); pendingName = ""; pendingLogo = DEFAULT_LOGO; pendingCat = "📡 گشتی"; } } return parsed; }
+    function rebuildCombinedChannels() {
+      const activeShared = sharedChannels.filter(c => { if (!c.serverId) return true; const srv = sharedServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; });
+      const activeViewer = viewerChannels.filter(c => { if (!c.serverId) return true; const srv = viewerServers.find(s => s.id === c.serverId); return srv ? srv.enabled !== false : true; });
+      channels = [...activeShared, ...activeViewer].map((c, idx) => ({ ...c, number: idx + 1 }));
+    }
+    function saveSharedChannels() { localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedChannels.map(({ url, ...rest }) => rest))); localStorage.setItem(SHARED_SERVERS_META_KEY, JSON.stringify(sharedServers)); rebuildCombinedChannels(); }
+    function saveViewerChannels() { localStorage.setItem(VIEWER_SERVER_KEY, JSON.stringify(viewerChannels.map(({ url, ...rest }) => rest))); localStorage.setItem(VIEWER_SERVERS_META_KEY, JSON.stringify(viewerServers)); rebuildCombinedChannels(); }
     function saveFavorites() { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); }
 
     function renderSavedServersList() {
@@ -1132,9 +864,10 @@
       renderGroup(sharedServers, true); renderGroup(viewerServers, false);
     }
 
+    function hydrateStreams(list) { return list.map(c => ({ ...c, streamId: c.streamId || storeStream(sanitizeSource(c.url || "")) })); }
     function loadStorage() {
-      try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (Array.isArray(p)) sharedChannels = p; } catch {}
-      try { const v = JSON.parse(localStorage.getItem(VIEWER_SERVER_KEY) || "[]"); if (Array.isArray(v)) viewerChannels = v; } catch {}
+      try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (Array.isArray(p)) sharedChannels = hydrateStreams(p); } catch {}
+      try { const v = JSON.parse(localStorage.getItem(VIEWER_SERVER_KEY) || "[]"); if (Array.isArray(v)) viewerChannels = hydrateStreams(v); } catch {}
       try { const s = JSON.parse(localStorage.getItem(SHARED_SERVERS_META_KEY) || "[]"); if (Array.isArray(s)) sharedServers = s; } catch {}
       try { const vm = JSON.parse(localStorage.getItem(VIEWER_SERVERS_META_KEY) || "[]"); if (Array.isArray(vm)) viewerServers = vm; } catch {}
       try { const f = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); if (Array.isArray(f)) favorites = f; } catch {}
@@ -1165,30 +898,16 @@
       if (!video) return;
       const isSelected = mvSoundIndex === idx, vol = mvVolumes[idx];
       video.muted = !isSelected || vol === 0; video.volume = vol;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
-        const inst = mvInstances[idx];
-        if (!inst.audioCtx) { inst.audioCtx = new AudioCtx(); const src = inst.audioCtx.createMediaElementSource(video); inst.gainNode = inst.audioCtx.createGain(); src.connect(inst.gainNode); inst.gainNode.connect(inst.audioCtx.destination); }
-        if (inst.audioCtx.state === "suspended") inst.audioCtx.resume().catch(() => {});
-        if (inst.gainNode) inst.gainNode.gain.value = isSelected ? vol : 0;
-      } catch {}
+      try { const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return; const inst = mvInstances[idx]; if (!inst.audioCtx) { inst.audioCtx = new AudioCtx(); const src = inst.audioCtx.createMediaElementSource(video); inst.gainNode = inst.audioCtx.createGain(); src.connect(inst.gainNode); inst.gainNode.connect(inst.audioCtx.destination); } if (inst.audioCtx.state === "suspended") inst.audioCtx.resume().catch(() => {}); if (inst.gainNode) inst.gainNode.gain.value = isSelected ? vol : 0; } catch {}
     }
-
-    function updateMultiviewSoundUI() {
-      [0, 1].forEach(i => {
-        const btn = document.getElementById(`mvSound${i}`), media = document.getElementById(`mvMedia${i}`)?.querySelector("video"), isOn = mvSoundIndex === i && mvVolumes[i] > 0;
-        if (media) applyMvGain(i, media);
-        if (btn) { const pct = Math.round(mvVolumes[i] * 100); btn.textContent = isOn ? `🔊 ${pct}%` : "🔇"; btn.classList.toggle("sound-on", isOn); btn.title = `دەنگ ${pct}%`; }
-      });
-    }
-
+    function updateMultiviewSoundUI() { [0, 1].forEach(i => { const btn = document.getElementById(`mvSound${i}`), media = document.getElementById(`mvMedia${i}`)?.querySelector("video"), isOn = mvSoundIndex === i && mvVolumes[i] > 0; if (media) applyMvGain(i, media); if (btn) { const pct = Math.round(mvVolumes[i] * 100); btn.textContent = isOn ? `🔊 ${pct}%` : "🔇"; btn.classList.toggle("sound-on", isOn); } }); }
     function adjustMvVolume(idx, delta) { mvSoundIndex = idx; mvVolumes[idx] = Math.max(0, Math.min(1, Number((mvVolumes[idx] + delta).toFixed(2)))); updateMultiviewSoundUI(); }
 
     function loadMultiviewPane(idx) {
       if (!channels.length) return;
       destroyMultiviewPane(idx);
       const chIdx = ((mvIndices[idx] % channels.length) + channels.length) % channels.length; mvIndices[idx] = chIdx;
-      const ch = channels[chIdx], src = sanitizeSource(ch.url);
+      const ch = channels[chIdx], src = readStream(ch.streamId);
       const logoEl = document.getElementById(`mvLogo${idx}`); if (logoEl) { logoEl.src = ch.logo || DEFAULT_LOGO; logoEl.style.display = "block"; }
       document.getElementById(`mvTitle${idx}`).textContent = `${String(ch.number).padStart(2, "0")} • ${ch.name}`;
       const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto";
@@ -1211,7 +930,7 @@
         destroyMultiviewPane(0); destroyMultiviewPane(1); multiviewStage.classList.remove("active");
         if (!fromPopstate && mvHistoryPushed) { mvHistoryPushed = false; try { history.back(); } catch {} }
         if (isAnyFullscreen()) document.exitFullscreen?.().catch(() => {}); lockLandscapeMode(false);
-        if (currentSource) runPlayerMode(currentSource, modeSelect.value); else stageCard.classList.remove("hidden");
+        if (currentStreamId) runPlayerMode(currentStreamId, modeSelect.value); else stageCard.classList.remove("hidden");
       }
     }
     toggleMultiviewBtn.addEventListener("click", () => setMultiviewMode(!multiviewEnabled));
@@ -1222,34 +941,26 @@
     document.getElementById("mvVolDown0").addEventListener("click", () => adjustMvVolume(0, -0.15));
     document.getElementById("mvSound0").addEventListener("click", () => { mvSoundIndex = 0; if (mvVolumes[0] === 0) mvVolumes[0] = 0.85; updateMultiviewSoundUI(); });
     document.getElementById("mvVolUp0").addEventListener("click", () => adjustMvVolume(0, 0.15));
-
     document.getElementById("mvPrev1").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[1] -= 1; loadMultiviewPane(1); enterStageFullscreen(); });
     document.getElementById("mvNext1").addEventListener("click", () => { stayFullscreenOnSwitch = true; mvIndices[1] += 1; loadMultiviewPane(1); enterStageFullscreen(); });
     document.getElementById("mvVolDown1").addEventListener("click", () => adjustMvVolume(1, -0.15));
     document.getElementById("mvSound1").addEventListener("click", () => { mvSoundIndex = 1; if (mvVolumes[1] === 0) mvVolumes[1] = 0.85; updateMultiviewSoundUI(); });
     document.getElementById("mvVolUp1").addEventListener("click", () => adjustMvVolume(1, 0.15));
 
-    function openInVlc(src) { if (!src) return; destroySmartPlayer(); stageCard.classList.remove("hidden"); const cleanUrl = src.replace(/^https?:\/\//i, ""), scheme = /^https:\/\//i.test(src) ? "https" : "http"; stageStatus.textContent = `کردنەوە لە VLC for Android: ${src}`; window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`; }
-    function runPlayerMode(src, mode) { if (!src) return; if (mode === "vlc") { openInVlc(src); return; } destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active"); const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto"; video.volume = document.getElementById("volumeSlider").value / 100; smartPlayerWrap.appendChild(video); attachStreamToVideo(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } }, qualitySelect.value); showHudTemp(); }
+    function openInVlc(streamId) { const src = readStream(streamId); if (!src) return; destroySmartPlayer(); stageCard.classList.remove("hidden"); const cleanUrl = src.replace(/^https?:\/\//i, ""), scheme = /^https:\/\//i.test(src) ? "https" : "http"; stageStatus.textContent = "کردنەوە لە VLC for Android..."; window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`; }
+    function runPlayerMode(streamId, mode) { const src = readStream(streamId); if (!src) return; if (mode === "vlc") { openInVlc(streamId); return; } destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active"); const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto"; video.volume = document.getElementById("volumeSlider").value / 100; smartPlayerWrap.appendChild(video); attachStreamToVideo(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } }, qualitySelect.value); showHudTemp(); }
     function setActiveCardHighlight(num) { channelsGrid.querySelectorAll(".ch-card.active").forEach(el => el.classList.remove("active")); const target = channelsGrid.querySelector(`.ch-card[data-ch-num="${num}"]`); if (target) target.classList.add("active"); }
 
     function playChannel(ch) {
-      const src = sanitizeSource(ch.url); currentSource = src; activeChannelNum = ch.number;
+      currentStreamId = ch.streamId; activeChannelNum = ch.number;
       document.getElementById("currentChannelNum").textContent = String(ch.number).padStart(2, "0");
       document.getElementById("currentChannelTitle").textContent = ch.name;
       document.getElementById("hudTitle").textContent = ch.name;
       document.getElementById("hudCat").textContent = ch.category || "LIVE";
       document.getElementById("hudFavBtn").classList.toggle("active", favorites.includes(ch.name));
       setActiveCardHighlight(ch.number);
-      if (multiviewEnabled) {
-        mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1);
-        loadMultiviewPane(mvSoundIndex);
-        enterStageFullscreen();
-      } else {
-        runPlayerMode(src, modeSelect.value);
-        enterStageFullscreen();
-        showSatBanner(ch);
-      }
+      if (multiviewEnabled) { mvIndices[mvSoundIndex] = Math.max(0, ch.number - 1); loadMultiviewPane(mvSoundIndex); enterStageFullscreen(); }
+      else { runPlayerMode(ch.streamId, modeSelect.value); enterStageFullscreen(); showSatBanner(ch); }
     }
 
     function toggleFav(name, e) { e?.stopPropagation?.(); if (favorites.includes(name)) favorites = favorites.filter(x => x !== name); else favorites.push(name); saveFavorites(); renderCategoryList(); renderChannels(); }
@@ -1299,16 +1010,16 @@
 
     document.getElementById("importServerBtn").addEventListener("click", async () => {
       const srvName = document.getElementById("srvName").value.trim() || "M3U8", gUser = document.getElementById("srvGlobalUser").value.trim(), gPass = document.getElementById("srvGlobalPass").value.trim(), msg = document.getElementById("serverMsg");
-      if (activeServerTab === "m3u") { const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass); if (!url) { msg.textContent = "لینک بنووسە."; return; } try { const r = await fetch(url); const list = parseM3uText(await r.text(), "M3U"); if (list.length) { await addServerChannels(list, "M3U", srvName); return; } } catch {} await addServerChannels([{ name: srvName || "M3U8", category: "📡 گشتی", logo: DEFAULT_LOGO, url }], "M3U8", srvName); }
-      else if (activeServerTab === "xtream") { const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, ""), u = document.getElementById("srvXtUser").value.trim() || gUser, p = document.getElementById("srvXtPass").value.trim() || gPass; if (!host || !u || !p) { msg.textContent = "خانەکان پڕ بکەوە."; return; } await addServerChannels([{ name: srvName || "Exream", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${host}/get.php?username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}&type=m3u_plus&output=ts` }], "Exream", srvName); }
-      else if (activeServerTab === "stalker") { const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, ""), mac = document.getElementById("srvStMac").value.trim(); if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; } await addServerChannels([{ name: srvName || "Stalker", category: "📡 گشتی", logo: DEFAULT_LOGO, url: `${portal}?mac=${encodeURIComponent(mac)}` }], "Stalker", srvName); }
+      if (activeServerTab === "m3u") { const url = appendCredsToUrl(sanitizeSource(document.getElementById("srvM3uUrl").value), gUser, gPass); if (!url) { msg.textContent = "لینک بنووسە."; return; } try { const r = await fetch(url); const list = parseM3uText(await r.text(), "M3U"); if (list.length) { await addServerChannels(list, "M3U", srvName); return; } } catch {} await addServerChannels([{ name: srvName || "M3U8", category: "📡 گشتی", logo: DEFAULT_LOGO, streamId: storeStream(url) }], "M3U8", srvName); }
+      else if (activeServerTab === "xtream") { const host = sanitizeSource(document.getElementById("srvXtHost").value).replace(/\/+$/, ""), u = document.getElementById("srvXtUser").value.trim() || gUser, p = document.getElementById("srvXtPass").value.trim() || gPass; if (!host || !u || !p) { msg.textContent = "خانەکان پڕ بکەوە."; return; } await addServerChannels([{ name: srvName || "Exream", category: "📡 گشتی", logo: DEFAULT_LOGO, streamId: storeStream(`${host}/get.php?username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}&type=m3u_plus&output=ts`) }], "Exream", srvName); }
+      else if (activeServerTab === "stalker") { const portal = sanitizeSource(document.getElementById("srvStPortal").value).replace(/\/+$/, ""), mac = document.getElementById("srvStMac").value.trim(); if (!portal || !mac) { msg.textContent = "Portal و MAC بنووسە."; return; } await addServerChannels([{ name: srvName || "Stalker", category: "📡 گشتی", logo: DEFAULT_LOGO, streamId: storeStream(`${portal}?mac=${encodeURIComponent(mac)}`) }], "Stalker", srvName); }
       else if (activeServerTab === "file") { const file = document.getElementById("srvM3uFile").files?.[0]; if (!file) { msg.textContent = "فایل هەڵبژێرە."; return; } await addServerChannels(parseM3uText(await file.text(), "File"), "فایلی m3u", srvName || file.name); }
     });
 
     document.getElementById("clearViewerServersBtn").addEventListener("click", () => { viewerServers = []; viewerChannels = []; saveViewerChannels(); renderSavedServersList(); renderCategoryList(); renderChannels(); document.getElementById("serverMsg").textContent = "سێرڤەرەکانی خۆت سڕانەوە."; });
     document.getElementById("pickLogoBtn").addEventListener("click", () => chLogoFile.click());
     chLogoFile.addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { currentLogoData = r.result; logoPreview.src = currentLogoData; }; r.readAsDataURL(f); });
-    document.getElementById("addChBtn").addEventListener("click", () => { const name = document.getElementById("chName").value.trim(), cat = normalizeCat(document.getElementById("chCat").value), url = sanitizeSource(document.getElementById("chUrl").value); if (!name) { document.getElementById("adminMsg").textContent = "ناوی کەناڵ بنووسە."; return; } sharedChannels.push({ name, category: cat, logo: currentLogoData || DEFAULT_LOGO, url }); saveSharedChannels(); renderCategoryList(); renderChannels(); document.getElementById("adminMsg").textContent = `کەناڵی (${name}) زیاد کرا.`; });
+    document.getElementById("addChBtn").addEventListener("click", () => { const name = document.getElementById("chName").value.trim(), cat = normalizeCat(document.getElementById("chCat").value), url = sanitizeSource(document.getElementById("chUrl").value); if (!name) { document.getElementById("adminMsg").textContent = "ناوی کەناڵ بنووسە."; return; } sharedChannels.push({ name, category: cat, logo: currentLogoData || DEFAULT_LOGO, streamId: storeStream(url) }); saveSharedChannels(); renderCategoryList(); renderChannels(); document.getElementById("adminMsg").textContent = `کەناڵی (${name}) زیاد کرا.`; });
     document.getElementById("clearFormBtn").addEventListener("click", () => { currentLogoData = DEFAULT_LOGO; logoPreview.src = DEFAULT_LOGO; document.getElementById("chName").value = ""; document.getElementById("chUrl").value = ""; });
     document.getElementById("brandTrigger").addEventListener("click", () => { adminClicks++; clearTimeout(adminTimer); adminTimer = setTimeout(() => { adminClicks = 0; }, 2200); if (adminClicks >= 5) { adminClicks = 0; if (isAdminUnlocked()) { adminPanel.classList.toggle("hidden"); renderChannels(); renderDownloaderSection(); } else adminLock.classList.remove("hidden"); } });
     document.getElementById("cancelAdminBtn").addEventListener("click", () => adminLock.classList.add("hidden"));
