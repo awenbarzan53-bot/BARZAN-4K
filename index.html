@@ -948,8 +948,33 @@
     document.getElementById("mvSound1").addEventListener("click", () => { mvSoundIndex = 1; if (mvVolumes[1] === 0) mvVolumes[1] = 0.85; updateMultiviewSoundUI(); });
     document.getElementById("mvVolUp1").addEventListener("click", () => adjustMvVolume(1, 0.15));
 
-    function openInVlc(streamId) { const src = readStream(streamId); if (!src) return; destroySmartPlayer(); stageCard.classList.remove("hidden"); const cleanUrl = src.replace(/^https?:\/\//i, ""), scheme = /^https:\/\//i.test(src) ? "https" : "http"; stageStatus.textContent = "کردنەوە لە VLC for Android..."; window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`; }
-    function runPlayerMode(streamId, mode) { const src = readStream(streamId); if (!src) return; if (mode === "vlc") { openInVlc(streamId); return; } destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active"); const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto"; video.volume = document.getElementById("volumeSlider").value / 100; smartPlayerWrap.appendChild(video); attachStreamToVideo(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } }, qualitySelect.value); showHudTemp(); }
+    function openInVlc(streamId) {
+      const src = readStream(streamId);
+      if (!src) {
+        destroySmartPlayer();
+        stageCard.classList.remove("hidden");
+        stageStatus.textContent = "ئەم کەناڵە لینکی پەخشی (url) نییە؛ لە channel.json یان ئەدمین لینکێک زیاد بکە.";
+        return;
+      }
+      destroySmartPlayer(); stageCard.classList.remove("hidden"); const cleanUrl = src.replace(/^https?:\/\//i, ""), scheme = /^https:\/\//i.test(src) ? "https" : "http"; stageStatus.textContent = "کردنەوە لە VLC for Android..."; window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;action=android.intent.action.VIEW;end`;
+    }
+
+    function runPlayerMode(streamId, mode) {
+      const src = readStream(streamId);
+      if (!src) {
+        destroySmartPlayer();
+        stageCard.classList.remove("hidden");
+        stageStatus.textContent = "ئەم کەناڵە لینکی پەخشی (url) نییە؛ لە channel.json یان ئەدمین لینکێک زیاد بکە.";
+        return;
+      }
+      if (mode === "vlc") { openInVlc(streamId); return; }
+      destroySmartPlayer(); stageCard.classList.add("hidden"); smartPlayerWrap.classList.add("active");
+      const video = document.createElement("video"); video.playsInline = true; video.autoplay = true; video.controls = false; video.preload = "auto"; video.volume = document.getElementById("volumeSlider").value / 100;
+      smartPlayerWrap.appendChild(video);
+      attachStreamToVideo(video, src, { get hls() { return hlsInstance; }, set hls(v) { hlsInstance = v; }, get mpegts() { return mpegtsPlayer; }, set mpegts(v) { mpegtsPlayer = v; } }, qualitySelect.value);
+      showHudTemp();
+    }
+
     function setActiveCardHighlight(num) { channelsGrid.querySelectorAll(".ch-card.active").forEach(el => el.classList.remove("active")); const target = channelsGrid.querySelector(`.ch-card[data-ch-num="${num}"]`); if (target) target.classList.add("active"); }
 
     function playChannel(ch) {
