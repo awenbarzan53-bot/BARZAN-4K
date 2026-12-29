@@ -1027,11 +1027,44 @@
     document.getElementById("unlockAdminBtn").addEventListener("click", () => { if (document.getElementById("adminCode").value === ADMIN_PASS) { try { sessionStorage.setItem("barzan_admin_ok", "1"); } catch {} adminLock.classList.add("hidden"); adminPanel.classList.remove("hidden"); renderSavedServersList(); renderChannels(); renderDownloaderSection(); } else document.getElementById("adminLockMsg").textContent = "کۆدی ئەدمین هەڵەیە."; });
     document.getElementById("lockAdminBtn").addEventListener("click", () => { try { sessionStorage.removeItem("barzan_admin_ok"); } catch {} adminPanel.classList.add("hidden"); renderChannels(); renderDownloaderSection(); });
 
-    (function init() {
-      try { if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden"); } catch {}
-      updateHeaderClock(); setInterval(updateHeaderClock, 1000);
-      loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false);
-    })();
+    async function syncDefaultChannelJson() {
+  try {
+    const res = await fetch("./channel.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (data.channels || []);
+    if (!list.length) return;
+
+    const possibleKeys = ["barzan_channels", "channels", "barzan4k_channels", "viewerChannels", "sharedChannels"];
+    let foundKey = null;
+    for (const k of possibleKeys) {
+      if (localStorage.getItem(k) !== null) {
+        foundKey = k;
+        break;
+      }
+    }
+    const targetKey = foundKey || "barzan_channels";
+
+    let existing = [];
+    try { existing = JSON.parse(localStorage.getItem(targetKey) || "[]"); } catch {}
+    if (!Array.isArray(existing) || existing.length === 0) {
+      localStorage.setItem(targetKey, JSON.stringify(list));
+      if (typeof loadStorage === "function") loadStorage();
+      if (typeof renderCategoryList === "function") renderCategoryList();
+      if (typeof renderChannels === "function") renderChannels();
+    }
+  } catch (e) {
+    console.warn("channel.json sync skipped:", e);
+  }
+}
+
+(function init() {
+  try { if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden"); } catch () {}
+  updateHeaderClock(); setInterval(updateHeaderClock, 1000);
+  loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false);
+  syncDefaultChannelJson();
+})();
+
   </script>
 </body><script>
 (function () {
