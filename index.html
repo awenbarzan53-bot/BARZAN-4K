@@ -1028,77 +1028,64 @@
     document.getElementById("lockAdminBtn").addEventListener("click", () => { try { sessionStorage.removeItem("barzan_admin_ok"); } catch {} adminPanel.classList.add("hidden"); renderChannels(); renderDownloaderSection(); });
 
     async function syncDefaultChannelJson() {
-  try {
-    const res = await fetch("./channel.json?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) return;
-    const data = await res.json();
-    const list = Array.isArray(data) ? data : (data.channels || []);
-    if (!list.length) return;
+      try {
+        const res = await fetch("./channel.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const rawList = Array.isArray(data) ? data : (data.channels || []);
+        if (!Array.isArray(rawList) || !rawList.length) return;
 
-    const possibleKeys = ["barzan_channels", "channels", "barzan4k_channels", "viewerChannels", "sharedChannels"];
-    let foundKey = null;
-    for (const k of possibleKeys) {
-      if (localStorage.getItem(k) !== null) {
-        foundKey = k;
-        break;
+        const normalized = rawList.map((c, idx) => ({
+          name: c.name || `کەناڵ ${idx + 1}`,
+          category: normalizeCat(c.category || "📡 گشتی"),
+          logo: c.logo || DEFAULT_LOGO,
+          url: c.url || "",
+          lockedSlot: Boolean(c.lockedSlot)
+        }));
+
+        const possibleKeys = ["barzan_channels", "channels", "barzan4k_channels", "viewerChannels", "sharedChannels"];
+        const jsonStr = JSON.stringify(normalized);
+        for (const k of possibleKeys) {
+          localStorage.setItem(k, jsonStr);
+        }
+
+        if (!sharedChannels.length) {
+          sharedChannels = hydrateStreams(normalized);
+          saveSharedChannels();
+        }
+
+        if (typeof renderCategoryList === "function") renderCategoryList();
+        if (typeof renderChannels === "function") renderChannels();
+      } catch (e) {
+        console.warn("channel.json sync skipped:", e);
       }
     }
-    const targetKey = foundKey || "barzan_channels";
 
-    let existing = [];
-    try { existing = JSON.parse(localStorage.getItem(targetKey) || "[]"); } catch {}
-    if (!Array.isArray(existing) || existing.length === 0) {
-      localStorage.setItem(targetKey, JSON.stringify(list));
-      if (typeof loadStorage === "function") loadStorage();
-      if (typeof renderCategoryList === "function") renderCategoryList();
-      if (typeof renderChannels === "function") renderChannels();
-    }
-  } catch (e) {
-    console.warn("channel.json sync skipped:", e);
-  }
-}
-
-(function init() {
-  try { if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden"); } catch () {}
-  updateHeaderClock(); setInterval(updateHeaderClock, 1000);
-  loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false);
-  syncDefaultChannelJson();
-})();
-
+    (function init() {
+      try { if (sessionStorage.getItem("barzan_viewer_ok") === "1") viewerLock.classList.add("hidden"); } catch {}
+      updateHeaderClock(); setInterval(updateHeaderClock, 1000);
+      loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false);
+      syncDefaultChannelJson();
+    })();
   </script>
-</body><script>
-(function () {
-  const KEY = "barzan_viewer_ok";
-
-  function patchStorage() {
-    const origSet = sessionStorage.setItem.bind(sessionStorage);
-    const origGet = sessionStorage.getItem.bind(sessionStorage);
-    const origRemove = sessionStorage.removeItem.bind(sessionStorage);
-
-    sessionStorage.setItem = function (k, v) {
-      if (k === KEY) localStorage.setItem(k, v);
-      return origSet(k, v);
-    };
-
-    sessionStorage.getItem = function (k) {
-      if (k === KEY) return localStorage.getItem(k) || origGet(k);
-      return origGet(k);
-    };
-
-    sessionStorage.removeItem = function (k) {
-      if (k === KEY) localStorage.removeItem(k);
-      return origRemove(k);
-    };
-
-    if (localStorage.getItem(KEY) === "1") {
-      const box = document.getElementById("viewerLock");
-      if (box) box.classList.add("hidden");
-    }
-  }
-
-  patchStorage();
-  window.addEventListener("DOMContentLoaded", patchStorage);
-})();
-</script>
-
+  <script>
+    (function () {
+      const KEY = "barzan_viewer_ok";
+      function patchStorage() {
+        const origSet = sessionStorage.setItem.bind(sessionStorage);
+        const origGet = sessionStorage.getItem.bind(sessionStorage);
+        const origRemove = sessionStorage.removeItem.bind(sessionStorage);
+        sessionStorage.setItem = function (k, v) { if (k === KEY) localStorage.setItem(k, v); return origSet(k, v); };
+        sessionStorage.getItem = function (k) { if (k === KEY) return localStorage.getItem(k) || origGet(k); return origGet(k); };
+        sessionStorage.removeItem = function (k) { if (k === KEY) localStorage.removeItem(k); return origRemove(k); };
+        if (localStorage.getItem(KEY) === "1") {
+          const box = document.getElementById("viewerLock");
+          if (box) box.classList.add("hidden");
+        }
+      }
+      patchStorage();
+      window.addEventListener("DOMContentLoaded", patchStorage);
+    })();
+  </script>
+</body>
 </html>
