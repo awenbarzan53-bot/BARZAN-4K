@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARZAN 4K — Pro Player</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --accent: #00e5ff;
+      --accent2: #ff3b5c;
+      --text: #eef3f8;
+      --muted: #8fa1b8;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      display: grid; grid-template-columns: 1fr 340px; gap: 14px;
+      min-height: 100vh; padding: 14px;
+    }
+    @media (max-width: 960px) { body { grid-template-columns: 1fr; } }
+
+    .stage {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .video-wrap {
+      position: relative; background: #000; border-radius: 10px;
+      overflow: hidden; aspect-ratio: 16 / 9;
+    }
+    video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(0,0,0,0.72); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; color: var(--accent);
+    }
+
+    .controls { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; }
+    input, select, button, textarea {
+      background: #0d131d; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 14px; outline: none;
+    }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
+    button:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #051018; border: none; }
+    .btn-danger { background: rgba(255,59,92,0.16); color: #ff7b93; border-color: rgba(255,59,92,0.4); }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .status { font-size: 13px; color: var(--muted); }
+
+    .sidebar {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      max-height: calc(100vh - 28px);
+    }
+    .channels { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .ch {
+      padding: 10px 12px; border-radius: 10px; background: #0d131d;
+      border: 1px solid transparent; cursor: pointer; display: flex; justify-content: space-between; gap: 8px;
+    }
+    .ch:hover, .ch.active { border-color: var(--accent); background: rgba(0,229,255,0.08); }
+    .ch small { color: var(--muted); font-size: 11px; }
+  </style>
+</head>
+<body>
+
+  <main class="stage">
+    <div class="row" style="justify-content: space-between;">
+      <strong>BARZAN 4K — Universal Stream Engine</strong>
+      <div class="row">
+        <select id="qualitySelect" title="کوالیتی">
+          <option value="-1">Auto Quality</option>
+        </select>
+        <button class="btn-danger" id="stopBtn">وەستان</button>
+      </div>
+    </div>
+
+    <div class="video-wrap">
+      <video id="video" controls playsinline autoplay></video>
+      <div class="badge" id="engineBadge">READY</div>
+    </div>
+
+    <div class="controls">
+      <input id="urlInput" type="text" placeholder="لینکی .m3u8 ، .ts ، .m3u یان eja.tv دابنێ..." />
+      <button class="btn-primary" id="playBtn">پەخشکردن</button>
+      <label class="ch" style="margin:0; align-items:center;">
+        <span>هەڵبژاردنی M3U</span>
+        <input id="fileInput" type="file" accept=".m3u,.m3u8,.txt" hidden />
+      </label>
+    </div>
+
+    <div class="row">
+      <input id="proxyInput" type="text" style="flex:1;" placeholder="ئارەزوومەند: CORS/Stream Proxy (بۆ نموونە https://your-worker.workers.dev/?url=)" />
+      <span class="status" id="statusText">چاوەڕوانی لینک یان پلەیلیست...</span>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <strong>لیستی کەناڵەکان (M3U / M3U8)</strong>
+    <input id="searchInput" type="text" placeholder="گەڕان بەدوای کەناڵ..." />
+    <div class="channels" id="channelList"></div>
+  </aside>
+
+  <script>
+    const video = document.getElementById('video');
+    const urlInput = document.getElementById('urlInput');
+    const proxyInput = document.getElementById('proxyInput');
+    const playBtn = document.getElementById('playBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const fileInput = document.getElementById('fileInput');
+    const searchInput = document.getElementById('searchInput');
+    const channelList = document.getElementById('channelList');
+    const qualitySelect = document.getElementById('qualitySelect');
+    const engineBadge = document.getElementById('engineBadge');
+    const statusText = document.getElementById('statusText');
+
+    let hls = null;
+    let mpegtsPlayer = null;
+    let channels = [];
+
+    function setStatus(msg) { statusText.textContent = msg; }
+
+    function applyProxy(rawUrl) {
+      const proxy = proxyInput.value.trim();
+      if (!proxy) return rawUrl;
+      if (proxy.includes('{url}')) return proxy.replace('{url}', encodeURIComponent(rawUrl));
+      return proxy + encodeURIComponent(rawUrl);
+    }
+
+    function destroyPlayers() {
+      if (hls) { hls.destroy(); hls = null; }
+      if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; }
+      qualitySelect.innerHTML = '<option value="-1">Auto Quality</option>';
+      video.removeAttribute('src');
+      video.load();
+    }
+
+    // هەوڵدان بۆ دۆزینەوەی لینک لەناو eja.tv ئەگەر م3و8 یان ستریم بێت
+    async function resolveEjaTv(url) {
+      try {
+        const res = await fetch(applyProxy(url));
+        const text = await res.text();
+        const match = text.match(/https?:\/\/[^\s"'<>]+\.(?:m3u8|ts)(?:\?[^\s"'<>]*)?/i);
+        return match ? match[0] : url;
+      } catch {
+        return url;
+      }
+    }
+
+    // خوێندنەوەی فایلی M3U / M3U8
+    function parseM3U(content) {
+      const lines = content.split(/\r?\n/);
+      const parsed = [];
+      let currentName = 'Channel';
+      let currentGroup = '';
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        if (trimmed.startsWith('#EXTINF')) {
+          const groupMatch = trimmed.match(/group-title="([^"]+)"/i);
+          currentGroup = groupMatch ? groupMatch[1] : '';
+          const commaIdx = trimmed.lastIndexOf(',');
+          currentName = commaIdx !== -1 ? trimmed.slice(commaIdx + 1).trim() : 'Channel';
+        } else if (!trimmed.startsWith('#')) {
+          parsed.push({ name: currentName, group: currentGroup, url: trimmed });
+          currentName = 'Channel';
+          currentGroup = '';
+        }
+      }
+      return parsed;
+    }
+
+    function renderChannels(filter = '') {
+      const q = filter.toLowerCase();
+      const filtered = channels.filter(c =>
+        c.name.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)
+      );
+      channelList.innerHTML = '';
+      filtered.forEach((ch) => {
+        const el = document.createElement('div');
+        el.className = 'ch';
+        el.innerHTML = `<div><div>${ch.name}</div><small>${ch.group || 'IPTV'}</small></div><small>PLAY</small>`;
+        el.onclick = () => {
+          document.querySelectorAll('.ch').forEach(x => x.classList.remove('active'));
+          el.classList.add('active');
+          urlInput.value = ch.url;
+          playStream(ch.url);
+        };
+        channelList.appendChild(el);
+      });
+    }
+
+    async function playStream(rawUrl) {
+      let url = rawUrl.trim();
+      if (!url) return;
+
+      destroyPlayers();
+      setStatus('پشکنینی جۆری لینک...');
+
+      // ئەگەر لینکی M3U بوو و ڕاستەوخۆ پەخش نەکرا، وەک پلەیلیست بیخوێنەرەوە
+      if (/\.m3u(\?|$)/i.test(url) && !/\.m3u8/i.test(url)) {
+        try {
+          const res = await fetch(applyProxy(url));
+          const text = await res.text();
+          channels = parseM3U(text);
+          renderChannels(searchInput.value);
+          setStatus(`${channels.length} کەناڵ لە M3U بارکران.`);
+          if (channels[0]) playStream(channels[0].url);
+          return;
+        } catch (e) {
+          setStatus('نەتوانرا فایلی M3U بخوێندرێتەوە (CORS یان لینک).');
+          return;
+        }
+      }
+
+      if (url.includes('eja.tv') && !/\.(m3u8|ts)(\?|$)/i.test(url)) {
+        engineBadge.textContent = 'EJA.TV';
+        url = await resolveEjaTv(url);
+      }
+
+      const finalUrl = applyProxy(url);
+      const isTs = /\.ts(\?|$)/i.test(url) || url.includes('type=mpegts');
+
+      if (isTs && mpegts.isSupported()) {
+        engineBadge.textContent = 'MPEG-TS';
+        mpegtsPlayer = mpegts.createPlayer({
+          type: 'mpegts',
+          isLive: true,
+          url: finalUrl
+        }, { enableWorker: true, stashInitialSize: 128 * 1024 });
+        mpegtsPlayer.attachMediaElement(video);
+        mpegtsPlayer.load();
+        mpegtsPlayer.play().catch(() => {});
+        mpegtsPlayer.on(mpegts.Events.ERROR, () => setStatus('هەڵە لە پەخشکردنی .ts (پشکنینی CORS/Proxy).'));
+        setStatus('پەخش دەکرێت (.ts)');
+        return;
+      }
+
+      if (Hls.isSupported()) {
+        engineBadge.textContent = 'HLS.JS';
+        hls = new Hls({ enableWorker: true, lowLatencyMode: true });
+        hls.loadSource(finalUrl);
+        hls.attachMedia(video);
+
+        hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
+          data.levels.forEach((lvl, idx) => {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.textContent = lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`;
+            qualitySelect.appendChild(opt);
+          });
+          video.play().catch(() => {});
+          setStatus('پەخش دەکرێت (HLS / M3U8)');
+        });
+
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) {
+            setStatus(`هەڵەی HLS: ${data.type} — ئەگەر HTTP یان CORS بێت پێویستی بە Proxy یان APK هەیە.`);
+          }
+        });
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        engineBadge.textContent = 'NATIVE HLS';
+        video.src = finalUrl;
+        video.play().catch(() => {});
+      } else {
+        engineBadge.textContent = 'DIRECT';
+        video.src = finalUrl;
+        video.play().catch(() => {});
+      }
+    }
+
+    qualitySelect.onchange = () => {
+      if (hls) hls.currentLevel = Number(qualitySelect.value);
+    };
+
+    playBtn.onclick = () => playStream(urlInput.value);
+    stopBtn.onclick = () => {
+      destroyPlayers();
+      engineBadge.textContent = 'STOPPED';
+      setStatus('پەخش ڕاگیرا.');
+    };
+
+    fileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        channels = parseM3U(reader.result);
+        renderChannels(searchInput.value);
+        setStatus(`${channels.length} کەناڵ لە ${file.name} بارکران.`);
+        if (channels[0]) {
+          urlInput.value = channels[0].url;
+          playStream(channels[0].url);
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    searchInput.oninput = () => renderChannels(searchInput.value);
+  </script>
+</body>
+</html>
