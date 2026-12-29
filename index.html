@@ -1033,5 +1033,39 @@
       loadStorage(); renderCategoryList(); renderChannels(); renderCarBrandsGrid(); selectCarBrand(activeCarBrand, false);
     })();
   </script>
-</body>
+</body><script>
+(function () {
+  const KEY = "barzan_viewer_ok";
+
+  function patchStorage() {
+    const origSet = sessionStorage.setItem.bind(sessionStorage);
+    const origGet = sessionStorage.getItem.bind(sessionStorage);
+    const origRemove = sessionStorage.removeItem.bind(sessionStorage);
+
+    sessionStorage.setItem = function (k, v) {
+      if (k === KEY) localStorage.setItem(k, v);
+      return origSet(k, v);
+    };
+
+    sessionStorage.getItem = function (k) {
+      if (k === KEY) return localStorage.getItem(k) || origGet(k);
+      return origGet(k);
+    };
+
+    sessionStorage.removeItem = function (k) {
+      if (k === KEY) localStorage.removeItem(k);
+      return origRemove(k);
+    };
+
+    if (localStorage.getItem(KEY) === "1") {
+      const box = document.getElementById("viewerLock");
+      if (box) box.classList.add("hidden");
+    }
+  }
+
+  patchStorage();
+  window.addEventListener("DOMContentLoaded", patchStorage);
+})();
+</script>
+
 </html>
